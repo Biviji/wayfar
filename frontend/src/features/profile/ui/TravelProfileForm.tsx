@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { Controller, useFieldArray, useForm, useWatch, type FieldPath } from "react-hook-form";
 import { ApiError } from "@/shared/api/client";
 import { CountrySelect } from "@/shared/ui/country";
+import { DateSelect } from "@/shared/ui/DateSelect";
 import {
   describedBy,
   Field,
@@ -275,17 +276,24 @@ export function TravelProfileForm({ onSaved, onBack }: Props) {
             icon={<CalendarIcon />}
             error={errors.passportExpiry?.message}
           >
-            <input
-              id="pf-expiry"
-              type="date"
-              min={today}
-              className={inputClassName}
-              aria-invalid={!!errors.passportExpiry}
-              aria-required="true"
-              aria-describedby={
-                describedBy("pf-expiry", errors.passportExpiry?.message) ?? "pf-expiry-note"
-              }
-              {...register("passportExpiry")}
+            <Controller
+              control={control}
+              name="passportExpiry"
+              render={({ field: f }) => (
+                <DateSelect
+                  id="pf-expiry"
+                  ref={f.ref}
+                  value={f.value ?? ""}
+                  onChange={f.onChange}
+                  onBlur={f.onBlur}
+                  min={today}
+                  placeholder="Choose a date"
+                  invalid={!!errors.passportExpiry}
+                  describedBy={
+                    describedBy("pf-expiry", errors.passportExpiry?.message) ?? "pf-expiry-note"
+                  }
+                />
+              )}
             />
           </Field>
           <Field
@@ -294,15 +302,24 @@ export function TravelProfileForm({ onSaved, onBack }: Props) {
             icon={<CalendarIcon />}
             error={errors.dateOfBirth?.message}
           >
-            <input
-              id="pf-dob"
-              type="date"
-              min="1900-01-01"
-              max={today}
-              className={inputClassName}
-              aria-invalid={!!errors.dateOfBirth}
-              aria-describedby={describedBy("pf-dob", errors.dateOfBirth?.message)}
-              {...register("dateOfBirth")}
+            <Controller
+              control={control}
+              name="dateOfBirth"
+              render={({ field: f }) => (
+                <DateSelect
+                  id="pf-dob"
+                  ref={f.ref}
+                  value={f.value ?? ""}
+                  onChange={f.onChange}
+                  onBlur={f.onBlur}
+                  min="1900-01-01"
+                  max={today}
+                  openTo={`${Number(today.slice(0, 4)) - 30}-01-01`}
+                  placeholder="Choose a date"
+                  invalid={!!errors.dateOfBirth}
+                  describedBy={describedBy("pf-dob", errors.dateOfBirth?.message)}
+                />
+              )}
             />
           </Field>
         </div>

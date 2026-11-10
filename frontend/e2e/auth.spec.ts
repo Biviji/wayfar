@@ -124,19 +124,24 @@ test("verify email, then travel profile with validation, then the app", async ({
   await expect(page.getByText("Choose the country that issued your passport")).toBeVisible();
   await expect(page.getByText("Enter your passport's expiry date")).toBeVisible();
 
-  // an expired passport is not accepted
   await pickCountry(page, "Citizenship (passport country) *", "Russia");
-  await page.getByLabel("Passport expiry date *").fill("2020-01-01");
-  await page.getByRole("button", { name: "Finish setup" }).click();
-  await expect(
-    page.getByText("This passport has expired. Enter the expiry date of a valid passport"),
-  ).toBeVisible();
-  await expect(page).toHaveURL(/\/register\/travel-profile$/);
+  // an expired passport can't be picked: past days are disabled in the calendar
+  await page.getByLabel("Passport expiry date *").click();
+  const calendar = page.getByRole("dialog", { name: /choose a year/ });
+  await expect(calendar).toBeVisible();
+  await expect(calendar.getByRole("button", { name: "Previous month" })).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await expect(calendar).toBeHidden();
 
   // the same citizenship twice is not accepted
   await page.getByRole("button", { name: "Add another citizenship" }).click();
   await pickCountry(page, "Other citizenship 1", "Russia");
-  await page.getByLabel("Passport expiry date *").fill("2030-08-15");
+  await page.getByLabel("Passport expiry date *").click();
+  await page.getByRole("button", { name: /choose a year/ }).click();
+  await page.getByRole("option", { name: "2030" }).click();
+  await page.getByRole("button", { name: "Next month" }).click();
+  await page.getByRole("button", { name: /^\w+day, 15 / }).click();
+  await expect(page.getByLabel("Passport expiry date *")).toContainText("2030");
   await page.getByRole("button", { name: "Finish setup" }).click();
   await expect(page.getByText("Each citizenship can be added once")).toBeVisible();
   await page.getByRole("button", { name: "Remove other citizenship 1" }).click();
