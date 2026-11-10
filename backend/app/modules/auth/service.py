@@ -1,5 +1,6 @@
 """Accounts, sessions, email verification and password reset."""
 
+import math
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
@@ -131,7 +132,7 @@ def register(db: Session, data: RegisterIn) -> User:
 
 
 def _seconds_until(dt: datetime) -> int:
-    return max(0, int((aware(dt) - utcnow()).total_seconds()) + 1)
+    return max(0, math.ceil((aware(dt) - utcnow()).total_seconds()))
 
 
 def resend_verify_code(db: Session, user: User) -> int:
