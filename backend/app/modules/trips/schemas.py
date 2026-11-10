@@ -1,0 +1,115 @@
+import re
+from datetime import date, datetime
+from typing import Annotated, Literal
+
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    BeforeValidator,
+    ValidationInfo,
+    field_validator,
+)
+
+from app.modules.visa import service as visa
+
+Visibility = Literal["private", "followers", "public"]
+TripState = Literal["draft", "upcoming", "ongoing", "past"]
+MAX_DAYS = 365
+
+
+def _strip(v: object) -> object:
+    return re.sub(r"[ \t]+", " ", v.strip()) if isinstance(v, str) else v
+
+
+def _blank_to_none(v: object) -> object:
+    v = _strip(v)
+    return v or None if isinstance(v, str) else v
+
+
+def _title(v: str) -> str:
+    if not v:
+        raise ValueError("Give your trip a name")
+    if len(v) > 80:
+        raise ValueError("Use 80 characters or fewer")
+    return v
+
+
+def _country(v: str) -> str:
+    v = v.upper()
+    if not visa.is_country(v):
+        raise ValueError("Choose where you're going")
+    return v
+
+
+def _notes(v: str | None) -> str | None:
+    if v is not None and len(v) > 500:
+        raise ValueError("Use 500 characters or fewer")
+    return v
+
+
+Title = Annotated[str, BeforeValidator(_strip), AfterValidator(_title)]
+Country = Annotated[str, BeforeValidator(_strip), AfterValidator(_country)]
+Notes = Annotated[str | None, BeforeValidator(_blank_to_none), AfterValidator(_notes)]
+
+
+def check_dates(start: date | None, end: date | None) -> None:
+    if (start is None) != (end is None):
+        raise ValueError("Choose both the first and the last day of the trip")
+    if start and end:
+        if end < start:
+            raise ValueError("The trip can't end before it starts")
+        if (end - start).days + 1 > MAX_DAYS:
+            raise ValueError(f"A trip can be up to {MAX_DAYS} days")
+
+
+class TripIn(BaseModel):
+    title: Title
+    destination: Country
+    start_date: date | None = None
+    end_date: date | None = None
+    notes: Notes = None
+    visibility: Visibility = "private"
+
+    @field_validator("end_date")
+    @classmethod
+    def _dates(cls, end: date | None, info: ValidationInfo) -> date | None:
+        check_dates(info.data.get("start_date"), end)
+        return end
+
+
+class TripUpdateIn(BaseModel):
+    """Only the fields sent change. Send both dates (or both null) to change them."""
+
+    title: Title | None = None
+    destination: Country | None = None
+    start_date: date | None = None
+    end_date: date | None = None
+    notes: Notes = None
+    visibility: Visibility | None = None
+
+
+class TripVisaOut(BaseModel):
+    """The entry rule for the owner's main passport. Shown as unconfirmed unless verified."""
+
+    passport: str
+    status: str | None  # None: no rule in the database
+    max_stay_days: int | None
+    verified: bool
+    fit: Literal["fits", "too_long", "unknown", "not_applicable"]
+
+
+class TripOut(BaseModel):
+    id: str
+    title: str
+    destination: str
+    destination_name: str
+    start_date: date | None
+    end_date: date | None
+    days: int | None
+    state: TripState
+    notes: str | None
+    visibility: Visibility
+    created_at: datetime
+    updated_at: datetime
+    is_mine: bool
+    visa: TripVisaOut | None  # only on your own trips (it reveals your passport)

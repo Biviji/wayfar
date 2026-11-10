@@ -20,9 +20,11 @@ from app.modules.people.schemas import (
     PersonOut,
     ProfileOut,
     ProfileStats,
+    ProfileTripsOut,
     ProfileUpdateIn,
     Relation,
 )
+from app.modules.trips import service as trips
 
 PAGE_SIZE = 20
 
@@ -146,6 +148,7 @@ def _mutuals(db: Session, viewer_id: str, target_id: str) -> MutualsOut:
 
 def profile_out(db: Session, viewer: User, profile: PublicProfile) -> ProfileOut:
     owner = auth.users_by_id(db, [profile.user_id])[profile.user_id]
+    trip_count, country_count = trips.stats(db, profile.user_id)
     return ProfileOut(
         username=profile.username,
         name=owner.name,
@@ -153,8 +156,8 @@ def profile_out(db: Session, viewer: User, profile: PublicProfile) -> ProfileOut
         location=profile.location,
         joined=owner.created_at,
         stats=ProfileStats(
-            countries=0,
-            trips=0,
+            countries=country_count,
+            trips=trip_count,
             followers=_count(db, Follow.followee_id == profile.user_id),
             following=_count(db, Follow.follower_id == profile.user_id),
         ),
@@ -241,3 +244,16 @@ def people(
     ]
     end = offset + len(page)
     return PeoplePage(items=items, total=len(rows), next_offset=end if end < len(rows) else None)
+
+
+def profile_trips(db: Session, viewer: User, username: str) -> ProfileTripsOut:
+    """Trips on a profile: everything for the owner; public (+ followers-only for followers)
+    for everyone else, with a count of the ones they can't see."""
+    owner = by_username(db, username)
+    is_owner = owner.user_id == viewer.id
+    is_follower = is_owner or db.get(Follow, (viewer.id, owner.user_id)) is not None
+    shown = trips.visible(db, owner.user_id, is_owner=is_owner, is_follower=is_follower)
+    return ProfileTripsOut(
+        items=[trips.to_out(db, t, viewer.id) for t in shown],
+        hidden=trips.hidden_count(db, owner.user_id, is_follower=is_follower),
+    )

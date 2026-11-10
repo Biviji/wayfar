@@ -1,0 +1,155 @@
+"""Trips: create, list, edit, delete; plus what other travellers may see of them."""
+
+from datetime import date
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.core.errors import ApiError, field_error
+from app.modules.profile import service as profile
+from app.modules.trips.models import Trip
+from app.modules.trips.schemas import (
+    TripIn,
+    TripOut,
+    TripState,
+    TripUpdateIn,
+    TripVisaOut,
+    check_dates,
+)
+from app.modules.visa import service as visa
+
+NOT_FOUND = "We couldn't find this trip. It may have been deleted."
+
+
+def state(trip: Trip, today: date | None = None) -> TripState:
+    today = today or date.today()
+    if trip.start_date is None or trip.end_date is None:
+        return "draft"
+    if trip.end_date < today:
+        return "past"
+    if trip.start_date <= today:
+        return "ongoing"
+    return "upcoming"
+
+
+def days(trip: Trip) -> int | None:
+    if trip.start_date is None or trip.end_date is None:
+        return None
+    return (trip.end_date - trip.start_date).days + 1
+
+
+def _visa(db: Session, trip: Trip) -> TripVisaOut | None:
+    travel = profile.get(db, trip.owner_id)
+    if travel is None or not travel.citizenships:
+        return None
+    passport = travel.citizenships[0]
+    rule = visa.get_rule(db, passport, trip.destination)
+    return TripVisaOut(
+        passport=passport,
+        status=rule.status if rule else None,
+        max_stay_days=rule.max_stay_days if rule else None,
+        verified=bool(rule and rule.verified),
+        fit=visa.trip_fit(rule, days(trip)),
+    )
+
+
+def to_out(db: Session, trip: Trip, viewer_id: str) -> TripOut:
+    mine = trip.owner_id == viewer_id
+    return TripOut(
+        id=trip.id,
+        title=trip.title,
+        destination=trip.destination,
+        destination_name=visa.countries().get(trip.destination, trip.destination),
+        start_date=trip.start_date,
+        end_date=trip.end_date,
+        days=days(trip),
+        state=state(trip),
+        notes=trip.notes if mine else None,
+        visibility=trip.visibility,
+        created_at=trip.created_at,
+        updated_at=trip.updated_at,
+        is_mine=mine,
+        visa=_visa(db, trip) if mine else None,
+    )
+
+
+def mine(db: Session, owner_id: str) -> list[Trip]:
+    """Upcoming and ongoing soonest first, then drafts (newest first), then past (latest first)."""
+    trips = list(db.scalars(select(Trip).where(Trip.owner_id == owner_id)))
+    by_state: dict[str, list[Trip]] = {"ongoing": [], "upcoming": [], "draft": [], "past": []}
+    for t in trips:
+        by_state[state(t)].append(t)
+    active = sorted(
+        by_state["ongoing"] + by_state["upcoming"], key=lambda t: t.start_date or date.max
+    )
+    drafts = sorted(by_state["draft"], key=lambda t: t.created_at, reverse=True)
+    past = sorted(by_state["past"], key=lambda t: t.end_date or date.min, reverse=True)
+    return active + drafts + past
+
+
+def get_own(db: Session, owner_id: str, trip_id: str) -> Trip:
+    trip = db.get(Trip, trip_id)
+    if trip is None or trip.owner_id != owner_id:
+        # someone else's trip looks exactly like a missing one
+        raise ApiError(404, "trip_not_found", NOT_FOUND)
+    return trip
+
+
+def create(db: Session, owner_id: str, data: TripIn) -> Trip:
+    trip = Trip(owner_id=owner_id, **data.model_dump())
+    db.add(trip)
+    db.commit()
+    return trip
+
+
+def update(db: Session, owner_id: str, trip_id: str, data: TripUpdateIn) -> Trip:
+    trip = get_own(db, owner_id, trip_id)
+    sent = data.model_fields_set
+    for field in ("title", "destination", "visibility"):
+        if field in sent and getattr(data, field) is not None:
+            setattr(trip, field, getattr(data, field))
+    if "notes" in sent:
+        trip.notes = data.notes
+    if "start_date" in sent or "end_date" in sent:
+        start = data.start_date if "start_date" in sent else trip.start_date
+        end = data.end_date if "end_date" in sent else trip.end_date
+        try:
+            check_dates(start, end)
+        except ValueError as error:
+            raise field_error(422, "invalid_dates", "end_date", str(error)) from error
+        trip.start_date, trip.end_date = start, end
+    db.commit()
+    return trip
+
+
+def delete(db: Session, owner_id: str, trip_id: str) -> None:
+    db.delete(get_own(db, owner_id, trip_id))
+    db.commit()
+
+
+# ---------------- for other modules ----------------
+
+
+def visible(db: Session, owner_id: str, *, is_owner: bool, is_follower: bool) -> list[Trip]:
+    """Trips of `owner_id` that a viewer may see (drafts only to the owner)."""
+    allowed = {"public"} | ({"followers"} if is_follower or is_owner else set())
+    trips = [
+        t
+        for t in mine(db, owner_id)
+        if is_owner or (t.visibility in allowed and state(t) != "draft")
+    ]
+    return trips
+
+
+def hidden_count(db: Session, owner_id: str, *, is_follower: bool) -> int:
+    """How many dated trips a viewer can't see ('4 more trips for followers')."""
+    if is_follower:
+        return 0
+    return sum(1 for t in mine(db, owner_id) if t.visibility == "followers" and state(t) != "draft")
+
+
+def stats(db: Session, owner_id: str) -> tuple[int, int]:
+    """(trips, countries) — every dated trip counts; countries are those of finished trips."""
+    trips = [t for t in mine(db, owner_id) if state(t) != "draft"]
+    countries = {t.destination for t in trips if state(t) == "past"}
+    return len(trips), len(countries)

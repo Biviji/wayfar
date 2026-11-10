@@ -8,6 +8,7 @@ from app.modules.auth.router import router as auth_router
 from app.modules.mail.router import router as dev_mail_router
 from app.modules.people.router import router as people_router
 from app.modules.profile.router import router as profile_router
+from app.modules.trips.router import router as trips_router
 from app.modules.visa.router import router as visa_router
 
 
@@ -30,6 +31,7 @@ def create_app() -> FastAPI:
     app.include_router(auth_router)
     app.include_router(profile_router)
     app.include_router(people_router)
+    app.include_router(trips_router)
     app.include_router(visa_router)
     if settings.env == "dev":
         # development inbox: emails are stored instead of sent

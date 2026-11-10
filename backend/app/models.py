@@ -5,6 +5,7 @@ from app.modules.auth.models import EmailCode, PasswordReset, User, UserSession
 from app.modules.mail.models import OutboxMessage
 from app.modules.people.models import Follow, PublicProfile
 from app.modules.profile.models import TravelProfile
+from app.modules.trips.models import Trip
 from app.modules.visa.models import DestinationPolicy, VisaRule
 
 __all__ = [
@@ -15,6 +16,7 @@ __all__ = [
     "OutboxMessage",
     "PasswordReset",
     "TravelProfile",
+    "Trip",
     "User",
     "UserSession",
     "VisaRule",

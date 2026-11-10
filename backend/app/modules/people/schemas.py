@@ -5,6 +5,7 @@ from typing import Annotated
 from pydantic import AfterValidator, BaseModel, BeforeValidator
 
 from app.modules.auth.schemas import FullName
+from app.modules.trips.schemas import TripOut
 
 USERNAME_RE = re.compile(r"^[a-z0-9](?:[a-z0-9._]*[a-z0-9])?$")
 USERNAME_MESSAGE = (
@@ -68,7 +69,7 @@ class ProfileUpdateIn(BaseModel):
 
 
 class ProfileStats(BaseModel):
-    # countries and trips come from the trips module once it exists
+    # trips with dates; countries of finished trips
     countries: int
     trips: int
     followers: int
@@ -114,3 +115,8 @@ class PeoplePage(BaseModel):
     items: list[PersonOut]
     total: int
     next_offset: int | None
+
+
+class ProfileTripsOut(BaseModel):
+    items: list[TripOut]
+    hidden: int  # trips shared with followers that this viewer can't see
