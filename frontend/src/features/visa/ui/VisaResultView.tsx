@@ -1,0 +1,335 @@
+"use client";
+
+import Link from "next/link";
+import { useCountries } from "@/shared/api/countries";
+import { CountryFlag } from "@/shared/ui/CountryFlag";
+import { FormAlert, SecondaryButton } from "@/shared/ui/form";
+import { useVisaCheck, type VisaCheck } from "../api/visa";
+import { tripLine, resultChips, resultHeadline, resultSummary, toneOf } from "../model/result";
+import { searchHref, type VisaSearch } from "../model/search";
+import { formatDate, STATUS, statusPill, TONE_COLORS } from "../model/status";
+import {
+  AlertIcon,
+  ArrowLeftIcon,
+  CalendarIcon,
+  CheckIcon,
+  DocIcon,
+  ExternalIcon,
+  InfoIcon,
+  PlusIcon,
+  QuestionIcon,
+  RefreshIcon,
+  SendIcon,
+  ToneIcon,
+} from "./icons";
+import { useVisaSearchForm, VisaSearchForm } from "./VisaSearchForm";
+import styles from "./visa.module.css";
+
+const BORDER_NOTE = "Final entry decisions are made by border officials.";
+
+interface VisaResultViewProps {
+  search: VisaSearch;
+  onSubmit: (values: VisaSearch) => void;
+  onPassportChange?: (code: string | null) => void;
+  /** Where "Plan a trip here" goes. */
+  planHref: (destination: string) => string;
+}
+
+/** Boards VisaFree / VisaArrival / VisaEvisa / VisaRequired / VisaNoData. */
+export function VisaResultView({
+  search,
+  onSubmit,
+  onPassportChange,
+  planHref,
+}: VisaResultViewProps) {
+  const check = useVisaCheck(search);
+  const countries = useCountries();
+  const name = (code: string) => countries.data?.find((c) => c.code === code)?.name ?? code;
+  // the form starts from the URL; a new search changes the URL and remounts this view
+  const form = useVisaSearchForm(search);
+
+  const data = check.data;
+  const asOf = data?.rule ? ` · visa data as of ${formatDate(data.rule.last_checked)}` : "";
+
+  return (
+    <>
+      <div className={styles.head}>
+        <Link href={searchHref({ passport: search.passport })} className={styles.back}>
+          <ArrowLeftIcon />
+          <span>Visa check</span>
+        </Link>
+        <div className={styles.titleRow}>
+          <CountryFlag code={search.destination} width={40} />
+          <div className={styles.titleText}>
+            <h1 className={styles.h1}>{name(search.destination)}</h1>
+            <span className={styles.lead}>
+              For your passport from {name(search.passport)}
+              {asOf}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <VisaSearchForm form={form} onSubmit={onSubmit} onPassportChange={onPassportChange} compact />
+
+      {check.isPending ? (
+        <div className={styles.skeleton} role="status" aria-label="Checking the entry rules…" />
+      ) : check.isError ? (
+        <div
+          style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start" }}
+        >
+          <FormAlert>{check.error.message}</FormAlert>
+          <SecondaryButton onClick={() => void check.refetch()}>Try again</SecondaryButton>
+        </div>
+      ) : data?.rule ? (
+        <Result data={data} rule={data.rule} planHref={planHref(search.destination)} />
+      ) : data ? (
+        <NoData data={data} />
+      ) : null}
+    </>
+  );
+}
+
+type Rule = NonNullable<VisaCheck["rule"]>;
+
+function Result({ data, rule, planHref }: { data: VisaCheck; rule: Rule; planHref: string }) {
+  const tone = TONE_COLORS[toneOf(rule)];
+  const unconfirmed = !rule.verified;
+  const trip = tripLine(rule, data.trip);
+  const chips = resultChips(rule);
+  const passport = data.passport.name;
+  const destination = data.destination.name;
+  const pill = statusPill(rule.status, rule.max_stay_days);
+
+  const needs: { title: string; text?: string; href?: string | null; icon: "check" | "doc" }[] = [];
+  if (rule.authorization) {
+    const a = rule.authorization;
+    needs.push({
+      title: a.name,
+      text: [a.fee && `Fee: ${a.fee}`, a.processing && `Processing: ${a.processing}`]
+        .filter(Boolean)
+        .join(" · "),
+      href: a.url,
+      icon: "doc",
+    });
+  }
+  for (const c of rule.conditions) needs.push({ title: c, icon: "check" });
+
+  const goodToKnow = [
+    ...(rule.stay_rule && !chips.includes(rule.stay_rule) ? [rule.stay_rule] : []),
+    ...(rule.notes ? [rule.notes] : []),
+    ...rule.exceptions,
+    ...(data.policy_summary ? [data.policy_summary] : []),
+  ];
+
+  return (
+    <>
+      <section
+        className={styles.result}
+        data-unconfirmed={unconfirmed || undefined}
+        style={unconfirmed ? undefined : { background: tone.bg }}
+        aria-labelledby="vc-headline"
+      >
+        <div className={styles.resultTop}>
+          <div className={styles.resultIcon} style={unconfirmed ? undefined : { color: tone.fg }}>
+            {unconfirmed ? <QuestionIcon size={20} /> : <ToneIcon tone={toneOf(rule)} size={20} />}
+          </div>
+          <div className={styles.resultText}>
+            <span
+              className={styles.eyebrow}
+              style={{ color: unconfirmed ? "var(--text)" : tone.fg }}
+            >
+              {unconfirmed
+                ? `Not confirmed · ${STATUS[rule.status].label}`
+                : STATUS[rule.status].eyebrow}
+            </span>
+            <h2 id="vc-headline" className={styles.headline}>
+              {unconfirmed ? `Likely: ${pill.text}` : resultHeadline(rule)}
+            </h2>
+            <p className={styles.summary}>
+              {unconfirmed
+                ? `Our data says: ${resultSummary(rule, passport, destination)}`
+                : resultSummary(rule, passport, destination)}
+            </p>
+          </div>
+        </div>
+
+        {unconfirmed ? (
+          <div className={styles.unconfirmed} role="note">
+            <AlertIcon size={16} />
+            <span>
+              <strong>Confirm with the embassy.</strong> This comes from {rule.source.name} (
+              {formatDate(rule.last_checked)}), not from an official source of {destination}. We
+              haven&apos;t checked it yet, so don&apos;t book on it alone.
+            </span>
+          </div>
+        ) : null}
+
+        {chips.length ? (
+          <div className={styles.chips}>
+            {chips.map((c) => (
+              <span key={c} className={styles.chip}>
+                <CalendarIcon />
+                {c}
+              </span>
+            ))}
+          </div>
+        ) : null}
+
+        {trip ? (
+          <div className={styles.tripLine}>
+            <span
+              className={styles.tripIcon}
+              style={
+                trip.tone === "ok"
+                  ? { background: "var(--status-free-bg)", color: "var(--status-free-text)" }
+                  : trip.tone === "bad"
+                    ? { background: "var(--status-denied-bg)", color: "var(--status-denied-text)" }
+                    : { background: "var(--divider)", color: "var(--text)" }
+              }
+            >
+              {trip.tone === "ok" ? (
+                <CheckIcon />
+              ) : trip.tone === "bad" ? (
+                <AlertIcon />
+              ) : (
+                <InfoIcon />
+              )}
+            </span>
+            <span>
+              <strong>{trip.lead}</strong>
+              {trip.text}
+              {unconfirmed && trip.tone === "ok" ? " If our data is right." : ""}
+            </span>
+          </div>
+        ) : null}
+      </section>
+
+      <div className={styles.details}>
+        {needs.length ? (
+          <section className={styles.needs} aria-labelledby="vc-needs">
+            <h2 id="vc-needs" className={styles.needsTitle}>
+              What you&apos;ll need
+            </h2>
+            {needs.map((n) => (
+              <div key={n.title} className={styles.needRow}>
+                <span style={{ marginTop: 1, color: "var(--status-free-icon)", display: "flex" }}>
+                  {n.icon === "doc" ? <DocIcon /> : <CheckIcon />}
+                </span>
+                <div className={styles.needText}>
+                  <span className={styles.needTitle}>{n.title}</span>
+                  {n.text ? <span className={styles.muted}>{n.text}</span> : null}
+                  {n.href ? (
+                    <a href={n.href} target="_blank" rel="noreferrer" className={styles.sourceLink}>
+                      <ExternalIcon />
+                      <span>Apply on the official site</span>
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+            ))}
+          </section>
+        ) : null}
+
+        <div className={styles.side}>
+          {goodToKnow.length ? (
+            <section className={styles.panel} aria-labelledby="vc-know">
+              <h2 id="vc-know" className={styles.h2}>
+                Good to know
+              </h2>
+              {goodToKnow.map((t) => (
+                <p key={t} className={styles.note} style={{ margin: 0 }}>
+                  <InfoIcon />
+                  <span>{t}</span>
+                </p>
+              ))}
+            </section>
+          ) : null}
+
+          <SourcePanel rule={rule} />
+
+          <Link href={planHref} className={styles.plan}>
+            <PlusIcon />
+            Plan a trip here
+          </Link>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function SourcePanel({ rule }: { rule: Rule }) {
+  return (
+    <section className={styles.panel} aria-labelledby="vc-sources">
+      <h2 id="vc-sources" className={styles.h2}>
+        {rule.verified ? "Official sources" : "Where this comes from"}
+      </h2>
+      {rule.verified ? (
+        <span
+          className={styles.badge}
+          style={{ background: "var(--status-free-bg)", color: "var(--status-free-text)" }}
+        >
+          <CheckIcon size={12} />
+          Official source · Checked {formatDate(rule.last_checked)}
+        </span>
+      ) : (
+        <span
+          className={styles.badge}
+          style={{ background: "var(--status-required-bg)", color: "var(--status-required-text)" }}
+        >
+          <AlertIcon size={12} />
+          Unconfirmed · Confirm with the embassy
+        </span>
+      )}
+      <a href={rule.source.url} target="_blank" rel="noreferrer" className={styles.sourceLink}>
+        <ExternalIcon />
+        <span>{rule.source.name}</span>
+      </a>
+      <span className={styles.muted}>
+        Rules can change. Always confirm with the embassy or official site before you book.{" "}
+        {BORDER_NOTE}
+      </span>
+    </section>
+  );
+}
+
+function NoData({ data }: { data: VisaCheck }) {
+  return (
+    <>
+      <section className={styles.empty} aria-labelledby="vc-empty">
+        <span className={styles.emptyIcon}>
+          <QuestionIcon size={24} />
+        </span>
+        <h2 id="vc-empty" className={styles.emptyTitle}>
+          We don&apos;t have visa data for this destination
+        </h2>
+        <p className={styles.emptyText}>
+          We have no rule yet for a passport from {data.passport.name} going to{" "}
+          {data.destination.name}. Confirm with the embassy of {data.destination.name} before you
+          book. {BORDER_NOTE}
+        </p>
+        <div className={styles.actions}>
+          <Link href="/help" className={styles.secondaryLink}>
+            <SendIcon />
+            Tell us what&apos;s missing
+          </Link>
+        </div>
+      </section>
+      <section className={styles.panel} aria-labelledby="vc-why">
+        <h2 id="vc-why" className={styles.h2}>
+          Why this can happen
+        </h2>
+        <p className={styles.note} style={{ margin: 0 }}>
+          <InfoIcon />
+          <span>
+            The place isn&apos;t a country, or it is a territory with its own entry rules.
+          </span>
+        </p>
+        <p className={styles.note} style={{ margin: 0 }}>
+          <RefreshIcon />
+          <span>The rules changed recently and we are still checking them.</span>
+        </p>
+      </section>
+    </>
+  );
+}
