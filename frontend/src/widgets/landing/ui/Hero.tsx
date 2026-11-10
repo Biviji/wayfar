@@ -45,7 +45,7 @@ export function Hero() {
               </span>
             ))}
             <span
-              className={cn(styles.word, styles.gradientText)}
+              className={cn(styles.wordInline, styles.gradientText)}
               style={{ "--i": words.length } as CSSProperties}
             >
               your passport

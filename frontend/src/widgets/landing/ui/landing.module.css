@@ -109,6 +109,21 @@
   animation: word 1s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(0.12s + var(--i) * 0.07s);
 }
+/* Inline (not inline-block) so a multi-word phrase can wrap and keep one continuous gradient. */
+@keyframes fadeBlur {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+.wordInline {
+  animation: fadeBlur 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.12s + var(--i) * 0.07s);
+}
 .mockEnter {
   animation: mockIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both;
 }
@@ -771,6 +786,7 @@
 @media (prefers-reduced-motion: reduce) {
   .enter,
   .word,
+  .wordInline,
   .mockEnter,
   .seq,
   .pop,
