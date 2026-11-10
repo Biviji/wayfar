@@ -3,7 +3,13 @@
 import Link from "next/link";
 import { useCountries } from "@/shared/api/countries";
 import { CountryFlag } from "@/shared/ui/CountryFlag";
-import { FormAlert, SecondaryButton } from "@/shared/ui/form";
+import { ApiError } from "@/shared/api/client";
+import {
+  AlertIcon as StateAlertIcon,
+  RefreshIcon as StateRefreshIcon,
+  StatusScreen,
+  WifiOffIcon,
+} from "@/shared/ui/states";
 import { useVisaCheck, type VisaCheck } from "../api/visa";
 import { tripLine, resultChips, resultHeadline, resultSummary, toneOf } from "../model/result";
 import { searchHref, type VisaSearch } from "../model/search";
@@ -80,12 +86,33 @@ export function VisaResultView({
       {check.isPending ? (
         <div className={styles.skeleton} role="status" aria-label="Checking the entry rules…" />
       ) : check.isError ? (
-        <div
-          style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start" }}
+        <StatusScreen
+          framed
+          headingLevel={2}
+          tone="danger"
+          icon={
+            check.error instanceof ApiError && check.error.status === 0 ? (
+              <WifiOffIcon size={26} />
+            ) : (
+              <StateAlertIcon size={26} />
+            )
+          }
+          title={
+            check.error instanceof ApiError && check.error.status === 0
+              ? "Can't reach Wayfar"
+              : "We couldn't check the rules"
+          }
+          actions={[
+            {
+              label: "Try again",
+              onClick: () => void check.refetch(),
+              primary: true,
+              icon: <StateRefreshIcon />,
+            },
+          ]}
         >
-          <FormAlert>{check.error.message}</FormAlert>
-          <SecondaryButton onClick={() => void check.refetch()}>Try again</SecondaryButton>
-        </div>
+          {check.error.message}
+        </StatusScreen>
       ) : data?.rule ? (
         <Result data={data} rule={data.rule} planHref={planHref(search.destination)} />
       ) : data ? (
