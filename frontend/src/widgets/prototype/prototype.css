@@ -1,0 +1,500 @@
+/*
+ * Global styles of design/wayfar-prototype.html (navigator and landing parts removed).
+ * Loaded into the "prototype" cascade layer from app/globals.css.
+ *
+ * Prototype screens were designed on browser default styles, so inside them we undo
+ * Tailwind's preflight: `all: revert` returns every property that has no inline style
+ * and no rule below to the browser default. Inline styles still win.
+ */
+@layer prototype-reset {
+  /* SVG is excluded: `all: revert` would also wipe its fill/stroke presentation attributes. */
+  .screen :not(svg, svg *),
+  .proto-chrome :not(svg, svg *) {
+    all: revert;
+  }
+  /* preflight makes svg block-level; the prototype relies on the browser default (inline) */
+  .screen svg,
+  .proto-chrome svg {
+    display: revert;
+    vertical-align: revert;
+  }
+}
+
+:root {
+  color-scheme: light;
+  --ink: #1b1f24;
+  --muted: #4a5361;
+  --line: #e6e8ec;
+  --accent: #1e63e9;
+  --ground: #f6f7f9;
+}
+html,
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+a {
+  color: #4a5361;
+  text-decoration: none;
+}
+a:hover {
+  color: #1b1f24;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+input::placeholder {
+  color: #8a93a0;
+}
+.screen {
+  min-height: 100vh;
+}
+@media (max-width: 760px) {
+  .wf-side {
+    max-width: none !important;
+    flex-basis: 100% !important;
+  }
+  .wf-art,
+  .wf-auth-art {
+    display: none !important;
+  }
+  .wf-aside,
+  .wf-preview {
+    max-width: none !important;
+  }
+}
+.pm-toast {
+  position: fixed;
+  z-index: 52;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #1b1f24;
+  color: #ffffff;
+  font-size: 12px;
+}
+/* ---- motion layer ---- */
+@keyframes wf-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wf-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wf-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wf-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wf-heart {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.35);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes wf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wf-toast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes wf-check {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.screen.wf-in main > *,
+.screen.wf-in .wf-auth-card {
+  animation: wf-enter 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.screen.wf-in .wf-side,
+.screen.wf-in header {
+  animation: wf-fade 300ms ease both;
+}
+.screen.wf-in .wf-overlay {
+  animation: wf-fade 220ms ease both;
+}
+.screen.wf-in [role="dialog"].wf-modal {
+  animation: wf-pop 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: 60ms;
+}
+.screen.wf-in [role="dialog"].wf-dropdown {
+  animation: wf-drop 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.wf-bar {
+  transition: width 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* press + hover feedback */
+.screen a,
+[data-ix] {
+  transition:
+    transform 140ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+[data-ix] {
+  cursor: pointer;
+  user-select: none;
+}
+[data-ix="field"] {
+  cursor: text;
+  user-select: auto;
+}
+.screen a[style*="border-radius: 999px"]:active,
+[data-ix="btn"]:active,
+[data-ix="chip"]:active,
+[data-ix="day"]:active,
+[data-ix="seg"]:active,
+[data-ix="follow"]:active,
+[data-ix="like"]:active {
+  transform: scale(0.97);
+}
+[data-ix="row"]:hover {
+  background: #f6f8fb;
+}
+[data-ix="field"].wf-focus {
+  border-color: #1e63e9 !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(30, 99, 233, 0.15);
+}
+[data-ix="field"] [contenteditable] {
+  outline: none;
+  min-width: 20px;
+}
+.wf-heart-pop svg {
+  animation: wf-heart 420ms ease;
+}
+.wf-check-pop svg {
+  animation: wf-check 200ms ease;
+}
+.wf-busy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.wf-spinner {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  animation: wf-spin 700ms linear infinite;
+}
+.wf-knob {
+  transition:
+    left 200ms ease,
+    right 200ms ease;
+}
+.pm-toast {
+  animation: wf-toast 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pm-toast svg {
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* one consistent sidebar picture on every page */
+@media (min-width: 761px) {
+  .wf-side {
+    position: sticky !important;
+    top: 0;
+    height: 100vh;
+    align-self: flex-start;
+  }
+  .wf-side > div[style*="flex-grow"] {
+    min-height: 0 !important;
+  }
+}
+
+/* filters drawer slides in from the right and stays in view while scrolling */
+@keyframes wf-slide {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.screen.wf-in [role="dialog"].wf-drawer {
+  animation: wf-slide 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+[role="dialog"].wf-drawer {
+  position: fixed !important;
+  height: 100vh;
+  bottom: auto !important;
+}
+.screen .wf-overlay {
+  position: fixed !important;
+}
+
+.pm-toast[hidden],
+.pm-panel[hidden] {
+  display: none !important;
+}
+
+/* account menu */
+.acct-menu {
+  position: fixed;
+  z-index: 40;
+  width: 264px;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(27, 31, 36, 0.12);
+  display: flex;
+  flex-direction: column;
+  animation: wf-drop 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.acct-menu[hidden] {
+  display: none !important;
+}
+.acct-menu a:hover {
+  background: #f3f5f8;
+}
+.acct-open-chev svg {
+  transform: rotate(180deg);
+}
+header a[href="#my-profile"] svg {
+  transition: transform 200ms ease;
+}
+
+/* phone layout: sidebar becomes a top bar with a burger menu */
+.wf-burger {
+  display: none;
+}
+@media (max-width: 760px) {
+  .wf-side {
+    position: sticky !important;
+    top: 0;
+    z-index: 30;
+    flex: 1 1 100% !important;
+    max-width: none !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center;
+    border-right: 0 !important;
+    border-bottom: 1px solid #e6e8ec;
+    overflow: visible !important;
+  }
+  .wf-side > div:first-child {
+    flex-grow: 1;
+    padding: 14px 16px !important;
+  }
+  .wf-side {
+    height: 56px !important;
+    min-height: 56px;
+    flex-wrap: nowrap !important;
+  }
+  .wf-side > div:first-child {
+    padding: 0 16px !important;
+  }
+  .wf-burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    align-self: center;
+    margin: 0 12px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none !important;
+    box-shadow: none;
+    color: #1b1f24;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wf-burger svg {
+    display: block;
+    overflow: visible;
+  }
+  .wf-burger:focus:not(:focus-visible) {
+    outline: none;
+  }
+  @media (hover: hover) {
+    .wf-burger:hover {
+      color: #1e63e9;
+    }
+  }
+  .wf-burger .wf-ico-close,
+  .wf-side-open .wf-burger .wf-ico-open {
+    display: none;
+  }
+  .wf-side-open .wf-burger .wf-ico-close {
+    display: block;
+    animation: wf-fade 160ms ease;
+  }
+  .wf-side > nav {
+    display: none !important;
+    position: absolute !important;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 31;
+    padding: 8px 12px 12px !important;
+    background: #ffffff;
+    border-top: 1px solid #eef0f3;
+    border-bottom: 1px solid #e6e8ec;
+    box-shadow: 0 18px 24px -14px rgba(27, 31, 36, 0.18);
+  }
+  .wf-side-open > nav {
+    display: flex !important;
+    animation: wf-drop 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .wf-side > div:not(:first-child):not(.wf-art) {
+    display: none !important;
+  }
+  .wf-side + div > header {
+    flex-wrap: nowrap !important;
+    gap: 2px !important;
+    padding: 0 8px 0 16px !important;
+  }
+  .wf-side + div > header > nav {
+    gap: 18px !important;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+/* loading skeletons */
+@keyframes wf-shimmer {
+  0% {
+    background-position: -320px 0;
+  }
+  100% {
+    background-position: 320px 0;
+  }
+}
+.wf-skel {
+  background-image: linear-gradient(90deg, #e9ecf1 0, #f4f6f9 160px, #e9ecf1 320px) !important;
+  background-size: 640px 100% !important;
+  animation: wf-shimmer 1.3s linear infinite;
+}
+
+/* cookie consent */
+.cookie-banner {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 960px;
+}
+.cookie-banner > div {
+  width: 100% !important;
+}
+.cookie-modal {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.cookie-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 24, 32, 0.45);
+  animation: wf-fade 200ms ease;
+}
+.cookie-modal [role="dialog"] {
+  animation: wf-pop 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+}
+.cookie-banner[hidden],
+.cookie-modal[hidden] {
+  display: none !important;
+}
+[data-cookie] {
+  cursor: pointer;
+}

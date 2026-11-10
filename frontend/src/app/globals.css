@@ -1,4 +1,11 @@
+/*
+ * Cascade order: Tailwind preflight (base) < prototype screens < Tailwind utilities.
+ * Prototype screens undo preflight themselves (see widgets/prototype/prototype.css).
+ */
+@layer theme, base, prototype, components, utilities;
+
 @import "tailwindcss";
+@import "../widgets/prototype/prototype.css" layer(prototype);
 @import "../shared/styles/tokens.css";
 @import "../shared/styles/motion.css";
 

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Suspense } from "react";
+import { PrototypeChrome, PrototypeRuntime } from "@/widgets/prototype";
 import "./globals.css";
 
 const inter = Inter({
@@ -21,7 +23,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} antialiased`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <PrototypeChrome />
+        <Suspense fallback={null}>
+          <PrototypeRuntime />
+        </Suspense>
+      </body>
     </html>
   );
 }

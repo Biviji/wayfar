@@ -2,3 +2,4 @@
 node_modules
 coverage
 next-env.d.ts
+src/widgets/prototype/screens
