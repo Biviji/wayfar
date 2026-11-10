@@ -1,5 +1,4 @@
 import { Bone, SkeletonGroup } from "@/shared/ui/states";
-import { AppShell } from "@/widgets/app-shell";
 
 const card = {
   background: "var(--surface)",
@@ -11,7 +10,7 @@ const card = {
 /** Board TripsLoading: title, tabs and three trip cards while My trips loads. */
 export function TripsSkeleton() {
   return (
-    <AppShell slug="trips-loading" label="My trips" active="trips">
+    <>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 16 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <h1
@@ -66,14 +65,14 @@ export function TripsSkeleton() {
           ))}
         </div>
       </SkeletonGroup>
-    </AppShell>
+    </>
   );
 }
 
 /** Visa check while the page is prepared: hero text, search card and destination cards. */
 export function VisaCheckSkeleton() {
   return (
-    <AppShell slug="visa-check-loading" label="Visa check" active="visa-check">
+    <>
       <SkeletonGroup
         label="Loading visa check…"
         style={{ display: "flex", flexDirection: "column", gap: 20 }}
@@ -111,6 +110,6 @@ export function VisaCheckSkeleton() {
           ))}
         </div>
       </SkeletonGroup>
-    </AppShell>
+    </>
   );
 }

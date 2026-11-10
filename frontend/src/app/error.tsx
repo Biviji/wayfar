@@ -24,7 +24,11 @@ export default function ErrorPage({
   const network = offline || (error instanceof ApiError && error.status === 0);
 
   return (
-    <AppShell slug="error" label={network ? "Can't reach Wayfar" : "Something went wrong"}>
+    <AppShell
+      active={null}
+      slug="error"
+      label={network ? "Can't reach Wayfar" : "Something went wrong"}
+    >
       {network ? (
         <StatusScreen
           framed

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Page not found" };
 /** Board NotFound: any unknown address, or a trip that was deleted or made private. */
 export default function NotFound() {
   return (
-    <AppShell slug="not-found" label="Page not found">
+    <AppShell active={null} slug="not-found" label="Page not found">
       <StatusScreen
         icon={<MapIcon />}
         bubble="?"

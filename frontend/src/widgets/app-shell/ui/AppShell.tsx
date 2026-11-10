@@ -2,78 +2,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { HeaderAccount } from "./HeaderAccount";
 
-export type AppSection = "trip-plan" | "trips" | "visa-check" | "saved" | "settings";
+import { SectionNav, SideNav, type AppSection } from "./SideNav";
+
+export type { AppSection };
 
 const LOGO = "/wayfar-icon.svg";
-
-const icon = (paths: ReactNode) => (
-  <svg
-    aria-hidden="true"
-    width="18"
-    height="18"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    style={{ flexShrink: 0 }}
-  >
-    {paths}
-  </svg>
-);
-
-const NAV: { id: AppSection; href: string; label: string; icon: ReactNode }[] = [
-  {
-    id: "trips",
-    href: "/trips",
-    label: "My Trips",
-    icon: icon(
-      <>
-        <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" />
-        <path d="M9 4v14M15 6v14" />
-      </>,
-    ),
-  },
-  {
-    id: "trip-plan",
-    href: "/trips/new",
-    label: "Trip Plan",
-    icon: icon(
-      <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />,
-    ),
-  },
-  {
-    id: "visa-check",
-    href: "/visa-check",
-    label: "Visa check",
-    icon: icon(
-      <>
-        <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" />
-        <path d="m9 12 2 2 4-4" />
-      </>,
-    ),
-  },
-  {
-    id: "saved",
-    href: "/saved",
-    label: "Saved",
-    icon: icon(
-      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />,
-    ),
-  },
-  {
-    id: "settings",
-    href: "/settings",
-    label: "Settings",
-    icon: icon(
-      <>
-        <circle cx="12" cy="12" r="3" />
-        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
-      </>,
-    ),
-  },
-];
 
 const footerLinks = [
   ["/about", "About"],
@@ -84,10 +17,10 @@ const footerLinks = [
 ] as const;
 
 interface AppShellProps {
-  slug: string;
-  label: string;
-  /** Highlighted sidebar item; none on error pages. */
-  active?: AppSection;
+  slug?: string;
+  label?: string;
+  /** Highlighted sidebar item. Default: from the URL; null for none (error pages). */
+  active?: AppSection | null;
   children: ReactNode;
 }
 
@@ -95,8 +28,9 @@ interface AppShellProps {
  * Frame of the app screens (boards Main, VisaCheck, Trips…): sidebar with the mountain
  * picture, top bar, page content and footer. On phones the sidebar becomes a 56px bar with a
  * burger menu (prototype.css + PrototypeRuntime handle .wf-side).
+ * Rendered once by `app/(app)/layout.tsx`, so moving between app pages swaps only the content.
  */
-export function AppShell({ slug, label, active, children }: AppShellProps) {
+export function AppShell({ slug = "app", label = "Wayfar", active, children }: AppShellProps) {
   return (
     <section className="screen" data-slug={slug} data-live="" aria-label={label}>
       <div
@@ -156,46 +90,7 @@ export function AppShell({ slug, label, active, children }: AppShellProps) {
               <span>Wayfar</span>
             </Link>
           </div>
-          <nav
-            aria-label="Main"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 4,
-              padding: 12,
-              position: "relative",
-              zIndex: 1,
-            }}
-          >
-            {NAV.map((item) => {
-              const isActive = item.id === active;
-              return (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 12,
-                    padding: "10px 12px",
-                    borderRadius: 8,
-                    fontSize: 13,
-                    ...(isActive
-                      ? {
-                          background: "var(--accent-soft)",
-                          color: "var(--accent)",
-                          fontWeight: 600,
-                        }
-                      : { color: "var(--text)" }),
-                  }}
-                >
-                  {item.icon}
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
+          <SideNav active={active} />
           <div
             className="wf-art"
             aria-hidden="true"
@@ -240,20 +135,7 @@ export function AppShell({ slug, label, active, children }: AppShellProps) {
               borderBottom: "1px solid var(--border)",
             }}
           >
-            <nav
-              aria-label="Sections"
-              style={{ display: "flex", gap: 28, fontSize: 13, flexGrow: 1 }}
-            >
-              <Link href="/trips" style={{ color: "var(--text)" }}>
-                Trips
-              </Link>
-              <Link href="/explore" style={{ color: "var(--text)" }}>
-                Explore
-              </Link>
-              <Link href="/saved" style={{ color: "var(--text)" }}>
-                Saved
-              </Link>
-            </nav>
+            <SectionNav />
             <Link
               href="/search"
               aria-label="Search"

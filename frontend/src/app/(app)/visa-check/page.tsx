@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { AppShell } from "@/widgets/app-shell";
 import { VisaCheckPage } from "@/widgets/visa-check";
 
 export const metadata: Metadata = {
@@ -10,10 +9,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <AppShell slug="visa-check" label="Visa check" active="visa-check">
-      <Suspense>
-        <VisaCheckPage />
-      </Suspense>
-    </AppShell>
+    <Suspense>
+      <VisaCheckPage />
+    </Suspense>
   );
 }
