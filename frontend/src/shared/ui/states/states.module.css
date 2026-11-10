@@ -1,0 +1,228 @@
+/* Loading, error and empty states (boards NotFound, NetworkError, TripsLoading, Offline). */
+
+/* ---------- skeleton ---------- */
+.bone {
+  display: block;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--divider) 25%, #f4f6f9 50%, var(--divider) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+.bone[data-shape="block"] {
+  border-radius: 0;
+}
+.bone[data-shape="box"] {
+  border-radius: 10px;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* ---------- status screen (404, errors) ---------- */
+.status {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 48px 16px;
+}
+.status[data-framed] {
+  flex-grow: 0;
+  padding: 48px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.art {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.art[data-tone="danger"] {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 2px;
+  background: var(--status-denied-bg);
+  color: var(--status-denied-text);
+}
+.bubble {
+  position: absolute;
+  top: 10px;
+  right: -4px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--status-denied-text);
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--heading-2);
+}
+.status[data-framed] .title {
+  font-size: 20px;
+  color: var(--ink);
+}
+.text {
+  margin: 0;
+  max-width: 460px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.primary,
+.secondary {
+  height: 40px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font:
+    600 13px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.primary {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+}
+.primary:hover {
+  background: var(--accent-hover);
+}
+.secondary {
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  color: var(--ink);
+}
+.secondary:hover {
+  background: var(--bg);
+}
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.code {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* ---------- offline banner ---------- */
+.offline {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  width: min(720px, calc(100vw - 32px));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--night);
+  color: var(--on-night);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  animation: drop 0.2s ease;
+}
+.offline strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+.offline span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--on-night-muted);
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+}
+
+/* ---------- page loading (root) ---------- */
+.pageLoading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+.spinner {
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 3px solid var(--accent-soft-2);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bone,
+  .offline {
+    animation: none;
+  }
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}
