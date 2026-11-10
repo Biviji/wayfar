@@ -72,6 +72,35 @@
 .input::placeholder {
   color: var(--text-faint);
 }
+/*
+ * Browser autofill (saved email/password) paints only the <input> light blue, which left the
+ * grey edges of the box visible. Paint autofilled inputs in the box's own colour instead, so
+ * the field stays one piece. (Separate rules: one unknown selector would drop a whole list.)
+ */
+.input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--input-bg) inset;
+  box-shadow: 0 0 0 1000px var(--input-bg) inset;
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  transition: background-color 600000s 0s; /* stops the browser's own fill from showing */
+}
+.input:autofill {
+  box-shadow: 0 0 0 1000px var(--input-bg) inset;
+}
+.box:focus-within .input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--surface) inset;
+  box-shadow: 0 0 0 1000px var(--surface) inset;
+}
+.box:focus-within .input:autofill {
+  box-shadow: 0 0 0 1000px var(--surface) inset;
+}
+.box[data-invalid="true"] .input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--field-error-bg) inset;
+  box-shadow: 0 0 0 1000px var(--field-error-bg) inset;
+}
+.box[data-invalid="true"] .input:autofill {
+  box-shadow: 0 0 0 1000px var(--field-error-bg) inset;
+}
 /* native select and date inputs inside the same box */
 .input[type="date"] {
   min-height: 0;
