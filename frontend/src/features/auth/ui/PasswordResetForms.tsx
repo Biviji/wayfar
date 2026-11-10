@@ -28,7 +28,7 @@ import {
   type ForgotValues,
   type ResetValues,
 } from "../model/validation";
-import { InfoIcon, LockIcon, MailIcon, StrengthMeter } from "./parts";
+import { DevInboxHint, InfoIcon, LockIcon, MailIcon, StrengthMeter } from "./parts";
 
 /** Remembers which email the reset link went to, for the "Check your inbox" screen. */
 const RESET_KEY = "wf_reset_request";
@@ -224,6 +224,7 @@ export function CheckEmailCard() {
       <a href={inboxHref} style={pillLink}>
         Open email app
       </a>
+      <DevInboxHint what="the reset link" />
       <div
         style={{
           display: "flex",
