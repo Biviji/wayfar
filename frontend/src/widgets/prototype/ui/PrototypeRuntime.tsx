@@ -284,7 +284,9 @@ function animateIn(screen: HTMLElement) {
   void screen.offsetWidth;
   screen.classList.add("wf-in");
   const main = screen.getElementsByTagName("main")[0];
-  if (main) kids(main).forEach((k, i) => (k.style.animationDelay = `${Math.min(i * 55, 400)}ms`));
+  // live (React) screens own their DOM: changing styles there breaks hydration
+  if (main && !screen.hasAttribute("data-live"))
+    kids(main).forEach((k, i) => (k.style.animationDelay = `${Math.min(i * 55, 400)}ms`));
   const bars = Array.from(screen.getElementsByClassName("wf-bar")) as HTMLElement[];
   bars.forEach((b) => (b.style.width = "0%"));
   requestAnimationFrame(() =>
