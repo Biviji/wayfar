@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { UserAvatarLink } from "./UserAvatarLink";
+import { HeaderAccount } from "./HeaderAccount";
 
 export type AppSection = "trip-plan" | "trips" | "visa-check" | "saved" | "settings";
 
@@ -92,7 +92,7 @@ interface AppShellProps {
 }
 
 /**
- * Frame of every logged-in screen (boards Main, VisaCheck, Trips…): sidebar with the mountain
+ * Frame of the app screens (boards Main, VisaCheck, Trips…): sidebar with the mountain
  * picture, top bar, page content and footer. On phones the sidebar becomes a 56px bar with a
  * burger menu (prototype.css + PrototypeRuntime handle .wf-side).
  */
@@ -281,35 +281,7 @@ export function AppShell({ slug, label, active, children }: AppShellProps) {
                 <path d="m20 20-3.5-3.5" />
               </svg>
             </Link>
-            <Link
-              href="/notifications"
-              aria-label="Notifications"
-              style={{
-                width: 40,
-                height: 40,
-                borderRadius: 8,
-                color: "var(--ink)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <svg
-                aria-hidden="true"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-                <path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" />
-              </svg>
-            </Link>
-            <UserAvatarLink />
+            <HeaderAccount />
           </header>
 
           <main
