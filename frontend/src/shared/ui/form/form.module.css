@@ -22,12 +22,12 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 12px;
+  padding: 0 var(--field-pad-end, 12px) 0 var(--field-pad-start, 12px);
   height: 40px;
   box-sizing: border-box;
   background: var(--input-bg);
   border: 1px solid var(--field-border);
-  border-radius: 6px;
+  border-radius: var(--field-radius, 6px);
   transition:
     border-color 0.15s ease,
     background-color 0.15s ease,
@@ -44,6 +44,35 @@
 }
 .box[data-invalid="true"]:focus-within {
   box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.15);
+}
+/* inset: the label is drawn inside the box, above the value */
+.field[data-inset] {
+  position: relative;
+  gap: 0;
+}
+.field[data-inset] .labelRow {
+  position: absolute;
+  z-index: 1;
+  top: 9px;
+  left: calc(var(--field-pad-start, 12px) + 1px);
+  right: calc(var(--field-pad-end, 12px) + 1px);
+}
+/* a block label covers the top strip, so clicking anywhere in the box reaches the control */
+.field[data-inset] .label {
+  display: block;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.field[data-inset] .box {
+  height: 56px;
+  padding-top: 18px;
+}
+.field[data-inset] .box > :not(.icon) {
+  font-size: 14px;
 }
 .icon {
   flex-shrink: 0;

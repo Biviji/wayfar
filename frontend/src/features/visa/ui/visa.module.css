@@ -1,45 +1,5 @@
 /* Visa check boards: VisaCheck, VisaFree, VisaEvisa, VisaArrival, VisaRequired, VisaNoData. */
 
-/* ---------- search form variants (inside the home card) ---------- */
-.search[data-variant="home"],
-.search[data-variant="passport"] {
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-.search[data-variant="passport"] .searchField {
-  flex: 0 1 420px;
-}
-.swap {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  margin-top: 23px;
-  border: 1px solid var(--control-border);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--heading);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-.swap:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-.swap:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.search .checkButtonWide {
-  margin-top: 23px;
-  height: 40px;
-  width: auto;
-  padding: 0 26px;
-  white-space: nowrap;
-}
-
 /* ---------- page heading ---------- */
 .head {
   display: flex;
@@ -81,48 +41,152 @@
   min-width: 0;
 }
 
-/* ---------- search bar ---------- */
+/* ---------- search bar ----------
+ * One connected bar, like a flight search: the fields share their edges, labels sit inside
+ * them, and the button closes the row. Passport and destination get equal widths.
+ */
 .search {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 12px;
+  display: grid;
+  align-items: start;
+  column-gap: 0;
+  row-gap: 8px;
 }
-.search[data-compact] {
-  padding: 14px 16px;
+.search[data-variant="home"],
+.search[data-variant="passport"] {
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
-.searchField {
-  flex: 1 1 200px;
+.search[data-variant="home"] {
+  grid-template-columns: minmax(0, 1fr) 0 minmax(0, 1fr) auto;
+}
+.search[data-variant="compact"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(150px, 210px) auto;
+}
+.search[data-variant="passport"] {
+  grid-template-columns: minmax(0, 420px);
+}
+.segment {
+  position: relative;
   min-width: 0;
+  margin-left: -1px; /* neighbours share one border */
+  --field-radius: 0;
 }
-.searchFieldWide {
-  flex: 2 1 260px;
-  min-width: 0;
+.segment:first-child {
+  margin-left: 0;
+  --field-radius: 10px 0 0 10px;
 }
-.searchFieldStay {
-  flex: 0 1 150px;
-  min-width: 140px;
+.search[data-variant="passport"] .segment {
+  --field-radius: 10px;
 }
-.arrow {
-  width: 36px;
-  height: 40px;
-  margin-top: 23px; /* label height + gap */
+/* the right end of the bar: the last field before the button */
+.segment:nth-last-child(2) {
+  --field-radius: 0 10px 10px 0;
+}
+.segment:first-child:nth-last-child(2) {
+  --field-radius: 10px;
+}
+.segment:focus-within,
+.segment:hover {
+  z-index: 1; /* the focused field's full border shows over its neighbours */
+}
+/* room on both sides of the seam for the swap button */
+.search[data-variant="home"] .segment:first-child {
+  --field-pad-end: 26px;
+}
+.search[data-variant="home"] .swapSlot + .segment {
+  --field-pad-start: 26px;
+}
+.swapSlot {
+  position: relative;
+  z-index: 2;
+  height: 56px;
+}
+.swap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--field-border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--heading);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-faint);
+  cursor: pointer;
+}
+.swap:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.swap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .search .checkButton {
-  margin-top: 23px;
-  height: 40px;
-  padding: 0 20px;
+  height: 56px;
   width: auto;
+  margin-left: 8px;
+  padding: 0 24px;
+  border-radius: 10px;
+  font-size: 14px;
   white-space: nowrap;
 }
+
+/* tablet: the result-page bar wraps into two rows of separate fields:
+   passport | destination, then length of stay | Check */
+@media (max-width: 1100px) {
+  .search[data-variant="compact"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    column-gap: 8px;
+  }
+  .search[data-variant="compact"] .segment:nth-child(2),
+  .search[data-variant="compact"] .segment:nth-child(3) {
+    grid-column: span 2;
+  }
+  .search[data-variant="compact"] .segment {
+    margin-left: 0;
+    --field-radius: 10px;
+  }
+  .search[data-variant="compact"] .checkButton {
+    margin-left: 0;
+  }
+}
+/* phone: everything stacks; the swap button is not needed */
+@media (max-width: 720px) {
+  .search[data-variant] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .search[data-variant] .segment:nth-child(n) {
+    grid-column: auto;
+  }
+  .search[data-variant] .segment {
+    margin-left: 0;
+    --field-radius: 10px;
+  }
+  .swapSlot {
+    display: none;
+  }
+  .search[data-variant="home"] .segment:first-child,
+  .search[data-variant="home"] .swapSlot + .segment {
+    --field-pad-start: 12px;
+    --field-pad-end: 12px;
+  }
+  .search[data-variant] .checkButton {
+    width: 100%;
+    height: 48px;
+    margin-left: 0;
+  }
+}
+
 .stayClear {
   flex-shrink: 0;
   width: 24px;
@@ -713,10 +777,4 @@
 .stayChip:hover {
   border-color: var(--accent);
   color: var(--accent);
-}
-
-@media (max-width: 600px) {
-  .arrow {
-    display: none;
-  }
 }

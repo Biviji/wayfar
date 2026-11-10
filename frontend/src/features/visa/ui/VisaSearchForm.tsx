@@ -43,7 +43,7 @@ interface VisaSearchFormProps {
   onSubmit: (values: VisaSearch) => void;
   /**
    * home: inside the visa check card (swap button, "Check requirements").
-   * compact: result pages ("Destination", arrow, length of stay).
+   * compact: result pages ("Destination", length of stay).
    * passport: only the passport ("Check by destination" tab).
    */
   variant?: "home" | "compact" | "passport";
@@ -91,8 +91,9 @@ export function VisaSearchForm({
       data-variant={variant}
       onSubmit={handleSubmit(onSubmit)}
     >
-      <div className={styles.searchField}>
+      <div className={styles.segment}>
         <Field
+          inset
           id="vc-passport"
           label={compact ? "Your passport" : "Your passport (citizenship)"}
           error={errors.passport?.message}
@@ -122,29 +123,28 @@ export function VisaSearchForm({
         </Field>
       </div>
 
-      {compact ? (
-        <span className={styles.arrow} aria-hidden="true">
-          <ArrowRightIcon size={16} />
-        </span>
-      ) : home ? (
-        <button
-          type="button"
-          className={styles.swap}
-          aria-label="Swap passport and destination"
-          onClick={() => {
-            const { passport: p, destination: d } = getValues();
-            setValue("passport", d);
-            setValue("destination", p);
-            onPassportChange?.(d || null);
-          }}
-        >
-          <SwapIcon />
-        </button>
+      {home ? (
+        <div className={styles.swapSlot}>
+          <button
+            type="button"
+            className={styles.swap}
+            aria-label="Swap passport and destination"
+            onClick={() => {
+              const { passport: p, destination: d } = getValues();
+              setValue("passport", d);
+              setValue("destination", p);
+              onPassportChange?.(d || null);
+            }}
+          >
+            <SwapIcon />
+          </button>
+        </div>
       ) : null}
 
       {variant === "passport" ? null : (
-        <div className={compact ? styles.searchField : styles.searchFieldWide}>
+        <div className={styles.segment}>
           <Field
+            inset
             id="vc-destination"
             label={compact ? "Destination" : "Where are you going?"}
             error={errors.destination?.message}
@@ -178,7 +178,7 @@ export function VisaSearchForm({
       )}
 
       {compact ? (
-        <div className={styles.searchFieldStay}>
+        <div className={styles.segment}>
           <Controller
             control={control}
             name="days"
@@ -195,7 +195,7 @@ export function VisaSearchForm({
       ) : null}
 
       {variant === "passport" ? null : (
-        <SubmitButton className={home ? styles.checkButtonWide : styles.checkButton}>
+        <SubmitButton className={styles.checkButton}>
           {home ? (
             <>
               Check requirements <ArrowRightIcon size={16} />
@@ -226,6 +226,7 @@ function StayField({
 
   return (
     <Field
+      inset
       id="vc-stay"
       label="Length of stay"
       error={error}
