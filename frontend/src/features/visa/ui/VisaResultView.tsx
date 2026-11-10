@@ -70,7 +70,12 @@ export function VisaResultView({
         </div>
       </div>
 
-      <VisaSearchForm form={form} onSubmit={onSubmit} onPassportChange={onPassportChange} compact />
+      <VisaSearchForm
+        form={form}
+        onSubmit={onSubmit}
+        onPassportChange={onPassportChange}
+        variant="compact"
+      />
 
       {check.isPending ? (
         <div className={styles.skeleton} role="status" aria-label="Checking the entry rules…" />

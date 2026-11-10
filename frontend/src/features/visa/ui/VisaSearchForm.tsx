@@ -10,7 +10,7 @@ import { describedBy, Field, SubmitButton } from "@/shared/ui/form";
 import { useDestinations } from "../api/visa";
 import { visaSearchSchema, type VisaSearch } from "../model/search";
 import { formatStay, POPULAR_DESTINATIONS, statusPill, TONE_COLORS } from "../model/status";
-import { ArrowRightIcon, CalendarIcon, PassportIcon, SearchIcon } from "./icons";
+import { ArrowRightIcon, CalendarIcon, PassportIcon, SearchIcon, SwapIcon } from "./icons";
 import styles from "./visa.module.css";
 
 export interface VisaSearchValues {
@@ -41,16 +41,29 @@ export function useVisaSearchForm(defaults: {
 interface VisaSearchFormProps {
   form: VisaSearchFormApi;
   onSubmit: (values: VisaSearch) => void;
-  /** Result pages: "Destination" label, arrow between the countries and the length of stay. */
-  compact?: boolean;
+  /**
+   * home: inside the visa check card (swap button, "Check requirements").
+   * compact: result pages ("Destination", arrow, length of stay).
+   * passport: only the passport ("Check by destination" tab).
+   */
+  variant?: "home" | "compact" | "passport";
   onPassportChange?: (code: string | null) => void;
 }
 
 /** Search bar of the VisaCheck boards: passport → destination (→ length of stay) → Check. */
-export function VisaSearchForm({ form, onSubmit, compact, onPassportChange }: VisaSearchFormProps) {
+export function VisaSearchForm({
+  form,
+  onSubmit,
+  variant = "home",
+  onPassportChange,
+}: VisaSearchFormProps) {
+  const compact = variant === "compact";
+  const home = variant === "home";
   const {
     control,
     handleSubmit,
+    getValues,
+    setValue,
     formState: { errors },
   } = form;
   const passport = useWatch({ control, name: "passport" });
@@ -75,11 +88,15 @@ export function VisaSearchForm({ form, onSubmit, compact, onPassportChange }: Vi
       noValidate
       aria-label="Visa check"
       className={styles.search}
-      data-compact={compact || undefined}
+      data-variant={variant}
       onSubmit={handleSubmit(onSubmit)}
     >
       <div className={styles.searchField}>
-        <Field id="vc-passport" label="Your passport" error={errors.passport?.message}>
+        <Field
+          id="vc-passport"
+          label={compact ? "Your passport" : "Your passport (citizenship)"}
+          error={errors.passport?.message}
+        >
           <Controller
             control={control}
             name="passport"
@@ -109,40 +126,56 @@ export function VisaSearchForm({ form, onSubmit, compact, onPassportChange }: Vi
         <span className={styles.arrow} aria-hidden="true">
           <ArrowRightIcon size={16} />
         </span>
+      ) : home ? (
+        <button
+          type="button"
+          className={styles.swap}
+          aria-label="Swap passport and destination"
+          onClick={() => {
+            const { passport: p, destination: d } = getValues();
+            setValue("passport", d);
+            setValue("destination", p);
+            onPassportChange?.(d || null);
+          }}
+        >
+          <SwapIcon />
+        </button>
       ) : null}
 
-      <div className={compact ? styles.searchField : styles.searchFieldWide}>
-        <Field
-          id="vc-destination"
-          label={compact ? "Destination" : "Where are you going?"}
-          error={errors.destination?.message}
-        >
-          <Controller
-            control={control}
-            name="destination"
-            render={({ field: f }) => (
-              <CountrySelect
-                id="vc-destination"
-                ref={f.ref}
-                value={f.value || null}
-                onChange={(code) => f.onChange(code ?? "")}
-                onBlur={f.onBlur}
-                icon={<SearchIcon size={15} />}
-                placeholder="Search a country"
-                pickerTitle="Where are you going?"
-                pickerSubtitle={
-                  passport ? "Visa status for your passport is shown next to each country" : null
-                }
-                popular={POPULAR_DESTINATIONS}
-                popularLabel="Popular destinations"
-                badge={passport ? badge : undefined}
-                invalid={!!errors.destination}
-                describedBy={describedBy("vc-destination", errors.destination?.message)}
-              />
-            )}
-          />
-        </Field>
-      </div>
+      {variant === "passport" ? null : (
+        <div className={compact ? styles.searchField : styles.searchFieldWide}>
+          <Field
+            id="vc-destination"
+            label={compact ? "Destination" : "Where are you going?"}
+            error={errors.destination?.message}
+          >
+            <Controller
+              control={control}
+              name="destination"
+              render={({ field: f }) => (
+                <CountrySelect
+                  id="vc-destination"
+                  ref={f.ref}
+                  value={f.value || null}
+                  onChange={(code) => f.onChange(code ?? "")}
+                  onBlur={f.onBlur}
+                  icon={<SearchIcon size={15} />}
+                  placeholder={compact ? "Search a country" : "Search a country or destination"}
+                  pickerTitle="Where are you going?"
+                  pickerSubtitle={
+                    passport ? "Visa status for your passport is shown next to each country" : null
+                  }
+                  popular={POPULAR_DESTINATIONS}
+                  popularLabel="Popular destinations"
+                  badge={passport ? badge : undefined}
+                  invalid={!!errors.destination}
+                  describedBy={describedBy("vc-destination", errors.destination?.message)}
+                />
+              )}
+            />
+          </Field>
+        </div>
+      )}
 
       {compact ? (
         <div className={styles.searchFieldStay}>
@@ -161,7 +194,17 @@ export function VisaSearchForm({ form, onSubmit, compact, onPassportChange }: Vi
         </div>
       ) : null}
 
-      <SubmitButton className={styles.checkButton}>Check</SubmitButton>
+      {variant === "passport" ? null : (
+        <SubmitButton className={home ? styles.checkButtonWide : styles.checkButton}>
+          {home ? (
+            <>
+              Check requirements <ArrowRightIcon size={16} />
+            </>
+          ) : (
+            "Check"
+          )}
+        </SubmitButton>
+      )}
     </form>
   );
 }
