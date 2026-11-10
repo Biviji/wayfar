@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import { MyListsScreen } from "@/widgets/prototype";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Profile · Saved lists" };
-
+/** The saved lists tab lives on the profile page now. */
 export default function Page() {
-  return <MyListsScreen />;
+  redirect("/u/me?tab=lists");
 }

@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import { MyCountriesScreen } from "@/widgets/prototype";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Profile · Countries" };
-
+/** The countries tab lives on the profile page now. */
 export default function Page() {
-  return <MyCountriesScreen />;
+  redirect("/u/me?tab=countries");
 }
