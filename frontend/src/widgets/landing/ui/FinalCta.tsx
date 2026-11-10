@@ -2,7 +2,7 @@ import Image from "next/image";
 import { routes } from "@/shared/config/routes";
 import { cn } from "@/shared/lib/cn";
 import { ArrowRightIcon, ButtonLink } from "@/shared/ui";
-import ctaImage from "../assets/cta-fuji.jpg";
+import ctaImage from "../assets/cta-fuji-lake.jpg";
 import styles from "./landing.module.css";
 
 export function FinalCta() {
@@ -21,7 +21,7 @@ export function FinalCta() {
           fill
           sizes="(max-width: 1240px) 100vw, 1240px"
           placeholder="blur"
-          className="-z-20 object-cover object-[center_40%]"
+          className="-z-20 object-cover object-[center_55%]"
         />
         <div aria-hidden="true" className={cn("absolute inset-0 -z-10", styles.ctaVeil)} />
         <div className="relative flex flex-col items-center gap-[22px]">
