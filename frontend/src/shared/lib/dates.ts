@@ -31,6 +31,8 @@ const fmt = (iso: IsoDate, options: Intl.DateTimeFormatOptions) =>
 /** "Thu, 12 Mar 2026" */
 export const formatDay = (iso: IsoDate) =>
   fmt(iso, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+/** "12 Mar" (compact fields) */
+export const formatDayShort = (iso: IsoDate) => fmt(iso, { day: "numeric", month: "short" });
 /** "Thursday, 12 March 2026" (screen readers) */
 export const formatDayLong = (iso: IsoDate) =>
   fmt(iso, { weekday: "long", day: "numeric", month: "long", year: "numeric" });

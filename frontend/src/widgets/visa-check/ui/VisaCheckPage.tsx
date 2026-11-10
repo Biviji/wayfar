@@ -16,7 +16,7 @@ import { useIsClient, useStoredString, writeStored } from "@/shared/lib/hooks";
 const PASSPORT_KEY = "wayfar:visa-passport";
 
 /**
- * /visa-check — open to everyone. The URL holds the search (?from=RU&to=TR&days=15), so results
+ * /visa-check — open to everyone. The URL holds the search (?from=RU&to=TR&depart=…&return=…), so results
  * can be shared and the back button works. Signed-in travellers start from their passport.
  */
 export function VisaCheckPage() {
@@ -38,10 +38,10 @@ export function VisaCheckPage() {
   };
 
   if (search.passport && search.destination) {
-    const s = { passport: search.passport, destination: search.destination, days: search.days };
+    const s = { ...search, passport: search.passport, destination: search.destination };
     return (
       <VisaResultView
-        key={`${s.passport}-${s.destination}-${s.days ?? ""}`}
+        key={searchHref(s)}
         search={s}
         onSubmit={submit}
         planHref={(to) => `/trips/new?to=${to}`}

@@ -77,6 +77,7 @@
 /* ---------- search card ---------- */
 .searchCard {
   position: relative;
+  z-index: 2; /* the travellers popover opens over the cards below */
   margin-top: -64px;
   padding: 14px 18px 18px;
   background: rgba(255, 255, 255, 0.94);
