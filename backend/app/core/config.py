@@ -1,0 +1,39 @@
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+
+class Settings(BaseSettings):
+    """App settings, read from environment variables (and backend/.env)."""
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    env: Literal["dev", "test", "prod"] = "dev"
+    # SQLite keeps local development install-free; CI and production use Postgres.
+    database_url: str = "sqlite:///./wayfar.db"
+    frontend_url: str = "http://localhost:3100"
+
+    session_cookie: str = "wayfar_session"
+    # "Keep me logged in" → long session; otherwise the session ends after a working day.
+    session_days_remember: int = 30
+    session_hours_default: int = 12
+    secure_cookies: bool = False
+
+    verify_code_minutes: int = 10
+    verify_resend_seconds: int = 30
+    verify_max_attempts: int = 5
+    reset_token_minutes: int = 30
+    reset_resend_seconds: int = 45
+    login_max_failures: int = 10
+    login_lock_minutes: int = 15
+
+    visa_data_file: Path = REPO_ROOT / "data" / "wayfar-visa.json"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
