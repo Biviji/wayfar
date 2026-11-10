@@ -16,11 +16,11 @@ const navLinks = [
 export function PublicHeader() {
   return (
     <StickyHeader>
-      <Container className="flex min-h-[76px] items-center gap-6">
-        <Link href={routes.home} aria-label="Wayfar home" className="rounded-md">
+      <Container className={cn("min-h-[76px] items-center gap-6", styles.bar)}>
+        <Link href={routes.home} aria-label="Wayfar home" className="justify-self-start rounded-md">
           <Logo size={32} />
         </Link>
-        <nav aria-label="Main" className={cn("flex grow justify-center", styles.nav)}>
+        <nav aria-label="Main" className={cn("flex justify-center", styles.nav)}>
           <ul
             className={cn(
               "m-0 flex list-none gap-1 rounded-full border border-border-public p-1 text-[13px] font-medium",
@@ -42,7 +42,7 @@ export function PublicHeader() {
             ))}
           </ul>
         </nav>
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ml-auto flex items-center gap-1.5 justify-self-end">
           <Link
             href={routes.login}
             className={cn(

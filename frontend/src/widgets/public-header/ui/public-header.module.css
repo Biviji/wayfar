@@ -13,11 +13,19 @@
     0 1px 0 rgba(23, 42, 76, 0.06),
     0 12px 32px -24px rgba(23, 42, 76, 0.4);
 }
+/* logo | menu | actions: equal outer columns keep the menu on the page's centre line */
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
 .navGroup {
   background: rgba(255, 255, 255, 0.7);
 }
 
 @media (max-width: 900px) {
+  .bar {
+    display: flex;
+  }
   .nav {
     display: none;
   }
