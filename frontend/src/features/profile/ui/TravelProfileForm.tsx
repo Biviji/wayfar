@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useFieldArray, useForm, useWatch, type FieldPath } from "react-hook-form";
 import { ApiError } from "@/shared/api/client";
+import { useCountries } from "@/shared/api/countries";
 import {
   describedBy,
   Field,
@@ -14,12 +15,7 @@ import {
   SubmitButton,
 } from "@/shared/ui/form";
 import { CardHeading, FormCard, NoteBox, StepIndicator } from "@/shared/ui/FormCard";
-import {
-  useCountries,
-  useCurrencies,
-  useSaveTravelProfile,
-  type TravelProfile,
-} from "../api/profile";
+import { useCurrencies, useSaveTravelProfile, type TravelProfile } from "../api/profile";
 import {
   MAX_CITIZENSHIPS,
   toApi,
