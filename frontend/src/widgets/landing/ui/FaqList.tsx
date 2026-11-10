@@ -2,7 +2,7 @@
 
 import { useId, useState, type CSSProperties } from "react";
 import { cn } from "@/shared/lib/cn";
-import { CloseIcon, PlusIcon } from "@/shared/ui";
+import { PlusIcon } from "@/shared/ui";
 
 export interface FaqItem {
   question: string;
@@ -37,21 +37,42 @@ export function FaqList({ items }: { items: FaqItem[] }) {
                 className="flex w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent py-[22px] text-left text-[17px] font-semibold text-ink"
               >
                 {item.question}
+                {/* "+" rotated 45° is the "×" from the design, so the icon turns as it opens. */}
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "flex size-8 shrink-0 items-center justify-center rounded-full transition-colors",
-                    isOpen ? "bg-accent text-white" : "border border-border-strong text-ink",
+                    "flex size-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 motion-reduce:transition-none",
+                    isOpen
+                      ? "border-accent bg-accent text-white"
+                      : "border-border-strong bg-transparent text-ink",
                   )}
                 >
-                  {isOpen ? <CloseIcon size={14} /> : <PlusIcon size={14} />}
+                  <PlusIcon
+                    size={14}
+                    className={cn(
+                      "transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none",
+                      isOpen && "rotate-45",
+                    )}
+                  />
                 </span>
               </button>
             </h3>
-            <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!isOpen}>
-              <p className="m-0 max-w-[620px] pb-[22px] text-[15px] leading-relaxed text-text">
-                {item.answer}
-              </p>
+            {/* Height animates via grid rows 0fr → 1fr; inert keeps the closed answer out of tab order. */}
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              inert={!isOpen}
+              className={cn(
+                "grid transition-[grid-template-rows,opacity] duration-[400ms] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none",
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+              )}
+            >
+              <div className="overflow-hidden">
+                <p className="m-0 max-w-[620px] pb-[22px] text-[15px] leading-relaxed text-text">
+                  {item.answer}
+                </p>
+              </div>
             </div>
           </div>
         );
