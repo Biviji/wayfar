@@ -1,0 +1,188 @@
+import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
+
+/** A fresh email per run, so the tests never collide with earlier accounts. */
+const email = `e2e-${Date.now()}@example.com`;
+const PASSWORD = "Travel2026!";
+const NEW_PASSWORD = "Mountains2027!";
+
+async function latestMail(request: APIRequestContext, to: string) {
+  await expect
+    .poll(async () => {
+      const res = await request.get("/api/dev/mail");
+      const mails = (await res.json()) as { to: string; subject: string; body: string }[];
+      return mails.find((m) => m.to === to) ?? null;
+    })
+    .not.toBeNull();
+  const res = await request.get("/api/dev/mail");
+  const mails = (await res.json()) as { to: string; subject: string; body: string }[];
+  return mails.find((m) => m.to === to)!;
+}
+
+const alert = (page: Page) =>
+  page
+    .getByRole("alert")
+    .filter({ hasText: /thing|incorrect|code|expired/ })
+    .first();
+
+test.describe.configure({ mode: "serial" });
+
+test("sign-up blocks every invalid field before continuing", async ({ page }) => {
+  await page.goto("/register");
+  await expect(page.getByRole("heading", { name: "Create your account" })).toBeVisible();
+
+  // placeholders
+  await expect(page.getByLabel("Full name")).toHaveAttribute(
+    "placeholder",
+    "e.g. Viktoria Ivanova",
+  );
+  await expect(page.getByLabel("Email", { exact: true })).toHaveAttribute(
+    "placeholder",
+    "name@example.com",
+  );
+
+  // empty form
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(alert(page)).toHaveText("Fix 4 things below to continue.");
+  await expect(page.getByText("Enter your full name")).toBeVisible();
+  await expect(page.getByText("Enter a full email address, like name@example.com")).toBeVisible();
+  await expect(page.getByText("Use at least 8 characters, including a number")).toBeVisible();
+  await expect(page.getByText("Please agree to the Terms of use to continue")).toBeVisible();
+  await expect(page).toHaveURL(/\/register$/);
+
+  // fix them one by one; errors clear as you type
+  await page.getByLabel("Full name").fill("Viktoria Ivanova");
+  await page.getByLabel("Email", { exact: true }).fill("viktoria@example");
+  await page.getByLabel("Password", { exact: true }).fill("wayfar");
+  await expect(page.getByText("Password strength: Too weak")).toBeVisible();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(alert(page)).toHaveText("Fix 3 things below to continue.");
+  await expect(page.getByLabel("Email", { exact: true })).toHaveAttribute("aria-invalid", "true");
+  await expect(page).toHaveURL(/\/register$/);
+
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+  await expect(page.getByText("Password strength: Good")).toBeVisible();
+  await page.getByText("I agree to the").click();
+  await expect(page.getByText("Fix")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page).toHaveURL(/\/verify-email$/);
+  await expect(page.getByText(email)).toBeVisible();
+});
+
+test("the same email can't sign up twice", async ({ page }) => {
+  await page.context().clearCookies();
+  await page.goto("/register");
+  await page.getByLabel("Full name").fill("Someone Else");
+  await page.getByLabel("Email", { exact: true }).fill(email.toUpperCase());
+  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+  await page.getByText("I agree to the").click();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(
+    page.getByText("An account with this email already exists. Log in instead."),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/\/register$/);
+});
+
+test("verify email, then travel profile with validation, then the app", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/login");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+  await page.getByRole("button", { name: "Log in" }).click();
+  // unverified accounts are sent back to step 2
+  await expect(page).toHaveURL(/\/verify-email$/);
+
+  // a wrong code is rejected
+  const code = (await latestMail(request, email)).subject.match(/\d{6}/)![0];
+  const wrong = code === "000000" ? "111111" : "000000";
+  await page.getByLabel("6-digit code").fill(wrong);
+  await expect(
+    page.getByText("That code isn't right. Check the email and try again."),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/\/verify-email$/);
+
+  // the right one moves on (submits by itself after 6 digits)
+  await page.getByLabel("6-digit code").fill(code);
+  await expect(page).toHaveURL(/\/register\/travel-profile$/);
+
+  // step 3: nothing filled in
+  await page.getByRole("button", { name: "Finish setup" }).click();
+  await expect(alert(page)).toHaveText("Fix 2 things below to continue.");
+  await expect(page.getByText("Choose the country that issued your passport")).toBeVisible();
+  await expect(page.getByText("Enter your passport's expiry date")).toBeVisible();
+
+  // an expired passport is not accepted
+  await page.getByLabel("Citizenship (passport country) *").selectOption("RU");
+  await page.getByLabel("Passport expiry date *").fill("2020-01-01");
+  await page.getByRole("button", { name: "Finish setup" }).click();
+  await expect(
+    page.getByText("This passport has expired. Enter the expiry date of a valid passport"),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/\/register\/travel-profile$/);
+
+  // the same citizenship twice is not accepted
+  await page.getByRole("button", { name: "Add another citizenship" }).click();
+  await page.getByLabel("Other citizenship 1", { exact: true }).selectOption("RU");
+  await page.getByLabel("Passport expiry date *").fill("2030-08-15");
+  await page.getByRole("button", { name: "Finish setup" }).click();
+  await expect(page.getByText("Each citizenship can be added once")).toBeVisible();
+  await page.getByRole("button", { name: "Remove other citizenship 1" }).click();
+
+  await page.getByLabel("Country of residence").selectOption("MY");
+  await page.getByLabel("Home airport").fill("Kuala Lumpur (KUL)");
+  await page.getByLabel("Currency").selectOption("MYR");
+  await page.getByRole("button", { name: "Finish setup" }).click();
+  await expect(page).toHaveURL(/\/trips\/new$/);
+});
+
+test("app pages need a session; log in validates and checks the password", async ({ page }) => {
+  await page.context().clearCookies();
+  await page.goto("/trips");
+  await expect(page).toHaveURL(/\/login\?next=%2Ftrips$/);
+
+  await page.getByRole("button", { name: "Log in" }).click();
+  await expect(alert(page)).toHaveText("Fix 2 things below to continue.");
+
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill("not-my-password-1");
+  await page.getByRole("button", { name: "Log in" }).click();
+  await expect(alert(page)).toHaveText("Email or password is incorrect.");
+
+  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+  await page.getByRole("button", { name: "Log in" }).click();
+  await expect(page).toHaveURL(/\/trips$/);
+});
+
+test("forgot password → email link → new password", async ({ page, request }) => {
+  await page.context().clearCookies();
+  await page.goto("/forgot-password");
+  await page.getByLabel("Email", { exact: true }).fill("not-an-email");
+  await page.getByRole("button", { name: "Send reset link" }).click();
+  await expect(page.getByText("Enter a full email address, like name@example.com")).toBeVisible();
+
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByRole("button", { name: "Send reset link" }).click();
+  await expect(page).toHaveURL(/\/check-email$/);
+  await expect(page.getByText(email)).toBeVisible();
+
+  const mail = await latestMail(request, email);
+  const link = mail.body.match(/\/reset-password\?token=[\w-]+/)![0];
+  await page.goto(link);
+  await expect(page.getByRole("heading", { name: "Set a new password" })).toBeVisible();
+
+  await page.getByLabel("New password", { exact: true }).fill(NEW_PASSWORD);
+  await page.getByLabel("Confirm new password").fill("something-else-1");
+  await page.getByRole("button", { name: "Save new password" }).click();
+  await expect(page.getByText("Passwords don't match")).toBeVisible();
+
+  await page.getByLabel("Confirm new password").fill(NEW_PASSWORD);
+  await page.getByRole("button", { name: "Save new password" }).click();
+  await expect(page).toHaveURL(/\/trips$/);
+
+  // the link can't be used again
+  await page.goto(link);
+  await expect(page.getByRole("heading", { name: "This link has expired" })).toBeVisible();
+});

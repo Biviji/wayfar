@@ -8,5 +8,7 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
     css: true,
+    // Playwright end-to-end tests live in e2e/ and run with `npm run test:e2e`
+    exclude: ["e2e/**", "node_modules/**"],
   },
 });
