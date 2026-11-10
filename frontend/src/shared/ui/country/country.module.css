@@ -25,6 +25,11 @@
   color: var(--ink);
   outline: none;
 }
+/* the box (.search) shows focus, so the input itself draws no ring */
+.searchInput:focus,
+.searchInput:focus-visible {
+  outline: none;
+}
 .searchInput::placeholder {
   color: var(--text-faint);
 }
