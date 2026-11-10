@@ -333,6 +333,25 @@ const getAttr = (n, k) => n.attrs?.find((a) => a.name === k)?.value;
 
 const sections = all.filter((n) => n.tagName === "section" && getAttr(n, "class") === "screen");
 
+/* ---------------- agreed changes to the prototype ---------------- */
+
+// Sidebar order: "My Trips" first, then "Trip Plan" (requested 2026-11-10).
+let reordered = 0;
+for (const nav of all.filter((n) => n.tagName === "nav" && getAttr(n, "aria-label") === "Main")) {
+  const links = nav.childNodes.filter((c) => c.tagName === "a");
+  const plan = links.find((a) => getAttr(a, "href") === "#create-trip");
+  const trips = links.find((a) => getAttr(a, "href") === "#my-trips");
+  if (!plan || !trips) continue;
+  const kids = nav.childNodes;
+  const i = kids.indexOf(plan);
+  const j = kids.indexOf(trips);
+  if (i < j) {
+    [kids[i], kids[j]] = [kids[j], kids[i]];
+    reordered++;
+  }
+}
+console.log(`sidebar: "My Trips" moved first in ${reordered} screens`);
+
 // groups from the prototype navigator
 const groups = {};
 for (const g of all.filter((n) => getAttr(n, "class") === "pm-group")) {

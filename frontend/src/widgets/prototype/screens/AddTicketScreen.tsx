@@ -19,15 +19,6 @@ export function AddTicketScreen() {
           {" "}
           <nav aria-label="Main" style={{ display: "flex", flexDirection: "column", gap: "4px", padding: "12px 12px", position: "relative", zIndex: "1" }}>
             {" "}
-            <Link href="/trips/new" style={{ display: "flex", alignItems: "center", gap: "12px", padding: "10px 12px", borderRadius: "8px", background: "#EAF2FE", color: "#1E63E9", fontWeight: "600", fontSize: "13px" }} prefetch={false}>
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: "0" }}>
-                <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
-              </svg>
-              <span>
-                {"Trip Plan"}
-              </span>
-            </Link>
-            {" "}
             <Link href="/trips" style={{ display: "flex", alignItems: "center", gap: "12px", padding: "10px 12px", borderRadius: "8px", fontSize: "13px" }} prefetch={false}>
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: "0" }}>
                 <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" />
@@ -35,6 +26,15 @@ export function AddTicketScreen() {
               </svg>
               <span>
                 {"My Trips"}
+              </span>
+            </Link>
+            {" "}
+            <Link href="/trips/new" style={{ display: "flex", alignItems: "center", gap: "12px", padding: "10px 12px", borderRadius: "8px", background: "#EAF2FE", color: "#1E63E9", fontWeight: "600", fontSize: "13px" }} prefetch={false}>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: "0" }}>
+                <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+              </svg>
+              <span>
+                {"Trip Plan"}
               </span>
             </Link>
             {" "}

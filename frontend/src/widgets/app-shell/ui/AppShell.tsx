@@ -26,14 +26,6 @@ const icon = (paths: ReactNode) => (
 
 const NAV: { id: AppSection; href: string; label: string; icon: ReactNode }[] = [
   {
-    id: "trip-plan",
-    href: "/trips/new",
-    label: "Trip Plan",
-    icon: icon(
-      <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />,
-    ),
-  },
-  {
     id: "trips",
     href: "/trips",
     label: "My Trips",
@@ -42,6 +34,14 @@ const NAV: { id: AppSection; href: string; label: string; icon: ReactNode }[] = 
         <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" />
         <path d="M9 4v14M15 6v14" />
       </>,
+    ),
+  },
+  {
+    id: "trip-plan",
+    href: "/trips/new",
+    label: "Trip Plan",
+    icon: icon(
+      <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />,
     ),
   },
   {
