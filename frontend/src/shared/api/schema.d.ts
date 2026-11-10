@@ -193,6 +193,93 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/people/me": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** My Profile */
+    get: operations["my_profile_people_me_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Update My Profile */
+    patch: operations["update_my_profile_people_me_patch"];
+    trace?: never;
+  };
+  "/people/me/followers/{username}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Remove Follower */
+    delete: operations["remove_follower_people_me_followers__username__delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/people/{username}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Profile */
+    get: operations["profile_people__username__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/people/{username}/follow": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Follow */
+    put: operations["follow_people__username__follow_put"];
+    post?: never;
+    /** Unfollow */
+    delete: operations["unfollow_people__username__follow_delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/people/{username}/{kind}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** People */
+    get: operations["people_people__username___kind__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/visa/countries": {
     parameters: {
       query?: never;
@@ -383,6 +470,82 @@ export interface components {
        */
       created_at: string;
     };
+    /**
+     * MutualsOut
+     * @description 'Followed by Ann, Dima K. and 3 others you know'.
+     */
+    MutualsOut: {
+      /** Names */
+      names: string[];
+      /** Others */
+      others: number;
+    };
+    /** PeoplePage */
+    PeoplePage: {
+      /** Items */
+      items: components["schemas"]["PersonOut"][];
+      /** Total */
+      total: number;
+      /** Next Offset */
+      next_offset: number | null;
+    };
+    /**
+     * PersonOut
+     * @description One row in a followers / following list.
+     */
+    PersonOut: {
+      /** Username */
+      username: string;
+      /** Name */
+      name: string;
+      /** Location */
+      location: string | null;
+      relation: components["schemas"]["Relation"];
+    };
+    /** ProfileOut */
+    ProfileOut: {
+      /** Username */
+      username: string;
+      /** Name */
+      name: string;
+      /** Bio */
+      bio: string | null;
+      /** Location */
+      location: string | null;
+      /**
+       * Joined
+       * Format: date-time
+       */
+      joined: string;
+      stats: components["schemas"]["ProfileStats"];
+      relation: components["schemas"]["Relation"];
+      mutuals: components["schemas"]["MutualsOut"];
+    };
+    /** ProfileStats */
+    ProfileStats: {
+      /** Countries */
+      countries: number;
+      /** Trips */
+      trips: number;
+      /** Followers */
+      followers: number;
+      /** Following */
+      following: number;
+    };
+    /**
+     * ProfileUpdateIn
+     * @description Edit profile. Every field is optional; only the ones sent change.
+     */
+    ProfileUpdateIn: {
+      /** Name */
+      name?: string | null;
+      /** Username */
+      username?: string | null;
+      /** Bio */
+      bio?: string | null;
+      /** Location */
+      location?: string | null;
+    };
     /** RegisterIn */
     RegisterIn: {
       /** Name */
@@ -398,6 +561,18 @@ export interface components {
        * @default false
        */
       marketing: boolean;
+    };
+    /**
+     * Relation
+     * @description How the viewer relates to this person.
+     */
+    Relation: {
+      /** Is Me */
+      is_me: boolean;
+      /** Following */
+      following: boolean;
+      /** Follows You */
+      follows_you: boolean;
     };
     /**
      * ResendOut
@@ -963,6 +1138,239 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["CurrencyOut"][];
+        };
+      };
+    };
+  };
+  my_profile_people_me_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProfileOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  update_my_profile_people_me_patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ProfileUpdateIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProfileOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  remove_follower_people_me_followers__username__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        username: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  profile_people__username__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        username: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProfileOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  follow_people__username__follow_put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        username: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProfileOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  unfollow_people__username__follow_delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        username: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProfileOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  people_people__username___kind__get: {
+    parameters: {
+      query?: {
+        q?: string | null;
+        offset?: number;
+      };
+      header?: never;
+      path: {
+        username: string;
+        kind: "followers" | "following";
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PeoplePage"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
         };
       };
     };

@@ -3,12 +3,15 @@
 from app.core.db import Base
 from app.modules.auth.models import EmailCode, PasswordReset, User, UserSession
 from app.modules.mail.models import OutboxMessage
+from app.modules.people.models import Follow, PublicProfile
 from app.modules.profile.models import TravelProfile
 from app.modules.visa.models import DestinationPolicy, VisaRule
 
 __all__ = [
     "Base",
     "EmailCode",
+    "Follow",
+    "PublicProfile",
     "OutboxMessage",
     "PasswordReset",
     "TravelProfile",

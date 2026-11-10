@@ -7,7 +7,9 @@
   "paths": {
     "/auth/register": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Register",
         "operationId": "register_auth_register_post",
         "requestBody": {
@@ -46,7 +48,9 @@
     },
     "/auth/login": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Login",
         "operationId": "login_auth_login_post",
         "requestBody": {
@@ -85,7 +89,9 @@
     },
     "/auth/logout": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Logout",
         "operationId": "logout_auth_logout_post",
         "parameters": [
@@ -125,7 +131,9 @@
     },
     "/auth/me": {
       "get": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Me",
         "operationId": "me_auth_me_get",
         "parameters": [
@@ -172,7 +180,9 @@
     },
     "/auth/verify-email": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Verify Email",
         "operationId": "verify_email_auth_verify_email_post",
         "parameters": [
@@ -229,7 +239,9 @@
     },
     "/auth/verify-email/resend": {
       "get": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Resend Status",
         "operationId": "resend_status_auth_verify_email_resend_get",
         "parameters": [
@@ -274,7 +286,9 @@
         }
       },
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Resend",
         "operationId": "resend_auth_verify_email_resend_post",
         "parameters": [
@@ -321,7 +335,9 @@
     },
     "/auth/forgot-password": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Forgot Password",
         "operationId": "forgot_password_auth_forgot_password_post",
         "requestBody": {
@@ -360,7 +376,9 @@
     },
     "/auth/reset-password/{token}": {
       "get": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Reset Info",
         "operationId": "reset_info_auth_reset_password__token__get",
         "parameters": [
@@ -400,7 +418,9 @@
     },
     "/auth/reset-password": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Reset Password",
         "operationId": "reset_password_auth_reset_password_post",
         "requestBody": {
@@ -439,7 +459,9 @@
     },
     "/profile/travel": {
       "get": {
-        "tags": ["profile"],
+        "tags": [
+          "profile"
+        ],
         "summary": "Get Travel Profile",
         "operationId": "get_travel_profile_profile_travel_get",
         "parameters": [
@@ -484,7 +506,9 @@
         }
       },
       "put": {
-        "tags": ["profile"],
+        "tags": [
+          "profile"
+        ],
         "summary": "Save Travel Profile",
         "operationId": "save_travel_profile_profile_travel_put",
         "parameters": [
@@ -541,7 +565,9 @@
     },
     "/profile/currencies": {
       "get": {
-        "tags": ["profile"],
+        "tags": [
+          "profile"
+        ],
         "summary": "Currencies",
         "operationId": "currencies_profile_currencies_get",
         "responses": {
@@ -562,9 +588,439 @@
         }
       }
     },
+    "/people/me": {
+      "get": {
+        "tags": [
+          "people"
+        ],
+        "summary": "My Profile",
+        "operationId": "my_profile_people_me_get",
+        "parameters": [
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "people"
+        ],
+        "summary": "Update My Profile",
+        "operationId": "update_my_profile_people_me_patch",
+        "parameters": [
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileUpdateIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/people/me/followers/{username}": {
+      "delete": {
+        "tags": [
+          "people"
+        ],
+        "summary": "Remove Follower",
+        "operationId": "remove_follower_people_me_followers__username__delete",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Username"
+            }
+          },
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/people/{username}": {
+      "get": {
+        "tags": [
+          "people"
+        ],
+        "summary": "Profile",
+        "operationId": "profile_people__username__get",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Username"
+            }
+          },
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/people/{username}/follow": {
+      "put": {
+        "tags": [
+          "people"
+        ],
+        "summary": "Follow",
+        "operationId": "follow_people__username__follow_put",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Username"
+            }
+          },
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "people"
+        ],
+        "summary": "Unfollow",
+        "operationId": "unfollow_people__username__follow_delete",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Username"
+            }
+          },
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/people/{username}/{kind}": {
+      "get": {
+        "tags": [
+          "people"
+        ],
+        "summary": "People",
+        "operationId": "people_people__username___kind__get",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Username"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "followers",
+                "following"
+              ],
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeoplePage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/visa/countries": {
       "get": {
-        "tags": ["visa"],
+        "tags": [
+          "visa"
+        ],
         "summary": "List Countries",
         "operationId": "list_countries_visa_countries_get",
         "responses": {
@@ -587,7 +1043,9 @@
     },
     "/visa/passports/{passport}/destinations": {
       "get": {
-        "tags": ["visa"],
+        "tags": [
+          "visa"
+        ],
         "summary": "Destinations",
         "description": "Short status for every destination, for one passport (country picker, popular cards).",
         "operationId": "destinations_visa_passports__passport__destinations_get",
@@ -632,7 +1090,9 @@
     },
     "/visa/check": {
       "get": {
-        "tags": ["visa"],
+        "tags": [
+          "visa"
+        ],
         "summary": "Check",
         "description": "Entry rules for a passport \u2192 destination, and whether a stay of `days` fits.\n\nPublic: visa rules are public information (also used by the SEO visa pages later).",
         "operationId": "check_visa_check_get",
@@ -702,7 +1162,9 @@
     },
     "/dev/mail": {
       "get": {
-        "tags": ["dev"],
+        "tags": [
+          "dev"
+        ],
         "summary": "Dev Mailbox",
         "operationId": "dev_mailbox_dev_mail_get",
         "responses": {
@@ -725,7 +1187,9 @@
     },
     "/health": {
       "get": {
-        "tags": ["meta"],
+        "tags": [
+          "meta"
+        ],
         "summary": "Health",
         "operationId": "health_health_get",
         "responses": {
@@ -790,7 +1254,9 @@
           }
         },
         "type": "object",
-        "required": ["name"],
+        "required": [
+          "name"
+        ],
         "title": "AuthorizationOut",
         "description": "The permit to get before travel: ESTA, UK ETA, e-Visa portal, Schengen visa\u2026"
       },
@@ -806,7 +1272,10 @@
           }
         },
         "type": "object",
-        "required": ["code", "name"],
+        "required": [
+          "code",
+          "name"
+        ],
         "title": "CountryOut"
       },
       "CurrencyOut": {
@@ -821,7 +1290,10 @@
           }
         },
         "type": "object",
-        "required": ["code", "name"],
+        "required": [
+          "code",
+          "name"
+        ],
         "title": "CurrencyOut"
       },
       "DestinationStatusOut": {
@@ -872,7 +1344,13 @@
           }
         },
         "type": "object",
-        "required": ["code", "name", "status", "max_stay_days", "verified"],
+        "required": [
+          "code",
+          "name",
+          "status",
+          "max_stay_days",
+          "verified"
+        ],
         "title": "DestinationStatusOut",
         "description": "One line in the country picker: the short answer for a destination."
       },
@@ -884,7 +1362,9 @@
           }
         },
         "type": "object",
-        "required": ["email"],
+        "required": [
+          "email"
+        ],
         "title": "ForgotPasswordIn"
       },
       "HTTPValidationError": {
@@ -917,7 +1397,10 @@
           }
         },
         "type": "object",
-        "required": ["email", "password"],
+        "required": [
+          "email",
+          "password"
+        ],
         "title": "LoginIn"
       },
       "MailOut": {
@@ -945,8 +1428,243 @@
           }
         },
         "type": "object",
-        "required": ["id", "to", "subject", "body", "created_at"],
+        "required": [
+          "id",
+          "to",
+          "subject",
+          "body",
+          "created_at"
+        ],
         "title": "MailOut"
+      },
+      "MutualsOut": {
+        "properties": {
+          "names": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Names"
+          },
+          "others": {
+            "type": "integer",
+            "title": "Others"
+          }
+        },
+        "type": "object",
+        "required": [
+          "names",
+          "others"
+        ],
+        "title": "MutualsOut",
+        "description": "'Followed by Ann, Dima K. and 3 others you know'."
+      },
+      "PeoplePage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PersonOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Offset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "next_offset"
+        ],
+        "title": "PeoplePage"
+      },
+      "PersonOut": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "relation": {
+            "$ref": "#/components/schemas/Relation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "name",
+          "location",
+          "relation"
+        ],
+        "title": "PersonOut",
+        "description": "One row in a followers / following list."
+      },
+      "ProfileOut": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "bio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bio"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "joined": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Joined"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/ProfileStats"
+          },
+          "relation": {
+            "$ref": "#/components/schemas/Relation"
+          },
+          "mutuals": {
+            "$ref": "#/components/schemas/MutualsOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "name",
+          "bio",
+          "location",
+          "joined",
+          "stats",
+          "relation",
+          "mutuals"
+        ],
+        "title": "ProfileOut"
+      },
+      "ProfileStats": {
+        "properties": {
+          "countries": {
+            "type": "integer",
+            "title": "Countries"
+          },
+          "trips": {
+            "type": "integer",
+            "title": "Trips"
+          },
+          "followers": {
+            "type": "integer",
+            "title": "Followers"
+          },
+          "following": {
+            "type": "integer",
+            "title": "Following"
+          }
+        },
+        "type": "object",
+        "required": [
+          "countries",
+          "trips",
+          "followers",
+          "following"
+        ],
+        "title": "ProfileStats"
+      },
+      "ProfileUpdateIn": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username"
+          },
+          "bio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bio"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          }
+        },
+        "type": "object",
+        "title": "ProfileUpdateIn",
+        "description": "Edit profile. Every field is optional; only the ones sent change."
       },
       "RegisterIn": {
         "properties": {
@@ -973,8 +1691,37 @@
           }
         },
         "type": "object",
-        "required": ["name", "email", "password", "accept_terms"],
+        "required": [
+          "name",
+          "email",
+          "password",
+          "accept_terms"
+        ],
         "title": "RegisterIn"
+      },
+      "Relation": {
+        "properties": {
+          "is_me": {
+            "type": "boolean",
+            "title": "Is Me"
+          },
+          "following": {
+            "type": "boolean",
+            "title": "Following"
+          },
+          "follows_you": {
+            "type": "boolean",
+            "title": "Follows You"
+          }
+        },
+        "type": "object",
+        "required": [
+          "is_me",
+          "following",
+          "follows_you"
+        ],
+        "title": "Relation",
+        "description": "How the viewer relates to this person."
       },
       "ResendOut": {
         "properties": {
@@ -984,7 +1731,9 @@
           }
         },
         "type": "object",
-        "required": ["retry_after"],
+        "required": [
+          "retry_after"
+        ],
         "title": "ResendOut",
         "description": "Seconds until another email can be requested (drives \"Resend in 0:28\")."
       },
@@ -996,7 +1745,9 @@
           }
         },
         "type": "object",
-        "required": ["email"],
+        "required": [
+          "email"
+        ],
         "title": "ResetInfoOut"
       },
       "ResetPasswordIn": {
@@ -1013,7 +1764,10 @@
           }
         },
         "type": "object",
-        "required": ["token", "password"],
+        "required": [
+          "token",
+          "password"
+        ],
         "title": "ResetPasswordIn"
       },
       "SourceOut": {
@@ -1028,7 +1782,10 @@
           }
         },
         "type": "object",
-        "required": ["name", "url"],
+        "required": [
+          "name",
+          "url"
+        ],
         "title": "SourceOut"
       },
       "TravelProfileIn": {
@@ -1092,7 +1849,10 @@
           }
         },
         "type": "object",
-        "required": ["citizenships", "passport_expiry"],
+        "required": [
+          "citizenships",
+          "passport_expiry"
+        ],
         "title": "TravelProfileIn"
       },
       "TravelProfileOut": {
@@ -1181,12 +1941,20 @@
           },
           "fit": {
             "type": "string",
-            "enum": ["fits", "too_long", "unknown", "not_applicable"],
+            "enum": [
+              "fits",
+              "too_long",
+              "unknown",
+              "not_applicable"
+            ],
             "title": "Fit"
           }
         },
         "type": "object",
-        "required": ["days", "fit"],
+        "required": [
+          "days",
+          "fit"
+        ],
         "title": "TripOut"
       },
       "UserOut": {
@@ -1209,12 +1977,22 @@
           },
           "onboarding": {
             "type": "string",
-            "enum": ["verify_email", "travel_profile", "done"],
+            "enum": [
+              "verify_email",
+              "travel_profile",
+              "done"
+            ],
             "title": "Onboarding"
           }
         },
         "type": "object",
-        "required": ["id", "email", "name", "email_verified", "onboarding"],
+        "required": [
+          "id",
+          "email",
+          "name",
+          "email_verified",
+          "onboarding"
+        ],
         "title": "UserOut"
       },
       "ValidationError": {
@@ -1250,7 +2028,11 @@
           }
         },
         "type": "object",
-        "required": ["loc", "msg", "type"],
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
         "title": "ValidationError"
       },
       "VerifyEmailIn": {
@@ -1261,7 +2043,9 @@
           }
         },
         "type": "object",
-        "required": ["code"],
+        "required": [
+          "code"
+        ],
         "title": "VerifyEmailIn"
       },
       "VisaCheckOut": {
@@ -1298,7 +2082,13 @@
           }
         },
         "type": "object",
-        "required": ["passport", "destination", "rule", "policy_summary", "trip"],
+        "required": [
+          "passport",
+          "destination",
+          "rule",
+          "policy_summary",
+          "trip"
+        ],
         "title": "VisaCheckOut"
       },
       "VisaRuleOut": {

@@ -1,0 +1,53 @@
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Query, status
+
+from app.core.db import DbSession
+from app.modules.auth.router import CurrentUser
+from app.modules.people import service
+from app.modules.people.schemas import PeoplePage, ProfileOut, ProfileUpdateIn
+
+# Every route needs a logged-in traveller: profiles aren't open to the whole internet.
+router = APIRouter(prefix="/people", tags=["people"])
+
+
+@router.get("/me", response_model=ProfileOut)
+def my_profile(user: CurrentUser, db: DbSession) -> ProfileOut:
+    return service.profile_out(db, user, service.ensure(db, user))
+
+
+@router.patch("/me", response_model=ProfileOut)
+def update_my_profile(data: ProfileUpdateIn, user: CurrentUser, db: DbSession) -> ProfileOut:
+    return service.profile_out(db, user, service.update(db, user, data))
+
+
+@router.delete("/me/followers/{username}", status_code=status.HTTP_204_NO_CONTENT)
+def remove_follower(username: str, user: CurrentUser, db: DbSession) -> None:
+    service.remove_follower(db, user, username)
+
+
+@router.get("/{username}", response_model=ProfileOut)
+def profile(username: str, user: CurrentUser, db: DbSession) -> ProfileOut:
+    return service.profile_out(db, user, service.by_username(db, username))
+
+
+@router.put("/{username}/follow", response_model=ProfileOut)
+def follow(username: str, user: CurrentUser, db: DbSession) -> ProfileOut:
+    return service.profile_out(db, user, service.follow(db, user, username))
+
+
+@router.delete("/{username}/follow", response_model=ProfileOut)
+def unfollow(username: str, user: CurrentUser, db: DbSession) -> ProfileOut:
+    return service.profile_out(db, user, service.unfollow(db, user, username))
+
+
+@router.get("/{username}/{kind}", response_model=PeoplePage)
+def people(
+    username: str,
+    kind: Literal["followers", "following"],
+    user: CurrentUser,
+    db: DbSession,
+    q: Annotated[str | None, Query(max_length=60)] = None,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> PeoplePage:
+    return service.people(db, user, username, kind, q, offset)

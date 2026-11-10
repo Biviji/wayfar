@@ -1,9 +1,12 @@
-from fastapi import FastAPI
+from collections.abc import Awaitable, Callable
+
+from fastapi import FastAPI, Request, Response
 
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
 from app.modules.auth.router import router as auth_router
 from app.modules.mail.router import router as dev_mail_router
+from app.modules.people.router import router as people_router
 from app.modules.profile.router import router as profile_router
 from app.modules.visa.router import router as visa_router
 
@@ -12,8 +15,21 @@ def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(title="Wayfar API", version="0.1.0")
     install_error_handlers(app)
+
+    @app.middleware("http")
+    async def no_shared_cache(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        # Answers depend on who is logged in: never let a browser or proxy cache serve one
+        # account's data to another.
+        response = await call_next(request)
+        response.headers.setdefault("Cache-Control", "private, no-store")
+        response.headers.setdefault("Vary", "Cookie")
+        return response
+
     app.include_router(auth_router)
     app.include_router(profile_router)
+    app.include_router(people_router)
     app.include_router(visa_router)
     if settings.env == "dev":
         # development inbox: emails are stored instead of sent

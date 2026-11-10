@@ -296,3 +296,20 @@ def reset_password(db: Session, token: str, password: str) -> User:
     # Log out every other device.
     db.execute(delete(UserSession).where(UserSession.user_id == user.id))
     return user
+
+
+# ---------------- for other modules ----------------
+
+
+def users_by_id(db: Session, ids: list[str]) -> dict[str, User]:
+    """Accounts by id (the people module shows names next to usernames)."""
+    if not ids:
+        return {}
+    return {u.id: u for u in db.scalars(select(User).where(User.id.in_(ids)))}
+
+
+def rename(db: Session, user: User, name: str) -> User:
+    """`name` must already be validated (auth.schemas.FullName)."""
+    user.name = name
+    db.add(user)
+    return user
