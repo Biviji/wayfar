@@ -51,10 +51,10 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // The logged-in app. Public pages (landing, help, legal), sign-in screens and /preview stay open.
+  // The logged-in app. Public pages (landing, help, legal, visa check), sign-in screens and
+  // /preview stay open.
   matcher: [
     "/trips/:path*",
-    "/visa-check/:path*",
     "/settings/:path*",
     "/places/:path*",
     "/explore/:path*",
