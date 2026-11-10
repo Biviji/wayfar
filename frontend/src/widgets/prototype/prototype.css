@@ -60,6 +60,11 @@ input::placeholder {
 .screen {
   min-height: 100vh;
 }
+/* Tailwind sets html { line-height: 1.5 }; the prototype was built on the browser default. */
+.screen,
+.proto-chrome {
+  line-height: normal;
+}
 @media (max-width: 760px) {
   .wf-side {
     max-width: none !important;
