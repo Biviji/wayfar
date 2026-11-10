@@ -1,0 +1,246 @@
+/* Wayfar calendar dropdown (replaces the browser's date picker). The surrounding form box
+   (.box in form.module.css) is position: relative, so the popup lines up with the whole field. */
+
+.wrap {
+  flex-grow: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+}
+.field {
+  flex-grow: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: -12px;
+  padding: 0 12px 0 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font:
+    400 13px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.field:focus,
+.field:focus-visible {
+  outline: none; /* the surrounding box shows focus */
+}
+.placeholder {
+  flex-grow: 1;
+  color: var(--text-faint);
+}
+.value {
+  flex-grow: 1;
+  white-space: nowrap;
+}
+
+.popup {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  left: -1px;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(27, 31, 36, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  cursor: default;
+  animation: drop 0.14s ease;
+}
+.popup[data-align="right"] {
+  left: auto;
+  right: -1px;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font:
+    600 14px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+}
+.title:hover {
+  background: var(--bg);
+}
+.navs {
+  display: flex;
+  gap: 6px;
+}
+.nav {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.nav:hover:not(:disabled) {
+  background: var(--bg);
+}
+.nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.title:focus-visible,
+.nav:focus-visible,
+.day:focus-visible,
+.year:focus-visible,
+.link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.weekday {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+.cell {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.day {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font:
+    400 13px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+}
+.day:hover:not(:disabled) {
+  background: var(--bg);
+}
+.day[data-today] {
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--accent-soft-2);
+}
+.day[data-selected] {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: none;
+}
+.day:disabled {
+  color: var(--text-faint);
+  cursor: default;
+}
+
+.years {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  max-height: 236px;
+  overflow-y: auto;
+}
+.year {
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font:
+    500 13px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+}
+.year:hover {
+  background: var(--bg);
+}
+.year[data-current] {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--divider);
+}
+.link {
+  border: 0;
+  padding: 4px 2px;
+  border-radius: 6px;
+  background: none;
+  font:
+    600 13px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--accent);
+  cursor: pointer;
+}
+.link:hover {
+  color: var(--accent-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup {
+    animation: none;
+  }
+}
