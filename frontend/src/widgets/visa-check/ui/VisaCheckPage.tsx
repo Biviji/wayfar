@@ -12,8 +12,11 @@ import {
 } from "@/features/visa";
 import { useIsClient, useStoredString, writeStored } from "@/shared/lib/hooks";
 
-/** Last passport a visitor checked with, so guests don't have to pick it every time. */
-const PASSPORT_KEY = "wayfar:visa-passport";
+/**
+ * Last passport checked with in this browser, kept per account ("…:guest" when logged out),
+ * so one person's passport never shows up for someone else using the same computer.
+ */
+const passportKey = (account: string) => `wayfar:visa-passport:${account}`;
 
 /**
  * /visa-check — open to everyone. The URL holds the search (?from=RU&to=TR&depart=…&return=…), so results
@@ -24,8 +27,10 @@ export function VisaCheckPage() {
   const search = parseSearch(useSearchParams());
   const me = useMe();
   const profile = useTravelProfile(!!me.data);
-  const stored = useStoredString("local", PASSPORT_KEY);
-  const remembered = stored && /^[A-Z]{2}$/.test(stored) ? stored : null;
+  // whose browser storage to read: wait until /auth/me answers
+  const account = me.isPending ? null : (me.data?.id ?? "guest");
+  const stored = useStoredString("local", passportKey(account ?? "pending"));
+  const remembered = account && stored && /^[A-Z]{2}$/.test(stored) ? stored : null;
 
   // only after hydration: the server knows neither the profile nor the browser storage
   const hydrated = useIsClient();
@@ -33,7 +38,7 @@ export function VisaCheckPage() {
     search.passport ?? (hydrated ? (profile.data?.citizenships[0] ?? remembered) : null);
 
   const submit = (values: VisaSearch) => {
-    writeStored("local", PASSPORT_KEY, values.passport);
+    if (account) writeStored("local", passportKey(account), values.passport);
     router.push(searchHref(values));
   };
 

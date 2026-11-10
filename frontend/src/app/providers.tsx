@@ -2,6 +2,7 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
+import { AccountScope } from "@/features/auth";
 
 /** Client-side providers for the whole app. Server data lives in TanStack Query only. */
 export function Providers({ children }: { children: ReactNode }) {
@@ -14,5 +15,10 @@ export function Providers({ children }: { children: ReactNode }) {
         },
       }),
   );
-  return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+  return (
+    <QueryClientProvider client={client}>
+      <AccountScope />
+      {children}
+    </QueryClientProvider>
+  );
 }

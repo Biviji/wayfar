@@ -1,3 +1,4 @@
+export { AccountScope } from "./api/accountScope";
 export { meKey, useLogout, useMe, type User } from "./api/auth";
 export { nextStepPath, safeNext } from "./model/routing";
 export { LoginForm } from "./ui/LoginForm";
