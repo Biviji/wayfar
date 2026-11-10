@@ -1,7 +1,19 @@
-from fastapi import APIRouter
+from typing import Annotated
 
+from fastapi import APIRouter, Query
+
+from app.core.db import DbSession
+from app.core.errors import ApiError
 from app.modules.visa import service
-from app.modules.visa.schemas import CountryOut
+from app.modules.visa.models import VisaRule
+from app.modules.visa.schemas import (
+    AuthorizationOut,
+    CountryOut,
+    SourceOut,
+    TripOut,
+    VisaCheckOut,
+    VisaRuleOut,
+)
 
 router = APIRouter(prefix="/visa", tags=["visa"])
 
@@ -9,3 +21,57 @@ router = APIRouter(prefix="/visa", tags=["visa"])
 @router.get("/countries", response_model=list[CountryOut])
 def list_countries() -> list[CountryOut]:
     return [CountryOut(code=c, name=n) for c, n in service.countries().items()]
+
+
+def _rule_out(rule: VisaRule) -> VisaRuleOut:
+    auth = rule.authorization
+    return VisaRuleOut(
+        status=rule.status,
+        verified=rule.verified,
+        max_stay_days=rule.max_stay_days,
+        stay_rule=rule.stay_rule,
+        conditions=rule.conditions or [],
+        exceptions=rule.exceptions or [],
+        authorization=AuthorizationOut(**auth) if auth and auth.get("name") else None,
+        notes=rule.notes,
+        source=SourceOut(name=rule.source_name, url=rule.source_url),
+        last_checked=rule.last_checked,
+        next_check_due=rule.next_check_due,
+    )
+
+
+@router.get("/check", response_model=VisaCheckOut)
+def check(
+    db: DbSession,
+    passport: Annotated[str, Query(min_length=2, max_length=2)],
+    destination: Annotated[str, Query(min_length=2, max_length=2)],
+    days: Annotated[int | None, Query()] = None,
+) -> VisaCheckOut:
+    """Entry rules for a passport → destination, and whether a stay of `days` fits.
+
+    Public: visa rules are public information (also used by the SEO visa pages later).
+    """
+    passport, destination = passport.upper(), destination.upper()
+    errors: dict[str, str] = {}
+    if not service.is_country(passport):
+        errors["passport"] = "Choose a country from the list"
+    if not service.is_country(destination):
+        errors["destination"] = "Choose a country from the list"
+    if days is not None and not 1 <= days <= 365:
+        errors["days"] = "Enter a stay between 1 and 365 days"
+    if errors:
+        n = len(errors)
+        raise ApiError(
+            422, "validation_error", f"Fix {n} thing{'s' if n > 1 else ''} below.", errors
+        )
+
+    names = service.countries()
+    rule = service.get_rule(db, passport, destination)
+    policy = service.get_policy(db, destination)
+    return VisaCheckOut(
+        passport=CountryOut(code=passport, name=names[passport]),
+        destination=CountryOut(code=destination, name=names[destination]),
+        rule=_rule_out(rule) if rule else None,
+        policy_summary=policy.summary if policy else None,
+        trip=TripOut(days=days, fit=service.trip_fit(rule, days)),
+    )

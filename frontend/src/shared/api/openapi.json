@@ -7,7 +7,9 @@
   "paths": {
     "/auth/register": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Register",
         "operationId": "register_auth_register_post",
         "requestBody": {
@@ -46,7 +48,9 @@
     },
     "/auth/login": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Login",
         "operationId": "login_auth_login_post",
         "requestBody": {
@@ -85,7 +89,9 @@
     },
     "/auth/logout": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Logout",
         "operationId": "logout_auth_logout_post",
         "parameters": [
@@ -125,7 +131,9 @@
     },
     "/auth/me": {
       "get": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Me",
         "operationId": "me_auth_me_get",
         "parameters": [
@@ -172,7 +180,9 @@
     },
     "/auth/verify-email": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Verify Email",
         "operationId": "verify_email_auth_verify_email_post",
         "parameters": [
@@ -229,7 +239,9 @@
     },
     "/auth/verify-email/resend": {
       "get": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Resend Status",
         "operationId": "resend_status_auth_verify_email_resend_get",
         "parameters": [
@@ -274,7 +286,9 @@
         }
       },
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Resend",
         "operationId": "resend_auth_verify_email_resend_post",
         "parameters": [
@@ -321,7 +335,9 @@
     },
     "/auth/forgot-password": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Forgot Password",
         "operationId": "forgot_password_auth_forgot_password_post",
         "requestBody": {
@@ -360,7 +376,9 @@
     },
     "/auth/reset-password/{token}": {
       "get": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Reset Info",
         "operationId": "reset_info_auth_reset_password__token__get",
         "parameters": [
@@ -400,7 +418,9 @@
     },
     "/auth/reset-password": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Reset Password",
         "operationId": "reset_password_auth_reset_password_post",
         "requestBody": {
@@ -439,7 +459,9 @@
     },
     "/profile/travel": {
       "get": {
-        "tags": ["profile"],
+        "tags": [
+          "profile"
+        ],
         "summary": "Get Travel Profile",
         "operationId": "get_travel_profile_profile_travel_get",
         "parameters": [
@@ -484,7 +506,9 @@
         }
       },
       "put": {
-        "tags": ["profile"],
+        "tags": [
+          "profile"
+        ],
         "summary": "Save Travel Profile",
         "operationId": "save_travel_profile_profile_travel_put",
         "parameters": [
@@ -541,7 +565,9 @@
     },
     "/profile/currencies": {
       "get": {
-        "tags": ["profile"],
+        "tags": [
+          "profile"
+        ],
         "summary": "Currencies",
         "operationId": "currencies_profile_currencies_get",
         "responses": {
@@ -564,7 +590,9 @@
     },
     "/visa/countries": {
       "get": {
-        "tags": ["visa"],
+        "tags": [
+          "visa"
+        ],
         "summary": "List Countries",
         "operationId": "list_countries_visa_countries_get",
         "responses": {
@@ -585,9 +613,83 @@
         }
       }
     },
+    "/visa/check": {
+      "get": {
+        "tags": [
+          "visa"
+        ],
+        "summary": "Check",
+        "description": "Entry rules for a passport \u2192 destination, and whether a stay of `days` fits.\n\nPublic: visa rules are public information (also used by the SEO visa pages later).",
+        "operationId": "check_visa_check_get",
+        "parameters": [
+          {
+            "name": "passport",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2,
+              "title": "Passport"
+            }
+          },
+          {
+            "name": "destination",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2,
+              "title": "Destination"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisaCheckOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/dev/mail": {
       "get": {
-        "tags": ["dev"],
+        "tags": [
+          "dev"
+        ],
         "summary": "Dev Mailbox",
         "operationId": "dev_mailbox_dev_mail_get",
         "responses": {
@@ -610,7 +712,9 @@
     },
     "/health": {
       "get": {
-        "tags": ["meta"],
+        "tags": [
+          "meta"
+        ],
         "summary": "Health",
         "operationId": "health_health_get",
         "responses": {
@@ -634,6 +738,53 @@
   },
   "components": {
     "schemas": {
+      "AuthorizationOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "fee": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fee"
+          },
+          "processing": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Processing"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "AuthorizationOut",
+        "description": "The permit to get before travel: ESTA, UK ETA, e-Visa portal, Schengen visa\u2026"
+      },
       "CountryOut": {
         "properties": {
           "code": {
@@ -646,7 +797,10 @@
           }
         },
         "type": "object",
-        "required": ["code", "name"],
+        "required": [
+          "code",
+          "name"
+        ],
         "title": "CountryOut"
       },
       "CurrencyOut": {
@@ -661,7 +815,10 @@
           }
         },
         "type": "object",
-        "required": ["code", "name"],
+        "required": [
+          "code",
+          "name"
+        ],
         "title": "CurrencyOut"
       },
       "ForgotPasswordIn": {
@@ -672,7 +829,9 @@
           }
         },
         "type": "object",
-        "required": ["email"],
+        "required": [
+          "email"
+        ],
         "title": "ForgotPasswordIn"
       },
       "HTTPValidationError": {
@@ -705,7 +864,10 @@
           }
         },
         "type": "object",
-        "required": ["email", "password"],
+        "required": [
+          "email",
+          "password"
+        ],
         "title": "LoginIn"
       },
       "MailOut": {
@@ -733,7 +895,13 @@
           }
         },
         "type": "object",
-        "required": ["id", "to", "subject", "body", "created_at"],
+        "required": [
+          "id",
+          "to",
+          "subject",
+          "body",
+          "created_at"
+        ],
         "title": "MailOut"
       },
       "RegisterIn": {
@@ -761,7 +929,12 @@
           }
         },
         "type": "object",
-        "required": ["name", "email", "password", "accept_terms"],
+        "required": [
+          "name",
+          "email",
+          "password",
+          "accept_terms"
+        ],
         "title": "RegisterIn"
       },
       "ResendOut": {
@@ -772,7 +945,9 @@
           }
         },
         "type": "object",
-        "required": ["retry_after"],
+        "required": [
+          "retry_after"
+        ],
         "title": "ResendOut",
         "description": "Seconds until another email can be requested (drives \"Resend in 0:28\")."
       },
@@ -784,7 +959,9 @@
           }
         },
         "type": "object",
-        "required": ["email"],
+        "required": [
+          "email"
+        ],
         "title": "ResetInfoOut"
       },
       "ResetPasswordIn": {
@@ -801,8 +978,29 @@
           }
         },
         "type": "object",
-        "required": ["token", "password"],
+        "required": [
+          "token",
+          "password"
+        ],
         "title": "ResetPasswordIn"
+      },
+      "SourceOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "url"
+        ],
+        "title": "SourceOut"
       },
       "TravelProfileIn": {
         "properties": {
@@ -865,7 +1063,10 @@
           }
         },
         "type": "object",
-        "required": ["citizenships", "passport_expiry"],
+        "required": [
+          "citizenships",
+          "passport_expiry"
+        ],
         "title": "TravelProfileIn"
       },
       "TravelProfileOut": {
@@ -939,6 +1140,37 @@
         ],
         "title": "TravelProfileOut"
       },
+      "TripOut": {
+        "properties": {
+          "days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days"
+          },
+          "fit": {
+            "type": "string",
+            "enum": [
+              "fits",
+              "too_long",
+              "unknown",
+              "not_applicable"
+            ],
+            "title": "Fit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "days",
+          "fit"
+        ],
+        "title": "TripOut"
+      },
       "UserOut": {
         "properties": {
           "id": {
@@ -959,12 +1191,22 @@
           },
           "onboarding": {
             "type": "string",
-            "enum": ["verify_email", "travel_profile", "done"],
+            "enum": [
+              "verify_email",
+              "travel_profile",
+              "done"
+            ],
             "title": "Onboarding"
           }
         },
         "type": "object",
-        "required": ["id", "email", "name", "email_verified", "onboarding"],
+        "required": [
+          "id",
+          "email",
+          "name",
+          "email_verified",
+          "onboarding"
+        ],
         "title": "UserOut"
       },
       "ValidationError": {
@@ -1000,7 +1242,11 @@
           }
         },
         "type": "object",
-        "required": ["loc", "msg", "type"],
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
         "title": "ValidationError"
       },
       "VerifyEmailIn": {
@@ -1011,8 +1257,167 @@
           }
         },
         "type": "object",
-        "required": ["code"],
+        "required": [
+          "code"
+        ],
         "title": "VerifyEmailIn"
+      },
+      "VisaCheckOut": {
+        "properties": {
+          "passport": {
+            "$ref": "#/components/schemas/CountryOut"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/CountryOut"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VisaRuleOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "policy_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Summary"
+          },
+          "trip": {
+            "$ref": "#/components/schemas/TripOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "passport",
+          "destination",
+          "rule",
+          "policy_summary",
+          "trip"
+        ],
+        "title": "VisaCheckOut"
+      },
+      "VisaRuleOut": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "own_country",
+              "free_movement",
+              "visa_free",
+              "visa_on_arrival",
+              "eta",
+              "evisa",
+              "visa_required",
+              "no_admission"
+            ],
+            "title": "Status"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "max_stay_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Stay Days"
+          },
+          "stay_rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stay Rule"
+          },
+          "conditions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Conditions"
+          },
+          "exceptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Exceptions"
+          },
+          "authorization": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuthorizationOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceOut"
+          },
+          "last_checked": {
+            "type": "string",
+            "format": "date",
+            "title": "Last Checked"
+          },
+          "next_check_due": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Check Due"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "verified",
+          "max_stay_days",
+          "stay_rule",
+          "conditions",
+          "exceptions",
+          "authorization",
+          "notes",
+          "source",
+          "last_checked",
+          "next_check_due"
+        ],
+        "title": "VisaRuleOut"
       }
     }
   }

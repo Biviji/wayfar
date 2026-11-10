@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     login_lock_minutes: int = 15
 
     visa_data_file: Path = REPO_ROOT / "data" / "wayfar-visa.json"
+    visa_sqlite_file: Path = REPO_ROOT / "data" / "wayfar-visa.sqlite"
 
 
 @lru_cache

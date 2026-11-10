@@ -210,6 +210,28 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/visa/check": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Check
+     * @description Entry rules for a passport → destination, and whether a stay of `days` fits.
+     *
+     *     Public: visa rules are public information (also used by the SEO visa pages later).
+     */
+    get: operations["check_visa_check_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/dev/mail": {
     parameters: {
       query?: never;
@@ -248,6 +270,20 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    /**
+     * AuthorizationOut
+     * @description The permit to get before travel: ESTA, UK ETA, e-Visa portal, Schengen visa…
+     */
+    AuthorizationOut: {
+      /** Name */
+      name: string;
+      /** Url */
+      url?: string | null;
+      /** Fee */
+      fee?: string | null;
+      /** Processing */
+      processing?: string | null;
+    };
     /** CountryOut */
     CountryOut: {
       /** Code */
@@ -336,6 +372,13 @@ export interface components {
       /** Password */
       password: string;
     };
+    /** SourceOut */
+    SourceOut: {
+      /** Name */
+      name: string;
+      /** Url */
+      url: string;
+    };
     /** TravelProfileIn */
     TravelProfileIn: {
       /** Citizenships */
@@ -372,6 +415,16 @@ export interface components {
       /** Currency */
       currency: string | null;
     };
+    /** TripOut */
+    TripOut: {
+      /** Days */
+      days: number | null;
+      /**
+       * Fit
+       * @enum {string}
+       */
+      fit: "fits" | "too_long" | "unknown" | "not_applicable";
+    };
     /** UserOut */
     UserOut: {
       /** Id */
@@ -405,6 +458,52 @@ export interface components {
     VerifyEmailIn: {
       /** Code */
       code: string;
+    };
+    /** VisaCheckOut */
+    VisaCheckOut: {
+      passport: components["schemas"]["CountryOut"];
+      destination: components["schemas"]["CountryOut"];
+      rule: components["schemas"]["VisaRuleOut"] | null;
+      /** Policy Summary */
+      policy_summary: string | null;
+      trip: components["schemas"]["TripOut"];
+    };
+    /** VisaRuleOut */
+    VisaRuleOut: {
+      /**
+       * Status
+       * @enum {string}
+       */
+      status:
+        | "own_country"
+        | "free_movement"
+        | "visa_free"
+        | "visa_on_arrival"
+        | "eta"
+        | "evisa"
+        | "visa_required"
+        | "no_admission";
+      /** Verified */
+      verified: boolean;
+      /** Max Stay Days */
+      max_stay_days: number | null;
+      /** Stay Rule */
+      stay_rule: string | null;
+      /** Conditions */
+      conditions: string[];
+      /** Exceptions */
+      exceptions: string[];
+      authorization: components["schemas"]["AuthorizationOut"] | null;
+      /** Notes */
+      notes: string | null;
+      source: components["schemas"]["SourceOut"];
+      /**
+       * Last Checked
+       * Format: date
+       */
+      last_checked: string;
+      /** Next Check Due */
+      next_check_due: string | null;
     };
   };
   responses: never;
@@ -837,6 +936,39 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["CountryOut"][];
+        };
+      };
+    };
+  };
+  check_visa_check_get: {
+    parameters: {
+      query: {
+        passport: string;
+        destination: string;
+        days?: number | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["VisaCheckOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
         };
       };
     };

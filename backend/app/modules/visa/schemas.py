@@ -1,6 +1,66 @@
+from datetime import date
+from typing import Literal
+
 from pydantic import BaseModel
+
+VisaStatus = Literal[
+    "own_country",
+    "free_movement",
+    "visa_free",
+    "visa_on_arrival",
+    "eta",
+    "evisa",
+    "visa_required",
+    "no_admission",
+]
 
 
 class CountryOut(BaseModel):
     code: str
     name: str
+
+
+class AuthorizationOut(BaseModel):
+    """The permit to get before travel: ESTA, UK ETA, e-Visa portal, Schengen visa…"""
+
+    name: str
+    url: str | None = None
+    fee: str | None = None
+    processing: str | None = None
+
+
+class SourceOut(BaseModel):
+    name: str
+    url: str
+
+
+class VisaRuleOut(BaseModel):
+    status: VisaStatus
+    # True only when checked against the destination's official source.
+    # False → show the result as unconfirmed and ask people to confirm with the embassy.
+    verified: bool
+    max_stay_days: int | None
+    stay_rule: str | None
+    conditions: list[str]
+    exceptions: list[str]
+    authorization: AuthorizationOut | None
+    notes: str | None
+    source: SourceOut
+    last_checked: date
+    next_check_due: date | None
+
+
+class TripOut(BaseModel):
+    days: int | None
+    # fits / too_long: compared with max_stay_days; not_applicable: a visa is needed anyway
+    fit: Literal["fits", "too_long", "unknown", "not_applicable"]
+
+
+class VisaCheckOut(BaseModel):
+    passport: CountryOut
+    destination: CountryOut
+    # None when we have no rule for this pair ("We don't have visa data for this destination")
+    rule: VisaRuleOut | None
+    # Official summary for destinations whose whole policy has been reviewed
+    policy_summary: str | None
+    trip: TripOut
