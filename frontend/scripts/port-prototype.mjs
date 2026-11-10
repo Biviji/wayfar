@@ -372,6 +372,7 @@ function header() {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
+const OLD_LOGO = /data:image\/svg\+xml,%3Csvg[^"]*?347EF1[^"]*?%3C\/svg%3E/g;
 const registry = [];
 for (const section of sections) {
   const slug = getAttr(section, "data-slug");
@@ -385,7 +386,8 @@ for (const section of sections) {
     header() +
     `/** Prototype screen "${label}" (#${slug}). */\n` +
     `export function ${comp}() {\n  return (\n    <section className="screen" data-slug="${slug}" aria-label=${attrValue(label)}>\n${body}    </section>\n  );\n}\n`;
-  writeFileSync(resolve(OUT, `${comp}.tsx`), file);
+  // the prototype inlines the old compass logo; every screen uses the current logo file instead
+  writeFileSync(resolve(OUT, `${comp}.tsx`), file.replace(OLD_LOGO, "/wayfar-icon.svg"));
   registry.push({ slug, label, comp, group: groups[slug] ?? "Other", route: ROUTES[slug] ?? null });
 }
 

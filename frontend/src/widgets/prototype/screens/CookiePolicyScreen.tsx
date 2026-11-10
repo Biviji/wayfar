@@ -11,7 +11,7 @@ export function CookiePolicyScreen() {
         <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px 28px", padding: "0 max(16px, 4vw)", minHeight: "64px", background: "#FFFFFF", borderBottom: "1px solid #E6E8EC" }}>
           {" "}
           <Link href="/" style={{ fontSize: "20px", fontWeight: "700", letterSpacing: "-0.01em", color: "#1B1F24", display: "inline-flex", alignItems: "center", gap: "10px" }} prefetch={false}>
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' role='img' aria-label='Wayfar compass icon'%3E%3Cdefs%3E%3ClinearGradient id='blue' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360B8FC'/%3E%3Cstop offset='0.48' stop-color='%23347EF1'/%3E%3Cstop offset='1' stop-color='%231959E6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url%28%23blue%29'/%3E%3Cpath d='M119 296 A155 155 0 0 1 315 112' fill='none' stroke='white' stroke-width='30' stroke-linecap='round'/%3E%3Cpath d='M393 216 A155 155 0 0 1 197 400' fill='none' stroke='%23E4EEFF' stroke-width='30' stroke-linecap='round'/%3E%3Cpath d='M211 221 Q215 215 222 211 L365 142 Q377 136 371 148 L301 290 Q298 296 291 300 L148 370 Q136 376 142 364 Z' fill='white'/%3E%3Ccircle cx='256' cy='256' r='27' fill='%232874EE'/%3E%3C/svg%3E" alt="" aria-hidden="true" width="30" height="30" style={{ display: "block", width: "30px", height: "30px", flexShrink: "0", borderRadius: "7px" }} />
+            <img src="/wayfar-icon.svg" alt="" aria-hidden="true" width="30" height="30" style={{ display: "block", width: "30px", height: "30px", flexShrink: "0", borderRadius: "7px" }} />
             <span>
               {"Wayfar"}
             </span>

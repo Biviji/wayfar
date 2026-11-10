@@ -5,7 +5,7 @@ interface LogoMarkProps {
   className?: string;
 }
 
-/** The Wayfar compass icon. Corner radius is 22 % of its size (docs/DESIGN-TOKENS.md). */
+/** The Wayfar mark: passport and airplane, on a transparent background. */
 export function LogoMark({ size = 32, className }: LogoMarkProps) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- tiny static SVG, no optimisation needed
@@ -16,7 +16,7 @@ export function LogoMark({ size = 32, className }: LogoMarkProps) {
       width={size}
       height={size}
       className={cn("block shrink-0", className)}
-      style={{ width: size, height: size, borderRadius: size * 0.22 }}
+      style={{ width: size, height: size }}
     />
   );
 }
