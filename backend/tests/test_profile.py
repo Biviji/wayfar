@@ -98,3 +98,25 @@ def test_country_and_currency_lists(client: TestClient) -> None:
     assert len(countries) == 199
     assert {"code": "RU", "name": "Russia"} in countries
     assert {"code": "MYR", "name": "Ringgit"} in client.get("/profile/currencies").json()
+
+
+def test_onboarding_step_moves_forward(client: TestClient) -> None:
+    assert register(client)["onboarding"] == "verify_email"
+    client.post("/auth/logout")
+    client.post(
+        "/auth/register",
+        json={
+            "name": "Ann Lee",
+            "email": "ann@example.com",
+            "password": "travel2026",
+            "accept_terms": True,
+        },
+    )
+    from .conftest import code_from_mail
+
+    verified = client.post(
+        "/auth/verify-email", json={"code": code_from_mail("ann@example.com")}
+    ).json()
+    assert verified["onboarding"] == "travel_profile"
+    client.put("/profile/travel", json=valid_profile())
+    assert client.get("/auth/me").json()["onboarding"] == "done"

@@ -1,7 +1,7 @@
 """Request/response models. Validation messages are shown to people as-is: write them for humans."""
 
 import re
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, BeforeValidator, Field
 
@@ -98,6 +98,8 @@ class UserOut(BaseModel):
     email: str
     name: str
     email_verified: bool
+    # next sign-up step: verify the email, add travel documents, or nothing left to do
+    onboarding: Literal["verify_email", "travel_profile", "done"]
 
 
 class ResendOut(BaseModel):

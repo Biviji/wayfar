@@ -20,14 +20,22 @@ from app.core.security import (
 from app.modules.auth.models import EmailCode, PasswordReset, User, UserSession
 from app.modules.auth.schemas import RegisterIn, UserOut
 from app.modules.mail import service as mail
+from app.modules.profile import service as profile
 
 
-def to_out(user: User) -> UserOut:
+def to_out(db: Session, user: User) -> UserOut:
+    if user.email_verified_at is None:
+        step = "verify_email"
+    elif profile.get(db, user.id) is None:
+        step = "travel_profile"
+    else:
+        step = "done"
     return UserOut(
         id=user.id,
         email=user.email,
         name=user.name,
         email_verified=user.email_verified_at is not None,
+        onboarding=step,
     )
 
 

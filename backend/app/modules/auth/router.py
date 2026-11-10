@@ -49,7 +49,7 @@ def register(data: RegisterIn, response: Response, db: DbSession) -> UserOut:
     user = service.register(db, data)
     _set_cookie(response, service.start_session(db, user, remember=False))
     db.commit()
-    return service.to_out(user)
+    return service.to_out(db, user)
 
 
 @router.post("/login", response_model=UserOut)
@@ -57,7 +57,7 @@ def login(data: LoginIn, response: Response, db: DbSession) -> UserOut:
     user = service.login(db, data.email, data.password)
     _set_cookie(response, service.start_session(db, user, data.remember))
     db.commit()
-    return service.to_out(user)
+    return service.to_out(db, user)
 
 
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
@@ -67,13 +67,13 @@ def logout(response: Response, db: DbSession, token: SessionToken = None) -> Non
 
 
 @router.get("/me", response_model=UserOut)
-def me(user: CurrentUser) -> UserOut:
-    return service.to_out(user)
+def me(user: CurrentUser, db: DbSession) -> UserOut:
+    return service.to_out(db, user)
 
 
 @router.post("/verify-email", response_model=UserOut)
 def verify_email(data: VerifyEmailIn, user: CurrentUser, db: DbSession) -> UserOut:
-    return service.to_out(service.verify_email(db, user, data.code))
+    return service.to_out(db, service.verify_email(db, user, data.code))
 
 
 @router.get("/verify-email/resend", response_model=ResendOut)
@@ -102,4 +102,4 @@ def reset_password(data: ResetPasswordIn, response: Response, db: DbSession) -> 
     # "You'll stay logged in on this device."
     _set_cookie(response, service.start_session(db, user, remember=False))
     db.commit()
-    return service.to_out(user)
+    return service.to_out(db, user)
