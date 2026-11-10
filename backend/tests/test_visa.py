@@ -100,3 +100,28 @@ def test_trip_fit(status: str, max_stay: int | None, days: int | None, fit: str)
 def test_full_import_counts() -> None:
     with SessionLocal() as db:
         assert import_visa_data(db) == 39_601
+
+
+def test_destinations_for_passport(client: TestClient) -> None:
+    res = client.get("/visa/passports/ru/destinations")
+    assert res.status_code == 200
+    rows = {r["code"]: r for r in res.json()}
+    assert len(rows) == 199
+    assert rows["TH"] == {
+        "code": "TH",
+        "name": "Thailand",
+        "status": "visa_free",
+        "max_stay_days": 30,
+        "verified": True,
+    }
+    assert rows["TR"]["verified"] is False
+    assert rows["RU"]["status"] == "own_country"
+
+
+def test_destinations_without_data(client: TestClient) -> None:
+    rows = client.get("/visa/passports/GB/destinations").json()
+    assert all(r["status"] is None for r in rows)
+
+
+def test_destinations_unknown_passport(client: TestClient) -> None:
+    assert client.get("/visa/passports/XX/destinations").status_code == 404

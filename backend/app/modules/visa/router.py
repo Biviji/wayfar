@@ -9,6 +9,7 @@ from app.modules.visa.models import VisaRule
 from app.modules.visa.schemas import (
     AuthorizationOut,
     CountryOut,
+    DestinationStatusOut,
     SourceOut,
     TripOut,
     VisaCheckOut,
@@ -38,6 +39,33 @@ def _rule_out(rule: VisaRule) -> VisaRuleOut:
         last_checked=rule.last_checked,
         next_check_due=rule.next_check_due,
     )
+
+
+@router.get("/passports/{passport}/destinations", response_model=list[DestinationStatusOut])
+def destinations(passport: str, db: DbSession) -> list[DestinationStatusOut]:
+    """Short status for every destination, for one passport (country picker, popular cards)."""
+    passport = passport.upper()
+    if not service.is_country(passport):
+        raise ApiError(
+            404,
+            "unknown_passport",
+            "Choose a country from the list",
+            {"passport": "Choose a country from the list"},
+        )
+    rules = service.rules_for_passport(db, passport)
+    out = []
+    for code, name in service.countries().items():
+        rule = rules.get(code)
+        out.append(
+            DestinationStatusOut(
+                code=code,
+                name=name,
+                status=rule.status if rule else None,
+                max_stay_days=rule.max_stay_days if rule else None,
+                verified=bool(rule and rule.verified),
+            )
+        )
+    return out
 
 
 @router.get("/check", response_model=VisaCheckOut)

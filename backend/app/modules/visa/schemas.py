@@ -64,3 +64,13 @@ class VisaCheckOut(BaseModel):
     # Official summary for destinations whose whole policy has been reviewed
     policy_summary: str | None
     trip: TripOut
+
+
+class DestinationStatusOut(BaseModel):
+    """One line in the country picker: the short answer for a destination."""
+
+    code: str
+    name: str
+    status: VisaStatus | None
+    max_stay_days: int | None
+    verified: bool

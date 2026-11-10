@@ -4,6 +4,7 @@ import json
 from functools import lru_cache
 from typing import Literal
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
@@ -47,3 +48,9 @@ def trip_fit(rule: VisaRule | None, days: int | None) -> TripFit:
     if rule.max_stay_days is None:
         return "unknown"
     return "fits" if days <= rule.max_stay_days else "too_long"
+
+
+def rules_for_passport(db: Session, passport: str) -> dict[str, VisaRule]:
+    """destination → rule, for every destination this passport has a rule for."""
+    rows = db.scalars(select(VisaRule).where(VisaRule.passport == passport))
+    return {r.destination: r for r in rows}
