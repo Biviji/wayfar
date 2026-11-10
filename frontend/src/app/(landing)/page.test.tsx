@@ -39,12 +39,15 @@ describe("Landing page", () => {
     );
   });
 
-  it("opens one FAQ answer at a time", async () => {
+  it("starts with every FAQ answer closed and opens one at a time", async () => {
     render(<LandingPage />);
     const first = screen.getByRole("button", { name: /is the visa information accurate/i });
     const second = screen.getByRole("button", { name: /is wayfar free/i });
-    expect(first).toHaveAttribute("aria-expanded", "true");
+    expect(first).toHaveAttribute("aria-expanded", "false");
     expect(second).toHaveAttribute("aria-expanded", "false");
+
+    await userEvent.click(first);
+    expect(first).toHaveAttribute("aria-expanded", "true");
 
     await userEvent.click(second);
     expect(first).toHaveAttribute("aria-expanded", "false");
