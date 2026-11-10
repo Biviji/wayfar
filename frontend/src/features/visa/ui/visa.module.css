@@ -384,14 +384,7 @@
 }
 
 /* ---------- details below the result ---------- */
-.details {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 16px;
-}
 .needs {
-  flex: 999 1 380px;
   min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -427,13 +420,6 @@
   font-size: 13px;
   font-weight: 600;
   color: var(--ink);
-}
-.side {
-  flex: 1 1 260px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
 }
 .panel {
   background: var(--surface);
