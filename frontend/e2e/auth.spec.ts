@@ -18,6 +18,16 @@ async function latestMail(request: APIRequestContext, to: string) {
   return mails.find((m) => m.to === to)!;
 }
 
+/** Open a country field's picker, search, and choose with the keyboard. */
+async function pickCountry(page: Page, label: string, country: string) {
+  await page.getByLabel(label, { exact: true }).click();
+  const search = page.getByRole("combobox", { name: "Search a country" });
+  await expect(search).toBeFocused();
+  await search.fill(country);
+  await search.press("Enter");
+  await expect(page.getByLabel(label, { exact: true })).toContainText(country);
+}
+
 const alert = (page: Page) =>
   page
     .getByRole("alert")
@@ -115,7 +125,7 @@ test("verify email, then travel profile with validation, then the app", async ({
   await expect(page.getByText("Enter your passport's expiry date")).toBeVisible();
 
   // an expired passport is not accepted
-  await page.getByLabel("Citizenship (passport country) *").selectOption("RU");
+  await pickCountry(page, "Citizenship (passport country) *", "Russia");
   await page.getByLabel("Passport expiry date *").fill("2020-01-01");
   await page.getByRole("button", { name: "Finish setup" }).click();
   await expect(
@@ -125,13 +135,13 @@ test("verify email, then travel profile with validation, then the app", async ({
 
   // the same citizenship twice is not accepted
   await page.getByRole("button", { name: "Add another citizenship" }).click();
-  await page.getByLabel("Other citizenship 1", { exact: true }).selectOption("RU");
+  await pickCountry(page, "Other citizenship 1", "Russia");
   await page.getByLabel("Passport expiry date *").fill("2030-08-15");
   await page.getByRole("button", { name: "Finish setup" }).click();
   await expect(page.getByText("Each citizenship can be added once")).toBeVisible();
   await page.getByRole("button", { name: "Remove other citizenship 1" }).click();
 
-  await page.getByLabel("Country of residence").selectOption("MY");
+  await pickCountry(page, "Country of residence", "Malaysia");
   await page.getByLabel("Home airport").fill("Kuala Lumpur (KUL)");
   await page.getByLabel("Currency").selectOption("MYR");
   await page.getByRole("button", { name: "Finish setup" }).click();

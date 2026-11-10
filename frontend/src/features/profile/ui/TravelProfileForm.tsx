@@ -3,9 +3,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { useFieldArray, useForm, useWatch, type FieldPath } from "react-hook-form";
+import { Controller, useFieldArray, useForm, useWatch, type FieldPath } from "react-hook-form";
 import { ApiError } from "@/shared/api/client";
-import { useCountries } from "@/shared/api/countries";
+import { CountrySelect } from "@/shared/ui/country";
 import {
   describedBy,
   Field,
@@ -89,7 +89,6 @@ interface Props {
 
 /** Step 3 of 3: citizenship and passport expiry are required; the rest is optional. */
 export function TravelProfileForm({ onSaved, onBack }: Props) {
-  const countries = useCountries();
   const currencies = useCurrencies();
   const save = useSaveTravelProfile();
   const today = todayIso();
@@ -110,10 +109,7 @@ export function TravelProfileForm({ onSaved, onBack }: Props) {
     },
   });
   const { fields, append, remove } = useFieldArray({ control, name: "citizenships" });
-  const [citizenshipValues, residenceValue, currencyValue] = useWatch({
-    control,
-    name: ["citizenships", "residence", "currency"],
-  });
+  const currencyValue = useWatch({ control, name: "currency" });
   const { errors } = formState;
 
   const onSubmit = handleSubmit(async (values) => {
@@ -146,17 +142,8 @@ export function TravelProfileForm({ onSaved, onBack }: Props) {
     (formState.submitCount > 0 && errorCount > 0
       ? `Fix ${errorCount} thing${errorCount === 1 ? "" : "s"} below to continue.`
       : null);
-  const listsFailed = countries.isError || currencies.isError;
+  const listsFailed = currencies.isError;
 
-  const countryOptions = (
-    <>
-      {(countries.data ?? []).map((c) => (
-        <option key={c.code} value={c.code}>
-          {c.name}
-        </option>
-      ))}
-    </>
-  );
   const emptyColor = (value: string) => ({ color: value ? "var(--ink)" : "var(--text-faint)" });
 
   return (
@@ -176,7 +163,7 @@ export function TravelProfileForm({ onSaved, onBack }: Props) {
             <FormAlert>{alert}</FormAlert>
           ) : listsFailed ? (
             <FormAlert>
-              We couldn&apos;t load the country list. Check your connection and reload the page.
+              We couldn&apos;t load the currency list. Check your connection and reload the page.
             </FormAlert>
           ) : null
         }
@@ -190,7 +177,6 @@ export function TravelProfileForm({ onSaved, onBack }: Props) {
           {fields.map((field, i) => {
             const id = `pf-citizenship-${i}`;
             const error = errors.citizenships?.[i]?.code?.message;
-            const value = citizenshipValues?.[i]?.code ?? "";
             return (
               <Field
                 key={field.id}
@@ -215,25 +201,27 @@ export function TravelProfileForm({ onSaved, onBack }: Props) {
                     </button>
                   ) : null
                 }
-                icon={<PassportIcon />}
-                trailing={<Chevron />}
                 error={error}
               >
-                <select
-                  id={id}
-                  className={inputClassName}
-                  style={emptyColor(value)}
-                  aria-invalid={!!error}
-                  aria-required={i === 0}
-                  aria-describedby={describedBy(id, error)}
-                  disabled={countries.isPending}
-                  {...register(`citizenships.${i}.code`)}
-                >
-                  <option value="">
-                    {countries.isPending ? "Loading countries…" : "Choose a country"}
-                  </option>
-                  {countryOptions}
-                </select>
+                <Controller
+                  control={control}
+                  name={`citizenships.${i}.code`}
+                  render={({ field: f }) => (
+                    <CountrySelect
+                      id={id}
+                      ref={f.ref}
+                      value={f.value || null}
+                      onChange={(code) => f.onChange(code ?? "")}
+                      onBlur={f.onBlur}
+                      icon={<PassportIcon />}
+                      placeholder="Choose a country"
+                      pickerTitle={i === 0 ? "Your passport country" : "Another citizenship"}
+                      pickerSubtitle="The country that issued the passport you travel with"
+                      invalid={!!error}
+                      describedBy={describedBy(id, error)}
+                    />
+                  )}
+                />
               </Field>
             );
           })}
@@ -351,23 +339,29 @@ export function TravelProfileForm({ onSaved, onBack }: Props) {
         <Field
           id="pf-residence"
           label="Country of residence"
-          icon={<HomeIcon />}
-          trailing={<Chevron />}
           error={errors.residence?.message}
           hint="Some countries relax rules for residence permit holders."
         >
-          <select
-            id="pf-residence"
-            className={inputClassName}
-            style={emptyColor(residenceValue)}
-            aria-invalid={!!errors.residence}
-            aria-describedby={describedBy("pf-residence", errors.residence?.message, true)}
-            disabled={countries.isPending}
-            {...register("residence")}
-          >
-            <option value="">Choose a country (optional)</option>
-            {countryOptions}
-          </select>
+          <Controller
+            control={control}
+            name="residence"
+            render={({ field: f }) => (
+              <CountrySelect
+                id="pf-residence"
+                ref={f.ref}
+                value={f.value || null}
+                onChange={(code) => f.onChange(code ?? "")}
+                onBlur={f.onBlur}
+                icon={<HomeIcon />}
+                placeholder="Choose a country (optional)"
+                pickerTitle="Country of residence"
+                pickerSubtitle="Where you live now, if it's not your passport country"
+                clearable
+                invalid={!!errors.residence}
+                describedBy={describedBy("pf-residence", errors.residence?.message, true)}
+              />
+            )}
+          />
         </Field>
 
         <NoteBox
