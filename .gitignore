@@ -29,3 +29,9 @@ Thumbs.db
 
 # local scratch
 frontend/*.tmp.*
+
+# local-only: design source, planning docs and AI instructions (kept on disk, not in git)
+/design/
+/docs/
+/CLAUDE.md
+/frontend/AGENTS.md
