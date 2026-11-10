@@ -49,6 +49,19 @@
   --status-denied-bg: #fbe7e4;
   --form-error: #d14343;
 
+  /* Form fields (from the auth boards) */
+  --field-border: #e1e5ea;
+  --control-border: #dde3eb;
+  --checkbox-border: #b9c2cc;
+  --field-error-border: #d9534f;
+  --field-error-bg: #fff7f6;
+  --field-error-text: #b5402f;
+  --strength-weak: #d9534f;
+  --strength-fair: #e8a15c;
+  --strength-good: #2e8b57;
+  --strength-track: #e9ecf1;
+  --step-track: #e1e5ea;
+
   /* Brand gradient extras (landing headline, glows) */
   --brand-violet: #7b5bd6;
   --brand-coral: #e07a5f;

@@ -1,0 +1,271 @@
+/* Form controls styled after the auth boards (Login, Register, RegisterErrors). */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  height: 40px;
+  box-sizing: border-box;
+  background: var(--input-bg);
+  border: 1px solid var(--field-border);
+  border-radius: 6px;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.box:focus-within {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(30, 99, 233, 0.15);
+}
+.box[data-invalid="true"] {
+  background: var(--field-error-bg);
+  border-color: var(--field-error-border);
+}
+.box[data-invalid="true"]:focus-within {
+  box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.15);
+}
+.icon {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+.input {
+  flex-grow: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  font:
+    400 13px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  outline: none;
+}
+/* the box shows focus (see .box:focus-within), so the input itself draws no ring */
+.input:focus,
+.input:focus-visible {
+  outline: none;
+}
+.input::placeholder {
+  color: var(--text-faint);
+}
+/* native select and date inputs inside the same box */
+.input[type="date"] {
+  min-height: 0;
+}
+.input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}
+select.input {
+  appearance: none;
+  cursor: pointer;
+}
+.iconButton {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.iconButton:hover {
+  color: var(--ink);
+}
+.iconButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--field-error-text);
+}
+.error svg {
+  margin-top: 1px;
+}
+.hint {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* checkbox: real input, drawn box */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--heading);
+  cursor: pointer;
+}
+.checkInput {
+  position: absolute;
+  opacity: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.checkBox {
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  margin-top: 1px;
+  border-radius: 4px;
+  border: 1.5px solid var(--checkbox-border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.checkInput:checked + .checkBox {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.checkInput:focus-visible + .checkBox {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.checkInput[aria-invalid="true"]:not(:checked) + .checkBox {
+  border-color: var(--field-error-border);
+}
+.check a {
+  font-weight: 500;
+  color: var(--text);
+}
+.check a:hover {
+  color: var(--ink);
+}
+
+/* red alert at the top of a form ("Fix 3 things below to continue.") */
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--status-denied-bg);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--status-denied-text);
+}
+.alert:focus {
+  outline: none;
+}
+
+/* primary pill button */
+.submit {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font:
+    600 13px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.submit:hover {
+  background: var(--accent-hover);
+}
+.submit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.submit[aria-busy="true"] {
+  cursor: progress;
+}
+.secondary {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  color: var(--ink);
+  font:
+    600 13px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.secondary:hover {
+  background: var(--bg);
+}
+.spinner {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+  .box,
+  .checkBox,
+  .submit {
+    transition: none;
+  }
+}
