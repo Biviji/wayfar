@@ -1,0 +1,126 @@
+{
+ "destination": "CN",
+ "source_name": "Embassy of the PRC — Notice on the Extension of the Unilateral Visa Exemption Policy (3 Nov 2025); MFA statement on Russia (20 May 2026)",
+ "source_url": "https://sa.china-embassy.gov.cn/eng/lsfw/202511/t20251104_11746345.htm",
+ "last_checked": "2026-11-07",
+ "next_check_due": "2026-12-15",
+ "summary": "Unilateral 30-day visa-free entry for ordinary passports of 45 countries + Sweden, Canada and the UK until 31 Dec 2026; Russia until 31 Dec 2027. Mutual-exemption countries keep their agreement terms (not re-verified). Others need a visa; 240-hour visa-free transit exists for 55 countries via designated ports.",
+ "default": {
+  "status": "visa_required",
+  "notes": "240-hour visa-free transit may apply for eligible nationalities with an onward ticket to a third country"
+ },
+ "keep_dataset": [
+  "AL",
+  "AE",
+  "AG",
+  "BB",
+  "BS",
+  "BY",
+  "BA",
+  "DM",
+  "EC",
+  "FJ",
+  "GD",
+  "GE",
+  "QA",
+  "KZ",
+  "MV",
+  "MU",
+  "RS",
+  "SC",
+  "SM",
+  "SB",
+  "SR",
+  "TH",
+  "TO",
+  "SG",
+  "AM",
+  "UZ",
+  "WS",
+  "AZ",
+  "MY",
+  "BN",
+  "HK",
+  "MO",
+  "TW",
+  "MN"
+ ],
+ "groups": [
+  {
+   "passports": [
+    "FR",
+    "DE",
+    "IT",
+    "NL",
+    "ES",
+    "CH",
+    "IE",
+    "HU",
+    "AT",
+    "BE",
+    "LU",
+    "AU",
+    "NZ",
+    "PL",
+    "PT",
+    "GR",
+    "CY",
+    "SI",
+    "SK",
+    "NO",
+    "FI",
+    "DK",
+    "IS",
+    "MC",
+    "LI",
+    "AD",
+    "KR",
+    "BG",
+    "RO",
+    "HR",
+    "ME",
+    "MK",
+    "MT",
+    "EE",
+    "LV",
+    "JP",
+    "BR",
+    "AR",
+    "CL",
+    "PE",
+    "UY",
+    "SA",
+    "OM",
+    "KW",
+    "BH",
+    "SE",
+    "CA",
+    "GB"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days; policy valid until 31 Dec 2026",
+    "conditions": [
+     "Ordinary passport",
+     "Purpose: business, tourism, family/friends visits, exchange or transit"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "RU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days; valid until 31 Dec 2027",
+    "conditions": [
+     "Ordinary passport",
+     "Purpose: business, tourism, visiting relatives/friends, exchange or transit"
+    ],
+    "source_url": "https://meduza.io/en/news/2026/05/20/china-extends-visa-free-entry-for-russians-through-end-of-2027"
+   }
+  }
+ ]
+}

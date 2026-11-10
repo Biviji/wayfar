@@ -1,0 +1,139 @@
+{
+ "destination": "GB",
+ "source_name": "GOV.UK — Check when you can get an electronic travel authorisation (updated 9 Apr 2026)",
+ "source_url": "https://www.gov.uk/guidance/check-when-you-can-get-an-electronic-travel-authorisation-eta",
+ "last_checked": "2026-11-07",
+ "next_check_due": "2027-02-07",
+ "summary": "82 nationalities (plus Taiwan passports with ID number) need an ETA for visits of up to 6 months. Irish citizens travel freely (Common Travel Area). All other nationalities need a visa. Removed from ETA: Colombia, Trinidad and Tobago, Botswana, Nauru, Nicaragua, St Lucia.",
+ "default": {
+  "status": "visa_required",
+  "authorization": {
+   "name": "UK Standard Visitor visa",
+   "url": "https://www.gov.uk/standard-visitor"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AD",
+    "AG",
+    "AR",
+    "AU",
+    "AT",
+    "BS",
+    "BH",
+    "BB",
+    "BE",
+    "BZ",
+    "BR",
+    "BN",
+    "BG",
+    "CA",
+    "CL",
+    "CR",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "GD",
+    "GT",
+    "GY",
+    "HK",
+    "HU",
+    "IS",
+    "IT",
+    "IL",
+    "JP",
+    "KI",
+    "KW",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MO",
+    "MY",
+    "MV",
+    "MT",
+    "MH",
+    "MU",
+    "MX",
+    "FM",
+    "MC",
+    "NL",
+    "NZ",
+    "NO",
+    "OM",
+    "PW",
+    "PA",
+    "PG",
+    "PY",
+    "PE",
+    "PL",
+    "PT",
+    "QA",
+    "RO",
+    "WS",
+    "SM",
+    "SA",
+    "SC",
+    "SG",
+    "SB",
+    "KR",
+    "SK",
+    "SI",
+    "ES",
+    "KN",
+    "VC",
+    "SE",
+    "CH",
+    "TO",
+    "TV",
+    "AE",
+    "US",
+    "UY",
+    "VA"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 6 months per visit",
+    "authorization": {
+     "name": "UK Electronic Travel Authorisation (ETA)",
+     "url": "https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta"
+    }
+   }
+  },
+  {
+   "passports": [
+    "TW"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 6 months per visit",
+    "conditions": [
+     "Passport must include the Taiwanese ID card number"
+    ],
+    "authorization": {
+     "name": "UK Electronic Travel Authorisation (ETA)",
+     "url": "https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta"
+    }
+   }
+  },
+  {
+   "passports": [
+    "IE"
+   ],
+   "rule": {
+    "status": "free_movement",
+    "max_stay_days": null,
+    "stay_rule": "Common Travel Area"
+   }
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "destination": "TH",
+ "source_name": "Tourism Authority of Thailand / Royal Thai Government Gazette (31 Aug 2026)",
+ "source_url": "https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/",
+ "last_checked": "2026-11-07",
+ "next_check_due": "2026-12-07",
+ "summary": "From 15 Sep 2026 the 60-day exemption ended. 30-day tourist exemption for 60 countries/territories, 15 days for Mauritius and Seychelles, visa on arrival for Azerbaijan, Belarus, Serbia; bilateral agreements 90/30/14 days; everyone else applies for a Thai e-Visa.",
+ "conditions": [
+  "Thailand Digital Arrival Card (TDAC) required, submitted within 3 days before arrival"
+ ],
+ "default": {
+  "status": "evisa",
+  "authorization": {
+   "name": "Thai e-Visa",
+   "url": "https://www.thaievisa.go.th/"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AU",
+    "AT",
+    "BH",
+    "BE",
+    "BG",
+    "BT",
+    "BN",
+    "CA",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FJ",
+    "FI",
+    "FR",
+    "GE",
+    "DE",
+    "GR",
+    "HU",
+    "IS",
+    "ID",
+    "IN",
+    "IE",
+    "IL",
+    "IT",
+    "JP",
+    "JO",
+    "KW",
+    "KG",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MT",
+    "MY",
+    "MV",
+    "NL",
+    "NZ",
+    "NO",
+    "OM",
+    "PH",
+    "PL",
+    "PT",
+    "QA",
+    "RO",
+    "SA",
+    "SG",
+    "SK",
+    "SI",
+    "ZA",
+    "ES",
+    "SE",
+    "CH",
+    "TW",
+    "TR",
+    "UA",
+    "AE",
+    "GB",
+    "US"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "30 days per entry; one 30-day extension possible at immigration (discretionary)",
+    "conditions": [
+     "Thailand Digital Arrival Card (TDAC) required, submitted within 3 days before arrival",
+     "Tourism only",
+     "Land-border entries limited to 2 per calendar year (not for Malaysia, Brunei, Indonesia, Singapore)"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "MU",
+    "SC"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 15,
+    "conditions": [
+     "TDAC required",
+     "Tourism only"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AZ",
+    "BY",
+    "RS"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 15,
+    "notes": "Visa on arrival fee THB 2,000",
+    "conditions": [
+     "TDAC required",
+     "Tourism only"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AR",
+    "BR",
+    "CL",
+    "KR",
+    "PE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "notes": "Bilateral agreement",
+    "source_url": "https://image.mfa.go.th/mfa/0/zE6021nSnu/%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%8A%E0%B8%99/Bilat_Ordinary.pdf"
+   }
+  },
+  {
+   "passports": [
+    "CN",
+    "HK",
+    "KZ",
+    "LA",
+    "MO",
+    "MN",
+    "RU",
+    "TL",
+    "VN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "notes": "Bilateral agreement",
+    "source_url": "https://image.mfa.go.th/mfa/0/zE6021nSnu/%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%8A%E0%B8%99/Bilat_Ordinary.pdf"
+   }
+  },
+  {
+   "passports": [
+    "KH",
+    "MM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "notes": "Bilateral agreement; Myanmar at international airports only",
+    "source_url": "https://image.mfa.go.th/mfa/0/zE6021nSnu/%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%8A%E0%B8%99/Bilat_Ordinary.pdf"
+   }
+  }
+ ]
+}

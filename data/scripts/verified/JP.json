@@ -1,0 +1,872 @@
+{
+ "destination": "JP",
+ "source_name": "Ministry of Foreign Affairs of Japan — Exemption of Visa (Short-Term Stay), updated 1 Sep 2025",
+ "source_url": "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html",
+ "last_checked": "2026-11-07",
+ "next_check_due": "2027-02-07",
+ "summary": "74 countries/regions visa-exempt for short stays (mostly 90 days; Brunei 30, Thailand and Indonesia 15, Qatar 30 with pre-registration). Everyone else needs a visa; many nationalities can use Japan eVISA.",
+ "default": {
+  "status": "visa_required",
+  "authorization": {
+   "name": "Japan visa / JAPAN eVISA",
+   "url": "https://www.mofa.go.jp/j_info/visit/visa/index.html"
+  }
+ },
+ "keep_dataset": [
+  "KP"
+ ],
+ "keep_dataset_values": [
+  "e-visa"
+ ],
+ "groups": [
+  {
+   "passports": [
+    "KR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "SG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "MO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "TW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": [
+     "Passport must include personal ID number"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "CA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "US"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "AR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "BS"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "CL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "CR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "DO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "SV"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "GT"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "HN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "SR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "BB"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": [
+     "ICAO-compliant machine-readable passport required"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": [
+     "ICAO-compliant e-passport required"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "PA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": [
+     "ICAO-compliant e-passport required"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "PY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": [
+     "ICAO-compliant e-passport required"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "PE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": [
+     "ICAO-compliant e-passport required"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "MX"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days; extendable up to 6 months via Immigration Bureau",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "UY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": [
+     "Passports issued after 16 Apr 2025 without place of birth are not accepted"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "NZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "IL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "TR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": [
+     "ICAO-compliant machine-readable passport required"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": [
+     "ICAO-compliant e-passport required"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "LS"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": [
+     "ICAO-compliant machine-readable passport required"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "MU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "TN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "BE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "BG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "HR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "CY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "CZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "DK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "EE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "FI"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "FR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "GR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "HU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "IS"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "IT"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "LV"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "LT"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "LU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "MT"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "MC"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "NL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "MK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "NO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "PL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "PT"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "RO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "SM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "SK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "SI"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "ES"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "SE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "AD"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "ME"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": [
+     "ICAO-compliant e-passport required"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "RS"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": [
+     "ICAO-compliant e-passport required"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AT"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days; extendable up to 6 months via Immigration Bureau",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "DE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days; extendable up to 6 months via Immigration Bureau",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "IE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days; extendable up to 6 months via Immigration Bureau",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "LI"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days; extendable up to 6 months via Immigration Bureau",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "CH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days; extendable up to 6 months via Immigration Bureau",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "GB"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days; extendable up to 6 months via Immigration Bureau",
+    "conditions": []
+   }
+  },
+  {
+   "passports": [
+    "MY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days",
+    "conditions": [
+     "ICAO-compliant e-passport required"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30
+   }
+  },
+  {
+   "passports": [
+    "TH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 15,
+    "conditions": [
+     "ICAO-compliant e-passport required"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "ID"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 15,
+    "conditions": [
+     "ICAO e-passport registered in advance with a Japanese mission in Indonesia (valid 3 years)"
+    ],
+    "authorization": {
+     "name": "e-passport pre-registration",
+     "url": "https://www.id.emb-japan.go.jp/"
+    }
+   }
+  },
+  {
+   "passports": [
+    "QA"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 30,
+    "conditions": [
+     "ICAO e-passport registered in advance with a Japanese mission (valid 3 years)"
+    ],
+    "authorization": {
+     "name": "e-passport pre-registration",
+     "url": "https://www.qa.emb-japan.go.jp/"
+    }
+   }
+  }
+ ]
+}

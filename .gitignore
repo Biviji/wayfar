@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# Next.js / build
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+# tests
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+
+# env
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+.venv/
+data/scripts/passport-index-data/
+
+# editors / OS
+.idea/
+.DS_Store
+Thumbs.db

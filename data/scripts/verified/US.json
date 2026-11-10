@@ -1,0 +1,151 @@
+{
+ "destination": "US",
+ "source_name": "Presidential Proclamation (effective 1 Jan 2026); DHS Visa Waiver Program",
+ "source_url": "https://www.hsfkramer.com/insights/2025-12/travel-ban-expanding-to-cover-39-countries",
+ "last_checked": "2026-11-07",
+ "next_check_due": "2026-12-07",
+ "summary": "42 Visa Waiver Program countries use ESTA for up to 90 days (Romania's designation was rescinded in 2025). Since 1 Jan 2026, entry is fully suspended for 19 countries plus Palestinian Authority documents, and tourist/business (B), student (F/M) and exchange (J) visas are suspended for 19 more. Canada, Bermuda and Compact of Free Association states are visa-exempt. Everyone else needs a B-1/B-2 visa.",
+ "default": {
+  "status": "visa_required",
+  "authorization": {
+   "name": "US visitor visa (B-1/B-2)",
+   "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html"
+  }
+ },
+ "keep_dataset": [
+  "CA",
+  "MH",
+  "FM",
+  "PW"
+ ],
+ "groups": [
+  {
+   "passports": [
+    "AD",
+    "AT",
+    "BE",
+    "HR",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IS",
+    "IE",
+    "IT",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MT",
+    "MC",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "SM",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "CH",
+    "GB",
+    "AU",
+    "BN",
+    "JP",
+    "NZ",
+    "SG",
+    "KR",
+    "TW",
+    "CL",
+    "IL",
+    "QA"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days per visit, no extension",
+    "authorization": {
+     "name": "ESTA",
+     "url": "https://esta.cbp.dhs.gov/",
+     "fee": "USD 40.62"
+    },
+    "conditions": [
+     "Electronic passport (e-passport)",
+     "Approved ESTA before boarding"
+    ],
+    "source_url": "https://usestavisa.com/visa-waiver-program-countries-2026-esta-eligible/"
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "BF",
+    "MM",
+    "TD",
+    "CG",
+    "GQ",
+    "ER",
+    "HT",
+    "IR",
+    "LA",
+    "LY",
+    "ML",
+    "NE",
+    "SL",
+    "SO",
+    "SS",
+    "SD",
+    "SY",
+    "YE",
+    "PS"
+   ],
+   "rule": {
+    "status": "no_admission",
+    "notes": "Entry fully suspended since 1 Jan 2026 (immigrant and non-immigrant)",
+    "exceptions": [
+     "Lawful permanent residents",
+     "Dual nationals travelling on a non-designated country's passport",
+     "Visas issued before 1 Jan 2026 remain valid",
+     "Athletes and teams for major sporting events (e.g. FIFA World Cup, Olympics)"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AO",
+    "AG",
+    "BJ",
+    "BI",
+    "CI",
+    "CU",
+    "DM",
+    "GA",
+    "GM",
+    "MW",
+    "MR",
+    "NG",
+    "SN",
+    "TZ",
+    "TG",
+    "TO",
+    "VE",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "no_admission",
+    "notes": "Since 1 Jan 2026 new B-1/B-2 (tourist/business), F, M and J visas are suspended — a tourist trip is not possible unless an exception applies",
+    "exceptions": [
+     "Lawful permanent residents",
+     "Dual nationals travelling on a non-designated country's passport",
+     "Visas issued before 1 Jan 2026 remain valid",
+     "Athletes and teams for major sporting events (e.g. FIFA World Cup, Olympics)"
+    ]
+   }
+  }
+ ]
+}

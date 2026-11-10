@@ -1,0 +1,40 @@
+name: PR title
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  pull-requests: read
+jobs:
+  conventional-title:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          scopes: |
+            auth
+            profile
+            visa
+            trips
+            itinerary
+            documents
+            sharing
+            expenses
+            notifications
+            cookies
+            landing
+            legal
+            ui
+            shell
+            tokens
+            api
+            db
+            core
+            data
+            design
+            deps
+            ci
+            repo
+            plan
+          requireScope: false

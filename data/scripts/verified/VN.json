@@ -1,0 +1,102 @@
+{
+ "destination": "VN",
+ "source_name": "Government of Viet Nam news portal (baochinhphu.vn) — Resolutions 44/NQ-CP and 229/NQ-CP",
+ "source_url": "https://en.baochinhphu.vn/viet-nam-waives-visas-for-citizens-of-24-countries-from-mid-august-111250815144715035.htm",
+ "last_checked": "2026-11-07",
+ "next_check_due": "2027-02-07",
+ "summary": "24 countries visa-exempt for 45 days (valid to Aug/Mar 2028). ASEAN bilateral exemptions 14–30 days. All other nationalities can get an e-visa for up to 90 days (single or multiple entry). Phu Quoc island: 30 days visa-free for all.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": 90,
+  "authorization": {
+   "name": "Vietnam e-Visa",
+   "url": "https://evisa.xuatnhapcanh.gov.vn/",
+   "fee": "USD 25 single / USD 50 multiple entry"
+  },
+  "exceptions": [
+   "Phu Quoc island: 30 days visa-free for all nationalities arriving directly or via international transit"
+  ]
+ },
+ "keep_dataset": [
+  "BY",
+  "CL",
+  "PA",
+  "KZ",
+  "KG",
+  "MN"
+ ],
+ "groups": [
+  {
+   "passports": [
+    "BE",
+    "BG",
+    "HR",
+    "CZ",
+    "HU",
+    "LU",
+    "NL",
+    "PL",
+    "RO",
+    "SK",
+    "SI",
+    "CH",
+    "DE",
+    "FR",
+    "IT",
+    "ES",
+    "GB",
+    "RU",
+    "JP",
+    "KR",
+    "DK",
+    "SE",
+    "NO",
+    "FI"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 45,
+    "stay_rule": "Up to 45 days from date of entry"
+   }
+  },
+  {
+   "passports": [
+    "BN",
+    "MM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "notes": "ASEAN bilateral agreement",
+    "source_url": "https://vietcetera.com/en/vietnam-visa-immigration-master-guide-2026-comprehensive-legal-practical-framework"
+   }
+  },
+  {
+   "passports": [
+    "PH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 21,
+    "notes": "ASEAN bilateral agreement",
+    "source_url": "https://vietcetera.com/en/vietnam-visa-immigration-master-guide-2026-comprehensive-legal-practical-framework"
+   }
+  },
+  {
+   "passports": [
+    "KH",
+    "ID",
+    "LA",
+    "MY",
+    "SG",
+    "TH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "notes": "ASEAN bilateral agreement",
+    "source_url": "https://vietcetera.com/en/vietnam-visa-immigration-master-guide-2026-comprehensive-legal-practical-framework"
+   }
+  }
+ ]
+}
