@@ -9,9 +9,9 @@ export interface FaqItem {
   answer: string;
 }
 
-/** Accordion: one answer open at a time, the first open by default (as in the design). */
+/** Accordion: one answer open at a time, all closed at first. */
 export function FaqList({ items }: { items: FaqItem[] }) {
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(null);
   const baseId = useId();
 
   return (
