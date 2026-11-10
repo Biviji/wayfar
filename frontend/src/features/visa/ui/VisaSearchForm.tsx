@@ -81,6 +81,13 @@ export function VisaSearchForm({
   const statuses = useDestinations(passport || null);
   const byCode = new Map(statuses.data?.map((d) => [d.code, d]));
 
+  // choosing a country applies the search right away once both countries are set
+  // (on the result page dates apply too); the button stays for keyboard users and errors
+  const apply = () => {
+    const { passport: p, destination: d } = getValues();
+    if (p && d) void handleSubmit(onSubmit)();
+  };
+
   const badge = (code: string) => {
     const d = byCode.get(code);
     if (!d) return null;
@@ -118,6 +125,7 @@ export function VisaSearchForm({
                 onChange={(code) => {
                   f.onChange(code ?? "");
                   onPassportChange?.(code);
+                  if (code && compact) apply();
                 }}
                 onBlur={f.onBlur}
                 icon={<PassportIcon size={15} />}
@@ -166,7 +174,10 @@ export function VisaSearchForm({
                     id="vc-destination"
                     ref={f.ref}
                     value={f.value || null}
-                    onChange={(code) => f.onChange(code ?? "")}
+                    onChange={(code) => {
+                      f.onChange(code ?? "");
+                      if (code) apply();
+                    }}
                     onBlur={f.onBlur}
                     icon={<SearchIcon size={15} />}
                     placeholder={compact ? "Search a country" : "Search a country or destination"}
@@ -187,7 +198,11 @@ export function VisaSearchForm({
             </Field>
           </div>
 
-          <TravelDates form={form} maxStay={byCode.get(destination)?.max_stay_days ?? null} />
+          <TravelDates
+            form={form}
+            maxStay={byCode.get(destination)?.max_stay_days ?? null}
+            onApply={compact ? apply : undefined}
+          />
 
           <SubmitButton className={styles.checkButton}>
             {home ? (
@@ -205,7 +220,16 @@ export function VisaSearchForm({
 }
 
 /** Departure and Return: two fields that open one range calendar. */
-function TravelDates({ form, maxStay }: { form: VisaSearchFormApi; maxStay: number | null }) {
+function TravelDates({
+  form,
+  maxStay,
+  onApply,
+}: {
+  form: VisaSearchFormApi;
+  maxStay: number | null;
+  /** Called after the calendar's Apply (result pages re-run the search). */
+  onApply?: () => void;
+}) {
   const { control, setValue, formState } = form;
   const depart = useWatch({ control, name: "depart" });
   const returnDate = useWatch({ control, name: "returnDate" });
@@ -274,6 +298,7 @@ function TravelDates({ form, maxStay }: { form: VisaSearchFormApi; maxStay: numb
         onApply={(r) => {
           set(r?.start ?? null, r?.end ?? null);
           setOpen(false);
+          onApply?.();
         }}
       />
     </>

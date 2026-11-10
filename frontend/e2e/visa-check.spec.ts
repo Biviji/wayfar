@@ -30,3 +30,15 @@ test("unconfirmed rules are never shown as certain", async ({ page }) => {
   await expect(page.getByText("Unconfirmed · Confirm with the embassy")).toBeVisible();
   await expect(page.getByText("Your 15-day trip:")).toBeVisible();
 });
+
+test("choosing a destination shows its result straight away", async ({ page }) => {
+  await page.goto("/visa-check?from=RU");
+  await page.getByRole("button", { name: "Where are you going?", exact: true }).click();
+  await page
+    .getByRole("option", { name: /^Georgia/ })
+    .first()
+    .click();
+  await page.getByRole("button", { name: "Select Georgia" }).click();
+  await expect(page).toHaveURL(/from=RU&to=GE/);
+  await expect(page.getByRole("heading", { level: 1, name: "Georgia" })).toBeVisible();
+});
