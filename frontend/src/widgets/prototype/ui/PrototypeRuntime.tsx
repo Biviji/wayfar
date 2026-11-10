@@ -10,7 +10,7 @@
  */
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { useLogout } from "@/features/auth";
+import { useLogout, useMe } from "@/features/auth";
 import { TOAST_EVENT, type ToastDetail } from "@/shared/lib/toast";
 
 const ACCENT = "rgb(30, 99, 233)";
@@ -299,6 +299,12 @@ export function PrototypeRuntime() {
   const pathname = usePathname();
   const api = useRef<{ onRoute: () => void } | null>(null);
   const logout = useLogout();
+  // the account menu shows the person who is logged in, not the prototype's sample user
+  const me = useMe().data;
+  const meRef = useRef(me);
+  useEffect(() => {
+    meRef.current = me;
+  }, [me]);
   const logoutRef = useRef(logout.mutateAsync);
   useEffect(() => {
     logoutRef.current = logout.mutateAsync;
@@ -587,6 +593,14 @@ export function PrototypeRuntime() {
       const r = a.getBoundingClientRect();
       acctMenu.style.top = `${Math.round(r.bottom + 8)}px`;
       acctMenu.style.right = `${Math.max(16, Math.round(window.innerWidth - r.right))}px`;
+      const user = meRef.current;
+      const head = acctMenu.querySelector("a");
+      if (user && head && head.children.length >= 2) {
+        const [avatar, info] = Array.from(head.children);
+        avatar.textContent = user.name.trim().charAt(0).toUpperCase();
+        if (info.children[0]) info.children[0].textContent = user.name;
+        if (info.children[1]) info.children[1].textContent = user.email;
+      }
       acctMenu.hidden = false;
       acctAnchor = a;
       a.classList.add("acct-open-chev");
