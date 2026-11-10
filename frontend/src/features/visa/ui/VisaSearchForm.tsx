@@ -1,25 +1,16 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useId, useRef, useState } from "react";
+import { useState } from "react";
 import { Controller, useForm, useWatch, type UseFormReturn } from "react-hook-form";
 import { daysInclusive, formatDayLong, formatDayShort } from "@/shared/lib/dates";
 import { CountrySelect } from "@/shared/ui/country";
 import { DateRangePicker } from "@/shared/ui/DateRangePicker";
 import { describedBy, Field, SubmitButton } from "@/shared/ui/form";
 import { useDestinations } from "../api/visa";
-import { MAX_TRAVELLERS, visaSearchSchema, type VisaSearch } from "../model/search";
+import { visaSearchSchema, type VisaSearch } from "../model/search";
 import { formatStay, POPULAR_DESTINATIONS, statusPill, TONE_COLORS } from "../model/status";
-import {
-  ArrowRightIcon,
-  CalendarIcon,
-  MinusIcon,
-  PassportIcon,
-  PlusIcon,
-  SearchIcon,
-  SwapIcon,
-  UsersIcon,
-} from "./icons";
+import { ArrowRightIcon, CalendarIcon, PassportIcon, SearchIcon, SwapIcon } from "./icons";
 import styles from "./visa.module.css";
 
 export interface VisaSearchValues {
@@ -27,7 +18,6 @@ export interface VisaSearchValues {
   destination: string;
   depart: string | null;
   returnDate: string | null;
-  travellers: number;
   days: number | null;
 }
 
@@ -38,7 +28,6 @@ export function useVisaSearchForm(defaults: {
   destination?: string | null;
   depart?: string | null;
   returnDate?: string | null;
-  travellers?: number | null;
   days?: number | null;
 }): VisaSearchFormApi {
   return useForm<VisaSearchValues, unknown, VisaSearch>({
@@ -48,7 +37,6 @@ export function useVisaSearchForm(defaults: {
       destination: defaults.destination ?? "",
       depart: defaults.depart ?? null,
       returnDate: defaults.returnDate ?? null,
-      travellers: defaults.travellers ?? 1,
       days: defaults.days ?? null,
     },
     mode: "onSubmit",
@@ -70,7 +58,7 @@ interface VisaSearchFormProps {
 
 /**
  * Search bar of the VisaCheck boards, laid out like a flight search:
- * passport ⇄ destination | departure | return | travellers | Check.
+ * passport ⇄ destination | departure | return | Check.
  * The dates set the length of stay the visa rule is checked against.
  */
 export function VisaSearchForm({
@@ -115,7 +103,6 @@ export function VisaSearchForm({
     >
       <div className={styles.segment} data-area="pass">
         <Field
-          inset
           id="vc-passport"
           label={compact ? "Your passport" : "Your passport (citizenship)"}
           error={errors.passport?.message}
@@ -167,7 +154,6 @@ export function VisaSearchForm({
 
           <div className={styles.segment} data-area="dest">
             <Field
-              inset
               id="vc-destination"
               label={compact ? "Destination" : "Where are you going?"}
               error={errors.destination?.message}
@@ -183,7 +169,7 @@ export function VisaSearchForm({
                     onChange={(code) => f.onChange(code ?? "")}
                     onBlur={f.onBlur}
                     icon={<SearchIcon size={15} />}
-                    placeholder="Search a country"
+                    placeholder={compact ? "Search a country" : "Search a country or destination"}
                     pickerTitle="Where are you going?"
                     pickerSubtitle={
                       passport
@@ -202,14 +188,6 @@ export function VisaSearchForm({
           </div>
 
           <TravelDates form={form} maxStay={byCode.get(destination)?.max_stay_days ?? null} />
-
-          <div className={styles.segment} data-area="trav">
-            <Controller
-              control={control}
-              name="travellers"
-              render={({ field: f }) => <TravellersField value={f.value} onChange={f.onChange} />}
-            />
-          </div>
 
           <SubmitButton className={styles.checkButton}>
             {home ? (
@@ -244,7 +222,6 @@ function TravelDates({ form, maxStay }: { form: VisaSearchFormApi; maxStay: numb
     <>
       <div className={styles.segment} data-area="dep">
         <Field
-          inset
           id="vc-depart"
           label="Departure"
           trailing={
@@ -263,7 +240,6 @@ function TravelDates({ form, maxStay }: { form: VisaSearchFormApi; maxStay: numb
       </div>
       <div className={styles.segment} data-area="ret">
         <Field
-          inset
           id="vc-return"
           label="Return"
           error={error}
@@ -355,94 +331,5 @@ function ClearButton({ label, onClick }: { label: string; onClick: () => void })
         <path d="M6 6l12 12M18 6 6 18" />
       </svg>
     </button>
-  );
-}
-
-const travellersText = (n: number) => `${n} ${n === 1 ? "traveller" : "travellers"}`;
-
-/** Travellers: a small popover with a − n + stepper. Esc or a click outside closes it. */
-function TravellersField({ value, onChange }: { value: number; onChange: (n: number) => void }) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const popoverId = useId();
-
-  useEffect(() => {
-    if (!open) return;
-    const onPointer = (e: PointerEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        buttonRef.current?.focus();
-      }
-    };
-    document.addEventListener("pointerdown", onPointer);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onPointer);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
-  return (
-    <div ref={rootRef}>
-      <Field inset id="vc-travellers" label="Travellers">
-        <button
-          ref={buttonRef}
-          id="vc-travellers"
-          type="button"
-          className={styles.fieldButton}
-          aria-expanded={open}
-          aria-controls={popoverId}
-          onClick={() => setOpen((o) => !o)}
-        >
-          <UsersIcon size={15} />
-          <span className={styles.fieldValue}>{travellersText(value)}</span>
-        </button>
-        {open ? (
-          <div id={popoverId} role="group" aria-label="Travellers" className={styles.popover}>
-            <div className={styles.stepperRow}>
-              <div className={styles.stepperText}>
-                <span className={styles.stepperTitle}>Travellers</span>
-                <span className={styles.stepperHint}>
-                  Each one checks the rules for their own passport
-                </span>
-              </div>
-              <div className={styles.stepper}>
-                <button
-                  type="button"
-                  aria-label="Fewer travellers"
-                  disabled={value <= 1}
-                  onClick={() => onChange(value - 1)}
-                >
-                  <MinusIcon size={14} />
-                </button>
-                <span aria-live="polite">{value}</span>
-                <button
-                  type="button"
-                  aria-label="More travellers"
-                  disabled={value >= MAX_TRAVELLERS}
-                  onClick={() => onChange(value + 1)}
-                >
-                  <PlusIcon size={14} />
-                </button>
-              </div>
-            </div>
-            <button
-              type="button"
-              className={styles.popoverDone}
-              onClick={() => {
-                setOpen(false);
-                buttonRef.current?.focus();
-              }}
-            >
-              Done
-            </button>
-          </div>
-        ) : null}
-      </Field>
-    </div>
   );
 }

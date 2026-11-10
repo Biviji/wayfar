@@ -8,8 +8,6 @@ export const SEARCH_MESSAGES = {
   dates: "Return can't be before departure",
 } as const;
 
-export const MAX_TRAVELLERS = 9;
-
 const COUNTRY = /^[A-Z]{2}$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -22,7 +20,6 @@ export const visaSearchSchema = z
     destination: z.string().regex(COUNTRY, SEARCH_MESSAGES.destination),
     depart: z.string().refine(isRealDate).nullable(),
     returnDate: z.string().refine(isRealDate).nullable(),
-    travellers: z.number().int().min(1).max(MAX_TRAVELLERS),
     days: z.number().int().min(1, SEARCH_MESSAGES.days).max(365, SEARCH_MESSAGES.days).nullable(),
   })
   .refine((v) => !v.depart || !v.returnDate || v.returnDate >= v.depart, {
@@ -38,7 +35,7 @@ export const visaSearchSchema = z
 export type VisaSearch = z.output<typeof visaSearchSchema>;
 
 /**
- * Reads `?from=RU&to=TR&depart=2026-12-01&return=2026-12-15&travellers=2` (or `&days=15`).
+ * Reads `?from=RU&to=TR&depart=2026-12-01&return=2026-12-15` (or `&days=15`).
  * Anything malformed is dropped, never trusted.
  */
 export function parseSearch(params: { get(name: string): string | null }) {
@@ -50,12 +47,6 @@ export function parseSearch(params: { get(name: string): string | null }) {
   const depart = date(params.get("depart"));
   let returnDate = date(params.get("return"));
   if (depart && returnDate && returnDate < depart) returnDate = null;
-
-  const rawTravellers = Number(params.get("travellers"));
-  const travellers =
-    Number.isInteger(rawTravellers) && rawTravellers >= 1 && rawTravellers <= MAX_TRAVELLERS
-      ? rawTravellers
-      : 1;
 
   const rawDays = Number(params.get("days"));
   const days =
@@ -70,18 +61,16 @@ export function parseSearch(params: { get(name: string): string | null }) {
     destination: code(params.get("to")),
     depart,
     returnDate,
-    travellers,
     days,
   };
 }
 
-/** `/visa-check?from=RU&to=TR&depart=…&return=…&travellers=2`, or `&days=15` without dates. */
+/** `/visa-check?from=RU&to=TR&depart=…&return=…`, or `&days=15` without dates. */
 export function searchHref(s: {
   passport?: string | null;
   destination?: string | null;
   depart?: string | null;
   returnDate?: string | null;
-  travellers?: number | null;
   days?: number | null;
 }) {
   const q = new URLSearchParams();
@@ -90,7 +79,6 @@ export function searchHref(s: {
   if (s.depart) q.set("depart", s.depart);
   if (s.returnDate) q.set("return", s.returnDate);
   if (s.days && !(s.depart && s.returnDate)) q.set("days", String(s.days));
-  if (s.travellers && s.travellers > 1) q.set("travellers", String(s.travellers));
   const query = q.toString();
   return query ? `/visa-check?${query}` : "/visa-check";
 }

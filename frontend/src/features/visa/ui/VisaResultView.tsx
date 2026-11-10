@@ -116,12 +116,7 @@ export function VisaResultView({
           {check.error.message}
         </StatusScreen>
       ) : data?.rule ? (
-        <Result
-          data={data}
-          rule={data.rule}
-          travellers={search.travellers}
-          planHref={planHref(search.destination)}
-        />
+        <Result data={data} rule={data.rule} planHref={planHref(search.destination)} />
       ) : data ? (
         <NoData data={data} />
       ) : null}
@@ -131,17 +126,7 @@ export function VisaResultView({
 
 type Rule = NonNullable<VisaCheck["rule"]>;
 
-function Result({
-  data,
-  rule,
-  travellers,
-  planHref,
-}: {
-  data: VisaCheck;
-  rule: Rule;
-  travellers: number;
-  planHref: string;
-}) {
+function Result({ data, rule, planHref }: { data: VisaCheck; rule: Rule; planHref: string }) {
   const tone = TONE_COLORS[toneOf(rule)];
   const unconfirmed = !rule.verified;
   const trip = tripLine(rule, data.trip);
@@ -169,11 +154,6 @@ function Result({
     ...(rule.notes ? [rule.notes] : []),
     ...rule.exceptions,
     ...(data.policy_summary ? [data.policy_summary] : []),
-    ...(travellers > 1
-      ? [
-          `This result is for a passport from ${data.passport.name}. Each of the ${travellers} travellers should check the rules for their own passport.`,
-        ]
-      : []),
   ];
 
   return (

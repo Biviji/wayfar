@@ -40,8 +40,6 @@ interface FieldProps {
   hint?: ReactNode;
   /** Shown under the box regardless of errors, e.g. a strength meter. */
   below?: ReactNode;
-  /** Label sits inside a taller box, above the value (search bars). */
-  inset?: boolean;
   /** The input element itself (must use the same `id`). */
   children: ReactNode;
 }
@@ -59,11 +57,10 @@ export function Field({
   error,
   hint,
   below,
-  inset,
   children,
 }: FieldProps) {
   return (
-    <div className={styles.field} data-inset={inset || undefined}>
+    <div className={styles.field}>
       <div className={styles.labelRow}>
         <label htmlFor={id} className={styles.label}>
           {label}
