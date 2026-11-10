@@ -87,7 +87,8 @@ const footerLinks = [
 interface AppShellProps {
   slug: string;
   label: string;
-  active: AppSection;
+  /** Highlighted sidebar item; none on error pages. */
+  active?: AppSection;
   children: ReactNode;
 }
 
@@ -140,7 +141,8 @@ export function AppShell({ slug, label, active, children }: AppShellProps) {
             }}
           >
             <Link
-              href="/trips"
+              href="/"
+              aria-label="Wayfar home"
               style={{ display: "flex", alignItems: "center", gap: 10, color: "var(--ink)" }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- inline SVG logo */}
