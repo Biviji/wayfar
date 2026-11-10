@@ -26,3 +26,6 @@ data/scripts/passport-index-data/
 .idea/
 .DS_Store
 Thumbs.db
+
+# local scratch
+frontend/*.tmp.*

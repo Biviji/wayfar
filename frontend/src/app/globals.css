@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "../shared/styles/tokens.css";
+@import "../shared/styles/motion.css";
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-2: var(--accent-soft-2);
+
+  --color-ink: var(--ink);
+  --color-ink-strong: var(--ink-strong);
+  --color-heading: var(--heading);
+  --color-heading-2: var(--heading-2);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+
+  --color-bg: var(--bg);
+  --color-bg-public: var(--bg-public);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-border: var(--border);
+  --color-border-public: var(--border-public);
+  --color-border-strong: var(--border-strong);
+  --color-divider: var(--divider);
+
+  --color-free: var(--status-free-text);
+  --color-free-bg: var(--status-free-bg);
+  --color-evisa: var(--status-evisa-text);
+  --color-evisa-bg: var(--status-evisa-bg);
+  --color-arrival: var(--status-arrival-text);
+  --color-arrival-bg: var(--status-arrival-bg);
+  --color-required: var(--status-required-text);
+  --color-required-bg: var(--status-required-bg);
+  --color-denied: var(--status-denied-text);
+  --color-denied-bg: var(--status-denied-bg);
+
+  --color-night: var(--night);
+  --color-on-night: var(--on-night);
+  --color-on-night-muted: var(--on-night-muted);
+  --color-on-night-label: var(--on-night-label);
+  --color-on-night-soft: var(--on-night-soft);
+  --color-night-amber: var(--night-amber);
+  --color-night-blue: var(--night-blue);
+  --color-night-green: var(--night-green);
+  --color-night-red: var(--night-red);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-3xl: var(--radius-3xl);
+  --radius-4xl: var(--radius-4xl);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

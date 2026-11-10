@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Wayfar compass icon">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60B8FC"/>
+      <stop offset="0.48" stop-color="#347EF1"/>
+      <stop offset="1" stop-color="#1959E6"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#blue)"/>
+  <path d="M119 296 A155 155 0 0 1 315 112" fill="none" stroke="white" stroke-width="30" stroke-linecap="round"/>
+  <path d="M393 216 A155 155 0 0 1 197 400" fill="none" stroke="#E4EEFF" stroke-width="30" stroke-linecap="round"/>
+  <path d="M211 221 Q215 215 222 211 L365 142 Q377 136 371 148 L301 290 Q298 296 291 300 L148 370 Q136 376 142 364 Z" fill="white"/>
+  <circle cx="256" cy="256" r="27" fill="#2874EE"/>
+</svg>

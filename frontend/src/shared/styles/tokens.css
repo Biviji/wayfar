@@ -1,0 +1,87 @@
+/*
+ * Wayfar design tokens — source: docs/DESIGN-TOKENS.md.
+ * Components use these variables (directly or via the Tailwind theme in app/globals.css).
+ * No hard-coded hex values in components.
+ */
+:root {
+  /* Accent — the logo blue */
+  --accent: #1e63e9;
+  --accent-hover: #174bbf;
+  --accent-strong: #1a4fc4;
+  --accent-soft: #eaf2fe;
+  --accent-soft-2: #e6f0fe;
+  --logo-blue-light: #60b8fc;
+  --logo-blue-mid: #347ef1;
+  --logo-blue-deep: #1959e6;
+
+  /* Text */
+  --ink: #1b1f24;
+  --ink-strong: #0f1419;
+  --heading: #2c323a;
+  --heading-2: #3a3f47;
+  --text: #4a5361;
+  --text-muted: #5b6470;
+  --text-faint: #8a93a0; /* placeholders / decoration only — fails contrast for text */
+
+  /* Surfaces & lines */
+  --bg: #f6f7f9;
+  --bg-public: #f7f8fa; /* public pages (landing) */
+  --surface: #ffffff;
+  --surface-sunken: #f8f9fb;
+  --border: #e6e8ec;
+  --border-public: #e8ebf0;
+  --border-strong: #dce1e8;
+  --divider: #eef0f3;
+  --input-bg: #f6f7f9;
+
+  /* Visa status — text on tint (keep red/amber/green for visa meaning only) */
+  --status-free-text: #2e6b45;
+  --status-free-bg: #e2f2e7;
+  --status-free-icon: #2e8b57;
+  --status-evisa-text: #4b3fa0;
+  --status-evisa-bg: #ecebfa;
+  --status-evisa-accent: #5b4db5;
+  --status-arrival-text: #1a4fc4;
+  --status-arrival-bg: #eaf2fe;
+  --status-required-text: #7a4c0c;
+  --status-required-bg: #fbebd3;
+  --status-denied-text: #9c3324;
+  --status-denied-bg: #fbe7e4;
+  --form-error: #d14343;
+
+  /* Brand gradient extras (landing headline, glows) */
+  --brand-violet: #7b5bd6;
+  --brand-coral: #e07a5f;
+
+  /* Night panels (landing "how it works", deadline card) */
+  --night: #1b1f24;
+  --night-card: #141920;
+  --night-card-2: #171b21;
+  --on-night: #ffffff;
+  --on-night-muted: #a9b4c2;
+  --on-night-label: #8b97a7;
+  --on-night-soft: #c9d8f0;
+  --night-amber: #f4c77a;
+  --night-blue: #8fc1ff;
+  --night-green: #7fd3a0;
+  --night-red: #e08a7a;
+  --live-green: #3fa36b;
+
+  /* Avatar tints */
+  --avatar-blue: #dce8fd;
+  --avatar-amber: #fbebd3;
+  --avatar-green: #dcebe3;
+  --cursor-rose: #c2415a;
+  --cursor-green: #3d7a5a;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-10: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-4xl: 32px;
+  --radius-pill: 999px;
+}
