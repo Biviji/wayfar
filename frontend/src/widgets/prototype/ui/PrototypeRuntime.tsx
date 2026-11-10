@@ -10,6 +10,8 @@
  */
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { useLogout } from "@/features/auth";
+import { TOAST_EVENT, type ToastDetail } from "@/shared/lib/toast";
 
 const ACCENT = "rgb(30, 99, 233)";
 const CHECK_SVG =
@@ -232,7 +234,10 @@ function prepare(screen: HTMLElement) {
   if (screen.dataset.prepared) return;
   screen.dataset.prepared = "1";
   const slug = screen.getAttribute("data-slug");
-  Array.from(screen.getElementsByTagName("*")).forEach((n) => classify(n as HTMLElement));
+  // Live screens (real React forms) handle their own controls; only static prototype markup is classified.
+  if (screen.dataset.live === undefined) {
+    Array.from(screen.getElementsByTagName("*")).forEach((n) => classify(n as HTMLElement));
+  }
 
   // burger button for the phone layout (hidden on wider screens by CSS)
   const side = screen.getElementsByClassName("wf-side")[0];
@@ -293,6 +298,11 @@ export function PrototypeRuntime() {
   const router = useRouter();
   const pathname = usePathname();
   const api = useRef<{ onRoute: () => void } | null>(null);
+  const logout = useLogout();
+  const logoutRef = useRef(logout.mutateAsync);
+  useEffect(() => {
+    logoutRef.current = logout.mutateAsync;
+  }, [logout.mutateAsync]);
 
   useEffect(() => {
     const toast = document.getElementById("pm-toast")!;
@@ -628,6 +638,7 @@ export function PrototypeRuntime() {
     function onLinkCapture(e: MouseEvent) {
       const a = (e.target as Element).closest?.("a");
       if (!a || e.defaultPrevented) return;
+      if (a.closest("[data-live]")) return; // real pages handle their own loading and toasts
       const ix = (e.target as Element).closest("[data-ix]");
       if (ix && ix !== a && ix.contains(a) === false && ix.getAttribute("data-ix") !== "row")
         return;
@@ -707,7 +718,17 @@ export function PrototypeRuntime() {
         const inMenu = t.closest("#acct-menu");
         if (!inMenu) closeAcct();
         else if (t.closest("a")) {
-          if (/Log out/.test(text(t.closest("a")!))) pendingToast = "You've been logged out";
+          if (/Log out/.test(text(t.closest("a")!))) {
+            // end the real session before showing the log-in screen
+            e.preventDefault();
+            closeAcct();
+            pendingToast = "You've been logged out";
+            void logoutRef
+              .current()
+              .catch(() => undefined)
+              .finally(() => router.push("/login"));
+            return;
+          }
           closeAcct();
         }
       }
@@ -788,10 +809,19 @@ export function PrototypeRuntime() {
     };
     api.current.onRoute();
 
+    // toasts requested by the app (shared/lib/toast)
+    function onToast(e: Event) {
+      const { message, afterNavigation } = (e as CustomEvent<ToastDetail>).detail;
+      if (afterNavigation) pendingToast = message;
+      else showToast(message);
+    }
+
+    window.addEventListener(TOAST_EVENT, onToast);
     document.addEventListener("click", onLinkCapture, true);
     document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
     return () => {
+      window.removeEventListener(TOAST_EVENT, onToast);
       document.removeEventListener("click", onLinkCapture, true);
       document.removeEventListener("click", onClick);
       document.removeEventListener("keydown", onKey);

@@ -1,8 +1,18 @@
 import type { Metadata } from "next";
-import { ForgotPasswordScreen } from "@/widgets/prototype";
+import { ForgotPasswordForm } from "@/features/auth";
+import { ASIDES, AuthLayout, TopLink } from "@/widgets/auth-layout";
 
 export const metadata: Metadata = { title: "Forgot password" };
 
 export default function Page() {
-  return <ForgotPasswordScreen />;
+  return (
+    <AuthLayout
+      slug="forgot-password"
+      label="Forgot password"
+      aside={ASIDES.reset}
+      topBar={<TopLink text="Remembered it?" href="/login" label="Log in" />}
+    >
+      <ForgotPasswordForm />
+    </AuthLayout>
+  );
 }
