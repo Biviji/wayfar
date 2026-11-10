@@ -1,0 +1,13 @@
+{
+  "name": "wayfar",
+  "private": true,
+  "description": "Repo tooling: commitlint + lefthook. App code lives in frontend/ and backend/.",
+  "scripts": {
+    "prepare": "lefthook install"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "lefthook": "^2.2.2"
+  }
+}
