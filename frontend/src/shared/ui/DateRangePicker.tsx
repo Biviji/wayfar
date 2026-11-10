@@ -1,0 +1,322 @@
+"use client";
+
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import {
+  addDays,
+  daysInclusive,
+  formatDay,
+  formatDayLong,
+  formatMonth,
+  monthGrid,
+  todayIso,
+  type IsoDate,
+} from "@/shared/lib/dates";
+import { Dialog } from "./Dialog";
+import { SecondaryButton, SubmitButton } from "./form";
+import styles from "./dateRange.module.css";
+
+export interface DateRange {
+  start: IsoDate;
+  end: IsoDate;
+}
+
+interface DateRangePickerProps {
+  open: boolean;
+  onClose: () => void;
+  onApply: (range: DateRange | null) => void;
+  value: DateRange | null;
+  title?: string;
+  subtitle?: string;
+  /** Earliest selectable day (default: today). */
+  minDate?: IsoDate;
+  /** Extra line under the summary for a complete range (e.g. passport validity). */
+  note?: (range: DateRange) => ReactNode;
+}
+
+const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+
+/** Board DatePicker: two months, depart/return boxes, day + night count. */
+export function DateRangePicker(props: DateRangePickerProps) {
+  const { open, onClose, title = "Travel dates", subtitle } = props;
+  return (
+    <Dialog
+      open={open}
+      onClose={onClose}
+      title={title}
+      subtitle={subtitle}
+      width={640}
+      icon={
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <rect x="3.5" y="5" width="17" height="15" rx="2" />
+          <path d="M3.5 10h17M8 3v4M16 3v4" />
+        </svg>
+      }
+    >
+      {open ? <PickerBody {...props} /> : null}
+    </Dialog>
+  );
+}
+
+function PickerBody({ onClose, onApply, value, minDate, note }: DateRangePickerProps) {
+  const min = minDate ?? todayIso();
+  const [start, setStart] = useState<IsoDate | null>(value?.start ?? null);
+  const [end, setEnd] = useState<IsoDate | null>(value?.end ?? null);
+  const [editing, setEditing] = useState<"start" | "end">(value ? "start" : "start");
+  const anchor = start ?? min;
+  const [view, setView] = useState(() => ({
+    y: Number(anchor.slice(0, 4)),
+    m: Number(anchor.slice(5, 7)) - 1,
+  }));
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  const next = view.m === 11 ? { y: view.y + 1, m: 0 } : { y: view.y, m: view.m + 1 };
+  const minMonth = { y: Number(min.slice(0, 4)), m: Number(min.slice(5, 7)) - 1 };
+  const canGoBack = view.y > minMonth.y || (view.y === minMonth.y && view.m > minMonth.m);
+
+  function shift(delta: number) {
+    setView((v) => {
+      const total = v.y * 12 + v.m + delta;
+      return { y: Math.floor(total / 12), m: total % 12 };
+    });
+  }
+
+  function pick(day: IsoDate) {
+    if (editing === "start" || !start || (start && end)) {
+      setStart(day);
+      setEnd(null);
+      setEditing("end");
+    } else if (day < start) {
+      setStart(day);
+    } else {
+      setEnd(day);
+      setEditing("start");
+    }
+  }
+
+  function focusDay(day: IsoDate) {
+    const y = Number(day.slice(0, 4));
+    const m = Number(day.slice(5, 7)) - 1;
+    const shown = [view, next].some((v) => v.y === y && v.m === m);
+    if (!shown) setView({ y, m });
+    requestAnimationFrame(() =>
+      gridRef.current?.querySelector<HTMLButtonElement>(`[data-day="${day}"]`)?.focus(),
+    );
+  }
+
+  function onKey(e: KeyboardEvent<HTMLButtonElement>, day: IsoDate) {
+    const moves: Record<string, number> = {
+      ArrowLeft: -1,
+      ArrowRight: 1,
+      ArrowUp: -7,
+      ArrowDown: 7,
+    };
+    if (!(e.key in moves)) return;
+    e.preventDefault();
+    const target = addDays(day, moves[e.key]);
+    if (target >= min) focusDay(target);
+  }
+
+  const complete = start && end ? { start, end } : null;
+  const days = complete ? daysInclusive(complete.start, complete.end) : 0;
+
+  const month = (y: number, m: number, side: "left" | "right") => (
+    <div className={side === "right" ? styles.secondMonth : undefined}>
+      <div className={styles.monthTitle}>{formatMonth(y, m)}</div>
+      <div role="grid" aria-label={formatMonth(y, m)} className={styles.grid}>
+        <div role="row" className={styles.row}>
+          {WEEKDAYS.map((d) => (
+            <span key={d} role="columnheader" className={styles.weekday}>
+              {d}
+            </span>
+          ))}
+        </div>
+        {monthGrid(y, m).map((week, wi) => (
+          <div role="row" key={wi} className={styles.row}>
+            {week.map((day, di) => {
+              if (!day) return <span key={di} role="gridcell" className={styles.empty} />;
+              const disabled = day < min;
+              const isEdge = day === start || day === end;
+              const inRange = start && end && day > start && day < end;
+              return (
+                <span
+                  key={day}
+                  role="gridcell"
+                  className={styles.cell}
+                  data-range={
+                    inRange || (isEdge && end && start !== end)
+                      ? day === start
+                        ? "start"
+                        : day === end
+                          ? "end"
+                          : "mid"
+                      : undefined
+                  }
+                >
+                  <button
+                    type="button"
+                    data-day={day}
+                    className={styles.day}
+                    data-selected={isEdge || undefined}
+                    disabled={disabled}
+                    aria-pressed={isEdge}
+                    aria-label={`${formatDayLong(day)}${day === start ? ", departure" : day === end ? ", return" : ""}`}
+                    tabIndex={
+                      day ===
+                      (start ??
+                        (min >= `${y}-${String(m + 1).padStart(2, "0")}-01`
+                          ? min
+                          : `${y}-${String(m + 1).padStart(2, "0")}-01`))
+                        ? 0
+                        : -1
+                    }
+                    onClick={() => pick(day)}
+                    onKeyDown={(e) => onKey(e, day)}
+                  >
+                    {Number(day.slice(8))}
+                  </button>
+                </span>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      <div className={styles.ends}>
+        <button
+          type="button"
+          className={styles.end}
+          data-editing={editing === "start" || undefined}
+          onClick={() => setEditing("start")}
+        >
+          <span className={styles.endLabel}>Depart</span>
+          <span className={styles.endValue}>{start ? formatDay(start) : "Choose a date"}</span>
+        </button>
+        <button
+          type="button"
+          className={styles.end}
+          data-editing={editing === "end" || undefined}
+          onClick={() => start && setEditing("end")}
+        >
+          <span className={styles.endLabel}>Return</span>
+          <span className={styles.endValue}>{end ? formatDay(end) : "Choose a date"}</span>
+        </button>
+      </div>
+
+      <div className={styles.months} ref={gridRef}>
+        <button
+          type="button"
+          className={styles.nav}
+          style={{ left: 0 }}
+          aria-label="Previous month"
+          disabled={!canGoBack}
+          onClick={() => shift(-1)}
+        >
+          <svg
+            aria-hidden="true"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m15 6-6 6 6 6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          className={styles.nav}
+          style={{ right: 0 }}
+          aria-label="Next month"
+          onClick={() => shift(1)}
+        >
+          <svg
+            aria-hidden="true"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+        </button>
+        {month(view.y, view.m, "left")}
+        {month(next.y, next.m, "right")}
+      </div>
+
+      <div aria-live="polite" className={styles.summary} data-empty={!complete || undefined}>
+        {complete ? (
+          <>
+            <svg
+              aria-hidden="true"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={{ flexShrink: 0 }}
+            >
+              <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>
+              <strong>
+                {days} day{days === 1 ? "" : "s"} · {days - 1} night{days - 1 === 1 ? "" : "s"}.
+              </strong>{" "}
+              {note?.(complete)}
+            </span>
+          </>
+        ) : (
+          <span>{start ? "Now choose the return date." : "Choose the departure date."}</span>
+        )}
+      </div>
+
+      <div className={styles.footer}>
+        <button
+          type="button"
+          className={styles.clearDates}
+          onClick={() => {
+            setStart(null);
+            setEnd(null);
+            setEditing("start");
+          }}
+        >
+          Clear dates
+        </button>
+        <div style={{ display: "flex", gap: 10 }}>
+          <SecondaryButton onClick={onClose}>Cancel</SecondaryButton>
+          <SubmitButton
+            type="button"
+            style={{ width: "auto", padding: "0 24px" }}
+            disabled={!complete && !!start}
+            onClick={() => onApply(complete)}
+          >
+            Apply
+          </SubmitButton>
+        </div>
+      </div>
+    </>
+  );
+}

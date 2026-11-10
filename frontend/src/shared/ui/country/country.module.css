@@ -1,0 +1,156 @@
+/* ---------- picker dialog ---------- */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(30, 99, 233, 0.15);
+}
+.searchInput {
+  flex-grow: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font:
+    400 13px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  outline: none;
+}
+.searchInput::placeholder {
+  color: var(--text-faint);
+}
+.clear {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.clear:hover {
+  color: var(--ink);
+}
+.listArea {
+  max-height: min(380px, 50vh);
+  overflow-y: auto;
+  margin: 0 -8px;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px;
+}
+.sectionLabel {
+  margin: 0;
+  padding: 10px 12px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+.divider {
+  height: 1px;
+  margin: 8px 0;
+  background: var(--divider);
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.option[data-active] {
+  background: var(--bg);
+}
+.option[data-chosen] {
+  background: var(--accent-soft);
+}
+.optionName {
+  flex-grow: 1;
+  min-width: 0;
+  font-weight: 500;
+  color: var(--ink);
+}
+.check {
+  width: 18px;
+  flex-shrink: 0;
+  color: var(--accent);
+  display: flex;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--divider);
+}
+.textButton {
+  border: 0;
+  padding: 0;
+  background: none;
+  font:
+    600 13px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* ---------- field that opens the picker (fills a <Field> box) ---------- */
+.field {
+  flex-grow: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 -12px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font:
+    400 13px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.field:focus,
+.field:focus-visible {
+  outline: none; /* the surrounding box shows focus */
+}
+.field:disabled {
+  cursor: progress;
+}
+.placeholder {
+  flex-grow: 1;
+  color: var(--text-faint);
+}
+.value {
+  flex-grow: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
