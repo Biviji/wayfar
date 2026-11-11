@@ -14,11 +14,11 @@ import {
 } from "@/shared/ui/states";
 import { usePeople, useProfile, type Profile, type ProfileRef } from "../api/people";
 import { EditProfileDialog } from "./EditProfileDialog";
+import { OwnerNotice } from "./OwnerNotice";
 import { Avatar, FollowButton, formatCount, shareProfile } from "./PeopleParts";
 import {
   ArrowLeftIcon,
   BookmarkIcon,
-  EyeIcon,
   GlobeIcon,
   PencilIcon,
   RouteIcon,
@@ -95,18 +95,7 @@ export function ProfileView({
 
   return (
     <div className={styles.page}>
-      {mine ? (
-        <p className={styles.notice} role="note">
-          <EyeIcon size={15} />
-          <span>
-            This is how other travellers see your profile. Your passport, visas and documents are
-            never shown.
-          </span>
-          <Link href="/settings">Privacy settings</Link>
-        </p>
-      ) : (
-        <BackButton />
-      )}
+      {mine ? <OwnerNotice username={profile.username} /> : <BackButton />}
 
       <ProfileHeader profile={profile} />
 

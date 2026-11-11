@@ -20,6 +20,60 @@
 .notice > span {
   flex: 1;
 }
+/* collapses smoothly when closed, so the page below slides up instead of jumping */
+.noticeWrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: notice-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease,
+    margin 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.noticeWrap[data-closing] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-bottom: -20px; /* swallow the page gap too */
+}
+.noticeInner {
+  min-height: 0;
+  overflow: hidden;
+}
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+}
+.noticeClose {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin: -4px -8px -4px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.noticeClose:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.noticeClose:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .noticeWrap {
+    animation: none;
+    transition: none;
+  }
+}
 .notice a {
   font-weight: 600;
   color: var(--accent);
