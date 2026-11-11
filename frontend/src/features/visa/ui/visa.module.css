@@ -59,10 +59,8 @@
   grid-template-areas: "pass dest dep ret btn";
 }
 .search[data-variant="home"] {
-  grid-template-columns:
-    minmax(0, 1fr) minmax(0, 1.3fr) minmax(130px, 160px) minmax(130px, 160px)
-    auto;
-  grid-template-areas: "pass dest dep ret btn";
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas: "pass dest dep ret";
 }
 .search[data-variant="home"],
 .search[data-variant="passport"] {
@@ -126,10 +124,10 @@
 /* below 1180px: where on the first row, when + button on the second */
 @media (max-width: 1180px) {
   .search[data-variant="home"] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
-      "pass pass dest dest"
-      "dep ret btn btn";
+      "pass dest"
+      "dep ret";
   }
   .search[data-variant="compact"] {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -143,7 +141,6 @@
 }
 /* phone: stacked, dates side by side, no swap */
 @media (max-width: 720px) {
-  .search[data-variant="home"],
   .search[data-variant="compact"] {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
@@ -151,6 +148,13 @@
       "dest dest"
       "dep ret"
       "btn btn";
+  }
+  .search[data-variant="home"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "pass pass"
+      "dest dest"
+      "dep ret";
   }
   .swapSlot {
     display: none;

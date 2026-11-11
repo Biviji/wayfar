@@ -30,19 +30,12 @@
 }
 
 /* ---------- explore ---------- */
-.columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  gap: 24px;
-  align-items: start;
-}
-/* same panel as the search card and the legend, so the filters don't float on the page */
 .main {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   min-width: 0;
-  padding: 18px 20px 20px;
+  padding: 20px 22px 22px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -50,9 +43,16 @@
 .exploreHead {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 6px 16px;
+  gap: 8px 16px;
+}
+.exploreTitle {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 .h2 {
   margin: 0;
@@ -61,36 +61,27 @@
   letter-spacing: -0.015em;
   color: var(--ink);
 }
-.note {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.exploreSub {
   margin: 0;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text);
 }
-.note svg {
+.exploreHead .linkButton {
   flex-shrink: 0;
+  margin-top: 4px;
 }
 
-/* ---------- filter bar: visa type chips | sort + view ---------- */
-/* Wide panel: chips and controls on one row, the count below.
- * Narrower: chips on their own row, then the count with the controls beside it.
- * Phone: chips, controls, count. */
-.main {
-  container: explore / inline-size;
-}
+/* ---------- filter row: visa type chips with counts | official only ---------- */
 .filterBar {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) max-content;
-  grid-template-areas:
-    "chips . controls"
-    "count count count";
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  /* the empty middle column already spaces chips and controls apart */
-  gap: 14px 6px;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
 }
-.filterBar > .chips {
+.chips {
   grid-area: chips;
 }
 .filterBar > .controls {
@@ -178,6 +169,18 @@
 .chip[data-active="true"] .chipIcon {
   color: #fff !important;
 }
+.chipCount {
+  position: relative;
+  z-index: 2;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  transition: color 220ms ease;
+}
+.chip[data-active="true"] .chipCount {
+  color: var(--accent-soft-2);
+}
 .chip:disabled {
   color: var(--text-faint);
   cursor: not-allowed;
@@ -185,82 +188,9 @@
 .chip:disabled .chipIcon {
   opacity: 0.45;
 }
-.chip:focus-visible,
-.viewButton:focus-visible,
-.sort select:focus-visible {
+.chip:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-.barEnd {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.sort {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  font-size: 13px;
-}
-.sortLabel {
-  color: var(--text);
-  white-space: nowrap;
-}
-.sort select {
-  height: 34px;
-  padding: 0 24px 0 6px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231B1F24' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
-    no-repeat right 6px center;
-  appearance: none;
-  font:
-    600 13px var(--font-inter),
-    Inter,
-    system-ui,
-    sans-serif;
-  color: var(--ink);
-  cursor: pointer;
-}
-.sort select:hover {
-  background-color: var(--surface);
-}
-.views {
-  position: relative;
-  display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-}
-.viewButton {
-  position: relative;
-  z-index: 1;
-  width: 32px;
-  height: 30px;
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: color 200ms ease;
-}
-.viewButton:hover {
-  color: var(--ink);
-}
-.viewButton[data-active="true"] {
-  color: var(--accent);
 }
 
 /* the results fade in when the filter or view changes */
@@ -292,15 +222,6 @@
 }
 
 /* ---------- full list ---------- */
-.resultCount {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink);
-}
 
 /* "Official source only": a switch, like the other on/off settings */
 .switch {
@@ -386,11 +307,8 @@
   display: grid;
   gap: 8px;
 }
-.list[data-view="grid"] {
+.list {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.list[data-view="list"] {
-  grid-template-columns: minmax(0, 1fr);
 }
 .list > li {
   display: flex;
@@ -532,23 +450,6 @@
 }
 
 /* ---------- legend ---------- */
-.legend {
-  position: sticky;
-  top: 20px;
-  padding: 18px 20px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.legendHeading {
-  margin: 0 0 4px;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--ink);
-}
 .legendList {
   list-style: none;
   margin: 0;
@@ -596,14 +497,6 @@
   color: var(--text);
 }
 
-@media (max-width: 1080px) {
-  .columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .legend {
-    position: static;
-  }
-}
 @media (max-width: 720px) {
   .title {
     font-size: 26px;
@@ -635,7 +528,7 @@
   white-space: nowrap;
 }
 @media (max-width: 720px) {
-  .list[data-view="grid"] {
+  .list {
     grid-template-columns: minmax(0, 1fr);
   }
 }

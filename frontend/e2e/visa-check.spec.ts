@@ -13,8 +13,8 @@ test("guests can check visa rules without an account", async ({ page }) => {
   const search = page.getByRole("combobox", { name: "Search a country" });
   await expect(search).toBeFocused();
   await search.fill("Russia");
+  // no Check button: with both countries chosen the result opens straight away
   await search.press("Enter");
-  await page.getByRole("button", { name: "Check requirements", exact: true }).click();
 
   await expect(page).toHaveURL(/from=RU&to=JP/);
   await expect(page.getByRole("heading", { level: 1, name: "Japan" })).toBeVisible();

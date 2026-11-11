@@ -10,7 +10,7 @@ import { describedBy, Field, SubmitButton } from "@/shared/ui/form";
 import { useDestinations } from "../api/visa";
 import { visaSearchSchema, type VisaSearch } from "../model/search";
 import { formatStay, POPULAR_DESTINATIONS, statusPill, TONE_COLORS } from "../model/status";
-import { ArrowRightIcon, CalendarIcon, PassportIcon, SearchIcon } from "./icons";
+import { CalendarIcon, PassportIcon, SearchIcon } from "./icons";
 import styles from "./visa.module.css";
 
 export interface VisaSearchValues {
@@ -48,7 +48,8 @@ interface VisaSearchFormProps {
   form: VisaSearchFormApi;
   onSubmit: (values: VisaSearch) => void;
   /**
-   * home: inside the visa check card ("Travel dates (optional)", "Check requirements").
+   * home: inside the visa check card ("Travel dates (optional)"); no button, choosing a
+   *   destination checks it.
    * compact: result pages ("Destination", "Check").
    * passport: only the passport ("Check by destination" tab).
    */
@@ -124,7 +125,7 @@ export function VisaSearchForm({
                 onChange={(code) => {
                   f.onChange(code ?? "");
                   onPassportChange?.(code);
-                  if (code && compact) apply();
+                  if (code && (compact || home)) apply();
                 }}
                 onBlur={f.onBlur}
                 icon={<PassportIcon size={15} />}
@@ -153,7 +154,12 @@ export function VisaSearchForm({
                     value={f.value || null}
                     onChange={(code) => {
                       f.onChange(code ?? "");
-                      if (code) apply();
+                      // on the home card there is no Check button: picking a destination checks
+                      // it, and asks for the passport if it is missing
+                      if (code) {
+                        if (home) void handleSubmit(onSubmit)();
+                        else apply();
+                      }
                     }}
                     onBlur={f.onBlur}
                     icon={<SearchIcon size={15} />}
@@ -182,15 +188,7 @@ export function VisaSearchForm({
             optional={home}
           />
 
-          <SubmitButton className={styles.checkButton}>
-            {home ? (
-              <>
-                Check requirements <ArrowRightIcon size={16} />
-              </>
-            ) : (
-              "Check"
-            )}
-          </SubmitButton>
+          {home ? null : <SubmitButton className={styles.checkButton}>Check</SubmitButton>}
         </>
       )}
     </form>
