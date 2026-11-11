@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useState, type MouseEvent, type ReactNode } from "react";
+import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
+import { navStart } from "./PageTransition";
+import styles from "./nav.module.css";
 
 export type AppSection = "trip-plan" | "trips" | "visa-check" | "saved" | "settings";
 
@@ -86,48 +89,46 @@ export function sectionFor(pathname: string): AppSection | undefined {
 }
 
 /**
- * Sidebar links. Lives in the shared app layout, so it stays mounted between pages; the
- * highlighted item follows the URL.
+ * The URL the nav should highlight: the one just clicked, before its page has even loaded,
+ * so the highlight moves the moment you click. Falls back to the real URL once it changes.
+ */
+function useOptimisticPath() {
+  const pathname = usePathname();
+  const [pending, setPending] = useState<{ href: string; from: string } | null>(null);
+  const path = pending && pending.from === pathname ? pending.href : pathname;
+  const onNavigate = (href: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (href === pathname) return;
+    setPending({ href, from: pathname });
+    navStart();
+  };
+  return { path, onNavigate };
+}
+
+/**
+ * Sidebar links. Lives in the shared app layout, so it stays mounted between pages; a pill
+ * glides to the item you click.
  */
 export function SideNav({ active }: { active?: AppSection | null }) {
+  const { path, onNavigate } = useOptimisticPath();
   const pathname = usePathname();
-  const current = active === null ? undefined : (active ?? sectionFor(pathname));
+  const current =
+    active === null && path === pathname ? undefined : (sectionFor(path) ?? active ?? undefined);
   return (
-    <nav
-      aria-label="Main"
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: 4,
-        padding: 12,
-        position: "relative",
-        zIndex: 1,
-      }}
-    >
-      {NAV.map((item) => {
-        const isActive = item.id === current;
-        return (
-          <Link
-            key={item.id}
-            href={item.href}
-            aria-current={isActive ? "page" : undefined}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 12,
-              padding: "10px 12px",
-              borderRadius: 8,
-              fontSize: 13,
-              ...(isActive
-                ? { background: "var(--accent-soft)", color: "var(--accent)", fontWeight: 600 }
-                : { color: "var(--text)" }),
-            }}
-          >
-            {item.icon}
-            <span>{item.label}</span>
-          </Link>
-        );
-      })}
+    <nav aria-label="Main" className={styles.side}>
+      <SlidingIndicator variant="pill" />
+      {NAV.map((item) => (
+        <Link
+          key={item.id}
+          href={item.href}
+          aria-current={item.id === current ? "page" : undefined}
+          className={styles.sideItem}
+          onClick={onNavigate(item.href)}
+        >
+          {item.icon}
+          <span>{item.label}</span>
+        </Link>
+      ))}
     </nav>
   );
 }
@@ -138,19 +139,22 @@ const SECTIONS = [
   ["/saved", "Saved"],
 ] as const;
 
-/** "Trips · Following · Saved" in the top bar, with the current one in bold. */
+/** "Trips · Following · Saved" in the top bar; an underline glides to the current one. */
 export function SectionNav() {
-  const pathname = usePathname();
+  const { path, onNavigate } = useOptimisticPath();
   return (
-    <nav aria-label="Sections" style={{ display: "flex", gap: 28, fontSize: 13, flexGrow: 1 }}>
+    <nav aria-label="Sections" className={styles.sections}>
+      <SlidingIndicator variant="underline" />
       {SECTIONS.map(([href, label]) => {
-        const on = pathname === href || pathname.startsWith(`${href}/`);
+        const on = path === href || path.startsWith(`${href}/`);
         return (
           <Link
             key={href}
             href={href}
             aria-current={on ? "page" : undefined}
-            style={on ? { color: "var(--ink)", fontWeight: 600 } : { color: "var(--text)" }}
+            data-label={label}
+            className={styles.section}
+            onClick={onNavigate(href)}
           >
             {label}
           </Link>

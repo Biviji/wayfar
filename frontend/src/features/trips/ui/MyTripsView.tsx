@@ -15,6 +15,7 @@ import {
 import { AlertIcon as StateAlertIcon, Bone, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 import { useTrips, type Trip } from "../api/trips";
 import { TripCard, TripRow } from "./TripCards";
+import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import styles from "./trips.module.css";
 
 const TABS = [
@@ -130,6 +131,7 @@ export function MyTripsView() {
       {head}
       <div className={styles.bar}>
         <div className={styles.tabs} role="tablist" aria-label="Trips">
+          <SlidingIndicator variant="underline" />
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -157,7 +159,13 @@ export function MyTripsView() {
         </label>
       </div>
 
-      <div id="trips-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+      <div
+        key={tab}
+        id="trips-panel"
+        role="tabpanel"
+        aria-labelledby={`tab-${tab}`}
+        className={styles.panelIn}
+      >
         {tab === "past" ? (
           shown.length ? (
             <ul className={`${styles.card} ${styles.rows}`}>

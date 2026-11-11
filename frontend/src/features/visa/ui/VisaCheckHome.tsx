@@ -28,6 +28,7 @@ import {
   ToneIcon,
 } from "./icons";
 import { useVisaSearchForm, VisaSearchForm } from "./VisaSearchForm";
+import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import styles from "./visaHome.module.css";
 
 interface VisaCheckHomeProps {
@@ -98,6 +99,7 @@ export function VisaCheckHome({ passport, onSubmit, onPassportChange }: VisaChec
 
       <div className={styles.searchCard}>
         <div role="tablist" aria-label="How to check" className={styles.tabs}>
+          <SlidingIndicator variant="pill" />
           <button
             type="button"
             role="tab"

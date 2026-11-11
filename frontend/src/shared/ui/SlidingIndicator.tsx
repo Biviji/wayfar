@@ -1,0 +1,67 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+import styles from "./slidingIndicator.module.css";
+
+const ACTIVE =
+  ':scope > [aria-current="page"], :scope > [aria-selected="true"], :scope > [data-active="true"]';
+
+/**
+ * A highlight that glides to the active item of its parent (a nav or tablist that is
+ * `position: relative`). The active item is the direct child with aria-current="page",
+ * aria-selected="true" or data-active="true".
+ *
+ * While it is mounted the parent gets `data-indicator`, so its CSS can drop the static
+ * highlight it shows before JavaScript runs.
+ */
+export function SlidingIndicator({ variant = "pill" }: { variant?: "pill" | "underline" }) {
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const box = el?.parentElement;
+    if (!el || !box) return;
+    let placed = false;
+
+    const place = () => {
+      const active = box.querySelector<HTMLElement>(ACTIVE);
+      if (!active || active.offsetWidth === 0) {
+        el.style.opacity = "0";
+        return;
+      }
+      const top =
+        variant === "pill" ? active.offsetTop : active.offsetTop + active.offsetHeight - 2;
+      const apply = () => {
+        el.style.width = `${active.offsetWidth}px`;
+        if (variant === "pill") el.style.height = `${active.offsetHeight}px`;
+        el.style.transform = `translate3d(${active.offsetLeft}px, ${top}px, 0)`;
+        el.style.opacity = "1";
+      };
+      if (placed) return apply();
+      // first placement: jump there, no glide from the corner
+      el.style.transition = "none";
+      apply();
+      void el.offsetWidth;
+      el.style.transition = "";
+      placed = true;
+    };
+
+    place();
+    box.dataset.indicator = "";
+    const mutations = new MutationObserver(place);
+    mutations.observe(box, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["aria-current", "aria-selected", "data-active"],
+    });
+    const sizes = new ResizeObserver(place);
+    sizes.observe(box);
+    return () => {
+      mutations.disconnect();
+      sizes.disconnect();
+      delete box.dataset.indicator;
+    };
+  }, [variant]);
+
+  return <span ref={ref} aria-hidden="true" className={styles[variant]} />;
+}

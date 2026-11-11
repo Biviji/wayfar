@@ -184,7 +184,7 @@ input::placeholder {
   animation: none;
 }
 .screen.wf-in[data-live] main > * {
-  animation: wf-fade 160ms ease both;
+  animation: none; /* PageTransition animates the content */
 }
 .screen.wf-in .wf-overlay {
   animation: wf-fade 220ms ease both;

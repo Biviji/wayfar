@@ -87,6 +87,7 @@
   gap: 14px;
 }
 .tabs {
+  position: relative;
   display: inline-flex;
   align-self: flex-start;
   padding: 4px;
@@ -115,6 +116,16 @@
 }
 .tab:hover {
   color: var(--ink);
+}
+.tab {
+  position: relative;
+  z-index: 1;
+  transition:
+    color 260ms ease,
+    background-color 200ms ease;
+}
+.tabs[data-indicator] .tab[aria-selected="true"] {
+  background: transparent; /* the gliding pill takes over */
 }
 .tab[aria-selected="true"] {
   background: var(--accent-soft);

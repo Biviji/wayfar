@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { HeaderAccount } from "./HeaderAccount";
-
+import { PageTransition } from "./PageTransition";
 import { SectionNav, SideNav, type AppSection } from "./SideNav";
 
 export type { AppSection };
@@ -177,7 +177,7 @@ export function AppShell({ slug = "app", label = "Wayfar", active, children }: A
               gap: 20,
             }}
           >
-            {children}
+            <PageTransition>{children}</PageTransition>
           </main>
 
           <footer

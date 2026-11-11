@@ -142,6 +142,7 @@
   border-bottom: 1px solid var(--border);
 }
 .tabs {
+  position: relative;
   display: flex;
   gap: 28px;
   overflow-x: auto;
@@ -166,6 +167,26 @@
 }
 .tab:hover {
   color: var(--ink);
+}
+.tab {
+  transition: color 260ms ease;
+}
+.tabs[data-indicator] .tab[aria-selected="true"] {
+  border-bottom-color: transparent; /* the gliding underline takes over */
+}
+.panelIn {
+  animation: panel-in 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panelIn {
+    animation: none;
+  }
 }
 .tab[aria-selected="true"],
 .tab[aria-current="page"] {
