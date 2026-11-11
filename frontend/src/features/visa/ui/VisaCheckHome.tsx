@@ -16,7 +16,7 @@ import {
   TONE_COLORS,
   type StatusTone,
 } from "../model/status";
-import { ArrowRightIcon, ChevronRightIcon, InfoIcon, SearchIcon, ToneIcon } from "./icons";
+import { ArrowRightIcon, ChevronRightIcon, InfoIcon, ToneIcon } from "./icons";
 import { useVisaSearchForm, VisaSearchForm } from "./VisaSearchForm";
 import styles from "./visaHome.module.css";
 
@@ -134,7 +134,6 @@ function Explore({
 }) {
   const countries = useCountries();
   const statuses = useDestinations(passport);
-  const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("popular");
   const [officialOnly, setOfficialOnly] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -144,12 +143,9 @@ function Explore({
     .filter((c) => c.code !== passport)
     .map((c) => ({ code: c.code, name: c.name, status: byCode.get(c.code) }));
   const active: Filter = passport ? filter : "all";
-  const q = query.trim().toLowerCase();
 
-  // counts follow the search and the "official only" switch, so they always add up
-  const base = all.filter(
-    (r) => (!q || r.name.toLowerCase().includes(q)) && (!officialOnly || r.status?.verified),
-  );
+  // counts follow the "official only" switch, so they always add up
+  const base = all.filter((r) => !officialOnly || r.status?.verified);
   const counts = Object.fromEntries(
     FILTERS.map((f) => [
       f.id,
@@ -160,11 +156,11 @@ function Explore({
     base.filter((r) => active === "all" || toneOf(r.status) === active),
     sort,
   );
-  const shown = q || expanded ? found : found.slice(0, LIST_PAGE);
+  const shown = expanded ? found : found.slice(0, LIST_PAGE);
   const loading = countries.isPending || (!!passport && statuses.isPending);
   const error = countries.error?.message ?? (statuses.isError ? statuses.error.message : null);
   const filterLabel = FILTERS.find((f) => f.id === active)!.label;
-  const narrowed = !!q || officialOnly || active !== "all";
+  const narrowed = officialOnly || active !== "all";
 
   return (
     <div className={styles.columns}>
@@ -214,31 +210,41 @@ function Explore({
         </div>
 
         <div className={styles.toolbar}>
-          <label className={styles.filterBox}>
-            <SearchIcon size={15} />
-            <span className="sr-only">Find a country</span>
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Find a country"
-              className={styles.filterInput}
-            />
-          </label>
+          <p className={styles.resultCount} aria-live="polite">
+            {loading
+              ? "Loading destinations…"
+              : `${found.length} ${found.length === 1 ? "country" : "countries"}`}
+            {narrowed && !loading ? (
+              <button
+                type="button"
+                className={styles.clear}
+                onClick={() => {
+                  setOfficialOnly(false);
+                  onFilter("all");
+                }}
+              >
+                Clear filters
+              </button>
+            ) : null}
+          </p>
           <div className={styles.toolbarEnd}>
             {passport ? (
-              <label className={styles.check}>
-                <input
-                  type="checkbox"
-                  checked={officialOnly}
-                  onChange={(e) => setOfficialOnly(e.target.checked)}
-                />
-                <span className={styles.checkBox} aria-hidden="true" />
+              <button
+                type="button"
+                role="switch"
+                aria-checked={officialOnly}
+                className={styles.switch}
+                title="Show only rules checked against an official government source"
+                onClick={() => setOfficialOnly((v) => !v)}
+              >
+                <span className={styles.switchTrack} aria-hidden="true">
+                  <span className={styles.switchKnob} />
+                </span>
                 Official source only
-              </label>
+              </button>
             ) : null}
             <label className={styles.sort}>
-              <span>Sort</span>
+              <span className={styles.sortLabel}>Sort by</span>
               <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
                 {SORTS.filter((s) => passport || s.id !== "stay").map((s) => (
                   <option key={s.id} value={s.id}>
@@ -263,27 +269,6 @@ function Explore({
         ) : null}
 
         <div id="vc-destinations" role="tabpanel" aria-label={filterLabel} key={active}>
-          <p className={styles.resultCount} aria-live="polite">
-            {loading
-              ? "Loading destinations…"
-              : `${found.length} ${found.length === 1 ? "country" : "countries"}${
-                  narrowed ? " match" : ""
-                }`}
-            {narrowed && !loading ? (
-              <button
-                type="button"
-                className={styles.clear}
-                onClick={() => {
-                  setQuery("");
-                  setOfficialOnly(false);
-                  onFilter("all");
-                }}
-              >
-                Clear filters
-              </button>
-            ) : null}
-          </p>
-
           {error ? (
             <p role="alert" className={styles.empty}>
               {error}
@@ -297,7 +282,7 @@ function Explore({
           ) : found.length === 0 ? (
             <div className={styles.emptyBox}>
               <p className={styles.empty}>
-                {q ? `No countries match “${query.trim()}”` : "No countries here"}
+                No countries here
                 {active !== "all" ? ` in ${filterLabel}` : ""}
                 {officialOnly ? " with an official source" : ""}.
               </p>
@@ -340,7 +325,9 @@ function DestinationRow({
     <>
       <CountryFlag code={row.code} width={24} />
       <span className={styles.rowName}>
-        <span className={styles.nameText}>{row.name}</span>
+        <span className={styles.nameText} title={row.name}>
+          {row.name}
+        </span>
         {passport && row.status?.status && !row.status.verified ? (
           <span className={styles.unconfirmed} title="Not yet checked against an official source">
             Unconfirmed
