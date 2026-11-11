@@ -197,7 +197,10 @@ function Explore({
                 </span>
               ) : null}
               <span className={styles.chipLabel}>{f.label}</span>
-              {showCounts ? <span className={styles.chipCount}>{counts[f.id]}</span> : null}
+              {/* the slot stays while counts load, so the chips never change width */}
+              {passport ? (
+                <span className={styles.chipCount}>{showCounts ? counts[f.id] : ""}</span>
+              ) : null}
             </button>
           ))}
         </div>

@@ -176,6 +176,10 @@
   font-weight: 500;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+  /* room for three digits (the most any filter can have), so a chip keeps its width
+   * whatever the count: 3, 79 or 198 */
+  min-width: 3ch;
+  text-align: left;
   transition: color 220ms ease;
 }
 .chip[data-active="true"] .chipCount {
