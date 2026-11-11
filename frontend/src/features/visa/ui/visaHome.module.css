@@ -74,27 +74,66 @@
 }
 
 /* ---------- filter bar: visa type chips | sort + view ---------- */
+/* Wide panel: chips and controls on one row, the count below.
+ * Narrower: chips on their own row, then the count with the controls beside it.
+ * Phone: chips, controls, count. */
+.main {
+  container: explore / inline-size;
+}
 .filterBar {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  grid-template-areas:
+    "chips . controls"
+    "count count count";
   align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
+  /* the empty middle column already spaces chips and controls apart */
+  gap: 14px 6px;
+}
+.filterBar > .chips {
+  grid-area: chips;
+}
+.filterBar > .controls {
+  grid-area: controls;
+}
+.filterBar > .resultCount {
+  grid-area: count;
+  min-height: 36px;
+}
+@container explore (max-width: 805px) {
+  .filterBar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "chips chips"
+      "count controls";
+  }
+}
+@container explore (max-width: 520px) {
+  .filterBar {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "chips"
+      "controls"
+      "count";
+  }
+  .filterBar > .controls {
+    justify-content: space-between;
+  }
 }
 .chips {
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 /* layers: chip background < gliding highlight < chip text, so the highlight slides over
  * the chips and the text stays readable while it moves */
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   height: 36px;
-  padding: 0 13px;
+  padding: 0 10px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
@@ -155,13 +194,12 @@
 .barEnd {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
 }
 .controls {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px 16px;
+  gap: 10px;
 }
 .sort {
   display: inline-flex;
@@ -224,14 +262,6 @@
 .viewButton[data-active="true"] {
   color: var(--accent);
 }
-.subBar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  min-height: 36px;
-}
 
 /* the results fade in when the filter or view changes */
 .results {
@@ -276,12 +306,13 @@
 .switch {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   height: 36px;
-  padding: 0 14px 0 8px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
+  padding: 0 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  white-space: nowrap;
   font:
     500 13px var(--font-inter),
     Inter,
@@ -293,13 +324,14 @@
     border-color 160ms ease,
     background-color 160ms ease;
 }
-.switch:hover {
-  border-color: var(--border-strong);
+.switch:hover .switchTrack {
+  background: var(--text-muted);
 }
 .switch[aria-checked="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
   color: var(--accent-strong);
+}
+.switch[aria-checked="true"]:hover .switchTrack {
+  background: var(--accent-hover);
 }
 .switchTrack {
   position: relative;
@@ -605,13 +637,5 @@
 @media (max-width: 720px) {
   .list[data-view="grid"] {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .filterBar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .controls {
-    width: 100%;
-    justify-content: space-between;
   }
 }

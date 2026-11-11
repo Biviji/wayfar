@@ -29,12 +29,13 @@ interface VisaCheckHomeProps {
 }
 
 type Filter = "all" | Exclude<StatusTone, "neutral">;
-const FILTERS: { id: Filter; label: string }[] = [
-  { id: "all", label: "All destinations" },
-  { id: "success", label: "Visa-free" },
-  { id: "info", label: "Visa on arrival" },
-  { id: "violet", label: "e-Visa" },
-  { id: "danger", label: "Visa required" },
+/** `label` is the short chip text; `name` is used in sentences and for screen readers. */
+const FILTERS: { id: Filter; label: string; name: string }[] = [
+  { id: "all", label: "All", name: "All destinations" },
+  { id: "success", label: "Visa-free", name: "Visa-free" },
+  { id: "info", label: "On arrival", name: "Visa on arrival" },
+  { id: "violet", label: "e-Visa", name: "e-Visa" },
+  { id: "danger", label: "Visa required", name: "Visa required" },
 ];
 
 /** How many rows the list shows before "Show all". */
@@ -167,7 +168,7 @@ function Explore({
   const shown = expanded ? found : found.slice(0, LIST_PAGE);
   const loading = countries.isPending || (!!passport && statuses.isPending);
   const error = countries.error?.message ?? (statuses.isError ? statuses.error.message : null);
-  const filterLabel = FILTERS.find((f) => f.id === active)!.label;
+  const filterLabel = FILTERS.find((f) => f.id === active)!.name;
   const narrowed = officialOnly || active !== "all";
 
   return (
@@ -202,6 +203,7 @@ function Explore({
                 aria-pressed={active === f.id}
                 aria-controls="vc-destinations"
                 disabled={!passport && f.id !== "all"}
+                aria-label={f.name}
                 title={
                   !passport && f.id !== "all"
                     ? "Choose your passport first"
@@ -220,26 +222,6 @@ function Explore({
               </button>
             ))}
           </div>
-        </div>
-
-        <div className={styles.subBar}>
-          <p className={styles.resultCount} aria-live="polite">
-            {loading
-              ? "Loading destinations…"
-              : `${found.length} ${found.length === 1 ? "country" : "countries"}`}
-            {narrowed && !loading ? (
-              <button
-                type="button"
-                className={styles.clear}
-                onClick={() => {
-                  setOfficialOnly(false);
-                  onFilter("all");
-                }}
-              >
-                Clear filters
-              </button>
-            ) : null}
-          </p>
           <div className={styles.controls}>
             {passport ? (
               <button
@@ -253,12 +235,12 @@ function Explore({
                 <span className={styles.switchTrack} aria-hidden="true">
                   <span className={styles.switchKnob} />
                 </span>
-                Official source only
+                Official only
               </button>
             ) : null}
             <div className={styles.barEnd}>
               <label className={styles.sort}>
-                <span className={styles.sortLabel}>Sort by:</span>
+                <span className="sr-only">Sort by</span>
                 <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
                   {SORTS.filter((s) => passport || s.id !== "stay").map((s) => (
                     <option key={s.id} value={s.id}>
@@ -294,6 +276,23 @@ function Explore({
               </div>
             </div>
           </div>
+          <p className={styles.resultCount} aria-live="polite">
+            {loading
+              ? "Loading destinations…"
+              : `${found.length} ${found.length === 1 ? "country" : "countries"}`}
+            {narrowed && !loading ? (
+              <button
+                type="button"
+                className={styles.clear}
+                onClick={() => {
+                  setOfficialOnly(false);
+                  onFilter("all");
+                }}
+              >
+                Clear filters
+              </button>
+            ) : null}
+          </p>
         </div>
 
         {!passport ? (
