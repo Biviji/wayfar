@@ -2,6 +2,7 @@
 
 import secrets
 import unicodedata
+from datetime import datetime
 from typing import Literal
 
 from sqlalchemy import and_, delete, func, select
@@ -15,6 +16,7 @@ from app.modules.people.models import Follow, PublicProfile
 from app.modules.people.schemas import (
     RESERVED,
     USERNAME_RE,
+    FeedItemOut,
     MutualsOut,
     PeoplePage,
     PersonOut,
@@ -216,10 +218,16 @@ def people(
     """Followers or following of `username`, newest first, optionally filtered by name/handle."""
     owner = by_username(db, username)
     if kind == "followers":
-        stmt = select(Follow.follower_id).where(Follow.followee_id == owner.user_id)
+        stmt = select(Follow.follower_id, Follow.created_at).where(
+            Follow.followee_id == owner.user_id
+        )
     else:
-        stmt = select(Follow.followee_id).where(Follow.follower_id == owner.user_id)
-    ids = list(db.scalars(stmt.order_by(Follow.created_at.desc())))
+        stmt = select(Follow.followee_id, Follow.created_at).where(
+            Follow.follower_id == owner.user_id
+        )
+    pairs = [(r[0], r[1]) for r in db.execute(stmt.order_by(Follow.created_at.desc()))]
+    ids = [i for i, _ in pairs]
+    since = dict(pairs)
 
     profiles = {
         p.user_id: p
@@ -240,6 +248,7 @@ def people(
             name=users[i].name,
             location=profiles[i].location,
             relation=relations[i],
+            since=since[i],
         )
         for i in page
     ]
@@ -273,3 +282,60 @@ def profile_trips(db: Session, viewer: User, username: str) -> ProfileTripsOut:
         items=[trips.to_out(db, t, viewer.id) for t in shown],
         hidden=trips.hidden_count(db, owner.user_id, is_follower=is_follower),
     )
+
+
+def search(db: Session, viewer: User, q: str, limit: int = 20) -> list[PersonOut]:
+    """Travellers whose name or username contains `q`."""
+    needle = q.strip().lower().removeprefix("@")
+    if len(needle) < 2:
+        return []
+    by_handle = list(
+        db.scalars(
+            select(PublicProfile.user_id)
+            .where(PublicProfile.username.contains(needle, autoescape=True))
+            .limit(limit)
+        )
+    )
+    ids = list(dict.fromkeys(by_handle + auth.ids_by_name(db, needle, limit)))
+    profiles = {
+        p.user_id: p
+        for p in db.scalars(select(PublicProfile).where(PublicProfile.user_id.in_(ids)))
+    }
+    users = auth.users_by_id(db, ids)
+    ids = [i for i in ids if i in profiles and i in users][:limit]  # only people with a profile
+    relations = _relations(db, viewer.id, ids)
+    return [
+        PersonOut(
+            username=profiles[i].username,
+            name=users[i].name,
+            location=profiles[i].location,
+            relation=relations[i],
+        )
+        for i in ids
+    ]
+
+
+def feed(db: Session, viewer: User, limit: int = 30) -> list[FeedItemOut]:
+    """Recent trips (with dates) that people you follow share with followers or everyone."""
+    followed = list(db.scalars(select(Follow.followee_id).where(Follow.follower_id == viewer.id)))
+    profiles = {
+        p.user_id: p
+        for p in db.scalars(select(PublicProfile).where(PublicProfile.user_id.in_(followed)))
+    }
+    users = auth.users_by_id(db, followed)
+    items: list[tuple[datetime, FeedItemOut]] = []
+    for owner_id in followed:
+        if owner_id not in profiles or owner_id not in users:
+            continue
+        owner = PersonOut(
+            username=profiles[owner_id].username,
+            name=users[owner_id].name,
+            location=profiles[owner_id].location,
+            relation=Relation(is_me=False, following=True, follows_you=False),
+        )
+        for t in trips.visible(db, owner_id, is_owner=False, is_follower=True):
+            items.append(
+                (t.updated_at, FeedItemOut(owner=owner, trip=trips.to_out(db, t, viewer.id)))
+            )
+    items.sort(key=lambda pair: pair[0], reverse=True)
+    return [item for _, item in items[:limit]]

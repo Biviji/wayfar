@@ -103,12 +103,13 @@ class ProfileOut(BaseModel):
 
 
 class PersonOut(BaseModel):
-    """One row in a followers / following list."""
+    """One row in a followers / following list or search results."""
 
     username: str
     name: str
     location: str | None
     relation: Relation
+    since: datetime | None = None  # when they followed (followers) / were followed (following)
 
 
 class PeoplePage(BaseModel):
@@ -120,3 +121,10 @@ class PeoplePage(BaseModel):
 class ProfileTripsOut(BaseModel):
     items: list[TripOut]
     hidden: int  # trips shared with followers that this viewer can't see
+
+
+class FeedItemOut(BaseModel):
+    """A trip shared by someone you follow."""
+
+    owner: PersonOut
+    trip: TripOut

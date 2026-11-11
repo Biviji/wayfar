@@ -853,6 +853,123 @@
         }
       }
     },
+    "/people/search": {
+      "get": {
+        "tags": [
+          "people"
+        ],
+        "summary": "Search",
+        "operationId": "search_people_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 60,
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PersonOut"
+                  },
+                  "title": "Response Search People Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/people/me/feed": {
+      "get": {
+        "tags": [
+          "people"
+        ],
+        "summary": "Feed",
+        "operationId": "feed_people_me_feed_get",
+        "parameters": [
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FeedItemOut"
+                  },
+                  "title": "Response Feed People Me Feed Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/people/me/followers/{username}": {
       "delete": {
         "tags": [
@@ -2122,6 +2239,23 @@
         "title": "DestinationStatusOut",
         "description": "One line in the country picker: the short answer for a destination."
       },
+      "FeedItemOut": {
+        "properties": {
+          "owner": {
+            "$ref": "#/components/schemas/PersonOut"
+          },
+          "trip": {
+            "$ref": "#/components/schemas/TripOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "owner",
+          "trip"
+        ],
+        "title": "FeedItemOut",
+        "description": "A trip shared by someone you follow."
+      },
       "ForgotPasswordIn": {
         "properties": {
           "email": {
@@ -2283,6 +2417,18 @@
           },
           "relation": {
             "$ref": "#/components/schemas/Relation"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
           }
         },
         "type": "object",
@@ -2293,7 +2439,7 @@
           "relation"
         ],
         "title": "PersonOut",
-        "description": "One row in a followers / following list."
+        "description": "One row in a followers / following list or search results."
       },
       "ProfileOut": {
         "properties": {

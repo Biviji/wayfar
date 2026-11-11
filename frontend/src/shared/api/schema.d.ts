@@ -230,6 +230,40 @@ export interface paths {
     patch: operations["update_my_profile_people_me_patch"];
     trace?: never;
   };
+  "/people/search": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Search */
+    get: operations["search_people_search_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/people/me/feed": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Feed */
+    get: operations["feed_people_me_feed_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/people/me/followers/{username}": {
     parameters: {
       query?: never;
@@ -574,6 +608,14 @@ export interface components {
       /** Verified */
       verified: boolean;
     };
+    /**
+     * FeedItemOut
+     * @description A trip shared by someone you follow.
+     */
+    FeedItemOut: {
+      owner: components["schemas"]["PersonOut"];
+      trip: components["schemas"]["TripOut"];
+    };
     /** ForgotPasswordIn */
     ForgotPasswordIn: {
       /** Email */
@@ -633,7 +675,7 @@ export interface components {
     };
     /**
      * PersonOut
-     * @description One row in a followers / following list.
+     * @description One row in a followers / following list or search results.
      */
     PersonOut: {
       /** Username */
@@ -643,6 +685,8 @@ export interface components {
       /** Location */
       location: string | null;
       relation: components["schemas"]["Relation"];
+      /** Since */
+      since?: string | null;
     };
     /** ProfileOut */
     ProfileOut: {
@@ -1580,6 +1624,70 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["ProfileOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  search_people_search_get: {
+    parameters: {
+      query?: {
+        q?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PersonOut"][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  feed_people_me_feed_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["FeedItemOut"][];
         };
       };
       /** @description Validation Error */

@@ -1,3 +1,5 @@
+from datetime import date, timedelta
+
 from fastapi.testclient import TestClient
 
 from app.main import create_app
@@ -134,3 +136,32 @@ def test_answers_are_never_cached(client: TestClient) -> None:
     res = client.get("/people/me")
     assert res.headers["cache-control"] == "private, no-store"
     assert "Cookie" in res.headers["vary"]
+
+
+def test_search_feed_and_follow_times() -> None:
+    viktoria, mei = two_travellers()
+    v_handle = viktoria.get("/people/me").json()["username"]
+
+    found = viktoria.get("/people/search?q=mei").json()
+    assert [p["username"] for p in found] == ["meiling.eats"]
+    assert viktoria.get("/people/search?q=LING").json()[0]["name"] == "Mei Ling"
+    assert viktoria.get("/people/search?q=m").json() == []  # too short
+    assert viktoria.get("/people/search?q=%25").json() == []  # wildcards are literal
+
+    # Mei shares trips; Viktoria's feed shows them once she follows Mei
+    start = (date.today() + timedelta(days=20)).isoformat()
+    end = (date.today() + timedelta(days=25)).isoformat()
+    base = {"destination": "JP", "start_date": start, "end_date": end}
+    mei.post("/trips", json={**base, "title": "Public", "visibility": "public"})
+    mei.post("/trips", json={**base, "title": "For followers", "visibility": "followers"})
+    mei.post("/trips", json={**base, "title": "Private"})
+    assert viktoria.get("/people/me/feed").json() == []
+    viktoria.put("/people/meiling.eats/follow")
+    feed = viktoria.get("/people/me/feed").json()
+    assert sorted(i["trip"]["title"] for i in feed) == ["For followers", "Public"]
+    assert feed[0]["owner"]["username"] == "meiling.eats"
+    assert feed[0]["trip"]["visa"] is None  # never someone else's passport
+
+    mei.put(f"/people/{v_handle}/follow")
+    row = viktoria.get(f"/people/{v_handle}/followers").json()["items"][0]
+    assert row["since"] is not None

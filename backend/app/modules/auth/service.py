@@ -348,6 +348,13 @@ def users_by_id(db: Session, ids: list[str]) -> dict[str, User]:
     return {u.id: u for u in db.scalars(select(User).where(User.id.in_(ids)))}
 
 
+def ids_by_name(db: Session, text: str, limit: int = 50) -> list[str]:
+    """Accounts whose name contains `text` (case-insensitive), for traveller search."""
+    return list(
+        db.scalars(select(User.id).where(User.name.icontains(text, autoescape=True)).limit(limit))
+    )
+
+
 def rename(db: Session, user: User, name: str) -> User:
     """`name` must already be validated (auth.schemas.FullName)."""
     user.name = name
