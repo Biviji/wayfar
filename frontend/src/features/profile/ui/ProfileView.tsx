@@ -24,6 +24,7 @@ import {
   RouteIcon,
   ShareIcon,
 } from "./peopleIcons";
+import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import styles from "./people.module.css";
 
 const TABS = [
@@ -110,6 +111,7 @@ export function ProfileView({
       <ProfileHeader profile={profile} />
 
       <nav className={styles.tabs} aria-label="Profile sections">
+        <SlidingIndicator variant="underline" />
         {TABS.map((t) => (
           <Link
             key={t.id}

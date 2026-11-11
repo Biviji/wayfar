@@ -157,6 +157,7 @@ a.stat:hover dt {
 
 /* ---------- tabs ---------- */
 .tabs {
+  position: relative;
   display: flex;
   gap: 28px;
   border-bottom: 1px solid var(--border);
@@ -170,8 +171,14 @@ a.stat:hover dt {
   color: var(--text);
   white-space: nowrap;
 }
+.tab {
+  transition: color 260ms ease;
+}
 .tab:hover {
   color: var(--ink);
+}
+.tabs[data-indicator] .tab[aria-current="page"] {
+  border-bottom-color: transparent; /* the gliding underline takes over */
 }
 .tab[aria-current="page"] {
   color: var(--accent);

@@ -5,8 +5,10 @@ import type { ReactNode } from "react";
 import { LogoutButton, PrivacySettings, SecuritySettings, useMe } from "@/features/auth";
 import { TravelProfileForm, useTravelProfile } from "@/features/profile";
 import { useIsClient } from "@/shared/lib/hooks";
+import { useScrollSpy } from "@/shared/lib/scrollSpy";
 import { toast } from "@/shared/lib/toast";
 import { DocIcon, GlobeIcon, LockIcon, UsersIcon } from "@/shared/ui/icons";
+import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import { Bone, SkeletonGroup } from "@/shared/ui/states";
 import styles from "./settings.module.css";
 
@@ -16,6 +18,7 @@ const SECTIONS = [
   { id: "security", label: "Login & security", icon: <LockIcon size={15} /> },
   { id: "privacy", label: "Privacy", icon: <GlobeIcon size={15} /> },
 ];
+const SECTION_IDS = SECTIONS.map((s) => s.id);
 
 function Section({
   id,
@@ -48,6 +51,7 @@ export function SettingsPage() {
   const meQuery = useMe();
   const me = { data: hydrated ? meQuery.data : undefined };
   const travel = useTravelProfile(!!me.data);
+  const spy = useScrollSpy(SECTION_IDS);
 
   return (
     <div className={styles.page}>
@@ -58,8 +62,18 @@ export function SettingsPage() {
 
       <div className={styles.layout}>
         <nav className={styles.menu} aria-label="Settings sections">
+          <SlidingIndicator variant="pill" />
           {SECTIONS.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className={styles.menuItem}>
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              className={styles.menuItem}
+              aria-current={hydrated && spy.active === s.id ? "location" : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                spy.go(s.id);
+              }}
+            >
               {s.icon}
               {s.label}
             </a>

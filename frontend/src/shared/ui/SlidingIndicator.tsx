@@ -4,7 +4,8 @@ import { useLayoutEffect, useRef } from "react";
 import styles from "./slidingIndicator.module.css";
 
 const ACTIVE =
-  ':scope > [aria-current="page"], :scope > [aria-selected="true"], :scope > [data-active="true"]';
+  ':scope > [aria-current="page"], :scope > [aria-current="location"], ' +
+  ':scope > [aria-selected="true"], :scope > [data-active="true"]';
 
 /**
  * A highlight that glides to the active item of its parent (a nav or tablist that is

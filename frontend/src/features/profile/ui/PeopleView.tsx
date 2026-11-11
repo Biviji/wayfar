@@ -17,6 +17,7 @@ import {
 } from "../api/people";
 import { Avatar, FollowButton, formatCount } from "./PeopleParts";
 import { ArrowLeftIcon, MoreIcon, SearchIcon } from "./peopleIcons";
+import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import styles from "./people.module.css";
 
 /** Board Followers: `/u/[username]/followers` (and `?tab=following`), search, Show more. */
@@ -54,6 +55,7 @@ export function PeopleView({ profileRef }: { profileRef: ProfileRef }) {
 
       <div className={styles.listBar}>
         <nav className={styles.tabs} aria-label="Followers and following">
+          <SlidingIndicator variant="underline" />
           {(["followers", "following"] as const).map((k) => (
             <Link
               key={k}
