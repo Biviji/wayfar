@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import Link from "next/link";
 import { useCountries } from "@/shared/api/countries";
 import { toast } from "@/shared/lib/toast";
@@ -41,6 +43,8 @@ interface VisaResultViewProps {
   onPassportChange?: (code: string | null) => void;
   /** Where "Plan a trip here" goes. */
   planHref: (destination: string) => string;
+  /** Extra button under "Plan a trip here", e.g. Save (from the saved feature). */
+  extraAction?: ReactNode;
 }
 
 /** Boards VisaFree / VisaArrival / VisaEvisa / VisaRequired / VisaNoData. */
@@ -49,6 +53,7 @@ export function VisaResultView({
   onSubmit,
   onPassportChange,
   planHref,
+  extraAction,
 }: VisaResultViewProps) {
   const check = useVisaCheck(search);
   const countries = useCountries();
@@ -116,7 +121,12 @@ export function VisaResultView({
           {check.error.message}
         </StatusScreen>
       ) : data?.rule ? (
-        <Result data={data} rule={data.rule} planHref={planHref(search.destination)} />
+        <Result
+          data={data}
+          rule={data.rule}
+          planHref={planHref(search.destination)}
+          extraAction={extraAction}
+        />
       ) : data ? (
         <NoData data={data} />
       ) : null}
@@ -126,7 +136,17 @@ export function VisaResultView({
 
 type Rule = NonNullable<VisaCheck["rule"]>;
 
-function Result({ data, rule, planHref }: { data: VisaCheck; rule: Rule; planHref: string }) {
+function Result({
+  data,
+  rule,
+  planHref,
+  extraAction,
+}: {
+  data: VisaCheck;
+  rule: Rule;
+  planHref: string;
+  extraAction?: ReactNode;
+}) {
   const tone = TONE_COLORS[toneOf(rule)];
   const unconfirmed = !rule.verified;
   const trip = tripLine(rule, data.trip);
@@ -290,7 +310,7 @@ function Result({ data, rule, planHref }: { data: VisaCheck; rule: Rule; planHre
       </div>
 
       <aside className={styles.sidebar} aria-label="Summary">
-        <AtAGlance rule={rule} planHref={planHref} />
+        <AtAGlance rule={rule} planHref={planHref} extraAction={extraAction} />
         <SourcePanel rule={rule} />
       </aside>
     </div>
@@ -339,7 +359,15 @@ function maxStayText(rule: Rule) {
 }
 
 /** Sidebar summary: the short answer and the actions, at a normal size. */
-function AtAGlance({ rule, planHref }: { rule: Rule; planHref: string }) {
+function AtAGlance({
+  rule,
+  planHref,
+  extraAction,
+}: {
+  rule: Rule;
+  planHref: string;
+  extraAction?: ReactNode;
+}) {
   const pill = statusPill(rule.status, null);
   const tone = TONE_COLORS[pill.tone];
 
@@ -384,6 +412,7 @@ function AtAGlance({ rule, planHref }: { rule: Rule; planHref: string }) {
           <PlusIcon />
           Plan a trip here
         </Link>
+        {extraAction}
         <button type="button" className={styles.copy} onClick={() => void copyLink()}>
           <LinkIcon />
           Copy link

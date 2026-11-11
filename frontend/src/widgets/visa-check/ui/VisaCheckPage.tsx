@@ -3,6 +3,8 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMe } from "@/features/auth";
 import { useTravelProfile } from "@/features/profile";
+import { SaveDestinationButton } from "@/features/saved";
+import { useCountries } from "@/shared/api/countries";
 import {
   parseSearch,
   searchHref,
@@ -24,6 +26,7 @@ const passportKey = (account: string) => `wayfar:visa-passport:${account}`;
  */
 export function VisaCheckPage() {
   const router = useRouter();
+  const countries = useCountries();
   const search = parseSearch(useSearchParams());
   const me = useMe();
   const profile = useTravelProfile(!!me.data);
@@ -49,6 +52,14 @@ export function VisaCheckPage() {
         key={searchHref(s)}
         search={s}
         onSubmit={submit}
+        extraAction={
+          hydrated && me.data ? (
+            <SaveDestinationButton
+              code={s.destination}
+              name={countries.data?.find((c) => c.code === s.destination)?.name ?? s.destination}
+            />
+          ) : null
+        }
         planHref={(to) => {
           const q = new URLSearchParams({ to });
           if (s.depart && s.returnDate) {

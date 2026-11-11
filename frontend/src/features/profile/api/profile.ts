@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError, type Schemas } from "@/shared/api/client";
 
 export type TravelProfile = Schemas["TravelProfileOut"];
@@ -10,11 +10,20 @@ export const useCurrencies = () =>
     staleTime: Infinity,
   });
 
-export const useSaveTravelProfile = () =>
-  useMutation({
+export function useSaveTravelProfile() {
+  const qc = useQueryClient();
+  return useMutation({
     mutationFn: (body: Schemas["TravelProfileIn"]) =>
       api<TravelProfile>("/profile/travel", { method: "PUT", body }),
+    onSuccess: (profile) => {
+      qc.setQueryData(["profile", "travel"], profile);
+      // visa lines on trips and saved destinations depend on the passport
+      void qc.invalidateQueries({ queryKey: ["trips"] });
+      void qc.invalidateQueries({ queryKey: ["saved"] });
+      void qc.invalidateQueries({ queryKey: ["auth", "me"] });
+    },
   });
+}
 
 /**
  * The signed-in traveller's documents. null when signed out or not set up yet, so pages that

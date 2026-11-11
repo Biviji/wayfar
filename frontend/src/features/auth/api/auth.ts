@@ -51,6 +51,35 @@ export function useLogout() {
   });
 }
 
+/* ---------------- account settings ---------------- */
+
+export function useUpdateAccount() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["AccountUpdateIn"]) =>
+      api<User>("/auth/me", { method: "PATCH", body }),
+    onSuccess: (user) => qc.setQueryData(meKey, user),
+  });
+}
+
+export const useChangePassword = () =>
+  useMutation({
+    mutationFn: (body: Schemas["ChangePasswordIn"]) => api<void>("/auth/password", { body }),
+  });
+
+/** Deletes the account; the cache is cleared like a logout. */
+export function useDeleteAccount() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["DeleteAccountIn"]) =>
+      api<void>("/auth/me", { method: "DELETE", body }),
+    onSuccess: () => {
+      forgetLastUser();
+      qc.setQueryData(meKey, null);
+    },
+  });
+}
+
 /** Seconds until another verification code can be sent. */
 export function useResendStatus(enabled: boolean) {
   return useQuery({

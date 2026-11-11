@@ -85,11 +85,16 @@ const SERVER_FIELDS: Record<string, FieldPath<TravelProfileValues>> = {
 
 interface Props {
   onSaved: (profile: TravelProfile) => void;
-  onBack: () => void;
+  /** Sign-up only: back to the previous step. */
+  onBack?: () => void;
+  /** Settings: start from the saved documents. */
+  initial?: TravelProfile | null;
+  variant?: "onboarding" | "settings";
 }
 
 /** Step 3 of 3: citizenship and passport expiry are required; the rest is optional. */
-export function TravelProfileForm({ onSaved, onBack }: Props) {
+export function TravelProfileForm({ onSaved, onBack, initial, variant = "onboarding" }: Props) {
+  const settings = variant === "settings";
   const currencies = useCurrencies();
   const save = useSaveTravelProfile();
   const today = todayIso();
@@ -100,14 +105,23 @@ export function TravelProfileForm({ onSaved, onBack }: Props) {
     resolver: zodResolver(schema),
     mode: "onTouched",
     reValidateMode: "onChange",
-    defaultValues: {
-      citizenships: [{ code: "" }],
-      passportExpiry: "",
-      dateOfBirth: "",
-      residence: "",
-      homeAirport: "",
-      currency: "",
-    },
+    defaultValues: initial
+      ? {
+          citizenships: initial.citizenships.map((code) => ({ code })),
+          passportExpiry: initial.passport_expiry,
+          dateOfBirth: initial.date_of_birth ?? "",
+          residence: initial.residence ?? "",
+          homeAirport: initial.home_airport ?? "",
+          currency: initial.currency ?? "",
+        }
+      : {
+          citizenships: [{ code: "" }],
+          passportExpiry: "",
+          dateOfBirth: "",
+          residence: "",
+          homeAirport: "",
+          currency: "",
+        },
   });
   const { fields, append, remove } = useFieldArray({ control, name: "citizenships" });
   const currencyValue = useWatch({ control, name: "currency" });
@@ -149,16 +163,20 @@ export function TravelProfileForm({ onSaved, onBack }: Props) {
 
   return (
     <FormCard
-      maxWidth={480}
+      maxWidth={settings ? 720 : 480}
       gap={22}
-      padding="30px 28px"
+      padding={settings ? "24px" : "30px 28px"}
       onSubmit={onSubmit}
       aria-labelledby="pf-title"
     >
       <CardHeading
         tight
-        step={<StepIndicator step={3} total={3} label="Travel profile" />}
-        title={<span id="pf-title">Tell us about your travel documents</span>}
+        step={settings ? undefined : <StepIndicator step={3} total={3} label="Travel profile" />}
+        title={
+          <span id="pf-title">
+            {settings ? "Travel documents" : "Tell us about your travel documents"}
+          </span>
+        }
         alert={
           alert ? (
             <FormAlert>{alert}</FormAlert>
@@ -460,15 +478,20 @@ export function TravelProfileForm({ onSaved, onBack }: Props) {
         </div>
       </div>
 
-      <div style={{ display: "flex", gap: 10 }}>
-        <SecondaryButton onClick={onBack}>Back</SecondaryButton>
-        <SubmitButton loading={save.isPending} style={{ flexGrow: 1, width: "auto" }}>
-          Finish setup
+      <div style={{ display: "flex", gap: 10, justifyContent: settings ? "flex-end" : undefined }}>
+        {onBack ? <SecondaryButton onClick={onBack}>Back</SecondaryButton> : null}
+        <SubmitButton
+          loading={save.isPending}
+          style={settings ? { width: "auto", padding: "0 24px" } : { flexGrow: 1, width: "auto" }}
+        >
+          {settings ? "Save documents" : "Finish setup"}
         </SubmitButton>
       </div>
-      <div style={{ textAlign: "center", fontSize: 12, color: "var(--text-muted)" }}>
-        You can change these details later in Settings.
-      </div>
+      {settings ? null : (
+        <div style={{ textAlign: "center", fontSize: 12, color: "var(--text-muted)" }}>
+          You can change these details later in Settings.
+        </div>
+      )}
     </FormCard>
   );
 }
