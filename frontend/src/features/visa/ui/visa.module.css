@@ -60,9 +60,9 @@
 }
 .search[data-variant="home"] {
   grid-template-columns:
-    minmax(0, 1fr) 40px minmax(0, 1.25fr) minmax(120px, 150px) minmax(120px, 150px)
+    minmax(0, 1fr) minmax(0, 1.3fr) minmax(130px, 160px) minmax(130px, 160px)
     auto;
-  grid-template-areas: "pass swap dest dep ret btn";
+  grid-template-areas: "pass dest dep ret btn";
 }
 .search[data-variant="home"],
 .search[data-variant="passport"] {
@@ -126,10 +126,10 @@
 /* below 1180px: where on the first row, when + button on the second */
 @media (max-width: 1180px) {
   .search[data-variant="home"] {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-areas:
-      "pass pass swap dest dest"
-      "dep ret . btn btn";
+      "pass pass dest dest"
+      "dep ret btn btn";
   }
   .search[data-variant="compact"] {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -754,4 +754,14 @@
 .stayChip:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+/* home: "Travel dates (optional)" spans both date fields, so Return's own label is hidden
+ * visually (kept for screen readers) but keeps its height so the boxes line up */
+.returnLabel {
+  color: transparent;
+  user-select: none;
+}
+.search[data-variant="home"] .segment[data-area="dep"] label {
+  white-space: nowrap;
 }

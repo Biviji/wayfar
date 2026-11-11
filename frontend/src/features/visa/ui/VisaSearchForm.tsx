@@ -10,7 +10,7 @@ import { describedBy, Field, SubmitButton } from "@/shared/ui/form";
 import { useDestinations } from "../api/visa";
 import { visaSearchSchema, type VisaSearch } from "../model/search";
 import { formatStay, POPULAR_DESTINATIONS, statusPill, TONE_COLORS } from "../model/status";
-import { ArrowRightIcon, CalendarIcon, PassportIcon, SearchIcon, SwapIcon } from "./icons";
+import { ArrowRightIcon, CalendarIcon, PassportIcon, SearchIcon } from "./icons";
 import styles from "./visa.module.css";
 
 export interface VisaSearchValues {
@@ -48,7 +48,7 @@ interface VisaSearchFormProps {
   form: VisaSearchFormApi;
   onSubmit: (values: VisaSearch) => void;
   /**
-   * home: inside the visa check card (swap button, "Check requirements").
+   * home: inside the visa check card ("Travel dates (optional)", "Check requirements").
    * compact: result pages ("Destination", "Check").
    * passport: only the passport ("Check by destination" tab).
    */
@@ -73,7 +73,6 @@ export function VisaSearchForm({
     control,
     handleSubmit,
     getValues,
-    setValue,
     formState: { errors },
   } = form;
   const passport = useWatch({ control, name: "passport" });
@@ -142,30 +141,8 @@ export function VisaSearchForm({
 
       {variant === "passport" ? null : (
         <>
-          {home ? (
-            <div className={styles.swapSlot}>
-              <button
-                type="button"
-                className={styles.swap}
-                aria-label="Swap passport and destination"
-                onClick={() => {
-                  const { passport: p, destination: d } = getValues();
-                  setValue("passport", d);
-                  setValue("destination", p);
-                  onPassportChange?.(d || null);
-                }}
-              >
-                <SwapIcon />
-              </button>
-            </div>
-          ) : null}
-
           <div className={styles.segment} data-area="dest">
-            <Field
-              id="vc-destination"
-              label={compact ? "Destination" : "Where are you going?"}
-              error={errors.destination?.message}
-            >
+            <Field id="vc-destination" label="Destination" error={errors.destination?.message}>
               <Controller
                 control={control}
                 name="destination"
@@ -180,7 +157,7 @@ export function VisaSearchForm({
                     }}
                     onBlur={f.onBlur}
                     icon={<SearchIcon size={15} />}
-                    placeholder={compact ? "Search a country" : "Search a country or destination"}
+                    placeholder="Search a country"
                     pickerTitle="Where are you going?"
                     pickerSubtitle={
                       passport
@@ -202,6 +179,7 @@ export function VisaSearchForm({
             form={form}
             maxStay={byCode.get(destination)?.max_stay_days ?? null}
             onApply={compact ? apply : undefined}
+            optional={home}
           />
 
           <SubmitButton className={styles.checkButton}>
@@ -224,8 +202,11 @@ function TravelDates({
   form,
   maxStay,
   onApply,
+  optional = false,
 }: {
   form: VisaSearchFormApi;
+  /** Home: one "Travel dates (optional)" label over both fields. */
+  optional?: boolean;
   maxStay: number | null;
   /** Called after the calendar's Apply (result pages re-run the search). */
   onApply?: () => void;
@@ -247,7 +228,7 @@ function TravelDates({
       <div className={styles.segment} data-area="dep">
         <Field
           id="vc-depart"
-          label="Departure"
+          label={optional ? "Travel dates (optional)" : "Departure"}
           trailing={
             depart ? (
               <ClearButton label="Clear travel dates" onClick={() => set(null, null)} />
@@ -257,7 +238,7 @@ function TravelDates({
           <DateButton
             id="vc-depart"
             value={depart}
-            placeholder="Add date"
+            placeholder={optional ? "Departure" : "Add date"}
             onOpen={() => setOpen(true)}
           />
         </Field>
@@ -265,7 +246,7 @@ function TravelDates({
       <div className={styles.segment} data-area="ret">
         <Field
           id="vc-return"
-          label="Return"
+          label={optional ? <span className={styles.returnLabel}>Return</span> : "Return"}
           error={error}
           trailing={
             returnDate ? (
@@ -276,7 +257,7 @@ function TravelDates({
           <DateButton
             id="vc-return"
             value={returnDate}
-            placeholder={depart ? "One way" : "Add date"}
+            placeholder={depart ? "One way" : optional ? "Return" : "Add date"}
             describedBy={describedBy("vc-return", error)}
             onOpen={() => setOpen(true)}
           />

@@ -1,260 +1,287 @@
-/* Visa check home (redesign): hero with photo, search card with tabs, photo cards, legend. */
+/* Visa check home: heading, search row, explore destinations (tabs, photo cards, full list),
+ * and the "Understanding visa types" legend. */
 
-/* ---------- hero ---------- */
-.hero {
-  position: relative;
-  /* bleed to the edges of <main>, whose padding is 24px max(16px, 3vw) 32px */
-  margin: -24px calc(-1 * max(16px, 3vw)) 0;
-  padding: 28px max(16px, 3vw) 76px;
-  min-height: 200px;
-  background:
-    linear-gradient(
-      90deg,
-      var(--bg) 0%,
-      var(--bg) 30%,
-      rgba(246, 247, 249, 0.6) 48%,
-      rgba(246, 247, 249, 0) 64%
-    ),
-    linear-gradient(0deg, var(--bg) 0%, rgba(246, 247, 249, 0) 34%),
-    url("/images/visa/hero.jpg") right top / auto 100% no-repeat,
-    var(--bg);
-}
-.heroText {
-  position: relative;
+/* ---------- heading ---------- */
+.head {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  max-width: 640px;
-}
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--heading);
-}
-.eyebrow svg {
-  color: var(--accent);
+  gap: 6px;
 }
 .title {
-  margin: 4px 0 0;
-  font-size: 42px;
+  margin: 0;
+  font-size: 32px;
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
   color: var(--heading-2);
 }
 .subtitle {
   margin: 0;
-  font-size: 16px;
+  font-size: 14px;
   color: var(--text);
 }
-.features {
-  list-style: none;
-  margin: 8px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
-}
-.features li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--heading);
-}
-.features svg {
-  color: var(--text-muted);
-}
 
-/* ---------- search card ---------- */
+/* ---------- search ---------- */
 .searchCard {
-  position: relative;
-  margin-top: -64px;
-  padding: 14px 18px 18px;
-  background: rgba(255, 255, 255, 0.94);
+  padding: 18px 20px 20px;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
+}
+
+/* ---------- explore ---------- */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  align-items: start;
+}
+.main {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
+}
+.exploreHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+.h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--text);
+}
+.note svg {
+  flex-shrink: 0;
+}
+
+/* underline tabs, one per visa type, with counts for the chosen passport */
+.tabsRow {
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabsRow::-webkit-scrollbar {
+  display: none;
 }
 .tabs {
   position: relative;
-  display: inline-flex;
-  align-self: flex-start;
-  padding: 4px;
+  display: flex;
   gap: 4px;
-  border-radius: 12px;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  width: max-content;
 }
 .tab {
-  white-space: nowrap;
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 16px;
+  gap: 7px;
+  height: 42px;
+  padding: 0 12px;
   border: 0;
-  border-radius: 9px;
-  background: transparent;
+  border-bottom: 2px solid transparent;
+  background: none;
   font:
     500 13px var(--font-inter),
     Inter,
     system-ui,
     sans-serif;
-  color: var(--heading);
+  color: var(--text);
+  white-space: nowrap;
   cursor: pointer;
+  transition: color 220ms ease;
 }
-.tab:hover {
+.tab:hover:not(:disabled) {
   color: var(--ink);
 }
-.tab {
-  position: relative;
-  z-index: 1;
-  transition:
-    color 260ms ease,
-    background-color 200ms ease;
-}
-.tabs[data-indicator] .tab[aria-selected="true"] {
-  background: transparent; /* the gliding pill takes over */
-}
 .tab[aria-selected="true"] {
-  background: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+.tabs[data-indicator] .tab[aria-selected="true"] {
+  border-bottom-color: transparent; /* the gliding underline takes over */
+}
+.tab:disabled {
+  color: var(--text-faint);
+  cursor: not-allowed;
 }
 .tab:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 1px;
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+.tabDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.tab:disabled .tabDot {
+  opacity: 0.4;
+}
+.tabCount {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--divider);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+.tab[aria-selected="true"] .tabCount {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
-/* ---------- columns ---------- */
-.columns {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 20px;
-  margin-top: 4px;
-}
-.main {
-  flex: 999 1 560px;
-  min-width: 0;
+/* the panel content fades in on each tab */
+.main [role="tabpanel"] {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  animation: panel-in 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.sectionHead {
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+.h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.h3Count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.passportPrompt {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px 16px;
-}
-.h2 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.chip {
-  height: 32px;
-  padding: 0 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  font:
-    500 12px var(--font-inter),
-    Inter,
-    system-ui,
-    sans-serif;
-  color: var(--heading);
-  cursor: pointer;
-}
-.chip:hover:not(:disabled) {
-  border-color: var(--control-border);
-  color: var(--ink);
-}
-.chip[aria-pressed="true"] {
+  padding: 14px 16px;
+  border-radius: 12px;
   background: var(--accent-soft);
-  border-color: var(--accent-soft-2);
-  color: var(--accent);
-  font-weight: 600;
-}
-.chip:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-.chip:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
 }
 
 /* ---------- photo cards ---------- */
 .grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
   gap: 12px;
+}
+.grid > li {
+  display: flex;
 }
 .card {
   display: flex;
   flex-direction: column;
+  width: 100%;
   padding: 0;
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
   text-align: left;
   font: inherit;
   color: var(--ink);
   cursor: pointer;
-  transition: border-color 0.15s ease;
+  transition: border-color 200ms ease;
 }
 .card:hover {
-  border-color: var(--control-border);
+  border-color: var(--border-strong);
 }
 .card:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+.photoWrap {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--divider);
+}
 .photo {
   display: block;
   width: 100%;
-  height: 78px;
+  height: 100%;
   object-fit: cover;
-  background: var(--divider);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card:hover .photo,
+.card:focus-visible .photo {
+  transform: scale(1.06);
+}
+/* status on the photo: icon + text, never colour alone */
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: calc(100% - 20px);
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .cardBody {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 10px 12px 12px;
+  gap: 4px;
+  padding: 12px 14px 14px;
+  flex-grow: 1;
 }
 .cardName {
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 100%;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
-}
-.cardName svg {
-  color: var(--text-muted);
 }
 .nameText {
   flex-grow: 1;
@@ -263,31 +290,58 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  max-width: 100%;
-  padding: 3px 9px;
-  border-radius: 999px;
+.cardHint {
   font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.pill[data-tone="neutral"] {
-  background: var(--divider);
   color: var(--text);
 }
+.unconfirmed {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text);
+}
+.cardCta {
+  align-self: flex-start;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.cardCta svg {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card:hover .cardCta svg {
+  transform: translateX(3px);
+}
 
-/* ---------- all destinations ---------- */
+/* ---------- full list ---------- */
+.all {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+.allHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
 .filterBox {
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 40px;
+  width: min(280px, 100%);
+  height: 38px;
   padding: 0 12px;
+  box-sizing: border-box;
   border: 1px solid var(--field-border);
   border-radius: 8px;
   background: var(--surface);
@@ -318,11 +372,6 @@
 .filterInput::placeholder {
   color: var(--text-faint);
 }
-.count {
-  margin: 0;
-  font-size: 12px;
-  color: var(--text);
-}
 .list {
   list-style: none;
   margin: 0;
@@ -343,16 +392,55 @@
   font-size: 13px;
   font-weight: 500;
   color: var(--ink);
+  transition: border-color 200ms ease;
 }
 .row:hover {
-  border-color: var(--control-border);
+  border-color: var(--border-strong);
+}
+.row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .row > svg {
   color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.row .pill {
+.row:hover > svg {
+  transform: translateX(2px);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   flex-shrink: 0;
   max-width: 55%;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.more {
+  align-self: center;
+  height: 38px;
+  padding: 0 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font:
+    600 13px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+}
+.more:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .emptyBox {
   display: flex;
@@ -370,6 +458,9 @@
   color: var(--text);
 }
 .linkButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   border: 0;
   padding: 0;
   background: none;
@@ -381,38 +472,53 @@
   color: var(--accent);
   cursor: pointer;
 }
+.more:focus-visible,
+.linkButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 /* ---------- legend ---------- */
 .legend {
-  flex: 1 1 300px;
-  max-width: 420px;
-  min-width: 0;
-  box-sizing: border-box;
+  position: sticky;
+  top: 20px;
   padding: 18px 20px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 6px;
+}
+.legendHeading {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.legendList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 .legendRow {
   display: flex;
   align-items: flex-start;
   gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--divider);
+}
+.legendRow:last-child {
+  border-bottom: 0;
 }
 .legendIcon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-}
-.legendIcon[data-tone="neutral"] {
-  background: var(--divider);
-  color: var(--text);
 }
 .legendText {
   display: flex;
@@ -420,7 +526,7 @@
   gap: 2px;
 }
 .legendTitle {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -429,40 +535,48 @@
   line-height: 1.45;
   color: var(--text);
 }
+.legendFoot {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--divider);
+  font-size: 12px;
+  color: var(--text);
+}
 
-@media (max-width: 720px) {
-  .hero {
-    padding-bottom: 72px;
-    background:
-      linear-gradient(
-        0deg,
-        var(--bg) 8%,
-        rgba(246, 247, 249, 0.85) 45%,
-        rgba(246, 247, 249, 0.55) 100%
-      ),
-      url("/images/visa/hero.jpg") 70% top / cover no-repeat,
-      var(--bg);
-  }
-  .title {
-    font-size: 34px;
+@media (max-width: 1080px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
   }
   .legend {
-    max-width: none;
+    position: static;
+  }
+}
+@media (max-width: 720px) {
+  .title {
+    font-size: 26px;
+  }
+  .searchCard {
+    padding: 14px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .filterBox {
+    width: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card {
+  .card,
+  .photo,
+  .cardCta svg,
+  .row > svg {
     transition: none;
   }
-}
-@media (max-width: 480px) {
-  .tabs {
-    align-self: stretch;
+  .card:hover .photo {
+    transform: none;
   }
-  .tab {
-    flex: 1 1 0;
-    justify-content: center;
-    padding: 0 8px;
-    font-size: 12px;
+  .main [role="tabpanel"] {
+    animation: none;
   }
 }

@@ -5,30 +5,20 @@ import { useState } from "react";
 import { useWatch } from "react-hook-form";
 import { useCountries } from "@/shared/api/countries";
 import { CountryFlag } from "@/shared/ui/CountryFlag";
+import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import { useDestinations, type DestinationStatus } from "../api/visa";
 import { formatDatasetDate, visaDataset } from "../model/dataset";
 import { searchHref, type VisaSearch } from "../model/search";
 import {
+  formatStay,
   POPULAR_DESTINATIONS,
   STATUS,
   statusPill,
   TONE_COLORS,
   type StatusTone,
 } from "../model/status";
-import {
-  BoltIcon,
-  CalendarIcon,
-  ChevronRightIcon,
-  DocIcon,
-  InfoIcon,
-  MapIcon,
-  PlaneIcon,
-  SearchIcon,
-  ShieldIcon,
-  ToneIcon,
-} from "./icons";
+import { ArrowRightIcon, ChevronRightIcon, InfoIcon, SearchIcon, ToneIcon } from "./icons";
 import { useVisaSearchForm, VisaSearchForm } from "./VisaSearchForm";
-import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import styles from "./visaHome.module.css";
 
 interface VisaCheckHomeProps {
@@ -40,22 +30,45 @@ interface VisaCheckHomeProps {
 
 type Filter = "all" | Exclude<StatusTone, "neutral">;
 const FILTERS: { id: Filter; label: string }[] = [
-  { id: "all", label: "All" },
+  { id: "all", label: "All destinations" },
   { id: "success", label: "Visa-free" },
   { id: "info", label: "Visa on arrival" },
   { id: "violet", label: "e-Visa" },
   { id: "danger", label: "Visa required" },
 ];
 
+/** How many rows the full list shows before "Show all". */
+const LIST_PAGE = 24;
+
 const toneOf = (d: DestinationStatus | undefined): StatusTone =>
   d?.status ? STATUS[d.status].tone : "neutral";
 
-/** Visa check home: hero, search card with two tabs, destinations and the legend. */
+/** One line under the country name: what the traveller can do there. */
+function cardHint(d: DestinationStatus | undefined): string {
+  if (!d?.status) return "No reliable data yet";
+  const stay = d.max_stay_days ? `Stay up to ${formatStay(d.max_stay_days)}` : null;
+  switch (STATUS[d.status].tone) {
+    case "success":
+      return stay ?? "No visa needed";
+    case "info":
+      return stay ? `Visa at the border · ${formatStay(d.max_stay_days!)}` : "Visa at the border";
+    case "violet":
+      return "Apply online before you go";
+    case "danger":
+      return d.status === "no_admission" ? "Entry not allowed" : "Apply at an embassy";
+    default:
+      return "No reliable data yet";
+  }
+}
+
+/**
+ * Visa check home: one search row (passport → destination → optional dates), then destinations
+ * to explore for that passport, filtered by visa type, and a legend of what the types mean.
+ */
 export function VisaCheckHome({ passport, onSubmit, onPassportChange }: VisaCheckHomeProps) {
   const form = useVisaSearchForm({ passport });
   const { setValue, handleSubmit, setFocus, control } = form;
   const currentPassport = useWatch({ control, name: "passport" }) || null;
-  const [tab, setTab] = useState<"check" | "browse">("check");
   const [filter, setFilter] = useState<Filter>("all");
 
   function pick(code: string) {
@@ -68,284 +81,308 @@ export function VisaCheckHome({ passport, onSubmit, onPassportChange }: VisaChec
 
   return (
     <>
-      <section className={styles.hero} aria-labelledby="vc-title">
-        <div className={styles.heroText}>
-          <span className={styles.eyebrow}>
-            <ShieldIcon size={15} />
-            Travel requirements
-          </span>
-          <h1 id="vc-title" className={styles.title}>
-            Visa check
-          </h1>
-          <p className={styles.subtitle}>
-            Check visa requirements for any country with your passport.
-          </p>
-          <ul className={styles.features}>
-            <li>
-              <ShieldIcon size={16} /> Visa rules
-            </li>
-            <li>
-              <CalendarIcon size={16} /> Stay duration
-            </li>
-            <li>
-              <DocIcon size={16} /> Required documents
-            </li>
-            <li>
-              <BoltIcon size={16} /> Data as of {formatDatasetDate(visaDataset.generated)}
-            </li>
-          </ul>
-        </div>
+      <header className={styles.head}>
+        <h1 className={styles.title}>Visa requirements</h1>
+        <p className={styles.subtitle}>
+          Check entry, visa and stay rules for any country based on your passport.
+        </p>
+      </header>
+
+      <section className={styles.searchCard} aria-label="Check a destination">
+        <VisaSearchForm
+          form={form}
+          onSubmit={onSubmit}
+          onPassportChange={onPassportChange}
+          variant="home"
+        />
       </section>
 
-      <div className={styles.searchCard}>
-        <div role="tablist" aria-label="How to check" className={styles.tabs}>
-          <SlidingIndicator variant="pill" />
-          <button
-            type="button"
-            role="tab"
-            id="vc-tab-check"
-            aria-selected={tab === "check"}
-            aria-controls="vc-panel"
-            className={styles.tab}
-            onClick={() => setTab("check")}
-          >
-            <PlaneIcon size={16} /> Check visa
-          </button>
-          <button
-            type="button"
-            role="tab"
-            id="vc-tab-browse"
-            aria-selected={tab === "browse"}
-            aria-controls="vc-panel"
-            className={styles.tab}
-            onClick={() => setTab("browse")}
-          >
-            <MapIcon size={16} /> Check by destination
-          </button>
-        </div>
-        <div
-          id="vc-panel"
-          role="tabpanel"
-          aria-labelledby={tab === "check" ? "vc-tab-check" : "vc-tab-browse"}
-        >
-          <VisaSearchForm
-            form={form}
-            onSubmit={onSubmit}
-            onPassportChange={onPassportChange}
-            variant={tab === "check" ? "home" : "passport"}
-          />
-        </div>
-      </div>
-
-      <div className={styles.columns}>
-        {tab === "check" ? (
-          <PopularDestinations
-            passport={currentPassport}
-            filter={filter}
-            onFilter={setFilter}
-            onPick={pick}
-          />
-        ) : (
-          <AllDestinations
-            passport={currentPassport}
-            filter={filter}
-            onFilter={setFilter}
-            onChoosePassport={() => setFocus("passport")}
-          />
-        )}
-        <ResultsLegend />
-      </div>
+      <Explore
+        passport={currentPassport}
+        filter={filter}
+        onFilter={setFilter}
+        onPick={pick}
+        onChoosePassport={() => setFocus("passport")}
+      />
     </>
   );
 }
 
-function Filters({
-  value,
-  onChange,
-  disabled,
-}: {
-  value: Filter;
-  onChange: (f: Filter) => void;
-  disabled: boolean;
-}) {
-  return (
-    <div className={styles.filters} role="group" aria-label="Filter by visa status">
-      {FILTERS.map((f) => (
-        <button
-          key={f.id}
-          type="button"
-          className={styles.chip}
-          aria-pressed={value === f.id}
-          disabled={disabled && f.id !== "all"}
-          title={disabled && f.id !== "all" ? "Choose your passport first" : undefined}
-          onClick={() => onChange(f.id)}
-        >
-          {f.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function StatusPill({
-  d,
-  pending,
-  short,
-}: {
-  d: DestinationStatus | undefined;
-  pending?: boolean;
-  /** Cards show only the status ("Visa-free"); lists add the stay. */
-  short?: boolean;
-}) {
-  const pill = pending
-    ? { text: "Checking…", tone: "neutral" as const }
-    : statusPill(d?.status, short ? null : d?.max_stay_days);
-  const tone = TONE_COLORS[pill.tone];
-  return (
-    <span className={styles.pill} style={{ background: tone.bg, color: tone.fg }}>
-      {pending ? null : <ToneIcon tone={pill.tone} size={12} />}
-      {pill.text}
-    </span>
-  );
-}
-
-function PopularDestinations({
+function Explore({
   passport,
   filter,
   onFilter,
   onPick,
+  onChoosePassport,
 }: {
   passport: string | null;
   filter: Filter;
   onFilter: (f: Filter) => void;
   onPick: (code: string) => void;
+  onChoosePassport: () => void;
 }) {
   const countries = useCountries();
   const statuses = useDestinations(passport);
   const names = new Map(countries.data?.map((c) => [c.code, c.name]));
   const byCode = new Map(statuses.data?.map((d) => [d.code, d]));
   const active: Filter = passport ? filter : "all";
-  const shown = POPULAR_DESTINATIONS.filter(
-    (code) => active === "all" || toneOf(byCode.get(code)) === active,
-  );
+  const others = (statuses.data ?? []).filter((d) => d.code !== passport);
+  const counts = Object.fromEntries(
+    FILTERS.map((f) => [
+      f.id,
+      f.id === "all" ? others.length : others.filter((d) => toneOf(d) === f.id).length,
+    ]),
+  ) as Record<Filter, number>;
+  const matches = (code: string) => active === "all" || toneOf(byCode.get(code)) === active;
+  const popular = POPULAR_DESTINATIONS.filter((c) => c !== passport && matches(c));
+  const filterLabel = FILTERS.find((f) => f.id === active)!.label;
 
   return (
-    <section className={styles.main} aria-labelledby="vc-popular">
-      <div className={styles.sectionHead}>
-        <h2 id="vc-popular" className={styles.h2}>
-          Popular destinations
-        </h2>
-        <Filters value={active} onChange={onFilter} disabled={!passport} />
-      </div>
-      {shown.length === 0 ? (
-        <p className={styles.empty}>None of these destinations match this filter.</p>
-      ) : (
-        <div className={styles.grid}>
-          {shown.map((code) => {
-            const name = names.get(code) ?? code;
-            return (
-              <button key={code} type="button" className={styles.card} onClick={() => onPick(code)}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- small static photo */}
-                <img
-                  src={`/images/visa/${code.toLowerCase()}.jpg`}
-                  alt=""
-                  className={styles.photo}
-                  loading="lazy"
-                />
-                <span className={styles.cardBody}>
-                  <span className={styles.cardName}>
-                    <CountryFlag code={code} width={22} />
-                    <span className={styles.nameText}>{name}</span>
-                    <ChevronRightIcon />
-                  </span>
-                  {passport ? (
-                    <StatusPill d={byCode.get(code)} pending={statuses.isPending} short />
-                  ) : (
-                    <span className={styles.pill} data-tone="neutral">
-                      Choose your passport
-                    </span>
-                  )}
-                </span>
-              </button>
-            );
-          })}
+    <div className={styles.columns}>
+      <section className={styles.main} aria-labelledby="vc-explore">
+        <div className={styles.exploreHead}>
+          <h2 id="vc-explore" className={styles.h2}>
+            Explore destinations
+          </h2>
+          <p className={styles.note}>
+            <InfoIcon size={14} />
+            {passport ? (
+              <>
+                Requirements for your passport · data as of{" "}
+                {formatDatasetDate(visaDataset.generated)}
+              </>
+            ) : (
+              "Requirements depend on your passport."
+            )}
+          </p>
         </div>
-      )}
-    </section>
+
+        <div className={styles.tabsRow}>
+          <div className={styles.tabs} role="tablist" aria-label="Filter by visa type">
+            <SlidingIndicator variant="underline" />
+            {FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                aria-selected={active === f.id}
+                aria-controls="vc-destinations"
+                className={styles.tab}
+                disabled={!passport && f.id !== "all"}
+                title={!passport && f.id !== "all" ? "Choose your passport first" : undefined}
+                onClick={() => onFilter(f.id)}
+              >
+                {f.id !== "all" ? (
+                  <span className={styles.tabDot} style={{ background: TONE_COLORS[f.id].fg }} />
+                ) : null}
+                {f.label}
+                {passport && statuses.data ? (
+                  <span className={styles.tabCount}>{counts[f.id]}</span>
+                ) : null}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div id="vc-destinations" role="tabpanel" aria-label={filterLabel} key={active}>
+          {!passport ? (
+            <div className={styles.passportPrompt}>
+              <span>
+                <strong>Choose your passport</strong> to see which countries you can visit
+                visa-free, with a visa on arrival or an e-Visa.
+              </span>
+              <button type="button" className={styles.linkButton} onClick={onChoosePassport}>
+                Choose passport <ArrowRightIcon size={14} />
+              </button>
+            </div>
+          ) : null}
+
+          {popular.length > 0 ? (
+            <>
+              <h3 className={styles.h3}>Popular</h3>
+              <ul className={styles.grid}>
+                {popular.map((code) => (
+                  <li key={code}>
+                    <DestinationCard
+                      code={code}
+                      name={names.get(code) ?? code}
+                      status={byCode.get(code)}
+                      passport={passport}
+                      pending={!!passport && statuses.isPending}
+                      onPick={onPick}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+
+          {passport ? (
+            <AllCountries
+              rows={others.filter((d) => matches(d.code))}
+              passport={passport}
+              pending={statuses.isPending}
+              error={statuses.isError ? statuses.error.message : null}
+              filterLabel={active === "all" ? null : filterLabel}
+              onShowAll={() => onFilter("all")}
+            />
+          ) : null}
+        </div>
+      </section>
+      <ResultsLegend />
+    </div>
   );
 }
 
-function AllDestinations({
+function DestinationCard({
+  code,
+  name,
+  status,
   passport,
-  filter,
-  onFilter,
-  onChoosePassport,
+  pending,
+  onPick,
 }: {
+  code: string;
+  name: string;
+  status: DestinationStatus | undefined;
   passport: string | null;
-  filter: Filter;
-  onFilter: (f: Filter) => void;
-  onChoosePassport: () => void;
+  pending: boolean;
+  onPick: (code: string) => void;
 }) {
-  const statuses = useDestinations(passport);
-  const [query, setQuery] = useState("");
-  const q = query.trim().toLowerCase();
-  const rows = (statuses.data ?? []).filter(
-    (d) =>
-      d.code !== passport &&
-      (filter === "all" || toneOf(d) === filter) &&
-      (!q || d.name.toLowerCase().includes(q)),
+  const pill = statusPill(status?.status, null);
+  const tone = TONE_COLORS[pill.tone];
+  return (
+    <button
+      type="button"
+      className={styles.card}
+      aria-label={
+        passport && !pending
+          ? `${name}, ${pill.text}: ${cardHint(status).toLowerCase()}`
+          : `${name}: see the visa rules`
+      }
+      onClick={() => onPick(code)}
+    >
+      <span className={styles.photoWrap}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- small static photo */}
+        <img
+          src={`/images/visa/${code.toLowerCase()}.jpg`}
+          alt=""
+          className={styles.photo}
+          loading="lazy"
+        />
+        {passport && !pending ? (
+          <span className={styles.badge} style={{ color: tone.fg }}>
+            <ToneIcon tone={pill.tone} size={12} />
+            {pill.text}
+          </span>
+        ) : null}
+      </span>
+      <span className={styles.cardBody}>
+        <span className={styles.cardName}>
+          <CountryFlag code={code} width={22} />
+          <span className={styles.nameText}>{name}</span>
+        </span>
+        {passport ? (
+          <span className={styles.cardHint}>{pending ? "Checking…" : cardHint(status)}</span>
+        ) : null}
+        {passport && status?.status && !status.verified ? (
+          <span className={styles.unconfirmed} title="Not yet checked against an official source">
+            <InfoIcon size={12} /> Unconfirmed
+          </span>
+        ) : null}
+        <span className={styles.cardCta}>
+          Check requirements <ArrowRightIcon size={14} />
+        </span>
+      </span>
+    </button>
   );
+}
+
+function AllCountries({
+  rows,
+  passport,
+  pending,
+  error,
+  filterLabel,
+  onShowAll,
+}: {
+  rows: DestinationStatus[];
+  passport: string;
+  pending: boolean;
+  error: string | null;
+  filterLabel: string | null;
+  onShowAll: () => void;
+}) {
+  const [query, setQuery] = useState("");
+  const [expanded, setExpanded] = useState(false);
+  const q = query.trim().toLowerCase();
+  const found = q ? rows.filter((d) => d.name.toLowerCase().includes(q)) : rows;
+  const shown = q || expanded ? found : found.slice(0, LIST_PAGE);
 
   return (
-    <section className={styles.main} aria-labelledby="vc-all">
-      <div className={styles.sectionHead}>
-        <h2 id="vc-all" className={styles.h2}>
-          All destinations
-        </h2>
-        <Filters value={passport ? filter : "all"} onChange={onFilter} disabled={!passport} />
+    <section className={styles.all} aria-labelledby="vc-all">
+      <div className={styles.allHead}>
+        <h3 id="vc-all" className={styles.h3}>
+          {filterLabel ? `${filterLabel} countries` : "All countries"}
+          {!pending && !error ? <span className={styles.h3Count}>{found.length}</span> : null}
+        </h3>
+        <label className={styles.filterBox}>
+          <SearchIcon size={15} />
+          <span className="sr-only">Find a country</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Find a country"
+            className={styles.filterInput}
+          />
+        </label>
       </div>
-      {!passport ? (
+
+      {pending ? (
+        <p className={styles.empty}>Loading destinations…</p>
+      ) : error ? (
+        <p role="alert" className={styles.empty}>
+          {error}
+        </p>
+      ) : found.length === 0 ? (
         <div className={styles.emptyBox}>
           <p className={styles.empty}>
-            Choose your passport to see the visa status of every country.
+            {q ? `No countries match “${query.trim()}”` : "No countries in this group"}
+            {filterLabel ? ` in ${filterLabel}.` : "."}
           </p>
-          <button type="button" className={styles.linkButton} onClick={onChoosePassport}>
-            Choose your passport
-          </button>
+          {filterLabel ? (
+            <button type="button" className={styles.linkButton} onClick={onShowAll}>
+              Search all destinations
+            </button>
+          ) : null}
         </div>
-      ) : statuses.isPending ? (
-        <p className={styles.empty}>Loading destinations…</p>
-      ) : statuses.isError ? (
-        <p role="alert" className={styles.empty}>
-          {statuses.error.message}
-        </p>
       ) : (
         <>
-          <div className={styles.filterBox}>
-            <SearchIcon size={15} />
-            <input
-              aria-label="Filter destinations"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter destinations"
-              className={styles.filterInput}
-            />
-          </div>
-          <p className={styles.count} aria-live="polite">
-            {rows.length} {rows.length === 1 ? "destination" : "destinations"}
-          </p>
           <ul className={styles.list}>
-            {rows.map((d) => (
-              <li key={d.code}>
-                <Link href={searchHref({ passport, destination: d.code })} className={styles.row}>
-                  <CountryFlag code={d.code} width={24} />
-                  <span className={styles.nameText}>{d.name}</span>
-                  <StatusPill d={d} />
-                  <ChevronRightIcon />
-                </Link>
-              </li>
-            ))}
+            {shown.map((d) => {
+              const pill = statusPill(d.status, d.max_stay_days);
+              const tone = TONE_COLORS[pill.tone];
+              return (
+                <li key={d.code}>
+                  <Link href={searchHref({ passport, destination: d.code })} className={styles.row}>
+                    <CountryFlag code={d.code} width={24} />
+                    <span className={styles.nameText}>{d.name}</span>
+                    <span className={styles.pill} style={{ background: tone.bg, color: tone.fg }}>
+                      <ToneIcon tone={pill.tone} size={12} />
+                      {pill.text}
+                    </span>
+                    <ChevronRightIcon />
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
+          {shown.length < found.length ? (
+            <button type="button" className={styles.more} onClick={() => setExpanded(true)}>
+              Show all {found.length} countries
+            </button>
+          ) : null}
         </>
       )}
     </section>
@@ -356,56 +393,53 @@ const LEGEND: { tone: StatusTone; title: string; text: string }[] = [
   {
     tone: "success",
     title: "Visa-free",
-    text: "No visa needed. You can enter the country with your passport.",
+    text: "You can enter the country without a visa for a limited period.",
   },
   {
     tone: "info",
     title: "Visa on arrival",
-    text: "Get a visa at the airport or border when you arrive.",
+    text: "You get a visa at the airport or border when you arrive.",
   },
   {
     tone: "violet",
     title: "e-Visa",
-    text: "Apply online before your trip. Usually takes a few days.",
+    text: "Apply for a visa online before your trip (usually a few days).",
   },
   {
     tone: "danger",
     title: "Visa required",
-    text: "Apply for a visa at an embassy or visa centre before travelling.",
+    text: "Apply at an embassy or visa centre before travelling.",
+  },
+  {
+    tone: "neutral",
+    title: "No data",
+    text: "We don't have reliable information for this country yet.",
   },
 ];
 
 function ResultsLegend() {
   return (
     <aside className={styles.legend} aria-labelledby="vc-legend">
-      <h2 id="vc-legend" className={styles.h2}>
-        What the results mean
+      <h2 id="vc-legend" className={styles.legendHeading}>
+        Understanding visa types
       </h2>
-      {LEGEND.map((l) => (
-        <div key={l.tone} className={styles.legendRow}>
-          <span
-            className={styles.legendIcon}
-            style={{ background: TONE_COLORS[l.tone].bg, color: TONE_COLORS[l.tone].fg }}
-          >
-            <ToneIcon tone={l.tone} size={18} />
-          </span>
-          <span className={styles.legendText}>
-            <span className={styles.legendTitle}>{l.title}</span>
-            <span className={styles.legendBody}>{l.text}</span>
-          </span>
-        </div>
-      ))}
-      <div className={styles.legendRow}>
-        <span className={styles.legendIcon} data-tone="neutral">
-          <InfoIcon size={18} />
-        </span>
-        <span className={styles.legendText}>
-          <span className={styles.legendTitle}>No data</span>
-          <span className={styles.legendBody}>
-            We don&apos;t have reliable information yet. Check official sources.
-          </span>
-        </span>
-      </div>
+      <ul className={styles.legendList}>
+        {LEGEND.map((l) => (
+          <li key={l.tone} className={styles.legendRow}>
+            <span
+              className={styles.legendIcon}
+              style={{ background: TONE_COLORS[l.tone].bg, color: TONE_COLORS[l.tone].fg }}
+            >
+              {l.tone === "neutral" ? <InfoIcon size={16} /> : <ToneIcon tone={l.tone} size={16} />}
+            </span>
+            <span className={styles.legendText}>
+              <span className={styles.legendTitle}>{l.title}</span>
+              <span className={styles.legendBody}>{l.text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className={styles.legendFoot}>Final entry decisions are made by border officials.</p>
     </aside>
   );
 }

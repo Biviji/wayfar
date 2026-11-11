@@ -14,7 +14,7 @@ test("guests can check visa rules without an account", async ({ page }) => {
   await expect(search).toBeFocused();
   await search.fill("Russia");
   await search.press("Enter");
-  await page.getByRole("button", { name: "Check requirements" }).click();
+  await page.getByRole("button", { name: "Check requirements", exact: true }).click();
 
   await expect(page).toHaveURL(/from=RU&to=JP/);
   await expect(page.getByRole("heading", { level: 1, name: "Japan" })).toBeVisible();
@@ -33,7 +33,7 @@ test("unconfirmed rules are never shown as certain", async ({ page }) => {
 
 test("choosing a destination shows its result straight away", async ({ page }) => {
   await page.goto("/visa-check?from=RU");
-  await page.getByRole("button", { name: "Where are you going?", exact: true }).click();
+  await page.getByRole("button", { name: "Destination", exact: true }).click();
   await page
     .getByRole("option", { name: /^Georgia/ })
     .first()
