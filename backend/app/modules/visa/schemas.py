@@ -50,7 +50,7 @@ class VisaRuleOut(BaseModel):
     next_check_due: date | None
 
 
-class TripOut(BaseModel):
+class StayFitOut(BaseModel):
     days: int | None
     # fits / too_long: compared with max_stay_days; not_applicable: a visa is needed anyway
     fit: Literal["fits", "too_long", "unknown", "not_applicable"]
@@ -63,7 +63,7 @@ class VisaCheckOut(BaseModel):
     rule: VisaRuleOut | None
     # Official summary for destinations whose whole policy has been reviewed
     policy_summary: str | None
-    trip: TripOut
+    trip: StayFitOut
 
 
 class DestinationStatusOut(BaseModel):

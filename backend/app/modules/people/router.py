@@ -6,6 +6,7 @@ from app.core.db import DbSession
 from app.modules.auth.router import CurrentUser
 from app.modules.people import service
 from app.modules.people.schemas import PeoplePage, ProfileOut, ProfileTripsOut, ProfileUpdateIn
+from app.modules.trips.schemas import TripOut
 
 # Every route needs a logged-in traveller: profiles aren't open to the whole internet.
 router = APIRouter(prefix="/people", tags=["people"])
@@ -44,6 +45,11 @@ def unfollow(username: str, user: CurrentUser, db: DbSession) -> ProfileOut:
 @router.get("/{username}/trips", response_model=ProfileTripsOut)
 def profile_trips(username: str, user: CurrentUser, db: DbSession) -> ProfileTripsOut:
     return service.profile_trips(db, user, username)
+
+
+@router.get("/{username}/trips/{trip_id}", response_model=TripOut)
+def profile_trip(username: str, trip_id: str, user: CurrentUser, db: DbSession) -> TripOut:
+    return service.profile_trip(db, user, username, trip_id)
 
 
 @router.get("/{username}/{kind}", response_model=PeoplePage)

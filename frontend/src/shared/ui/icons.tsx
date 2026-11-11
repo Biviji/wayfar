@@ -105,3 +105,55 @@ export const WifiOffIcon = make(
   </>,
   "WifiOffIcon",
 );
+export const ChevronRightIcon = make(<path d="m9 6 6 6-6 6" />, "ChevronRightIcon");
+export const ArrowLeftIcon = make(<path d="M19 12H5M11 6l-6 6 6 6" />, "ArrowLeftIcon");
+export const SearchIcon = make(
+  <>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="m20 20-4.2-4.2" />
+  </>,
+  "SearchIcon",
+);
+export const MoreIcon = make(
+  <>
+    <circle cx="5" cy="12" r="1" fill="currentColor" />
+    <circle cx="12" cy="12" r="1" fill="currentColor" />
+    <circle cx="19" cy="12" r="1" fill="currentColor" />
+  </>,
+  "MoreIcon",
+);
+export const InfoIcon = make(
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 11v5M12 8h.01" />
+  </>,
+  "InfoIcon",
+);
+export const AlertIcon = make(
+  <>
+    <path d="M12 3 2 20h20z" />
+    <path d="M12 10v4M12 17h.01" />
+  </>,
+  "AlertIcon",
+);
+export const GlobeIcon = make(
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+  </>,
+  "GlobeIcon",
+);
+export const LockIcon = make(
+  <>
+    <rect x="5" y="11" width="14" height="9" rx="2" />
+    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+  </>,
+  "LockIcon",
+);
+export const DocIcon = make(
+  <>
+    <path d="M6 3h8l4 4v14H6z" />
+    <path d="M14 3v4h4M9 12h6M9 16h6" />
+  </>,
+  "DocIcon",
+);

@@ -2,7 +2,7 @@ import type { Schemas } from "@/shared/api/client";
 import { formatStay, STATUS, type StatusTone, type VisaStatus } from "./status";
 
 type Rule = Schemas["VisaRuleOut"];
-type Trip = Schemas["TripOut"];
+type Trip = Schemas["StayFitOut"];
 
 /** Statuses whose stay is limited by `max_stay_days` (no visa decides the length). */
 const STAY_LIMITED: VisaStatus[] = ["visa_free", "visa_on_arrival", "eta", "evisa"];

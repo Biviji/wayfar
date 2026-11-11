@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ProfileView } from "@/features/profile";
+import { ProfilePage } from "@/widgets/profile-page";
 
 export const metadata: Metadata = { title: "Traveller" };
 
@@ -15,5 +15,5 @@ export default function Page({ params }: PageProps<"/u/[username]">) {
 
 async function Traveller({ params }: Pick<PageProps<"/u/[username]">, "params">) {
   const { username } = await params;
-  return <ProfileView profileRef={decodeURIComponent(username)} />;
+  return <ProfilePage profileRef={decodeURIComponent(username)} />;
 }

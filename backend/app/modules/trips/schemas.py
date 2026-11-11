@@ -95,6 +95,9 @@ class TripVisaOut(BaseModel):
     status: str | None  # None: no rule in the database
     max_stay_days: int | None
     verified: bool
+    source_name: str | None
+    source_url: str | None
+    last_checked: date | None
     fit: Literal["fits", "too_long", "unknown", "not_applicable"]
 
 

@@ -11,7 +11,7 @@ from app.modules.visa.schemas import (
     CountryOut,
     DestinationStatusOut,
     SourceOut,
-    TripOut,
+    StayFitOut,
     VisaCheckOut,
     VisaRuleOut,
 )
@@ -101,5 +101,5 @@ def check(
         destination=CountryOut(code=destination, name=names[destination]),
         rule=_rule_out(rule) if rule else None,
         policy_summary=policy.summary if policy else None,
-        trip=TripOut(days=days, fit=service.trip_fit(rule, days)),
+        trip=StayFitOut(days=days, fit=service.trip_fit(rule, days)),
     )

@@ -37,7 +37,20 @@ type TabId = (typeof TABS)[number]["id"];
  * Boards PublicProfile (`/u/me`, how others see you) and OtherProfile (`/u/[username]`).
  * Your own profile shows Edit / Share; someone else's shows Follow.
  */
-export function ProfileView({ profileRef }: { profileRef: ProfileRef }) {
+export interface ProfileTripsSlot {
+  username: string;
+  isMine: boolean;
+  firstName: string;
+}
+
+export function ProfileView({
+  profileRef,
+  renderTrips,
+}: {
+  profileRef: ProfileRef;
+  /** The Trips tab (trips live in another feature; the page composes them in). */
+  renderTrips?: (slot: ProfileTripsSlot) => ReactNode;
+}) {
   const query = useProfile(profileRef);
   const params = useSearchParams();
   const tab: TabId = TABS.some((t) => t.id === params.get("tab"))
@@ -111,7 +124,17 @@ export function ProfileView({ profileRef }: { profileRef: ProfileRef }) {
       </nav>
 
       <div className={styles.body}>
-        <TabContent tab={tab} profile={profile} />
+        {tab === "trips" && renderTrips ? (
+          <div>
+            {renderTrips({
+              username: profile.username,
+              isMine: mine,
+              firstName: profile.name.split(" ")[0],
+            })}
+          </div>
+        ) : (
+          <TabContent tab={tab} profile={profile} />
+        )}
         <aside className={styles.side} aria-label="More about this traveller">
           {mine ? <NewFollowers username={profile.username} /> : null}
           <section className={`${styles.card} ${styles.sideCard}`}>

@@ -49,7 +49,14 @@ export function VisaCheckPage() {
         key={searchHref(s)}
         search={s}
         onSubmit={submit}
-        planHref={(to) => `/trips/new?to=${to}`}
+        planHref={(to) => {
+          const q = new URLSearchParams({ to });
+          if (s.depart && s.returnDate) {
+            q.set("depart", s.depart);
+            q.set("return", s.returnDate);
+          }
+          return `/trips/new?${q}`;
+        }}
       />
     );
   }

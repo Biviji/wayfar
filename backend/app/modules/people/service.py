@@ -25,6 +25,7 @@ from app.modules.people.schemas import (
     Relation,
 )
 from app.modules.trips import service as trips
+from app.modules.trips.schemas import TripOut
 
 PAGE_SIZE = 20
 
@@ -246,12 +247,27 @@ def people(
     return PeoplePage(items=items, total=len(rows), next_offset=end if end < len(rows) else None)
 
 
+def _can_see(db: Session, viewer: User, owner_id: str) -> tuple[bool, bool]:
+    is_owner = owner_id == viewer.id
+    return is_owner, is_owner or db.get(Follow, (viewer.id, owner_id)) is not None
+
+
+def profile_trip(db: Session, viewer: User, username: str, trip_id: str) -> TripOut:
+    """One trip from someone's profile, if this viewer may see it (else it looks missing)."""
+    owner = by_username(db, username)
+    is_owner, is_follower = _can_see(db, viewer, owner.user_id)
+    shown = trips.visible(db, owner.user_id, is_owner=is_owner, is_follower=is_follower)
+    trip = next((t for t in shown if t.id == trip_id), None)
+    if trip is None:
+        raise ApiError(404, "trip_not_found", trips.NOT_FOUND)
+    return trips.to_out(db, trip, viewer.id)
+
+
 def profile_trips(db: Session, viewer: User, username: str) -> ProfileTripsOut:
     """Trips on a profile: everything for the owner; public (+ followers-only for followers)
     for everyone else, with a count of the ones they can't see."""
     owner = by_username(db, username)
-    is_owner = owner.user_id == viewer.id
-    is_follower = is_owner or db.get(Follow, (viewer.id, owner.user_id)) is not None
+    is_owner, is_follower = _can_see(db, viewer, owner.user_id)
     shown = trips.visible(db, owner.user_id, is_owner=is_owner, is_follower=is_follower)
     return ProfileTripsOut(
         items=[trips.to_out(db, t, viewer.id) for t in shown],

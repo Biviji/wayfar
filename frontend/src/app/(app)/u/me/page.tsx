@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ProfileView } from "@/features/profile";
+import { ProfilePage } from "@/widgets/profile-page";
 
 export const metadata: Metadata = { title: "My profile" };
 
@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "My profile" };
 export default function Page() {
   return (
     <Suspense>
-      <ProfileView profileRef="me" />
+      <ProfilePage profileRef="me" />
     </Suspense>
   );
 }

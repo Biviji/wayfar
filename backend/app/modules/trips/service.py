@@ -49,6 +49,9 @@ def _visa(db: Session, trip: Trip) -> TripVisaOut | None:
         status=rule.status if rule else None,
         max_stay_days=rule.max_stay_days if rule else None,
         verified=bool(rule and rule.verified),
+        source_name=rule.source_name if rule else None,
+        source_url=rule.source_url if rule else None,
+        last_checked=rule.last_checked if rule else None,
         fit=visa.trip_fit(rule, days(trip)),
     )
 

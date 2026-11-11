@@ -1,0 +1,75 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { api, type Schemas } from "@/shared/api/client";
+
+export type Trip = Schemas["TripOut"];
+export type TripInput = Schemas["TripIn"];
+export type TripUpdate = Schemas["TripUpdateIn"];
+export type Visibility = Trip["visibility"];
+
+export const tripKeys = {
+  all: ["trips"] as const,
+  list: ["trips", "list"] as const,
+  one: (id: string) => ["trips", "one", id] as const,
+  profile: (username: string) => ["trips", "profile", username] as const,
+};
+
+export const useTrips = () =>
+  useQuery({ queryKey: tripKeys.list, queryFn: () => api<Trip[]>("/trips") });
+
+/** Your own trip, or (with `username`) a trip from that traveller's profile. */
+export const useTrip = (id: string, username?: string) =>
+  useQuery({
+    queryKey: username ? [...tripKeys.profile(username), id] : tripKeys.one(id),
+    queryFn: () =>
+      api<Trip>(
+        username
+          ? `/people/${encodeURIComponent(username)}/trips/${encodeURIComponent(id)}`
+          : `/trips/${encodeURIComponent(id)}`,
+      ),
+  });
+
+/** Trips on someone's profile that you may see, plus how many are for followers only. */
+export const useProfileTrips = (username: string) =>
+  useQuery({
+    queryKey: tripKeys.profile(username),
+    queryFn: () => api<Schemas["ProfileTripsOut"]>(`/people/${encodeURIComponent(username)}/trips`),
+  });
+
+function useTripsChanged() {
+  const qc = useQueryClient();
+  return (trip?: Trip) => {
+    if (trip) qc.setQueryData(tripKeys.one(trip.id), trip);
+    void qc.invalidateQueries({ queryKey: tripKeys.list });
+    void qc.invalidateQueries({ queryKey: ["trips", "profile"] });
+    void qc.invalidateQueries({ queryKey: ["people"] }); // trip and country counts
+  };
+}
+
+export function useCreateTrip() {
+  const changed = useTripsChanged();
+  return useMutation({
+    mutationFn: (body: TripInput) => api<Trip>("/trips", { body }),
+    onSuccess: changed,
+  });
+}
+
+export function useUpdateTrip(id: string) {
+  const changed = useTripsChanged();
+  return useMutation({
+    mutationFn: (body: TripUpdate) =>
+      api<Trip>(`/trips/${encodeURIComponent(id)}`, { method: "PATCH", body }),
+    onSuccess: changed,
+  });
+}
+
+export function useDeleteTrip() {
+  const qc = useQueryClient();
+  const changed = useTripsChanged();
+  return useMutation({
+    mutationFn: (id: string) => api<void>(`/trips/${encodeURIComponent(id)}`, { method: "DELETE" }),
+    onSuccess: (_, id) => {
+      qc.removeQueries({ queryKey: tripKeys.one(id) });
+      changed();
+    },
+  });
+}

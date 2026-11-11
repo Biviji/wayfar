@@ -263,6 +263,40 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/people/{username}/trips": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Profile Trips */
+    get: operations["profile_trips_people__username__trips_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/people/{username}/trips/{trip_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Profile Trip */
+    get: operations["profile_trip_people__username__trips__trip_id__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/people/{username}/{kind}": {
     parameters: {
       query?: never;
@@ -278,6 +312,43 @@ export interface paths {
     options?: never;
     head?: never;
     patch?: never;
+    trace?: never;
+  };
+  "/trips": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** My Trips */
+    get: operations["my_trips_trips_get"];
+    put?: never;
+    /** Create Trip */
+    post: operations["create_trip_trips_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Trip */
+    get: operations["get_trip_trips__trip_id__get"];
+    put?: never;
+    post?: never;
+    /** Delete Trip */
+    delete: operations["delete_trip_trips__trip_id__delete"];
+    options?: never;
+    head?: never;
+    /** Update Trip */
+    patch: operations["update_trip_trips__trip_id__patch"];
     trace?: never;
   };
   "/visa/countries": {
@@ -532,6 +603,13 @@ export interface components {
       /** Following */
       following: number;
     };
+    /** ProfileTripsOut */
+    ProfileTripsOut: {
+      /** Items */
+      items: components["schemas"]["TripOut"][];
+      /** Hidden */
+      hidden: number;
+    };
     /**
      * ProfileUpdateIn
      * @description Edit profile. Every field is optional; only the ones sent change.
@@ -601,6 +679,16 @@ export interface components {
       /** Url */
       url: string;
     };
+    /** StayFitOut */
+    StayFitOut: {
+      /** Days */
+      days: number | null;
+      /**
+       * Fit
+       * @enum {string}
+       */
+      fit: "fits" | "too_long" | "unknown" | "not_applicable";
+    };
     /** TravelProfileIn */
     TravelProfileIn: {
       /** Citizenships */
@@ -637,10 +725,104 @@ export interface components {
       /** Currency */
       currency: string | null;
     };
+    /** TripIn */
+    TripIn: {
+      /** Title */
+      title: string;
+      /** Destination */
+      destination: string;
+      /** Start Date */
+      start_date?: string | null;
+      /** End Date */
+      end_date?: string | null;
+      /** Notes */
+      notes?: string | null;
+      /**
+       * Visibility
+       * @default private
+       * @enum {string}
+       */
+      visibility: "private" | "followers" | "public";
+    };
     /** TripOut */
     TripOut: {
+      /** Id */
+      id: string;
+      /** Title */
+      title: string;
+      /** Destination */
+      destination: string;
+      /** Destination Name */
+      destination_name: string;
+      /** Start Date */
+      start_date: string | null;
+      /** End Date */
+      end_date: string | null;
       /** Days */
       days: number | null;
+      /**
+       * State
+       * @enum {string}
+       */
+      state: "draft" | "upcoming" | "ongoing" | "past";
+      /** Notes */
+      notes: string | null;
+      /**
+       * Visibility
+       * @enum {string}
+       */
+      visibility: "private" | "followers" | "public";
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+      /** Is Mine */
+      is_mine: boolean;
+      visa: components["schemas"]["TripVisaOut"] | null;
+    };
+    /**
+     * TripUpdateIn
+     * @description Only the fields sent change. Send both dates (or both null) to change them.
+     */
+    TripUpdateIn: {
+      /** Title */
+      title?: string | null;
+      /** Destination */
+      destination?: string | null;
+      /** Start Date */
+      start_date?: string | null;
+      /** End Date */
+      end_date?: string | null;
+      /** Notes */
+      notes?: string | null;
+      /** Visibility */
+      visibility?: ("private" | "followers" | "public") | null;
+    };
+    /**
+     * TripVisaOut
+     * @description The entry rule for the owner's main passport. Shown as unconfirmed unless verified.
+     */
+    TripVisaOut: {
+      /** Passport */
+      passport: string;
+      /** Status */
+      status: string | null;
+      /** Max Stay Days */
+      max_stay_days: number | null;
+      /** Verified */
+      verified: boolean;
+      /** Source Name */
+      source_name: string | null;
+      /** Source Url */
+      source_url: string | null;
+      /** Last Checked */
+      last_checked: string | null;
       /**
        * Fit
        * @enum {string}
@@ -688,7 +870,7 @@ export interface components {
       rule: components["schemas"]["VisaRuleOut"] | null;
       /** Policy Summary */
       policy_summary: string | null;
-      trip: components["schemas"]["TripOut"];
+      trip: components["schemas"]["StayFitOut"];
     };
     /** VisaRuleOut */
     VisaRuleOut: {
@@ -1338,6 +1520,73 @@ export interface operations {
       };
     };
   };
+  profile_trips_people__username__trips_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        username: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProfileTripsOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  profile_trip_people__username__trips__trip_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        username: string;
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
   people_people__username___kind__get: {
     parameters: {
       query?: {
@@ -1362,6 +1611,173 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["PeoplePage"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  my_trips_trips_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripOut"][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  create_trip_trips_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TripIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_trip_trips__trip_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  delete_trip_trips__trip_id__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  update_trip_trips__trip_id__patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TripUpdateIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripOut"];
         };
       };
       /** @description Validation Error */

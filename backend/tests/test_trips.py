@@ -110,6 +110,10 @@ def test_profile_shows_only_what_the_viewer_may_see() -> None:
     seen = other.get("/people/owner.travels/trips").json()
     assert [t["title"] for t in seen["items"]] == ["Public"]
     assert seen["hidden"] == 1
+    public_id = seen["items"][0]["id"]
+    assert other.get(f"/people/owner.travels/trips/{public_id}").status_code == 200
+    private_id = next(t["id"] for t in owner.get("/trips").json() if t["title"] == "Private")
+    assert other.get(f"/people/owner.travels/trips/{private_id}").status_code == 404
     assert seen["items"][0]["visa"] is None and seen["items"][0]["notes"] is None  # private bits
 
     other.put("/people/owner.travels/follow")

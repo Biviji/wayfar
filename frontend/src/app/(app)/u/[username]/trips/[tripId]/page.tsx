@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
-import { PastTripScreen, SAMPLE_PARAMS } from "@/widgets/prototype";
+import { Suspense } from "react";
+import { TripView } from "@/features/trips";
 
-export const metadata: Metadata = { title: "Past trip" };
+export const metadata: Metadata = { title: "Trip" };
 
-/** Sample data until the API exists. */
-export function generateStaticParams() {
-  return [{ username: SAMPLE_PARAMS.username, tripId: SAMPLE_PARAMS.tripId }];
+/** A trip on another traveller's profile (only if you may see it). */
+export default function Page({ params }: PageProps<"/u/[username]/trips/[tripId]">) {
+  return (
+    <Suspense>
+      <Trip params={params} />
+    </Suspense>
+  );
 }
 
-export default function Page() {
-  return <PastTripScreen />;
+async function Trip({ params }: Pick<PageProps<"/u/[username]/trips/[tripId]">, "params">) {
+  const { username, tripId } = await params;
+  return <TripView id={tripId} username={decodeURIComponent(username)} />;
 }
