@@ -77,7 +77,9 @@ export function TripForm({
   });
   const shownTitle = title || (destination ? `${nameOf(destination)} trip` : "");
 
-  const submit = (draft: boolean) => {
+  const submit = (asDraft: boolean) => {
+    // editing a draft without adding dates keeps it a draft instead of asking for dates
+    const draft = asDraft || (!!trip && !trip.start_date && !(start && end));
     setValue("draft", draft);
     if (!titleTouched && !title && destination) setValue("title", `${nameOf(destination)} trip`);
     void handleSubmit(async (v) => {

@@ -1,13 +1,6 @@
-import type { Metadata } from "next";
-import { AcceptInviteScreen, SAMPLE_PARAMS } from "@/widgets/prototype";
+import { notFound } from "next/navigation";
 
-export const metadata: Metadata = { title: "Accept trip invite" };
-
-/** Sample data until the API exists. */
-export function generateStaticParams() {
-  return [{ token: SAMPLE_PARAMS.token }];
-}
-
+/** Trip invites arrive with companions; until then no invite link is valid. */
 export default function Page() {
-  return <AcceptInviteScreen />;
+  notFound();
 }

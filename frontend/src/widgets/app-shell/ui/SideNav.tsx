@@ -134,11 +134,11 @@ export function SideNav({ active }: { active?: AppSection | null }) {
 
 const SECTIONS = [
   ["/trips", "Trips"],
-  ["/explore", "Explore"],
+  ["/feed", "Following"],
   ["/saved", "Saved"],
 ] as const;
 
-/** "Trips · Explore · Saved" in the top bar, with the current one in bold. */
+/** "Trips · Following · Saved" in the top bar, with the current one in bold. */
 export function SectionNav() {
   const pathname = usePathname();
   return (

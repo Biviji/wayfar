@@ -88,3 +88,12 @@ export const usePeople = (username: string | undefined, kind: PeopleKind, q: str
     getNextPageParam: (last) => last.next_offset ?? undefined,
     enabled: !!username,
   });
+
+/** Travellers by name or @username (2+ characters). */
+export const useSearchPeople = (q: string) =>
+  useQuery({
+    queryKey: ["people", "search", q],
+    queryFn: ({ signal }) => api<Person[]>(`/people/search?q=${encodeURIComponent(q)}`, { signal }),
+    enabled: q.trim().length >= 2,
+    staleTime: 30_000,
+  });
