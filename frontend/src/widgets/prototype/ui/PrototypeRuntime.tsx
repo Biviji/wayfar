@@ -31,11 +31,9 @@ const AFTER: Record<string, string> = {
   Save: "Trip settings saved",
   "Delete trip": "Japan Trip deleted",
   "Delete account": "Account scheduled for deletion",
-  "Finish setup": "Welcome to Wayfar, Viktoria!",
   "Save new password": "Password updated. Log in with your new password.",
   "Send reset link": "Reset link sent",
   Done: "Changes saved",
-  "Log in": "Welcome back, Viktoria",
   "Save and continue": "Trip created",
 };
 const BTN_MSG: [RegExp, string][] = [
@@ -650,10 +648,25 @@ export function PrototypeRuntime() {
     }
     if (!readConsent()) cookieBanner.hidden = false;
 
+    const ownedLink = (a: Element) =>
+      a.hasAttribute("data-cookie") ||
+      a.hasAttribute("data-anchor") ||
+      a.getAttribute("href") === "#cookie-preferences" ||
+      (a.matches('header a[href="/u/me"]') && !!a.closest(".screen")) ||
+      (!!a.closest("#acct-menu") && /Log out/.test(text(a)));
+
     /* ---------- links: loading state + toast after navigation (capture, before next/link) ---------- */
     function onLinkCapture(e: MouseEvent) {
       const a = (e.target as Element).closest?.("a");
       if (!a || e.defaultPrevented) return;
+      // links this script turns into actions (close a dialog, open a menu, scroll): handle them
+      // here, before next/link sees the click and navigates to the fallback href
+      if (ownedLink(a)) {
+        e.preventDefault();
+        e.stopPropagation();
+        onClick(e);
+        return;
+      }
       if (a.closest("[data-live]")) return; // real pages handle their own loading and toasts
       const ix = (e.target as Element).closest("[data-ix]");
       if (ix && ix !== a && ix.contains(a) === false && ix.getAttribute("data-ix") !== "row")
