@@ -15,7 +15,12 @@ const ACTIVE =
  * While it is mounted the parent gets `data-indicator`, so its CSS can drop the static
  * highlight it shows before JavaScript runs.
  */
-export function SlidingIndicator({ variant = "pill" }: { variant?: "pill" | "underline" }) {
+export function SlidingIndicator({
+  variant = "pill",
+}: {
+  /** pill: soft tint behind the item; solid: the accent itself (chips); underline: a line. */
+  variant?: "pill" | "solid" | "underline";
+}) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
@@ -31,13 +36,13 @@ export function SlidingIndicator({ variant = "pill" }: { variant?: "pill" | "und
         return;
       }
       const top =
-        variant === "pill"
+        variant !== "underline"
           ? active.offsetTop
           : // on the bottom edge of the row, never past it (that would add a scrollbar)
             Math.min(active.offsetTop + active.offsetHeight, box.clientHeight) - 2;
       const apply = () => {
         el.style.width = `${active.offsetWidth}px`;
-        if (variant === "pill") el.style.height = `${active.offsetHeight}px`;
+        if (variant !== "underline") el.style.height = `${active.offsetHeight}px`;
         el.style.transform = `translate3d(${active.offsetLeft}px, ${top}px, 0)`;
         el.style.opacity = "1";
       };

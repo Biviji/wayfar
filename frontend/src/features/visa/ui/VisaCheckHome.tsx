@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useWatch } from "react-hook-form";
 import { useCountries } from "@/shared/api/countries";
+import { useStoredString, writeStored } from "@/shared/lib/hooks";
 import { CountryFlag } from "@/shared/ui/CountryFlag";
 import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import { useDestinations, type DestinationStatus } from "../api/visa";
@@ -16,7 +17,7 @@ import {
   TONE_COLORS,
   type StatusTone,
 } from "../model/status";
-import { ArrowRightIcon, ChevronRightIcon, InfoIcon, ToneIcon } from "./icons";
+import { ArrowRightIcon, ChevronRightIcon, GridIcon, InfoIcon, ListIcon, ToneIcon } from "./icons";
 import { useVisaSearchForm, VisaSearchForm } from "./VisaSearchForm";
 import styles from "./visaHome.module.css";
 
@@ -90,8 +91,11 @@ export function VisaCheckHome({ passport, onSubmit, onPassportChange }: VisaChec
 }
 
 type Sort = "popular" | "name" | "stay";
+type View = "grid" | "list";
+const VIEW_KEY = "wayfar:visa-view";
+
 const SORTS: { id: Sort; label: string }[] = [
-  { id: "popular", label: "Popular first" },
+  { id: "popular", label: "Popular" },
   { id: "name", label: "Name A–Z" },
   { id: "stay", label: "Longest stay" },
 ];
@@ -137,6 +141,10 @@ function Explore({
   const [sort, setSort] = useState<Sort>("popular");
   const [officialOnly, setOfficialOnly] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  // grid or list: a per-browser preference
+  const stored = useStoredString("local", VIEW_KEY);
+  const view: View = stored === "list" ? "list" : "grid";
+  const setView = (v: View) => writeStored("local", VIEW_KEY, v);
 
   const byCode = new Map(statuses.data?.map((d) => [d.code, d]));
   const all: Row[] = (countries.data ?? [])
@@ -182,34 +190,39 @@ function Explore({
           </p>
         </div>
 
-        <div className={styles.tabsRow}>
-          <div className={styles.tabs} role="tablist" aria-label="Filter by visa type">
-            <SlidingIndicator variant="underline" />
+        <div className={styles.filterBar}>
+          <div className={styles.chips} role="group" aria-label="Filter by visa type">
+            <SlidingIndicator variant="solid" />
             {FILTERS.map((f) => (
               <button
                 key={f.id}
                 type="button"
-                role="tab"
-                aria-selected={active === f.id}
+                className={styles.chip}
+                data-active={active === f.id}
+                aria-pressed={active === f.id}
                 aria-controls="vc-destinations"
-                className={styles.tab}
                 disabled={!passport && f.id !== "all"}
-                title={!passport && f.id !== "all" ? "Choose your passport first" : undefined}
+                title={
+                  !passport && f.id !== "all"
+                    ? "Choose your passport first"
+                    : passport && !loading
+                      ? `${counts[f.id]} ${counts[f.id] === 1 ? "country" : "countries"}`
+                      : undefined
+                }
                 onClick={() => onFilter(f.id)}
               >
                 {f.id !== "all" ? (
-                  <span className={styles.tabDot} style={{ background: TONE_COLORS[f.id].fg }} />
+                  <span className={styles.chipIcon} style={{ color: TONE_COLORS[f.id].fg }}>
+                    <ToneIcon tone={f.id} size={15} />
+                  </span>
                 ) : null}
-                {f.label}
-                {passport && !loading ? (
-                  <span className={styles.tabCount}>{counts[f.id]}</span>
-                ) : null}
+                <span className={styles.chipLabel}>{f.label}</span>
               </button>
             ))}
           </div>
         </div>
 
-        <div className={styles.toolbar}>
+        <div className={styles.subBar}>
           <p className={styles.resultCount} aria-live="polite">
             {loading
               ? "Loading destinations…"
@@ -227,7 +240,7 @@ function Explore({
               </button>
             ) : null}
           </p>
-          <div className={styles.toolbarEnd}>
+          <div className={styles.controls}>
             {passport ? (
               <button
                 type="button"
@@ -243,16 +256,43 @@ function Explore({
                 Official source only
               </button>
             ) : null}
-            <label className={styles.sort}>
-              <span className={styles.sortLabel}>Sort by</span>
-              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-                {SORTS.filter((s) => passport || s.id !== "stay").map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <div className={styles.barEnd}>
+              <label className={styles.sort}>
+                <span className={styles.sortLabel}>Sort by:</span>
+                <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+                  {SORTS.filter((s) => passport || s.id !== "stay").map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <div className={styles.views} role="group" aria-label="Show destinations as">
+                <SlidingIndicator variant="pill" />
+                <button
+                  type="button"
+                  className={styles.viewButton}
+                  data-active={view === "grid"}
+                  aria-pressed={view === "grid"}
+                  aria-label="Grid"
+                  title="Grid"
+                  onClick={() => setView("grid")}
+                >
+                  <GridIcon size={16} />
+                </button>
+                <button
+                  type="button"
+                  className={styles.viewButton}
+                  data-active={view === "list"}
+                  aria-pressed={view === "list"}
+                  aria-label="List"
+                  title="List"
+                  onClick={() => setView("list")}
+                >
+                  <ListIcon size={16} />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -268,15 +308,21 @@ function Explore({
           </div>
         ) : null}
 
-        <div id="vc-destinations" role="tabpanel" aria-label={filterLabel} key={active}>
+        <div
+          id="vc-destinations"
+          role="region"
+          aria-label={filterLabel}
+          key={`${active}-${view}`}
+          className={styles.results}
+        >
           {error ? (
             <p role="alert" className={styles.empty}>
               {error}
             </p>
           ) : loading ? (
-            <ul className={styles.list} aria-hidden="true">
+            <ul className={styles.list} data-view={view} aria-hidden="true">
               {Array.from({ length: 9 }, (_, i) => (
-                <li key={i} className={styles.rowSkeleton} />
+                <li key={i} className={styles.rowSkeleton} data-view={view} />
               ))}
             </ul>
           ) : found.length === 0 ? (
@@ -289,10 +335,10 @@ function Explore({
             </div>
           ) : (
             <>
-              <ul className={styles.list}>
+              <ul className={styles.list} data-view={view}>
                 {shown.map((r) => (
                   <li key={r.code}>
-                    <DestinationRow row={r} passport={passport} onPick={onPick} />
+                    <Destination row={r} passport={passport} view={view} onPick={onPick} />
                   </li>
                 ))}
               </ul>
@@ -310,46 +356,67 @@ function Explore({
   );
 }
 
-function DestinationRow({
+function Destination({
   row,
   passport,
+  view,
   onPick,
 }: {
   row: Row;
   passport: string | null;
+  view: View;
   onPick: (code: string) => void;
 }) {
   const pill = statusPill(row.status?.status, row.status?.max_stay_days);
   const tone = TONE_COLORS[pill.tone];
-  const content = (
-    <>
-      <CountryFlag code={row.code} width={24} />
-      <span className={styles.rowName}>
-        <span className={styles.nameText} title={row.name}>
-          {row.name}
-        </span>
-        {passport && row.status?.status && !row.status.verified ? (
-          <span className={styles.unconfirmed} title="Not yet checked against an official source">
-            Unconfirmed
-          </span>
-        ) : null}
-      </span>
-      {passport ? (
-        <span className={styles.pill} style={{ background: tone.bg, color: tone.fg }}>
-          <ToneIcon tone={pill.tone} size={12} />
-          {pill.text}
-        </span>
-      ) : null}
-      <ChevronRightIcon />
-    </>
+  const unconfirmed = !!passport && !!row.status?.status && !row.status.verified;
+  const status = passport ? (
+    <span className={styles.pill} style={{ background: tone.bg, color: tone.fg }}>
+      <ToneIcon tone={pill.tone} size={12} />
+      {pill.text}
+    </span>
+  ) : null;
+  const name = (
+    <span className={styles.nameText} title={row.name}>
+      {row.name}
+    </span>
   );
-  // with a passport the row opens the result; without, picking it asks for the passport
+  const note = unconfirmed ? (
+    <span className={styles.unconfirmed} title="Not yet checked against an official source">
+      Unconfirmed
+    </span>
+  ) : null;
+
+  const content =
+    view === "grid" ? (
+      <>
+        <span className={styles.tileTop}>
+          <CountryFlag code={row.code} width={30} />
+          <ChevronRightIcon />
+        </span>
+        {name}
+        {status ?? <span className={styles.unconfirmed}>See the rules</span>}
+        {note}
+      </>
+    ) : (
+      <>
+        <CountryFlag code={row.code} width={24} />
+        <span className={styles.rowName}>
+          {name}
+          {note}
+        </span>
+        {status}
+        <ChevronRightIcon />
+      </>
+    );
+  const className = view === "grid" ? styles.tile : styles.row;
+  // with a passport it opens the result; without, picking it asks for the passport
   return passport ? (
-    <Link href={searchHref({ passport, destination: row.code })} className={styles.row}>
+    <Link href={searchHref({ passport, destination: row.code })} className={className}>
       {content}
     </Link>
   ) : (
-    <button type="button" className={styles.row} onClick={() => onPick(row.code)}>
+    <button type="button" className={className} onClick={() => onPick(row.code)}>
       {content}
     </button>
   );
