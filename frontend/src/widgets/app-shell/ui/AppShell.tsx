@@ -49,8 +49,9 @@ export function AppShell({ slug = "app", label = "Wayfar", active, children }: A
         <aside
           className="wf-side"
           style={{
-            flex: "1 1 200px",
-            maxWidth: 208,
+            // fixed width: wide page content must never squeeze the sidebar
+            flex: "0 0 200px",
+            width: 200,
             boxSizing: "border-box",
             display: "flex",
             flexDirection: "column",

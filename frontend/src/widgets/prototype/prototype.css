@@ -178,6 +178,14 @@ input::placeholder {
 .screen.wf-in header {
   animation: wf-fade 300ms ease both;
 }
+/* app pages share one persistent frame: only the content changes, quickly and in place */
+.screen.wf-in[data-live] .wf-side,
+.screen.wf-in[data-live] header {
+  animation: none;
+}
+.screen.wf-in[data-live] main > * {
+  animation: wf-fade 160ms ease both;
+}
 .screen.wf-in .wf-overlay {
   animation: wf-fade 220ms ease both;
 }
