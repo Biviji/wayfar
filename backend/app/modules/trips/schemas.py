@@ -1,5 +1,5 @@
 import re
-from datetime import date, datetime
+from datetime import date
 from typing import Annotated, Literal
 
 from pydantic import (
@@ -10,6 +10,7 @@ from pydantic import (
     field_validator,
 )
 
+from app.core.types import UtcDatetime
 from app.modules.visa import service as visa
 
 Visibility = Literal["private", "followers", "public"]
@@ -112,7 +113,7 @@ class TripOut(BaseModel):
     state: TripState
     notes: str | None
     visibility: Visibility
-    created_at: datetime
-    updated_at: datetime
+    created_at: UtcDatetime
+    updated_at: UtcDatetime
     is_mine: bool
     visa: TripVisaOut | None  # only on your own trips (it reveals your passport)

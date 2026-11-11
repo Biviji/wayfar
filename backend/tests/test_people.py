@@ -165,3 +165,4 @@ def test_search_feed_and_follow_times() -> None:
     mei.put(f"/people/{v_handle}/follow")
     row = viktoria.get(f"/people/{v_handle}/followers").json()["items"][0]
     assert row["since"] is not None
+    assert row["since"].endswith(("Z", "+00:00"))  # UTC, so browsers show the right time

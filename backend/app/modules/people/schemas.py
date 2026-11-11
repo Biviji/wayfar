@@ -1,9 +1,9 @@
 import re
-from datetime import datetime
 from typing import Annotated
 
 from pydantic import AfterValidator, BaseModel, BeforeValidator
 
+from app.core.types import UtcDatetime
 from app.modules.auth.schemas import FullName
 from app.modules.trips.schemas import TripOut
 
@@ -96,7 +96,7 @@ class ProfileOut(BaseModel):
     name: str
     bio: str | None
     location: str | None
-    joined: datetime
+    joined: UtcDatetime
     stats: ProfileStats
     relation: Relation
     mutuals: MutualsOut
@@ -109,7 +109,7 @@ class PersonOut(BaseModel):
     name: str
     location: str | None
     relation: Relation
-    since: datetime | None = None  # when they followed (followers) / were followed (following)
+    since: UtcDatetime | None = None  # when they followed (followers) / were followed (following)
 
 
 class PeoplePage(BaseModel):

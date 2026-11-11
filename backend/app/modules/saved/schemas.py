@@ -1,6 +1,6 @@
-from datetime import datetime
-
 from pydantic import BaseModel
+
+from app.core.types import UtcDatetime
 
 
 class SavedVisaOut(BaseModel):
@@ -15,6 +15,6 @@ class SavedVisaOut(BaseModel):
 class SavedDestinationOut(BaseModel):
     code: str
     name: str
-    saved_at: datetime
+    saved_at: UtcDatetime
     visa: SavedVisaOut | None  # None until the travel profile has a passport
     trip_id: str | None  # your next trip there, if you planned one
