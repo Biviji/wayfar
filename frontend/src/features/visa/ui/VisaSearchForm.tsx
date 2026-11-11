@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Controller, useForm, useWatch, type UseFormReturn } from "react-hook-form";
 import { daysInclusive, formatDayLong, formatDayShort } from "@/shared/lib/dates";
 import { CountrySelect } from "@/shared/ui/country";
@@ -214,6 +214,9 @@ function TravelDates({
   const returnDate = useWatch({ control, name: "returnDate" });
   const [open, setOpen] = useState(false);
   const error = formState.errors.returnDate?.message;
+  // the calendar drops down under both date fields
+  const depRef = useRef<HTMLDivElement>(null);
+  const retRef = useRef<HTMLDivElement>(null);
 
   const set = (start: string | null, end: string | null) => {
     setValue("depart", start, { shouldDirty: true });
@@ -223,7 +226,7 @@ function TravelDates({
 
   return (
     <>
-      <div className={styles.segment} data-area="dep">
+      <div className={styles.segment} data-area="dep" ref={depRef}>
         <Field
           id="vc-depart"
           label={optional ? "Travel dates (optional)" : "Departure"}
@@ -237,11 +240,11 @@ function TravelDates({
             id="vc-depart"
             value={depart}
             placeholder={optional ? "Departure" : "Add date"}
-            onOpen={() => setOpen(true)}
+            onOpen={() => setOpen((o) => !o)}
           />
         </Field>
       </div>
-      <div className={styles.segment} data-area="ret">
+      <div className={styles.segment} data-area="ret" ref={retRef}>
         <Field
           id="vc-return"
           label={optional ? <span className={styles.returnLabel}>Return</span> : "Return"}
@@ -257,15 +260,18 @@ function TravelDates({
             value={returnDate}
             placeholder={depart ? "One way" : optional ? "Return" : "Add date"}
             describedBy={describedBy("vc-return", error)}
-            onOpen={() => setOpen(true)}
+            onOpen={() => setOpen((o) => !o)}
           />
         </Field>
       </div>
       <DateRangePicker
         open={open}
-        onClose={() => setOpen(false)}
+        onClose={(returnFocus) => {
+          setOpen(false);
+          if (returnFocus) document.getElementById("vc-depart")?.focus();
+        }}
+        anchors={[depRef, retRef]}
         title="Travel dates"
-        subtitle="Pick your departure and return days"
         value={depart && returnDate ? { start: depart, end: returnDate } : null}
         note={(r) => {
           if (!maxStay) return null;

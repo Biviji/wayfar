@@ -1,18 +1,33 @@
 "use client";
 
-import { useId, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { useCountries, type Country } from "@/shared/api/countries";
 import { CountryFlag } from "../CountryFlag";
-import { Dialog } from "../Dialog";
-import { SecondaryButton, SubmitButton } from "../form";
+import { Dropdown } from "../Dropdown";
 import styles from "./country.module.css";
 
 export interface CountryPickerProps {
   open: boolean;
-  onClose: () => void;
+  /** `returnFocus`: Esc was pressed, focus goes back to the field. */
+  onClose: (returnFocus: boolean) => void;
   onSelect: (code: string | null) => void;
   selected: string | null;
+  /** The field box the list drops down from. */
+  anchor: RefObject<HTMLElement | null>;
+  /** id of the dropdown, for the field's aria-controls. */
+  id?: string;
+  /** Accessible name of the list, e.g. "Your passport". */
   title: string;
+  /** Short hint above the list. */
   subtitle?: ReactNode;
   /** Codes shown first, under `popularLabel`. */
   popular?: string[];
@@ -23,36 +38,23 @@ export interface CountryPickerProps {
   clearable?: boolean;
 }
 
-const PinIcon = () => (
-  <svg
-    width="18"
-    height="18"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
-    <circle cx="12" cy="9.5" r="2.5" />
-  </svg>
-);
-
-/** Board CountryPicker: search box, matches, popular list and all countries, in a dialog. */
+/**
+ * Board CountryPicker as a dropdown under the field: search box, matches, popular list and
+ * all countries. One click (or Enter) picks a country.
+ */
 export function CountryPicker(props: CountryPickerProps) {
-  const { open, onClose, title, subtitle } = props;
+  const { open, onClose, title, anchor, id } = props;
   return (
-    <Dialog open={open} onClose={onClose} title={title} subtitle={subtitle} icon={<PinIcon />}>
-      {open ? <PickerBody {...props} /> : null}
-    </Dialog>
+    <Dropdown open={open} id={id} onClose={onClose} anchors={[anchor]} label={title} minWidth={380}>
+      <PickerBody {...props} />
+    </Dropdown>
   );
 }
 
 function PickerBody({
-  onClose,
   onSelect,
   selected,
+  subtitle,
   popular = [],
   popularLabel = "Popular",
   badge,
@@ -60,9 +62,20 @@ function PickerBody({
 }: CountryPickerProps) {
   const countries = useCountries();
   const [query, setQuery] = useState("");
-  const [choice, setChoice] = useState<string | null>(selected);
   const [active, setActive] = useState(0);
   const listId = useId();
+  const listAreaRef = useRef<HTMLDivElement>(null);
+
+  // open at the current choice so it is visible (only the list scrolls, never the page)
+  const loaded = !countries.isPending;
+  useEffect(() => {
+    const area = listAreaRef.current;
+    if (!loaded || !area || !selected) return;
+    const row = area.querySelector<HTMLElement>(`[id$="-a-${selected}"]`);
+    if (row) area.scrollTop = row.offsetTop - area.clientHeight / 2 + row.clientHeight / 2;
+    // only when the list first shows, not on every pick
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded]);
 
   const all: Country[] = useMemo(() => countries.data ?? [], [countries.data]);
   const q = query.trim().toLowerCase();
@@ -110,7 +123,7 @@ function PickerBody({
   }
 
   const row = (c: Country, section: string, index: number) => {
-    const isChosen = c.code === choice;
+    const isChosen = c.code === selected;
     return (
       <li
         key={`${section}-${c.code}`}
@@ -121,8 +134,7 @@ function PickerBody({
         data-active={index === activeIndex || undefined}
         data-chosen={isChosen || undefined}
         onMouseMove={() => index !== activeIndex && setActive(index)}
-        onClick={() => setChoice(c.code)}
-        onDoubleClick={() => onSelect(c.code)}
+        onClick={() => onSelect(c.code)}
       >
         <CountryFlag code={c.code} width={28} />
         <span className={styles.optionName}>{c.name}</span>
@@ -146,8 +158,6 @@ function PickerBody({
       </li>
     );
   };
-
-  const chosenName = all.find((c) => c.code === choice)?.name;
 
   return (
     <>
@@ -220,7 +230,9 @@ function PickerBody({
         ) : null}
       </div>
 
-      <div className={styles.listArea}>
+      {subtitle ? <p className={styles.hint}>{subtitle}</p> : null}
+
+      <div className={styles.listArea} ref={listAreaRef}>
         {countries.isPending ? (
           <p className={styles.sectionLabel}>Loading countries…</p>
         ) : countries.isError ? (
@@ -259,26 +271,13 @@ function PickerBody({
         )}
       </div>
 
-      <div className={styles.footer}>
-        {clearable && selected ? (
+      {clearable && selected ? (
+        <div className={styles.footer}>
           <button type="button" className={styles.textButton} onClick={() => onSelect(null)}>
             No country
           </button>
-        ) : (
-          <span />
-        )}
-        <div style={{ display: "flex", gap: 10 }}>
-          <SecondaryButton onClick={onClose}>Cancel</SecondaryButton>
-          <SubmitButton
-            type="button"
-            style={{ width: "auto", padding: "0 22px" }}
-            disabled={!choice}
-            onClick={() => choice && onSelect(choice)}
-          >
-            {chosenName ? `Select ${chosenName}` : "Select"}
-          </SubmitButton>
         </div>
-      </div>
+      ) : null}
     </>
   );
 }

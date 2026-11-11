@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useState, type ReactNode } from "react";
+import { forwardRef, useId, useRef, useState, type ReactNode } from "react";
 import { useCountries } from "@/shared/api/countries";
 import { CountryFlag } from "../CountryFlag";
 import { CountryPicker, type CountryPickerProps } from "./CountryPicker";
@@ -15,7 +15,7 @@ interface CountrySelectProps extends Pick<
   onChange: (code: string | null) => void;
   onBlur?: () => void;
   placeholder?: string;
-  /** Dialog heading, e.g. "Choose your passport". */
+  /** Accessible name of the dropdown list, e.g. "Your passport". */
   pickerTitle: string;
   pickerSubtitle?: ReactNode;
   invalid?: boolean;
@@ -26,8 +26,8 @@ interface CountrySelectProps extends Pick<
 }
 
 /**
- * A field that looks like an input and opens the country picker. Put it inside <Field> for
- * the label and error message; it fills the field's box.
+ * A field that looks like an input and drops down the country list under it. Put it inside
+ * <Field> for the label and error message; it fills the field's box.
  */
 export const CountrySelect = forwardRef<HTMLButtonElement, CountrySelectProps>(
   function CountrySelect(
@@ -50,19 +50,36 @@ export const CountrySelect = forwardRef<HTMLButtonElement, CountrySelectProps>(
     const [open, setOpen] = useState(false);
     const countries = useCountries();
     const name = countries.data?.find((c) => c.code === value)?.name;
+    const buttonRef = useRef<HTMLButtonElement | null>(null);
+    // the field's box (label row excluded): the list drops down from its edges
+    const boxRef = useRef<HTMLElement | null>(null);
+    const listId = useId();
+
+    function close(returnFocus: boolean) {
+      setOpen(false);
+      onBlur?.();
+      if (returnFocus) buttonRef.current?.focus();
+    }
 
     return (
       <>
         <button
-          ref={ref}
+          ref={(el) => {
+            buttonRef.current = el;
+            boxRef.current = el?.parentElement ?? null;
+            if (typeof ref === "function") ref(el);
+            else if (ref) ref.current = el;
+          }}
           id={id}
           type="button"
           className={styles.field}
           aria-haspopup="dialog"
+          aria-expanded={open}
+          aria-controls={open ? listId : undefined}
           data-invalid={invalid || undefined}
           aria-describedby={describedBy}
           disabled={disabled}
-          onClick={() => setOpen(true)}
+          onClick={() => (open ? close(false) : setOpen(true))}
         >
           {value ? <CountryFlag code={value} width={20} /> : icon}
           <span className={value ? styles.value : styles.placeholder}>
@@ -78,7 +95,11 @@ export const CountrySelect = forwardRef<HTMLButtonElement, CountrySelectProps>(
             strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            style={{ flexShrink: 0 }}
+            style={{
+              flexShrink: 0,
+              transition: "transform 150ms ease",
+              transform: open ? "rotate(180deg)" : undefined,
+            }}
           >
             <path d="m6 9 6 6 6-6" />
           </svg>
@@ -86,17 +107,15 @@ export const CountrySelect = forwardRef<HTMLButtonElement, CountrySelectProps>(
         <CountryPicker
           {...picker}
           open={open}
+          id={listId}
+          anchor={boxRef}
           selected={value ?? null}
           title={pickerTitle}
           subtitle={pickerSubtitle}
-          onClose={() => {
-            setOpen(false);
-            onBlur?.();
-          }}
+          onClose={close}
           onSelect={(code) => {
             onChange(code);
-            setOpen(false);
-            onBlur?.();
+            close(true);
           }}
         />
       </>

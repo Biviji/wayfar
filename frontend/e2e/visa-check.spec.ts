@@ -38,7 +38,6 @@ test("choosing a destination shows its result straight away", async ({ page }) =
     .getByRole("option", { name: /^Georgia/ })
     .first()
     .click();
-  await page.getByRole("button", { name: "Select Georgia" }).click();
   await expect(page).toHaveURL(/from=RU&to=GE/);
   await expect(page.getByRole("heading", { level: 1, name: "Georgia" })).toBeVisible();
 });

@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { ApiError } from "@/shared/api/client";
 import { useCountries } from "@/shared/api/countries";
@@ -50,6 +50,8 @@ export function TripForm({
   const nameOf = (code: string) => countries.data?.find((c) => c.code === code)?.name ?? code;
   const [titleTouched, setTitleTouched] = useState(!!trip);
   const [picker, setPicker] = useState(false);
+  // the dates field box: the calendar drops down from it
+  const datesBox = useRef<HTMLElement | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
 
   const {
@@ -189,8 +191,12 @@ export function TripForm({
               type="button"
               className={styles.dateButton}
               aria-haspopup="dialog"
+              aria-expanded={picker}
               aria-describedby={describedBy("trip-dates", errors.start?.message, true)}
-              onClick={() => setPicker(true)}
+              ref={(el) => {
+                datesBox.current = el?.parentElement ?? null;
+              }}
+              onClick={() => setPicker((o) => !o)}
             >
               <CalendarIcon size={15} />
               {start && end ? (
@@ -204,9 +210,12 @@ export function TripForm({
           </Field>
           <DateRangePicker
             open={picker}
-            onClose={() => setPicker(false)}
+            onClose={(returnFocus) => {
+              setPicker(false);
+              if (returnFocus) document.getElementById("trip-dates")?.focus();
+            }}
+            anchors={[datesBox]}
             title="Travel dates"
-            subtitle="Pick the first and the last day of the trip"
             value={start && end ? { start, end } : null}
             minDate={trip?.start_date && trip.start_date < todayIso() ? trip.start_date : undefined}
             onApply={(r) => {

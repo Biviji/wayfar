@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import {
   addDays,
   daysInclusive,
@@ -12,7 +12,7 @@ import {
   todayIso,
   type IsoDate,
 } from "@/shared/lib/dates";
-import { Dialog } from "./Dialog";
+import { Dropdown } from "./Dropdown";
 import { SecondaryButton, SubmitButton } from "./form";
 import styles from "./dateRange.module.css";
 
@@ -23,11 +23,14 @@ export interface DateRange {
 
 interface DateRangePickerProps {
   open: boolean;
-  onClose: () => void;
+  /** `returnFocus`: Esc was pressed, focus goes back to the field. */
+  onClose: (returnFocus: boolean) => void;
   onApply: (range: DateRange | null) => void;
   value: DateRange | null;
+  /** The field box(es) the calendar drops down from. */
+  anchors: RefObject<HTMLElement | null>[];
+  /** Accessible name of the calendar. */
   title?: string;
-  subtitle?: string;
   /** Earliest selectable day (default: today). */
   minDate?: IsoDate;
   /** Extra line under the summary for a complete range (e.g. passport validity). */
@@ -36,34 +39,25 @@ interface DateRangePickerProps {
 
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 
-/** Board DatePicker: two months, depart/return boxes, day + night count. */
+/**
+ * Board DatePicker as a dropdown under the date fields: two months (one on phones),
+ * depart/return boxes, day + night count, Apply.
+ */
 export function DateRangePicker(props: DateRangePickerProps) {
-  const { open, onClose, title = "Travel dates", subtitle } = props;
+  const { open, onClose, title = "Travel dates", anchors } = props;
   return (
-    <Dialog
+    <Dropdown
       open={open}
       onClose={onClose}
-      title={title}
-      subtitle={subtitle}
-      width={640}
-      icon={
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <rect x="3.5" y="5" width="17" height="15" rx="2" />
-          <path d="M3.5 10h17M8 3v4M16 3v4" />
-        </svg>
-      }
+      anchors={anchors}
+      label={title}
+      width={620}
+      maxHeight={600}
     >
-      {open ? <PickerBody {...props} /> : null}
-    </Dialog>
+      <div className={styles.dropBody}>
+        <PickerBody {...props} />
+      </div>
+    </Dropdown>
   );
 }
 
@@ -217,6 +211,7 @@ function PickerBody({ onClose, onApply, value, minDate, note }: DateRangePickerP
           type="button"
           className={styles.end}
           data-editing={editing === "start" || undefined}
+          data-autofocus
           onClick={() => setEditing("start")}
         >
           <span className={styles.endLabel}>Depart</span>
@@ -335,7 +330,7 @@ function PickerBody({ onClose, onApply, value, minDate, note }: DateRangePickerP
           Clear dates
         </button>
         <div style={{ display: "flex", gap: 10 }}>
-          <SecondaryButton onClick={onClose}>Cancel</SecondaryButton>
+          <SecondaryButton onClick={() => onClose(true)}>Cancel</SecondaryButton>
           <SubmitButton
             type="button"
             style={{ width: "auto", padding: "0 24px" }}
