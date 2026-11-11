@@ -36,11 +36,16 @@
   gap: 24px;
   align-items: start;
 }
+/* same panel as the search card and the legend, so the filters don't float on the page */
 .main {
   display: flex;
   flex-direction: column;
   gap: 14px;
   min-width: 0;
+  padding: 18px 20px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
 }
 .exploreHead {
   display: flex;
@@ -571,7 +576,8 @@
   .title {
     font-size: 26px;
   }
-  .searchCard {
+  .searchCard,
+  .main {
     padding: 14px;
   }
 }
