@@ -7,6 +7,9 @@ from app.core.db import DbSession
 from app.modules.auth import service
 from app.modules.auth.models import User
 from app.modules.auth.schemas import (
+    AccountUpdateIn,
+    ChangePasswordIn,
+    DeleteAccountIn,
     ForgotPasswordIn,
     LoginIn,
     RegisterIn,
@@ -69,6 +72,24 @@ def logout(response: Response, db: DbSession, token: SessionToken = None) -> Non
 @router.get("/me", response_model=UserOut)
 def me(user: CurrentUser, db: DbSession) -> UserOut:
     return service.to_out(db, user)
+
+
+@router.patch("/me", response_model=UserOut)
+def update_me(data: AccountUpdateIn, user: CurrentUser, db: DbSession) -> UserOut:
+    return service.to_out(db, service.update_account(db, user, data.marketing_opt_in))
+
+
+@router.post("/password", status_code=status.HTTP_204_NO_CONTENT)
+def change_password(
+    data: ChangePasswordIn, user: CurrentUser, db: DbSession, token: SessionToken = None
+) -> None:
+    service.change_password(db, user, data.current_password, data.new_password, token)
+
+
+@router.delete("/me", status_code=status.HTTP_204_NO_CONTENT)
+def delete_me(data: DeleteAccountIn, response: Response, user: CurrentUser, db: DbSession) -> None:
+    service.delete_account(db, user, data.password)
+    response.delete_cookie(get_settings().session_cookie, path="/")
 
 
 @router.post("/verify-email", response_model=UserOut)

@@ -36,6 +36,7 @@ def to_out(db: Session, user: User) -> UserOut:
         email=user.email,
         name=user.name,
         email_verified=user.email_verified_at is not None,
+        marketing_opt_in=user.marketing_opt_in,
         onboarding=step,
     )
 
@@ -296,6 +297,45 @@ def reset_password(db: Session, token: str, password: str) -> User:
     # Log out every other device.
     db.execute(delete(UserSession).where(UserSession.user_id == user.id))
     return user
+
+
+# ---------------- account settings ----------------
+
+
+def _confirm_password(user: User, password: str, field: str) -> None:
+    if not verify_password(user.password_hash, password):
+        raise field_error(400, "wrong_password", field, "This password is incorrect")
+
+
+def change_password(
+    db: Session, user: User, current: str, new: str, keep_token: str | None
+) -> None:
+    """Sets a new password and logs out every other device (this one stays logged in)."""
+    _confirm_password(user, current, "current_password")
+    if current == new:
+        raise field_error(
+            400, "same_password", "new_password", "Choose a password you haven't used here"
+        )
+    user.password_hash = hash_password(new)
+    keep = hash_token(keep_token) if keep_token else ""
+    db.execute(
+        delete(UserSession).where(UserSession.user_id == user.id, UserSession.token_hash != keep)
+    )
+    db.commit()
+
+
+def update_account(db: Session, user: User, marketing_opt_in: bool | None) -> User:
+    if marketing_opt_in is not None:
+        user.marketing_opt_in = marketing_opt_in
+    db.commit()
+    return user
+
+
+def delete_account(db: Session, user: User, password: str) -> None:
+    """Removes the account; trips, profile, follows and sessions go with it (ON DELETE CASCADE)."""
+    _confirm_password(user, password, "password")
+    db.delete(user)
+    db.commit()
 
 
 # ---------------- for other modules ----------------

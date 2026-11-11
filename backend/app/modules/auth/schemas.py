@@ -93,11 +93,25 @@ class ResetPasswordIn(BaseModel):
     password: NewPassword
 
 
+class ChangePasswordIn(BaseModel):
+    current_password: Annotated[str, AfterValidator(_required_password)]
+    new_password: NewPassword
+
+
+class DeleteAccountIn(BaseModel):
+    password: Annotated[str, AfterValidator(_required_password)]
+
+
+class AccountUpdateIn(BaseModel):
+    marketing_opt_in: bool | None = None
+
+
 class UserOut(BaseModel):
     id: str
     email: str
     name: str
     email_verified: bool
+    marketing_opt_in: bool
     # next sign-up step: verify the email, add travel documents, or nothing left to do
     onboarding: Literal["verify_email", "travel_profile", "done"]
 
