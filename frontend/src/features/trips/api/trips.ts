@@ -13,8 +13,8 @@ export const tripKeys = {
   profile: (username: string) => ["trips", "profile", username] as const,
 };
 
-export const useTrips = () =>
-  useQuery({ queryKey: tripKeys.list, queryFn: () => api<Trip[]>("/trips") });
+export const useTrips = (enabled = true) =>
+  useQuery({ queryKey: tripKeys.list, queryFn: () => api<Trip[]>("/trips"), enabled });
 
 /** Your own trip, or (with `username`) a trip from that traveller's profile. */
 export const useTrip = (id: string, username?: string) =>

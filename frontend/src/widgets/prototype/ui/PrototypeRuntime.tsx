@@ -11,6 +11,8 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { useLogout, useMe } from "@/features/auth";
+import { useSavedDestinations } from "@/features/saved";
+import { useTrips } from "@/features/trips";
 import { TOAST_EVENT, type ToastDetail } from "@/shared/lib/toast";
 
 const ACCENT = "rgb(30, 99, 233)";
@@ -305,6 +307,21 @@ export function PrototypeRuntime() {
   useEffect(() => {
     meRef.current = me;
   }, [me]);
+  // and that person's real counts (the prototype had a fixed "2" next to My trips)
+  const trips = useTrips(!!me).data;
+  const saved = useSavedDestinations(!!me).data;
+  const countsRef = useRef<{ trips: number | null; saved: number | null }>({
+    trips: null,
+    saved: null,
+  });
+  useEffect(() => {
+    countsRef.current = {
+      trips: trips
+        ? trips.filter((t) => t.state === "upcoming" || t.state === "ongoing").length
+        : null,
+      saved: saved ? saved.length : null,
+    };
+  }, [trips, saved]);
   const logoutRef = useRef(logout.mutateAsync);
   useEffect(() => {
     logoutRef.current = logout.mutateAsync;
@@ -601,11 +618,43 @@ export function PrototypeRuntime() {
         if (info.children[0]) info.children[0].textContent = user.name;
         if (info.children[1]) info.children[1].textContent = user.email;
       }
+      const { trips: upcoming, saved: savedCount } = countsRef.current;
+      setBadge(acctMenu.querySelector('a[href="/trips"]'), upcoming, "upcoming");
+      setBadge(acctMenu.querySelector('a[href="/saved"]'), savedCount, "saved");
+      // "Privacy" opens the privacy part of Settings, not the top of the page
+      for (const link of Array.from(acctMenu.querySelectorAll('a[href="/settings"]')))
+        if (text(link) === "Privacy") link.setAttribute("href", "/settings#privacy");
       acctMenu.hidden = false;
       acctAnchor = a;
       a.classList.add("acct-open-chev");
       a.setAttribute("aria-expanded", "true");
       acctMenu.getElementsByTagName("a")[0]?.focus({ preventScroll: true });
+    }
+    /** A count pill after a menu link's label; hidden when there is nothing to count. */
+    function setBadge(link: Element | null, count: number | null, what: string) {
+      if (!link) return;
+      const label = link.querySelector("span");
+      let badge = link.querySelector<HTMLElement>("[data-count]");
+      if (!badge) {
+        // the generated markup's own badge (fixed sample number) becomes the live one
+        badge =
+          Array.from(link.querySelectorAll<HTMLElement>(":scope > span")).find(
+            (s) => s !== label,
+          ) ?? null;
+        if (!badge) {
+          badge = document.createElement("span");
+          badge.style.cssText =
+            "padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;" +
+            "white-space:nowrap;background:var(--accent-soft-2);color:var(--accent-strong)";
+          link.appendChild(badge);
+        }
+        badge.dataset.count = "";
+        badge.style.fontSize = "12px";
+        if (label) label.style.flexGrow = "1";
+      }
+      badge.hidden = !count;
+      badge.textContent = count ? String(count) : "";
+      badge.setAttribute("aria-label", count ? `${count} ${what}` : "");
     }
     function closeBurger() {
       Array.from(document.getElementsByClassName("wf-side-open")).forEach((sd) => {
