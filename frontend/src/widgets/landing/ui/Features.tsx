@@ -408,12 +408,7 @@ export function Features() {
             boarding pass.
           </p>
         </div>
-        <div
-          className={cn(
-            "grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4 max-[360px]:grid-cols-1",
-            styles.featuresGrid,
-          )}
-        >
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4 max-[360px]:grid-cols-1">
           <VisaCard />
           <DeadlinesCard />
           <ItineraryCard />
