@@ -404,6 +404,42 @@ export interface paths {
     patch: operations["update_trip_trips__trip_id__patch"];
     trace?: never;
   };
+  "/trips/{trip_id}/items": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Items */
+    get: operations["list_items_trips__trip_id__items_get"];
+    put?: never;
+    /** Create Item */
+    post: operations["create_item_trips__trip_id__items_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/items/{item_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete Item */
+    delete: operations["delete_item_trips__trip_id__items__item_id__delete"];
+    options?: never;
+    head?: never;
+    /** Update Item */
+    patch: operations["update_item_trips__trip_id__items__item_id__patch"];
+    trace?: never;
+  };
   "/saved/destinations": {
     parameters: {
       query?: never;
@@ -625,6 +661,96 @@ export interface components {
     HTTPValidationError: {
       /** Detail */
       detail?: components["schemas"]["ValidationError"][];
+    };
+    /** ItemIn */
+    ItemIn: {
+      /**
+       * Day
+       * Format: date
+       */
+      day: string;
+      /** Start Time */
+      start_time?: string | null;
+      /** End Time */
+      end_time?: string | null;
+      /** Title */
+      title: string;
+      /**
+       * Category
+       * @default sightseeing
+       * @enum {string}
+       */
+      category: "sightseeing" | "food" | "transport" | "shopping" | "stay" | "other";
+      /** Place */
+      place?: string | null;
+      /** Notes */
+      notes?: string | null;
+      /**
+       * On Map
+       * @default true
+       */
+      on_map: boolean;
+    };
+    /** ItemOut */
+    ItemOut: {
+      /** Id */
+      id: string;
+      /** Trip Id */
+      trip_id: string;
+      /**
+       * Day
+       * Format: date
+       */
+      day: string;
+      /** Start Time */
+      start_time: string | null;
+      /** End Time */
+      end_time: string | null;
+      /** Title */
+      title: string;
+      /**
+       * Category
+       * @enum {string}
+       */
+      category: "sightseeing" | "food" | "transport" | "shopping" | "stay" | "other";
+      /** Place */
+      place: string | null;
+      /** Notes */
+      notes: string | null;
+      /** On Map */
+      on_map: boolean;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+    };
+    /**
+     * ItemUpdateIn
+     * @description Only the fields sent change. Send null to clear a time, the place or the notes.
+     */
+    ItemUpdateIn: {
+      /** Day */
+      day?: string | null;
+      /** Start Time */
+      start_time?: string | null;
+      /** End Time */
+      end_time?: string | null;
+      /** Title */
+      title?: string | null;
+      /** Category */
+      category?: ("sightseeing" | "food" | "transport" | "shopping" | "stay" | "other") | null;
+      /** Place */
+      place?: string | null;
+      /** Notes */
+      notes?: string | null;
+      /** On Map */
+      on_map?: boolean | null;
     };
     /** LoginIn */
     LoginIn: {
@@ -2089,6 +2215,146 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["TripOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_items_trips__trip_id__items_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ItemOut"][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  create_item_trips__trip_id__items_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ItemIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ItemOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  delete_item_trips__trip_id__items__item_id__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        item_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  update_item_trips__trip_id__items__item_id__patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        item_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ItemUpdateIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ItemOut"];
         };
       };
       /** @description Validation Error */

@@ -2,6 +2,7 @@
 
 from app.core.db import Base
 from app.modules.auth.models import EmailCode, PasswordReset, User, UserSession
+from app.modules.itinerary.models import ItineraryItem
 from app.modules.mail.models import OutboxMessage
 from app.modules.people.models import Follow, PublicProfile
 from app.modules.profile.models import TravelProfile
@@ -13,6 +14,7 @@ __all__ = [
     "Base",
     "EmailCode",
     "Follow",
+    "ItineraryItem",
     "PublicProfile",
     "OutboxMessage",
     "PasswordReset",

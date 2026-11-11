@@ -5,6 +5,7 @@ from fastapi import FastAPI, Request, Response
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
 from app.modules.auth.router import router as auth_router
+from app.modules.itinerary.router import router as itinerary_router
 from app.modules.mail.router import router as dev_mail_router
 from app.modules.people.router import router as people_router
 from app.modules.profile.router import router as profile_router
@@ -33,6 +34,7 @@ def create_app() -> FastAPI:
     app.include_router(profile_router)
     app.include_router(people_router)
     app.include_router(trips_router)
+    app.include_router(itinerary_router)
     app.include_router(saved_router)
     app.include_router(visa_router)
     if settings.env == "dev":

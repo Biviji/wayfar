@@ -1,0 +1,26 @@
+from datetime import date, datetime, time
+
+from sqlalchemy import Boolean, Date, ForeignKey, String, Text, Time
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.core.db import Base, IdMixin, utcnow
+
+
+class ItineraryItem(Base, IdMixin):
+    """One thing planned on one day of a trip: a visit, a meal, a transfer, a check-in."""
+
+    __tablename__ = "itinerary_items"
+
+    trip_id: Mapped[str] = mapped_column(ForeignKey("trips.id", ondelete="CASCADE"), index=True)
+    day: Mapped[date] = mapped_column(Date)
+    # no start time: "any time that day", listed after the timed items
+    start_time: Mapped[time | None] = mapped_column(Time, default=None)
+    end_time: Mapped[time | None] = mapped_column(Time, default=None)
+    title: Mapped[str] = mapped_column(String(120))
+    # sightseeing | food | transport | shopping | stay | other
+    category: Mapped[str] = mapped_column(String(20), default="sightseeing")
+    place: Mapped[str | None] = mapped_column(String(200), default=None)
+    notes: Mapped[str | None] = mapped_column(Text, default=None)
+    on_map: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(default=utcnow, onupdate=utcnow)

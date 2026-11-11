@@ -7,7 +7,9 @@
   "paths": {
     "/auth/register": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Register",
         "operationId": "register_auth_register_post",
         "requestBody": {
@@ -46,7 +48,9 @@
     },
     "/auth/login": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Login",
         "operationId": "login_auth_login_post",
         "requestBody": {
@@ -85,7 +89,9 @@
     },
     "/auth/logout": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Logout",
         "operationId": "logout_auth_logout_post",
         "parameters": [
@@ -125,7 +131,9 @@
     },
     "/auth/me": {
       "get": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Me",
         "operationId": "me_auth_me_get",
         "parameters": [
@@ -170,7 +178,9 @@
         }
       },
       "patch": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Update Me",
         "operationId": "update_me_auth_me_patch",
         "parameters": [
@@ -225,7 +235,9 @@
         }
       },
       "delete": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Delete Me",
         "operationId": "delete_me_auth_me_delete",
         "parameters": [
@@ -275,7 +287,9 @@
     },
     "/auth/password": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Change Password",
         "operationId": "change_password_auth_password_post",
         "parameters": [
@@ -325,7 +339,9 @@
     },
     "/auth/verify-email": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Verify Email",
         "operationId": "verify_email_auth_verify_email_post",
         "parameters": [
@@ -382,7 +398,9 @@
     },
     "/auth/verify-email/resend": {
       "get": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Resend Status",
         "operationId": "resend_status_auth_verify_email_resend_get",
         "parameters": [
@@ -427,7 +445,9 @@
         }
       },
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Resend",
         "operationId": "resend_auth_verify_email_resend_post",
         "parameters": [
@@ -474,7 +494,9 @@
     },
     "/auth/forgot-password": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Forgot Password",
         "operationId": "forgot_password_auth_forgot_password_post",
         "requestBody": {
@@ -513,7 +535,9 @@
     },
     "/auth/reset-password/{token}": {
       "get": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Reset Info",
         "operationId": "reset_info_auth_reset_password__token__get",
         "parameters": [
@@ -553,7 +577,9 @@
     },
     "/auth/reset-password": {
       "post": {
-        "tags": ["auth"],
+        "tags": [
+          "auth"
+        ],
         "summary": "Reset Password",
         "operationId": "reset_password_auth_reset_password_post",
         "requestBody": {
@@ -592,7 +618,9 @@
     },
     "/profile/travel": {
       "get": {
-        "tags": ["profile"],
+        "tags": [
+          "profile"
+        ],
         "summary": "Get Travel Profile",
         "operationId": "get_travel_profile_profile_travel_get",
         "parameters": [
@@ -637,7 +665,9 @@
         }
       },
       "put": {
-        "tags": ["profile"],
+        "tags": [
+          "profile"
+        ],
         "summary": "Save Travel Profile",
         "operationId": "save_travel_profile_profile_travel_put",
         "parameters": [
@@ -694,7 +724,9 @@
     },
     "/profile/currencies": {
       "get": {
-        "tags": ["profile"],
+        "tags": [
+          "profile"
+        ],
         "summary": "Currencies",
         "operationId": "currencies_profile_currencies_get",
         "responses": {
@@ -717,7 +749,9 @@
     },
     "/people/me": {
       "get": {
-        "tags": ["people"],
+        "tags": [
+          "people"
+        ],
         "summary": "My Profile",
         "operationId": "my_profile_people_me_get",
         "parameters": [
@@ -762,7 +796,9 @@
         }
       },
       "patch": {
-        "tags": ["people"],
+        "tags": [
+          "people"
+        ],
         "summary": "Update My Profile",
         "operationId": "update_my_profile_people_me_patch",
         "parameters": [
@@ -819,7 +855,9 @@
     },
     "/people/search": {
       "get": {
-        "tags": ["people"],
+        "tags": [
+          "people"
+        ],
         "summary": "Search",
         "operationId": "search_people_search_get",
         "parameters": [
@@ -881,7 +919,9 @@
     },
     "/people/me/feed": {
       "get": {
-        "tags": ["people"],
+        "tags": [
+          "people"
+        ],
         "summary": "Feed",
         "operationId": "feed_people_me_feed_get",
         "parameters": [
@@ -932,7 +972,9 @@
     },
     "/people/me/followers/{username}": {
       "delete": {
-        "tags": ["people"],
+        "tags": [
+          "people"
+        ],
         "summary": "Remove Follower",
         "operationId": "remove_follower_people_me_followers__username__delete",
         "parameters": [
@@ -981,7 +1023,9 @@
     },
     "/people/{username}": {
       "get": {
-        "tags": ["people"],
+        "tags": [
+          "people"
+        ],
         "summary": "Profile",
         "operationId": "profile_people__username__get",
         "parameters": [
@@ -1037,7 +1081,9 @@
     },
     "/people/{username}/follow": {
       "put": {
-        "tags": ["people"],
+        "tags": [
+          "people"
+        ],
         "summary": "Follow",
         "operationId": "follow_people__username__follow_put",
         "parameters": [
@@ -1091,7 +1137,9 @@
         }
       },
       "delete": {
-        "tags": ["people"],
+        "tags": [
+          "people"
+        ],
         "summary": "Unfollow",
         "operationId": "unfollow_people__username__follow_delete",
         "parameters": [
@@ -1147,7 +1195,9 @@
     },
     "/people/{username}/trips": {
       "get": {
-        "tags": ["people"],
+        "tags": [
+          "people"
+        ],
         "summary": "Profile Trips",
         "operationId": "profile_trips_people__username__trips_get",
         "parameters": [
@@ -1203,7 +1253,9 @@
     },
     "/people/{username}/trips/{trip_id}": {
       "get": {
-        "tags": ["people"],
+        "tags": [
+          "people"
+        ],
         "summary": "Profile Trip",
         "operationId": "profile_trip_people__username__trips__trip_id__get",
         "parameters": [
@@ -1268,7 +1320,9 @@
     },
     "/people/{username}/{kind}": {
       "get": {
-        "tags": ["people"],
+        "tags": [
+          "people"
+        ],
         "summary": "People",
         "operationId": "people_people__username___kind__get",
         "parameters": [
@@ -1286,7 +1340,10 @@
             "in": "path",
             "required": true,
             "schema": {
-              "enum": ["followers", "following"],
+              "enum": [
+                "followers",
+                "following"
+              ],
               "type": "string",
               "title": "Kind"
             }
@@ -1362,7 +1419,9 @@
     },
     "/trips": {
       "get": {
-        "tags": ["trips"],
+        "tags": [
+          "trips"
+        ],
         "summary": "My Trips",
         "operationId": "my_trips_trips_get",
         "parameters": [
@@ -1411,7 +1470,9 @@
         }
       },
       "post": {
-        "tags": ["trips"],
+        "tags": [
+          "trips"
+        ],
         "summary": "Create Trip",
         "operationId": "create_trip_trips_post",
         "parameters": [
@@ -1468,7 +1529,9 @@
     },
     "/trips/{trip_id}": {
       "get": {
-        "tags": ["trips"],
+        "tags": [
+          "trips"
+        ],
         "summary": "Get Trip",
         "operationId": "get_trip_trips__trip_id__get",
         "parameters": [
@@ -1522,7 +1585,9 @@
         }
       },
       "patch": {
-        "tags": ["trips"],
+        "tags": [
+          "trips"
+        ],
         "summary": "Update Trip",
         "operationId": "update_trip_trips__trip_id__patch",
         "parameters": [
@@ -1586,7 +1651,9 @@
         }
       },
       "delete": {
-        "tags": ["trips"],
+        "tags": [
+          "trips"
+        ],
         "summary": "Delete Trip",
         "operationId": "delete_trip_trips__trip_id__delete",
         "parameters": [
@@ -1633,9 +1700,274 @@
         }
       }
     },
+    "/trips/{trip_id}/items": {
+      "get": {
+        "tags": [
+          "itinerary"
+        ],
+        "summary": "List Items",
+        "operationId": "list_items_trips__trip_id__items_get",
+        "parameters": [
+          {
+            "name": "trip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trip Id"
+            }
+          },
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ItemOut"
+                  },
+                  "title": "Response List Items Trips  Trip Id  Items Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "itinerary"
+        ],
+        "summary": "Create Item",
+        "operationId": "create_item_trips__trip_id__items_post",
+        "parameters": [
+          {
+            "name": "trip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trip Id"
+            }
+          },
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ItemIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trips/{trip_id}/items/{item_id}": {
+      "patch": {
+        "tags": [
+          "itinerary"
+        ],
+        "summary": "Update Item",
+        "operationId": "update_item_trips__trip_id__items__item_id__patch",
+        "parameters": [
+          {
+            "name": "trip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trip Id"
+            }
+          },
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          },
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ItemUpdateIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "itinerary"
+        ],
+        "summary": "Delete Item",
+        "operationId": "delete_item_trips__trip_id__items__item_id__delete",
+        "parameters": [
+          {
+            "name": "trip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trip Id"
+            }
+          },
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          },
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/saved/destinations": {
       "get": {
-        "tags": ["saved"],
+        "tags": [
+          "saved"
+        ],
         "summary": "Saved Destinations",
         "operationId": "saved_destinations_saved_destinations_get",
         "parameters": [
@@ -1686,7 +2018,9 @@
     },
     "/saved/destinations/{code}": {
       "put": {
-        "tags": ["saved"],
+        "tags": [
+          "saved"
+        ],
         "summary": "Save Destination",
         "operationId": "save_destination_saved_destinations__code__put",
         "parameters": [
@@ -1733,7 +2067,9 @@
         }
       },
       "delete": {
-        "tags": ["saved"],
+        "tags": [
+          "saved"
+        ],
         "summary": "Unsave Destination",
         "operationId": "unsave_destination_saved_destinations__code__delete",
         "parameters": [
@@ -1782,7 +2118,9 @@
     },
     "/visa/countries": {
       "get": {
-        "tags": ["visa"],
+        "tags": [
+          "visa"
+        ],
         "summary": "List Countries",
         "operationId": "list_countries_visa_countries_get",
         "responses": {
@@ -1805,7 +2143,9 @@
     },
     "/visa/passports/{passport}/destinations": {
       "get": {
-        "tags": ["visa"],
+        "tags": [
+          "visa"
+        ],
         "summary": "Destinations",
         "description": "Short status for every destination, for one passport (country picker, popular cards).",
         "operationId": "destinations_visa_passports__passport__destinations_get",
@@ -1850,7 +2190,9 @@
     },
     "/visa/check": {
       "get": {
-        "tags": ["visa"],
+        "tags": [
+          "visa"
+        ],
         "summary": "Check",
         "description": "Entry rules for a passport \u2192 destination, and whether a stay of `days` fits.\n\nPublic: visa rules are public information (also used by the SEO visa pages later).",
         "operationId": "check_visa_check_get",
@@ -1920,7 +2262,9 @@
     },
     "/dev/mail": {
       "get": {
-        "tags": ["dev"],
+        "tags": [
+          "dev"
+        ],
         "summary": "Dev Mailbox",
         "operationId": "dev_mailbox_dev_mail_get",
         "responses": {
@@ -1943,7 +2287,9 @@
     },
     "/health": {
       "get": {
-        "tags": ["meta"],
+        "tags": [
+          "meta"
+        ],
         "summary": "Health",
         "operationId": "health_health_get",
         "responses": {
@@ -2025,7 +2371,9 @@
           }
         },
         "type": "object",
-        "required": ["name"],
+        "required": [
+          "name"
+        ],
         "title": "AuthorizationOut",
         "description": "The permit to get before travel: ESTA, UK ETA, e-Visa portal, Schengen visa\u2026"
       },
@@ -2041,7 +2389,10 @@
           }
         },
         "type": "object",
-        "required": ["current_password", "new_password"],
+        "required": [
+          "current_password",
+          "new_password"
+        ],
         "title": "ChangePasswordIn"
       },
       "CountryOut": {
@@ -2056,7 +2407,10 @@
           }
         },
         "type": "object",
-        "required": ["code", "name"],
+        "required": [
+          "code",
+          "name"
+        ],
         "title": "CountryOut"
       },
       "CurrencyOut": {
@@ -2071,7 +2425,10 @@
           }
         },
         "type": "object",
-        "required": ["code", "name"],
+        "required": [
+          "code",
+          "name"
+        ],
         "title": "CurrencyOut"
       },
       "DeleteAccountIn": {
@@ -2082,7 +2439,9 @@
           }
         },
         "type": "object",
-        "required": ["password"],
+        "required": [
+          "password"
+        ],
         "title": "DeleteAccountIn"
       },
       "DestinationStatusOut": {
@@ -2133,7 +2492,13 @@
           }
         },
         "type": "object",
-        "required": ["code", "name", "status", "max_stay_days", "verified"],
+        "required": [
+          "code",
+          "name",
+          "status",
+          "max_stay_days",
+          "verified"
+        ],
         "title": "DestinationStatusOut",
         "description": "One line in the country picker: the short answer for a destination."
       },
@@ -2147,7 +2512,10 @@
           }
         },
         "type": "object",
-        "required": ["owner", "trip"],
+        "required": [
+          "owner",
+          "trip"
+        ],
         "title": "FeedItemOut",
         "description": "A trip shared by someone you follow."
       },
@@ -2159,7 +2527,9 @@
           }
         },
         "type": "object",
-        "required": ["email"],
+        "required": [
+          "email"
+        ],
         "title": "ForgotPasswordIn"
       },
       "HTTPValidationError": {
@@ -2174,6 +2544,304 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "ItemIn": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "start_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Time"
+          },
+          "end_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Time"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "sightseeing",
+              "food",
+              "transport",
+              "shopping",
+              "stay",
+              "other"
+            ],
+            "title": "Category",
+            "default": "sightseeing"
+          },
+          "place": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Place"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "on_map": {
+            "type": "boolean",
+            "title": "On Map",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "title"
+        ],
+        "title": "ItemIn"
+      },
+      "ItemOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "trip_id": {
+            "type": "string",
+            "title": "Trip Id"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "start_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Time"
+          },
+          "end_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Time"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "sightseeing",
+              "food",
+              "transport",
+              "shopping",
+              "stay",
+              "other"
+            ],
+            "title": "Category"
+          },
+          "place": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Place"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "on_map": {
+            "type": "boolean",
+            "title": "On Map"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "trip_id",
+          "day",
+          "start_time",
+          "end_time",
+          "title",
+          "category",
+          "place",
+          "notes",
+          "on_map",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ItemOut"
+      },
+      "ItemUpdateIn": {
+        "properties": {
+          "day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day"
+          },
+          "start_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Time"
+          },
+          "end_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Time"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "sightseeing",
+                  "food",
+                  "transport",
+                  "shopping",
+                  "stay",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "place": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Place"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "on_map": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On Map"
+          }
+        },
+        "type": "object",
+        "title": "ItemUpdateIn",
+        "description": "Only the fields sent change. Send null to clear a time, the place or the notes."
       },
       "LoginIn": {
         "properties": {
@@ -2192,7 +2860,10 @@
           }
         },
         "type": "object",
-        "required": ["email", "password"],
+        "required": [
+          "email",
+          "password"
+        ],
         "title": "LoginIn"
       },
       "MailOut": {
@@ -2220,7 +2891,13 @@
           }
         },
         "type": "object",
-        "required": ["id", "to", "subject", "body", "created_at"],
+        "required": [
+          "id",
+          "to",
+          "subject",
+          "body",
+          "created_at"
+        ],
         "title": "MailOut"
       },
       "MutualsOut": {
@@ -2238,7 +2915,10 @@
           }
         },
         "type": "object",
-        "required": ["names", "others"],
+        "required": [
+          "names",
+          "others"
+        ],
         "title": "MutualsOut",
         "description": "'Followed by Ann, Dima K. and 3 others you know'."
       },
@@ -2268,7 +2948,11 @@
           }
         },
         "type": "object",
-        "required": ["items", "total", "next_offset"],
+        "required": [
+          "items",
+          "total",
+          "next_offset"
+        ],
         "title": "PeoplePage"
       },
       "PersonOut": {
@@ -2309,7 +2993,12 @@
           }
         },
         "type": "object",
-        "required": ["username", "name", "location", "relation"],
+        "required": [
+          "username",
+          "name",
+          "location",
+          "relation"
+        ],
         "title": "PersonOut",
         "description": "One row in a followers / following list or search results."
       },
@@ -2393,7 +3082,12 @@
           }
         },
         "type": "object",
-        "required": ["countries", "trips", "followers", "following"],
+        "required": [
+          "countries",
+          "trips",
+          "followers",
+          "following"
+        ],
         "title": "ProfileStats"
       },
       "ProfileTripsOut": {
@@ -2411,7 +3105,10 @@
           }
         },
         "type": "object",
-        "required": ["items", "hidden"],
+        "required": [
+          "items",
+          "hidden"
+        ],
         "title": "ProfileTripsOut"
       },
       "ProfileUpdateIn": {
@@ -2490,7 +3187,12 @@
           }
         },
         "type": "object",
-        "required": ["name", "email", "password", "accept_terms"],
+        "required": [
+          "name",
+          "email",
+          "password",
+          "accept_terms"
+        ],
         "title": "RegisterIn"
       },
       "Relation": {
@@ -2509,7 +3211,11 @@
           }
         },
         "type": "object",
-        "required": ["is_me", "following", "follows_you"],
+        "required": [
+          "is_me",
+          "following",
+          "follows_you"
+        ],
         "title": "Relation",
         "description": "How the viewer relates to this person."
       },
@@ -2521,7 +3227,9 @@
           }
         },
         "type": "object",
-        "required": ["retry_after"],
+        "required": [
+          "retry_after"
+        ],
         "title": "ResendOut",
         "description": "Seconds until another email can be requested (drives \"Resend in 0:28\")."
       },
@@ -2533,7 +3241,9 @@
           }
         },
         "type": "object",
-        "required": ["email"],
+        "required": [
+          "email"
+        ],
         "title": "ResetInfoOut"
       },
       "ResetPasswordIn": {
@@ -2550,7 +3260,10 @@
           }
         },
         "type": "object",
-        "required": ["token", "password"],
+        "required": [
+          "token",
+          "password"
+        ],
         "title": "ResetPasswordIn"
       },
       "SavedDestinationOut": {
@@ -2591,7 +3304,13 @@
           }
         },
         "type": "object",
-        "required": ["code", "name", "saved_at", "visa", "trip_id"],
+        "required": [
+          "code",
+          "name",
+          "saved_at",
+          "visa",
+          "trip_id"
+        ],
         "title": "SavedDestinationOut"
       },
       "SavedVisaOut": {
@@ -2628,7 +3347,12 @@
           }
         },
         "type": "object",
-        "required": ["passport", "status", "max_stay_days", "verified"],
+        "required": [
+          "passport",
+          "status",
+          "max_stay_days",
+          "verified"
+        ],
         "title": "SavedVisaOut",
         "description": "Entry rule for the saver's own main passport (unconfirmed unless verified)."
       },
@@ -2644,7 +3368,10 @@
           }
         },
         "type": "object",
-        "required": ["name", "url"],
+        "required": [
+          "name",
+          "url"
+        ],
         "title": "SourceOut"
       },
       "StayFitOut": {
@@ -2662,12 +3389,20 @@
           },
           "fit": {
             "type": "string",
-            "enum": ["fits", "too_long", "unknown", "not_applicable"],
+            "enum": [
+              "fits",
+              "too_long",
+              "unknown",
+              "not_applicable"
+            ],
             "title": "Fit"
           }
         },
         "type": "object",
-        "required": ["days", "fit"],
+        "required": [
+          "days",
+          "fit"
+        ],
         "title": "StayFitOut"
       },
       "TravelProfileIn": {
@@ -2731,7 +3466,10 @@
           }
         },
         "type": "object",
-        "required": ["citizenships", "passport_expiry"],
+        "required": [
+          "citizenships",
+          "passport_expiry"
+        ],
         "title": "TravelProfileIn"
       },
       "TravelProfileOut": {
@@ -2852,13 +3590,20 @@
           },
           "visibility": {
             "type": "string",
-            "enum": ["private", "followers", "public"],
+            "enum": [
+              "private",
+              "followers",
+              "public"
+            ],
             "title": "Visibility",
             "default": "private"
           }
         },
         "type": "object",
-        "required": ["title", "destination"],
+        "required": [
+          "title",
+          "destination"
+        ],
         "title": "TripIn"
       },
       "TripOut": {
@@ -2916,7 +3661,12 @@
           },
           "state": {
             "type": "string",
-            "enum": ["draft", "upcoming", "ongoing", "past"],
+            "enum": [
+              "draft",
+              "upcoming",
+              "ongoing",
+              "past"
+            ],
             "title": "State"
           },
           "notes": {
@@ -2932,7 +3682,11 @@
           },
           "visibility": {
             "type": "string",
-            "enum": ["private", "followers", "public"],
+            "enum": [
+              "private",
+              "followers",
+              "public"
+            ],
             "title": "Visibility"
           },
           "created_at": {
@@ -3042,7 +3796,11 @@
             "anyOf": [
               {
                 "type": "string",
-                "enum": ["private", "followers", "public"]
+                "enum": [
+                  "private",
+                  "followers",
+                  "public"
+                ]
               },
               {
                 "type": "null"
@@ -3123,7 +3881,12 @@
           },
           "fit": {
             "type": "string",
-            "enum": ["fits", "too_long", "unknown", "not_applicable"],
+            "enum": [
+              "fits",
+              "too_long",
+              "unknown",
+              "not_applicable"
+            ],
             "title": "Fit"
           }
         },
@@ -3165,12 +3928,23 @@
           },
           "onboarding": {
             "type": "string",
-            "enum": ["verify_email", "travel_profile", "done"],
+            "enum": [
+              "verify_email",
+              "travel_profile",
+              "done"
+            ],
             "title": "Onboarding"
           }
         },
         "type": "object",
-        "required": ["id", "email", "name", "email_verified", "marketing_opt_in", "onboarding"],
+        "required": [
+          "id",
+          "email",
+          "name",
+          "email_verified",
+          "marketing_opt_in",
+          "onboarding"
+        ],
         "title": "UserOut"
       },
       "ValidationError": {
@@ -3206,7 +3980,11 @@
           }
         },
         "type": "object",
-        "required": ["loc", "msg", "type"],
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
         "title": "ValidationError"
       },
       "VerifyEmailIn": {
@@ -3217,7 +3995,9 @@
           }
         },
         "type": "object",
-        "required": ["code"],
+        "required": [
+          "code"
+        ],
         "title": "VerifyEmailIn"
       },
       "VisaCheckOut": {
@@ -3254,7 +4034,13 @@
           }
         },
         "type": "object",
-        "required": ["passport", "destination", "rule", "policy_summary", "trip"],
+        "required": [
+          "passport",
+          "destination",
+          "rule",
+          "policy_summary",
+          "trip"
+        ],
         "title": "VisaCheckOut"
       },
       "VisaRuleOut": {
