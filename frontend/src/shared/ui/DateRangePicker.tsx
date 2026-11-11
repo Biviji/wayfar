@@ -6,6 +6,7 @@ import {
   daysInclusive,
   formatDay,
   formatDayLong,
+  formatDayShort,
   formatMonth,
   monthGrid,
   todayIso,
@@ -77,6 +78,9 @@ function PickerBody({ onClose, onApply, value, minDate, note }: DateRangePickerP
     m: Number(anchor.slice(5, 7)) - 1,
   }));
   const gridRef = useRef<HTMLDivElement>(null);
+  // the day under the pointer while choosing the return date: previews the trip
+  const [hover, setHover] = useState<IsoDate | null>(null);
+  const today = todayIso();
 
   const next = view.m === 11 ? { y: view.y + 1, m: 0 } : { y: view.y, m: view.m + 1 };
   const minMonth = { y: Number(min.slice(0, 4)), m: Number(min.slice(5, 7)) - 1 };
@@ -126,12 +130,20 @@ function PickerBody({ onClose, onApply, value, minDate, note }: DateRangePickerP
   }
 
   const complete = start && end ? { start, end } : null;
-  const days = complete ? daysInclusive(complete.start, complete.end) : 0;
+  const previewEnd = !end && start && hover && hover > start ? hover : null;
+  const rangeEnd = end ?? previewEnd;
+  const shown = start && rangeEnd ? { start, end: rangeEnd } : null;
+  const days = shown ? daysInclusive(shown.start, shown.end) : 0;
 
   const month = (y: number, m: number, side: "left" | "right") => (
     <div className={side === "right" ? styles.secondMonth : undefined}>
       <div className={styles.monthTitle}>{formatMonth(y, m)}</div>
-      <div role="grid" aria-label={formatMonth(y, m)} className={styles.grid}>
+      <div
+        role="grid"
+        aria-label={formatMonth(y, m)}
+        className={styles.grid}
+        onMouseLeave={() => setHover(null)}
+      >
         <div role="row" className={styles.row}>
           {WEEKDAYS.map((d) => (
             <span key={d} role="columnheader" className={styles.weekday}>
@@ -145,27 +157,33 @@ function PickerBody({ onClose, onApply, value, minDate, note }: DateRangePickerP
               if (!day) return <span key={di} role="gridcell" className={styles.empty} />;
               const disabled = day < min;
               const isEdge = day === start || day === end;
-              const inRange = start && end && day > start && day < end;
+              const range =
+                start && rangeEnd && start !== rangeEnd && day >= start && day <= rangeEnd
+                  ? day === start
+                    ? "start"
+                    : day === rangeEnd
+                      ? "end"
+                      : "mid"
+                  : undefined;
               return (
                 <span
                   key={day}
                   role="gridcell"
                   className={styles.cell}
-                  data-range={
-                    inRange || (isEdge && end && start !== end)
-                      ? day === start
-                        ? "start"
-                        : day === end
-                          ? "end"
-                          : "mid"
-                      : undefined
-                  }
+                  data-range={range}
+                  data-preview={(range && previewEnd) || undefined}
+                  data-row-start={di === 0 || day.endsWith("-01") || undefined}
+                  data-row-end={di === 6 || addDays(day, 1).endsWith("-01") || undefined}
                 >
                   <button
                     type="button"
                     data-day={day}
                     className={styles.day}
                     data-selected={isEdge || undefined}
+                    data-preview-end={day === previewEnd || undefined}
+                    data-today={day === today || undefined}
+                    onMouseEnter={() => setHover(day)}
+                    onFocus={() => setHover(day)}
                     disabled={disabled}
                     aria-pressed={isEdge}
                     aria-label={`${formatDayLong(day)}${day === start ? ", departure" : day === end ? ", return" : ""}`}
@@ -202,7 +220,9 @@ function PickerBody({ onClose, onApply, value, minDate, note }: DateRangePickerP
           onClick={() => setEditing("start")}
         >
           <span className={styles.endLabel}>Depart</span>
-          <span className={styles.endValue}>{start ? formatDay(start) : "Choose a date"}</span>
+          <span className={styles.endValue} data-placeholder={!start || undefined}>
+            {start ? formatDay(start) : "Choose a date"}
+          </span>
         </button>
         <button
           type="button"
@@ -211,7 +231,9 @@ function PickerBody({ onClose, onApply, value, minDate, note }: DateRangePickerP
           onClick={() => start && setEditing("end")}
         >
           <span className={styles.endLabel}>Return</span>
-          <span className={styles.endValue}>{end ? formatDay(end) : "Choose a date"}</span>
+          <span className={styles.endValue} data-placeholder={!end || undefined}>
+            {end ? formatDay(end) : "Choose a date"}
+          </span>
         </button>
       </div>
 
@@ -259,12 +281,14 @@ function PickerBody({ onClose, onApply, value, minDate, note }: DateRangePickerP
             <path d="m9 6 6 6-6 6" />
           </svg>
         </button>
-        {month(view.y, view.m, "left")}
-        {month(next.y, next.m, "right")}
+        <div key={`${view.y}-${view.m}`} className={styles.monthPair}>
+          {month(view.y, view.m, "left")}
+          {month(next.y, next.m, "right")}
+        </div>
       </div>
 
       <div aria-live="polite" className={styles.summary} data-empty={!complete || undefined}>
-        {complete ? (
+        {shown ? (
           <>
             <svg
               aria-hidden="true"
@@ -283,13 +307,17 @@ function PickerBody({ onClose, onApply, value, minDate, note }: DateRangePickerP
             </svg>
             <span>
               <strong>
-                {days} day{days === 1 ? "" : "s"} · {days - 1} night{days - 1 === 1 ? "" : "s"}.
-              </strong>{" "}
-              {note?.(complete)}
+                {formatDayShort(shown.start)} → {formatDayShort(shown.end)} · {days} day
+                {days === 1 ? "" : "s"}, {days - 1} night{days - 1 === 1 ? "" : "s"}
+              </strong>
+              {complete ? <> {note?.(complete)}</> : " · click to set the return date"}
             </span>
           </>
         ) : (
-          <span>{start ? "Now choose the return date." : "Choose the departure date."}</span>
+          <span>
+            <strong>{start ? "Step 2 of 2:" : "Step 1 of 2:"}</strong>{" "}
+            {start ? "now choose the day you come back." : "choose the day you leave."}
+          </span>
         )}
       </div>
 
@@ -297,6 +325,7 @@ function PickerBody({ onClose, onApply, value, minDate, note }: DateRangePickerP
         <button
           type="button"
           className={styles.clearDates}
+          disabled={!start}
           onClick={() => {
             setStart(null);
             setEnd(null);
