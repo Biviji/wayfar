@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
-import { NotificationsView } from "@/features/profile";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Notifications" };
-
-/** Boards Notifications / NotificationsEmpty. */
+/** Notifications open as a panel from the bell; old links land on the full followers list. */
 export default function Page() {
-  return <NotificationsView />;
+  redirect("/u/me/followers");
 }

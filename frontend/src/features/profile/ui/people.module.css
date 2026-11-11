@@ -216,6 +216,8 @@ a.stat:hover dt {
   gap: 28px;
   border-bottom: 1px solid var(--border);
   overflow-x: auto;
+  overflow-y: hidden; /* the underline must never add a vertical scrollbar */
+  scrollbar-width: none; /* still swipeable on narrow screens, no visible bar */
 }
 .tab {
   padding: 10px 2px 12px;
@@ -661,4 +663,8 @@ a.stat:hover dt {
   .notice {
     flex-wrap: wrap;
   }
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
 }

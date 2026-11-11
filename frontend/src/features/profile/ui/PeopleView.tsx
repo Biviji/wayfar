@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ApiError } from "@/shared/api/client";
+import { useIsClient } from "@/shared/lib/hooks";
 import { toast } from "@/shared/lib/toast";
 import { AlertIcon, Bone, MapIcon, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 import {
@@ -23,6 +24,8 @@ import styles from "./people.module.css";
 /** Board Followers: `/u/[username]/followers` (and `?tab=following`), search, Show more. */
 export function PeopleView({ profileRef }: { profileRef: ProfileRef }) {
   const owner = useProfile(profileRef);
+  // the top bar may load the same profile before this part hydrates: wait, so both renders match
+  const hydrated = useIsClient();
   const params = useSearchParams();
   const kind: PeopleKind = params.get("tab") === "following" ? "following" : "followers";
   const q = params.get("q")?.trim() ?? "";
@@ -43,7 +46,7 @@ export function PeopleView({ profileRef }: { profileRef: ProfileRef }) {
     );
   }
 
-  const profile = owner.data;
+  const profile = hydrated ? owner.data : undefined;
   const mine = profile?.relation.is_me ?? profileRef === "me";
 
   return (

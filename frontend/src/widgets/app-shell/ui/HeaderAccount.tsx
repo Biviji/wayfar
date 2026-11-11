@@ -3,18 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMe } from "@/features/auth";
+import { NotificationsBell } from "@/features/profile";
 import { useIsClient } from "@/shared/lib/hooks";
 import { UserAvatarLink } from "./UserAvatarLink";
-
-const iconLink = {
-  width: 40,
-  height: 40,
-  borderRadius: 8,
-  color: "var(--ink)",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-} as const;
 
 /**
  * Right side of the top bar. Signed in: notifications + account menu. Guests (pages open to
@@ -73,22 +64,7 @@ export function HeaderAccount() {
 
   return (
     <>
-      <Link href="/notifications" aria-label="Notifications" style={iconLink}>
-        <svg
-          aria-hidden="true"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-          <path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" />
-        </svg>
-      </Link>
+      <NotificationsBell account={me.data.id} />
       <UserAvatarLink />
     </>
   );

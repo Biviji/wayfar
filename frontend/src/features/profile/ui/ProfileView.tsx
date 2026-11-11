@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { ApiError } from "@/shared/api/client";
+import { useIsClient } from "@/shared/lib/hooks";
 import {
   AlertIcon,
   Bone,
@@ -58,7 +59,10 @@ export function ProfileView({
     ? (params.get("tab") as TabId)
     : "trips";
 
-  if (query.isPending) return <ProfileSkeleton />;
+  // the top bar may load the same profile before this part hydrates: show the skeleton the
+  // server rendered until hydration, so both renders match
+  const hydrated = useIsClient();
+  if (!hydrated || query.isPending) return <ProfileSkeleton />;
   if (query.isError) {
     const missing = query.error instanceof ApiError && query.error.status === 404;
     return (

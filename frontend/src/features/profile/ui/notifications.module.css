@@ -1,0 +1,254 @@
+/* Notifications: the bell in the top bar and its drop-down panel. */
+
+.anchor {
+  position: relative;
+}
+.bell {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.bell:hover,
+.bell[data-open] {
+  background: var(--bg);
+}
+.bell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.bell svg {
+  transform-origin: 50% 10%;
+}
+.bell[data-open] svg {
+  animation: ring 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes ring {
+  0% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+.count {
+  position: absolute;
+  top: 4px;
+  right: 3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+  animation: pop-in 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes pop-in {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* ---------- panel ---------- */
+.panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: -8px;
+  z-index: 70;
+  width: 380px;
+  max-height: min(560px, calc(100vh - 90px));
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(27, 31, 36, 0.12); /* same as the account menu */
+  overflow: hidden;
+  transform-origin: calc(100% - 28px) 0;
+  animation: panel-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.panel:focus {
+  outline: none;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.97);
+  }
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--divider);
+}
+.title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  transition: background-color 160ms ease;
+}
+.row:hover {
+  background: var(--bg);
+}
+.row[data-new] {
+  background: color-mix(in srgb, var(--accent-soft) 70%, transparent);
+}
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex-grow: 1;
+  min-width: 0;
+}
+.rowLine {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.name {
+  font-weight: 600;
+  color: var(--ink);
+}
+.name:hover {
+  text-decoration: underline;
+}
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text);
+}
+.newDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 32px 24px 28px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text);
+}
+.state p {
+  margin: 0;
+}
+.stateIcon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 6px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stateTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.link {
+  margin-top: 4px;
+  border: 0;
+  padding: 0;
+  background: none;
+  font:
+    600 13px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--accent);
+  cursor: pointer;
+}
+.footer {
+  display: block;
+  padding: 12px 16px;
+  border-top: 1px solid var(--divider);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  transition: background-color 160ms ease;
+}
+.footer:hover {
+  background: var(--bg);
+}
+.footer:focus-visible,
+.link:focus-visible,
+.name:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* phone: the panel spans the screen under the top bar */
+@media (max-width: 520px) {
+  .anchor {
+    position: static;
+  }
+  .panel {
+    position: fixed;
+    top: 64px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .count,
+  .bell[data-open] svg {
+    animation: none;
+  }
+}
