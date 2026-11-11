@@ -11,8 +11,9 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { useLogout, useMe } from "@/features/auth";
-import { useSavedDestinations } from "@/features/saved";
-import { useTrips } from "@/features/trips";
+import { useQueryClient } from "@tanstack/react-query";
+import { savedQuery } from "@/features/saved";
+import { tripsQuery } from "@/features/trips";
 import { TOAST_EVENT, type ToastDetail } from "@/shared/lib/toast";
 
 const ACCENT = "rgb(30, 99, 233)";
@@ -307,21 +308,20 @@ export function PrototypeRuntime() {
   useEffect(() => {
     meRef.current = me;
   }, [me]);
-  // and that person's real counts (the prototype had a fixed "2" next to My trips)
-  const trips = useTrips(!!me).data;
-  const saved = useSavedDestinations(!!me).data;
-  const countsRef = useRef<{ trips: number | null; saved: number | null }>({
-    trips: null,
-    saved: null,
-  });
-  useEffect(() => {
-    countsRef.current = {
-      trips: trips
-        ? trips.filter((t) => t.state === "upcoming" || t.state === "ongoing").length
-        : null,
-      saved: saved ? saved.length : null,
+  // and that person's real counts (the prototype had a fixed "2" next to My trips). Read when
+  // the menu opens, from the cache when fresh: fetching them up front would fill the cache
+  // before the page hydrates and make its first render differ from the server's.
+  const queryClient = useQueryClient();
+  const countsRef = useRef(async () => {
+    const [trips, saved] = await Promise.all([
+      queryClient.fetchQuery({ ...tripsQuery(), staleTime: 30_000 }),
+      queryClient.fetchQuery({ ...savedQuery(), staleTime: 30_000 }),
+    ]);
+    return {
+      upcoming: trips.filter((t) => t.state === "upcoming" || t.state === "ongoing").length,
+      saved: saved.length,
     };
-  }, [trips, saved]);
+  });
   const logoutRef = useRef(logout.mutateAsync);
   useEffect(() => {
     logoutRef.current = logout.mutateAsync;
@@ -618,9 +618,17 @@ export function PrototypeRuntime() {
         if (info.children[0]) info.children[0].textContent = user.name;
         if (info.children[1]) info.children[1].textContent = user.email;
       }
-      const { trips: upcoming, saved: savedCount } = countsRef.current;
-      setBadge(acctMenu.querySelector('a[href="/trips"]'), upcoming, "upcoming");
-      setBadge(acctMenu.querySelector('a[href="/saved"]'), savedCount, "saved");
+      // never show the sample count while the real one loads
+      setBadge(acctMenu.querySelector('a[href="/trips"]'), null, "upcoming");
+      setBadge(acctMenu.querySelector('a[href="/saved"]'), null, "saved");
+      if (user)
+        void countsRef
+          .current()
+          .then(({ upcoming, saved }) => {
+            setBadge(acctMenu.querySelector('a[href="/trips"]'), upcoming, "upcoming");
+            setBadge(acctMenu.querySelector('a[href="/saved"]'), saved, "saved");
+          })
+          .catch(() => undefined); // counts are a nicety: the menu works without them
       // "Privacy" opens the privacy part of Settings, not the top of the page
       for (const link of Array.from(acctMenu.querySelectorAll('a[href="/settings"]')))
         if (text(link) === "Privacy") link.setAttribute("href", "/settings#privacy");
@@ -843,7 +851,10 @@ export function PrototypeRuntime() {
           ob?.focus();
           return;
         }
-        if (current()?.querySelector('[role="dialog"]')) goBack();
+        // old prototype screens are full-page dialogs; real pages close their own dialogs
+        const screen = current();
+        if (screen && !screen.hasAttribute("data-live") && screen.querySelector('[role="dialog"]'))
+          goBack();
         return;
       }
       if (

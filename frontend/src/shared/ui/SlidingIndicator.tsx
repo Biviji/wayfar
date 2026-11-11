@@ -31,7 +31,10 @@ export function SlidingIndicator({ variant = "pill" }: { variant?: "pill" | "und
         return;
       }
       const top =
-        variant === "pill" ? active.offsetTop : active.offsetTop + active.offsetHeight - 2;
+        variant === "pill"
+          ? active.offsetTop
+          : // on the bottom edge of the row, never past it (that would add a scrollbar)
+            Math.min(active.offsetTop + active.offsetHeight, box.clientHeight) - 2;
       const apply = () => {
         el.style.width = `${active.offsetWidth}px`;
         if (variant === "pill") el.style.height = `${active.offsetHeight}px`;

@@ -146,6 +146,8 @@
   display: flex;
   gap: 28px;
   overflow-x: auto;
+  overflow-y: hidden; /* the underline must never add a vertical scrollbar */
+  scrollbar-width: none; /* still swipeable on narrow screens, no visible bar */
 }
 .tab {
   display: inline-flex;
@@ -935,4 +937,8 @@
   .form {
     padding: 18px;
   }
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
 }

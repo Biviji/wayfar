@@ -1,16 +1,17 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, type Schemas } from "@/shared/api/client";
 
 export type SavedDestination = Schemas["SavedDestinationOut"];
 
 export const savedKeys = { destinations: ["saved", "destinations"] as const };
 
-export const useSavedDestinations = (enabled = true) =>
-  useQuery({
+export const savedQuery = () =>
+  queryOptions({
     queryKey: savedKeys.destinations,
     queryFn: () => api<SavedDestination[]>("/saved/destinations"),
-    enabled,
   });
+
+export const useSavedDestinations = (enabled = true) => useQuery({ ...savedQuery(), enabled });
 
 /** Save or unsave a country; the list updates straight away and rolls back on error. */
 export function useToggleSaved() {

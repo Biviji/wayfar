@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, type Schemas } from "@/shared/api/client";
 
 export type Trip = Schemas["TripOut"];
@@ -13,8 +13,11 @@ export const tripKeys = {
   profile: (username: string) => ["trips", "profile", username] as const,
 };
 
-export const useTrips = (enabled = true) =>
-  useQuery({ queryKey: tripKeys.list, queryFn: () => api<Trip[]>("/trips"), enabled });
+/** Your trips; shared by the list page and anything that only needs a count. */
+export const tripsQuery = () =>
+  queryOptions({ queryKey: tripKeys.list, queryFn: () => api<Trip[]>("/trips") });
+
+export const useTrips = () => useQuery(tripsQuery());
 
 /** Your own trip, or (with `username`) a trip from that traveller's profile. */
 export const useTrip = (id: string, username?: string) =>

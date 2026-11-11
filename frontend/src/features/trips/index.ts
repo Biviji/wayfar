@@ -1,4 +1,4 @@
-export { useTrips, type Trip } from "./api/trips";
+export { tripsQuery, useTrips, type Trip } from "./api/trips";
 export { EditTripView } from "./ui/EditTripView";
 export { FeedView } from "./ui/FeedView";
 export { MyTripsView } from "./ui/MyTripsView";
