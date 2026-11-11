@@ -304,6 +304,42 @@
 }
 
 /* ---------- feature cards ---------- */
+/* Vignette on the cards grid as a whole (not on each card): the outer edges of the grid
+ * dissolve into the page at the sides (within the cards' padding, so text stays readable)
+ * and towards the bottom of the last row. */
+.featuresGrid {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, black 28px, black calc(100% - 28px), transparent 100%),
+    linear-gradient(to bottom, black 0%, black 66%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, black 28px, black calc(100% - 28px), transparent 100%),
+    linear-gradient(to bottom, black 0%, black 66%, transparent 100%);
+  mask-composite: intersect;
+}
+/* phones: one long column, so fade only the last part of it */
+@media (max-width: 640px) {
+  .featuresGrid {
+    -webkit-mask-image:
+      linear-gradient(
+        to right,
+        transparent 0,
+        black 20px,
+        black calc(100% - 20px),
+        transparent 100%
+      ),
+      linear-gradient(to bottom, black 0%, black 88%, transparent 100%);
+    mask-image:
+      linear-gradient(
+        to right,
+        transparent 0,
+        black 20px,
+        black calc(100% - 20px),
+        transparent 100%
+      ),
+      linear-gradient(to bottom, black 0%, black 88%, transparent 100%);
+  }
+}
 .card {
   position: relative;
   isolation: isolate;
@@ -327,17 +363,6 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 1px 2px rgba(23, 42, 76, 0.04),
     0 24px 48px -32px rgba(23, 42, 76, 0.35);
-  /* vignette like the hero preview: the card dissolves into the page at its sides (within
-   * its padding, so the text stays fully readable) and towards the bottom, where the
-   * illustration is */
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0, black 28px, black calc(100% - 28px), transparent 100%),
-    linear-gradient(to bottom, black 0%, black 62%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0, black 28px, black calc(100% - 28px), transparent 100%),
-    linear-gradient(to bottom, black 0%, black 62%, transparent 100%);
-  mask-composite: intersect;
 }
 .card::before {
   content: "";
