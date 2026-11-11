@@ -100,3 +100,12 @@ export function visaCheckHref(trip: Trip): string {
   if (trip.end_date) q.set("return", trip.end_date);
   return `/visa-check?${q}`;
 }
+
+/** Destinations we have a cover photo for (public/images/visa/<code>.jpg). */
+const COVER_PHOTOS = new Set(["AE", "FR", "GE", "ID", "IN", "JP", "TH", "TR", "US", "VN"]);
+
+/** Cover photo for a trip's destination, or null when we don't have one. */
+export function coverPhoto(code: string): string | null {
+  const c = code.toUpperCase();
+  return COVER_PHOTOS.has(c) ? `/images/visa/${c.toLowerCase()}.jpg` : null;
+}

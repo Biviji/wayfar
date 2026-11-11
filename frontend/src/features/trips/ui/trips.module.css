@@ -711,24 +711,50 @@
 }
 .heroTop {
   position: relative;
-  padding: 24px;
-  min-height: 120px;
+  padding: 20px 20px 20px 24px;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: 16px;
   background: var(--accent-soft);
+}
+/* destination photo: title sits top-left over a dark wash, like the board */
+.heroTop[data-photo] {
+  min-height: 168px;
+  align-items: flex-start;
+  background-size: cover;
+  background-position: center;
+}
+.heroTop[data-photo]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(10, 18, 32, 0.72) 0%,
+    rgba(10, 18, 32, 0.25) 60%,
+    rgba(10, 18, 32, 0.1) 100%
+  );
+}
+.heroTop[data-photo] > * {
+  position: relative;
+}
+.heroTop[data-photo] .heroTitle,
+.heroTop[data-photo] .heroSub,
+.heroTop[data-photo] .iconButton {
+  color: var(--on-night);
 }
 .heroText {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 .heroTitle {
   margin: 0;
   font-size: 24px;
   font-weight: 700;
+  line-height: 1.25;
   color: var(--heading-2);
   overflow-wrap: anywhere;
 }
@@ -744,11 +770,28 @@
 .fact {
   padding: 14px 18px;
   display: flex;
-  flex-direction: column-reverse;
-  gap: 2px;
+  align-items: center;
+  gap: 10px;
 }
 .fact + .fact {
   border-left: 1px solid var(--border);
+}
+.factIcon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.factText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
 }
 .fact dt {
   font-size: 12px;
@@ -777,6 +820,33 @@
   align-items: center;
   gap: 12px;
 }
+.visaIcon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--divider);
+  color: var(--text);
+}
+.visaIcon[data-tone="ok"] {
+  background: var(--status-free-bg);
+  color: var(--status-free-text);
+}
+.visaIcon[data-tone="info"] {
+  background: var(--accent-soft-2);
+  color: var(--status-arrival-text);
+}
+.visaIcon[data-tone="violet"] {
+  background: var(--status-evisa-bg);
+  color: var(--status-evisa-text);
+}
+.visaIcon[data-tone="bad"] {
+  background: var(--status-denied-bg);
+  color: var(--status-denied-text);
+}
 .visaText {
   flex: 1;
   min-width: 0;
@@ -793,7 +863,9 @@
   color: var(--text);
 }
 .warn {
+  margin: 0;
   display: flex;
+  align-items: flex-start;
   gap: 10px;
   padding: 12px 14px;
   border-radius: 10px;
@@ -852,6 +924,29 @@
   justify-content: center;
   background: var(--divider);
   color: var(--text-muted);
+}
+.progressLabel {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--divider);
+  overflow: hidden;
+}
+.progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress > span {
+    transition: none;
+  }
 }
 .dot[data-done] {
   background: var(--status-free-bg);
@@ -930,9 +1025,28 @@
   .tripCard {
     min-height: 0;
   }
+  /* facts in a 2 × 2 grid instead of one long column */
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fact {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+  }
   .fact + .fact {
     border-left: 0;
-    border-top: 1px solid var(--border);
+  }
+  .fact:nth-child(even) {
+    border-left: 1px solid var(--border);
+  }
+  .heroTop {
+    padding: 16px;
+  }
+  .heroTop[data-photo] {
+    min-height: 140px;
+  }
+  .heroTitle {
+    font-size: 20px;
   }
   .form {
     padding: 18px;

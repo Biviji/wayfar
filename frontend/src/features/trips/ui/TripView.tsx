@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ApiError } from "@/shared/api/client";
 import { formatDay } from "@/shared/lib/dates";
 import { toast } from "@/shared/lib/toast";
@@ -13,10 +13,14 @@ import {
   AlertIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
+  CalendarIcon,
   CheckIcon,
+  ClockIcon,
   InfoIcon,
   MoreIcon,
+  PinIcon,
   ShieldCheckIcon,
+  UsersIcon,
 } from "@/shared/ui/icons";
 import {
   AlertIcon as StateAlertIcon,
@@ -28,6 +32,7 @@ import {
 import { useDeleteTrip, useTrip, type Trip } from "../api/trips";
 import {
   countdown,
+  coverPhoto,
   dayOfTrip,
   formatRange,
   plural,
@@ -145,10 +150,16 @@ function Hero({ trip }: { trip: Trip }) {
           ? "Completed"
           : "Draft";
 
+  const photo = coverPhoto(trip.destination);
+
   return (
     <section className={`${styles.card} ${styles.hero}`} aria-labelledby="trip-title">
-      <div className={styles.heroTop}>
-        <CountryFlag code={trip.destination} width={56} />
+      <div
+        className={styles.heroTop}
+        data-photo={photo ? "" : undefined}
+        style={photo ? { backgroundImage: `url(${photo})` } : undefined}
+      >
+        <CountryFlag code={trip.destination} width={photo ? 40 : 48} />
         <div className={styles.heroText}>
           <h1 id="trip-title" className={styles.heroTitle}>
             {trip.title}
@@ -158,26 +169,32 @@ function Hero({ trip }: { trip: Trip }) {
         {trip.is_mine ? <TripMenu trip={trip} /> : null}
       </div>
       <dl className={styles.facts}>
-        <div className={styles.fact}>
-          <dt>Destination</dt>
-          <dd>{trip.destination_name}</dd>
-        </div>
-        <div className={styles.fact}>
-          <dt>Length</dt>
-          <dd>{trip.days ? plural(trip.days, "day") : "Not set"}</dd>
-        </div>
-        <div className={styles.fact}>
-          <dt>When</dt>
-          <dd>{when}</dd>
-        </div>
+        <Fact icon={<PinIcon size={16} />} label="Destination" value={trip.destination_name} />
+        <Fact
+          icon={<CalendarIcon size={16} />}
+          label="Length"
+          value={trip.days ? plural(trip.days, "day") : "Not set"}
+        />
+        <Fact icon={<ClockIcon size={16} />} label="When" value={when} />
         {trip.is_mine ? (
-          <div className={styles.fact}>
-            <dt>Travellers</dt>
-            <dd>Just you</dd>
-          </div>
+          <Fact icon={<UsersIcon size={16} />} label="Travellers" value="Just you" />
         ) : null}
       </dl>
     </section>
+  );
+}
+
+function Fact({ icon, label, value }: { icon: ReactNode; label: string; value: ReactNode }) {
+  return (
+    <div className={styles.fact}>
+      <span className={styles.factIcon} aria-hidden="true">
+        {icon}
+      </span>
+      <div className={styles.factText}>
+        <dt>{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    </div>
   );
 }
 
@@ -206,7 +223,13 @@ function VisaPanel({ trip }: { trip: Trip }) {
       ) : (
         <>
           <div className={styles.visaLine}>
-            <ShieldCheckIcon size={22} style={{ color: "var(--accent)" }} />
+            <span className={styles.visaIcon} data-tone={pill?.tone} aria-hidden="true">
+              {pill?.tone === "ok" && visa.verified ? (
+                <ShieldCheckIcon size={20} />
+              ) : (
+                <AlertIcon size={20} />
+              )}
+            </span>
             <div className={styles.visaText}>
               <strong>{pill?.text}</strong>
               <span>
@@ -265,24 +288,50 @@ function VisaPanel({ trip }: { trip: Trip }) {
 
 /** What's left to do: only things Wayfar actually knows about. */
 function NextSteps({ trip }: { trip: Trip }) {
+  const visa = trip.visa;
+  // Only a verified rule the trip fits counts as done: an unconfirmed rule still
+  // needs the traveller to check with the embassy.
+  const entryDone = !!visa?.status && !!visa.verified && visa.fit !== "too_long";
   const items = [
-    { done: true, text: `Destination: ${trip.destination_name}` },
+    { done: true, text: `Destination chosen: ${trip.destination_name}` },
     {
       done: !!trip.start_date,
       text: trip.start_date ? "Travel dates added" : "Add your travel dates",
       href: trip.start_date ? undefined : `/trips/${trip.id}/edit`,
     },
-    {
-      done: !!trip.visa?.status && trip.visa.fit !== "too_long",
-      text: "Check the entry rules",
-      href: visaCheckHref(trip),
-    },
+    !visa
+      ? { done: false, text: "Add your passport", href: "/settings" }
+      : {
+          done: entryDone,
+          text: entryDone
+            ? "Entry rules checked"
+            : visa.fit === "too_long"
+              ? "Fix the stay length"
+              : "Confirm the entry rules",
+          href: visaCheckHref(trip),
+        },
   ];
+  const doneCount = items.filter((i) => i.done).length;
   return (
     <section className={`${styles.card} ${styles.panel}`} aria-labelledby="trip-next">
-      <h2 id="trip-next" className={styles.h2}>
-        Before you go
-      </h2>
+      <div className={styles.panelHead}>
+        <h2 id="trip-next" className={styles.h2}>
+          Before you go
+        </h2>
+        <span className={styles.progressLabel}>
+          {doneCount} of {items.length} done
+        </span>
+      </div>
+      <div
+        className={styles.progress}
+        role="progressbar"
+        aria-label="Trip preparation"
+        aria-valuemin={0}
+        aria-valuemax={items.length}
+        aria-valuenow={doneCount}
+      >
+        <span style={{ width: `${(doneCount / items.length) * 100}%` }} />
+      </div>
       <ul className={styles.checklist}>
         {items.map((i) => (
           <li key={i.text}>
