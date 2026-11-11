@@ -322,7 +322,7 @@ function Explore({
           ) : loading ? (
             <ul className={styles.list} data-view={view} aria-hidden="true">
               {Array.from({ length: 9 }, (_, i) => (
-                <li key={i} className={styles.rowSkeleton} data-view={view} />
+                <li key={i} className={styles.rowSkeleton} />
               ))}
             </ul>
           ) : found.length === 0 ? (
@@ -338,7 +338,7 @@ function Explore({
               <ul className={styles.list} data-view={view}>
                 {shown.map((r) => (
                   <li key={r.code}>
-                    <Destination row={r} passport={passport} view={view} onPick={onPick} />
+                    <Destination row={r} passport={passport} onPick={onPick} />
                   </li>
                 ))}
               </ul>
@@ -359,12 +359,10 @@ function Explore({
 function Destination({
   row,
   passport,
-  view,
   onPick,
 }: {
   row: Row;
   passport: string | null;
-  view: View;
   onPick: (code: string) => void;
 }) {
   const pill = statusPill(row.status?.status, row.status?.max_stay_days);
@@ -387,36 +385,24 @@ function Destination({
     </span>
   ) : null;
 
-  const content =
-    view === "grid" ? (
-      <>
-        <span className={styles.tileTop}>
-          <CountryFlag code={row.code} width={30} />
-          <ChevronRightIcon />
-        </span>
+  const content = (
+    <>
+      <CountryFlag code={row.code} width={24} />
+      <span className={styles.rowName}>
         {name}
-        {status ?? <span className={styles.unconfirmed}>See the rules</span>}
         {note}
-      </>
-    ) : (
-      <>
-        <CountryFlag code={row.code} width={24} />
-        <span className={styles.rowName}>
-          {name}
-          {note}
-        </span>
-        {status}
-        <ChevronRightIcon />
-      </>
-    );
-  const className = view === "grid" ? styles.tile : styles.row;
+      </span>
+      {status}
+      <ChevronRightIcon />
+    </>
+  );
   // with a passport it opens the result; without, picking it asks for the passport
   return passport ? (
-    <Link href={searchHref({ passport, destination: row.code })} className={className}>
+    <Link href={searchHref({ passport, destination: row.code })} className={styles.row}>
       {content}
     </Link>
   ) : (
-    <button type="button" className={className} onClick={() => onPick(row.code)}>
+    <button type="button" className={styles.row} onClick={() => onPick(row.code)}>
       {content}
     </button>
   );
