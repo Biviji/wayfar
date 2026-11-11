@@ -1,4 +1,4 @@
-/* Visa check home: heading, search row, explore destinations (tabs, photo cards, full list),
+/* Visa check home: heading, search row, explore destinations (tabs, toolbar, one list),
  * and the "Understanding visa types" legend. */
 
 /* ---------- heading ---------- */
@@ -169,21 +169,6 @@
   }
 }
 
-.h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 4px 0 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-}
-.h3Count {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text);
-}
-
 .passportPrompt {
   display: flex;
   flex-wrap: wrap;
@@ -198,147 +183,126 @@
   color: var(--ink);
 }
 
-/* ---------- photo cards ---------- */
-.grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
-  gap: 12px;
-}
-.grid > li {
-  display: flex;
-}
-.card {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  padding: 0;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  text-align: left;
-  font: inherit;
-  color: var(--ink);
-  cursor: pointer;
-  transition: border-color 200ms ease;
-}
-.card:hover {
-  border-color: var(--border-strong);
-}
-.card:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.photoWrap {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-  background: var(--divider);
-}
-.photo {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.card:hover .photo,
-.card:focus-visible .photo {
-  transform: scale(1.06);
-}
-/* status on the photo: icon + text, never colour alone */
-.badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  max-width: calc(100% - 20px);
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(6px);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.cardBody {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px 14px;
-  flex-grow: 1;
-}
-.cardName {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 15px;
-  font-weight: 600;
-}
-.nameText {
-  flex-grow: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.cardHint {
-  font-size: 12px;
-  color: var(--text);
-}
-.unconfirmed {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  color: var(--text);
-}
-.cardCta {
-  align-self: flex-start;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: auto;
-  padding-top: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-}
-.cardCta svg {
-  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.card:hover .cardCta svg {
-  transform: translateX(3px);
-}
-
 /* ---------- full list ---------- */
-.all {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 10px;
-}
-.allHead {
+/* toolbar: find, official only, sort */
+.toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px 16px;
 }
+.toolbarEnd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+}
+.check input {
+  position: absolute;
+  opacity: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+}
+.checkBox {
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+.check input:checked + .checkBox {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.check input:checked + .checkBox::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.check input:focus-visible + .checkBox {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+.sort select {
+  height: 38px;
+  padding: 0 32px 0 12px;
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  background: var(--surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235B6470' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  appearance: none;
+  font:
+    500 13px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+}
+.sort select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.resultCount {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--text);
+}
+.clear {
+  border: 0;
+  padding: 0;
+  background: none;
+  font:
+    600 12px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--accent);
+  cursor: pointer;
+}
+.clear:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .filterBox {
   display: flex;
   align-items: center;
   gap: 10px;
-  width: min(280px, 100%);
+  width: min(320px, 100%);
   height: 38px;
   padding: 0 12px;
   box-sizing: border-box;
@@ -384,8 +348,13 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 48px;
+  width: 100%;
+  height: 52px;
   padding: 0 12px;
+  box-sizing: border-box;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -408,6 +377,11 @@
 }
 .row:hover > svg {
   transform: translateX(2px);
+}
+.unconfirmed {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text);
 }
 .pill {
   display: inline-flex;
@@ -476,6 +450,29 @@
 .linkButton:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.rowName {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+  gap: 1px;
+}
+.rowSkeleton {
+  height: 52px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--divider) 0%, var(--bg) 50%, var(--divider) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
 }
 
 /* ---------- legend ---------- */
@@ -558,23 +555,17 @@
   .searchCard {
     padding: 14px;
   }
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
   .filterBox {
     width: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card,
-  .photo,
-  .cardCta svg,
+  .row,
   .row > svg {
     transition: none;
   }
-  .card:hover .photo {
-    transform: none;
+  .rowSkeleton {
+    animation: none;
   }
   .main [role="tabpanel"] {
     animation: none;

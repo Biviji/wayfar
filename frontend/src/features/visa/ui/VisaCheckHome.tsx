@@ -10,7 +10,6 @@ import { useDestinations, type DestinationStatus } from "../api/visa";
 import { formatDatasetDate, visaDataset } from "../model/dataset";
 import { searchHref, type VisaSearch } from "../model/search";
 import {
-  formatStay,
   POPULAR_DESTINATIONS,
   STATUS,
   statusPill,
@@ -37,33 +36,15 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: "danger", label: "Visa required" },
 ];
 
-/** How many rows the full list shows before "Show all". */
-const LIST_PAGE = 24;
+/** How many rows the list shows before "Show all". */
+const LIST_PAGE = 30;
 
 const toneOf = (d: DestinationStatus | undefined): StatusTone =>
   d?.status ? STATUS[d.status].tone : "neutral";
 
-/** One line under the country name: what the traveller can do there. */
-function cardHint(d: DestinationStatus | undefined): string {
-  if (!d?.status) return "No reliable data yet";
-  const stay = d.max_stay_days ? `Stay up to ${formatStay(d.max_stay_days)}` : null;
-  switch (STATUS[d.status].tone) {
-    case "success":
-      return stay ?? "No visa needed";
-    case "info":
-      return stay ? `Visa at the border · ${formatStay(d.max_stay_days!)}` : "Visa at the border";
-    case "violet":
-      return "Apply online before you go";
-    case "danger":
-      return d.status === "no_admission" ? "Entry not allowed" : "Apply at an embassy";
-    default:
-      return "No reliable data yet";
-  }
-}
-
 /**
- * Visa check home: one search row (passport → destination → optional dates), then destinations
- * to explore for that passport, filtered by visa type, and a legend of what the types mean.
+ * Visa check home: one search row (passport → destination → optional dates), then every
+ * destination for that passport in one filterable list, and a legend of what the types mean.
  */
 export function VisaCheckHome({ passport, onSubmit, onPassportChange }: VisaCheckHomeProps) {
   const form = useVisaSearchForm({ passport });
@@ -108,6 +89,36 @@ export function VisaCheckHome({ passport, onSubmit, onPassportChange }: VisaChec
   );
 }
 
+type Sort = "popular" | "name" | "stay";
+const SORTS: { id: Sort; label: string }[] = [
+  { id: "popular", label: "Popular first" },
+  { id: "name", label: "Name A–Z" },
+  { id: "stay", label: "Longest stay" },
+];
+const POPULAR_RANK = new Map(POPULAR_DESTINATIONS.map((c, i) => [c, i]));
+
+interface Row {
+  code: string;
+  name: string;
+  status: DestinationStatus | undefined;
+}
+
+function sortRows(rows: Row[], sort: Sort): Row[] {
+  const byName = (a: Row, b: Row) => a.name.localeCompare(b.name);
+  const sorted = [...rows];
+  if (sort === "name") return sorted.sort(byName);
+  if (sort === "stay")
+    return sorted.sort(
+      (a, b) => (b.status?.max_stay_days ?? -1) - (a.status?.max_stay_days ?? -1) || byName(a, b),
+    );
+  const rank = (r: Row) => POPULAR_RANK.get(r.code) ?? Infinity;
+  return sorted.sort((a, b) => rank(a) - rank(b) || byName(a, b));
+}
+
+/**
+ * Every destination in one list, for the chosen passport: filter by visa type (tabs with
+ * counts), find by name, keep only officially confirmed rules, sort.
+ */
 function Explore({
   passport,
   filter,
@@ -123,19 +134,37 @@ function Explore({
 }) {
   const countries = useCountries();
   const statuses = useDestinations(passport);
-  const names = new Map(countries.data?.map((c) => [c.code, c.name]));
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<Sort>("popular");
+  const [officialOnly, setOfficialOnly] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+
   const byCode = new Map(statuses.data?.map((d) => [d.code, d]));
+  const all: Row[] = (countries.data ?? [])
+    .filter((c) => c.code !== passport)
+    .map((c) => ({ code: c.code, name: c.name, status: byCode.get(c.code) }));
   const active: Filter = passport ? filter : "all";
-  const others = (statuses.data ?? []).filter((d) => d.code !== passport);
+  const q = query.trim().toLowerCase();
+
+  // counts follow the search and the "official only" switch, so they always add up
+  const base = all.filter(
+    (r) => (!q || r.name.toLowerCase().includes(q)) && (!officialOnly || r.status?.verified),
+  );
   const counts = Object.fromEntries(
     FILTERS.map((f) => [
       f.id,
-      f.id === "all" ? others.length : others.filter((d) => toneOf(d) === f.id).length,
+      f.id === "all" ? base.length : base.filter((r) => toneOf(r.status) === f.id).length,
     ]),
   ) as Record<Filter, number>;
-  const matches = (code: string) => active === "all" || toneOf(byCode.get(code)) === active;
-  const popular = POPULAR_DESTINATIONS.filter((c) => c !== passport && matches(c));
+  const found = sortRows(
+    base.filter((r) => active === "all" || toneOf(r.status) === active),
+    sort,
+  );
+  const shown = q || expanded ? found : found.slice(0, LIST_PAGE);
+  const loading = countries.isPending || (!!passport && statuses.isPending);
+  const error = countries.error?.message ?? (statuses.isError ? statuses.error.message : null);
   const filterLabel = FILTERS.find((f) => f.id === active)!.label;
+  const narrowed = !!q || officialOnly || active !== "all";
 
   return (
     <div className={styles.columns}>
@@ -176,7 +205,7 @@ function Explore({
                   <span className={styles.tabDot} style={{ background: TONE_COLORS[f.id].fg }} />
                 ) : null}
                 {f.label}
-                {passport && statuses.data ? (
+                {passport && !loading ? (
                   <span className={styles.tabCount}>{counts[f.id]}</span>
                 ) : null}
               </button>
@@ -184,49 +213,111 @@ function Explore({
           </div>
         </div>
 
-        <div id="vc-destinations" role="tabpanel" aria-label={filterLabel} key={active}>
-          {!passport ? (
-            <div className={styles.passportPrompt}>
-              <span>
-                <strong>Choose your passport</strong> to see which countries you can visit
-                visa-free, with a visa on arrival or an e-Visa.
-              </span>
-              <button type="button" className={styles.linkButton} onClick={onChoosePassport}>
-                Choose passport <ArrowRightIcon size={14} />
-              </button>
-            </div>
-          ) : null}
+        <div className={styles.toolbar}>
+          <label className={styles.filterBox}>
+            <SearchIcon size={15} />
+            <span className="sr-only">Find a country</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Find a country"
+              className={styles.filterInput}
+            />
+          </label>
+          <div className={styles.toolbarEnd}>
+            {passport ? (
+              <label className={styles.check}>
+                <input
+                  type="checkbox"
+                  checked={officialOnly}
+                  onChange={(e) => setOfficialOnly(e.target.checked)}
+                />
+                <span className={styles.checkBox} aria-hidden="true" />
+                Official source only
+              </label>
+            ) : null}
+            <label className={styles.sort}>
+              <span>Sort</span>
+              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+                {SORTS.filter((s) => passport || s.id !== "stay").map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </div>
 
-          {popular.length > 0 ? (
+        {!passport ? (
+          <div className={styles.passportPrompt}>
+            <span>
+              <strong>Choose your passport</strong> to see the visa status of every country and
+              filter by visa type.
+            </span>
+            <button type="button" className={styles.linkButton} onClick={onChoosePassport}>
+              Choose passport <ArrowRightIcon size={14} />
+            </button>
+          </div>
+        ) : null}
+
+        <div id="vc-destinations" role="tabpanel" aria-label={filterLabel} key={active}>
+          <p className={styles.resultCount} aria-live="polite">
+            {loading
+              ? "Loading destinations…"
+              : `${found.length} ${found.length === 1 ? "country" : "countries"}${
+                  narrowed ? " match" : ""
+                }`}
+            {narrowed && !loading ? (
+              <button
+                type="button"
+                className={styles.clear}
+                onClick={() => {
+                  setQuery("");
+                  setOfficialOnly(false);
+                  onFilter("all");
+                }}
+              >
+                Clear filters
+              </button>
+            ) : null}
+          </p>
+
+          {error ? (
+            <p role="alert" className={styles.empty}>
+              {error}
+            </p>
+          ) : loading ? (
+            <ul className={styles.list} aria-hidden="true">
+              {Array.from({ length: 9 }, (_, i) => (
+                <li key={i} className={styles.rowSkeleton} />
+              ))}
+            </ul>
+          ) : found.length === 0 ? (
+            <div className={styles.emptyBox}>
+              <p className={styles.empty}>
+                {q ? `No countries match “${query.trim()}”` : "No countries here"}
+                {active !== "all" ? ` in ${filterLabel}` : ""}
+                {officialOnly ? " with an official source" : ""}.
+              </p>
+            </div>
+          ) : (
             <>
-              <h3 className={styles.h3}>Popular</h3>
-              <ul className={styles.grid}>
-                {popular.map((code) => (
-                  <li key={code}>
-                    <DestinationCard
-                      code={code}
-                      name={names.get(code) ?? code}
-                      status={byCode.get(code)}
-                      passport={passport}
-                      pending={!!passport && statuses.isPending}
-                      onPick={onPick}
-                    />
+              <ul className={styles.list}>
+                {shown.map((r) => (
+                  <li key={r.code}>
+                    <DestinationRow row={r} passport={passport} onPick={onPick} />
                   </li>
                 ))}
               </ul>
+              {shown.length < found.length ? (
+                <button type="button" className={styles.more} onClick={() => setExpanded(true)}>
+                  Show all {found.length} countries
+                </button>
+              ) : null}
             </>
-          ) : null}
-
-          {passport ? (
-            <AllCountries
-              rows={others.filter((d) => matches(d.code))}
-              passport={passport}
-              pending={statuses.isPending}
-              error={statuses.isError ? statuses.error.message : null}
-              filterLabel={active === "all" ? null : filterLabel}
-              onShowAll={() => onFilter("all")}
-            />
-          ) : null}
+          )}
         </div>
       </section>
       <ResultsLegend />
@@ -234,158 +325,46 @@ function Explore({
   );
 }
 
-function DestinationCard({
-  code,
-  name,
-  status,
+function DestinationRow({
+  row,
   passport,
-  pending,
   onPick,
 }: {
-  code: string;
-  name: string;
-  status: DestinationStatus | undefined;
+  row: Row;
   passport: string | null;
-  pending: boolean;
   onPick: (code: string) => void;
 }) {
-  const pill = statusPill(status?.status, null);
+  const pill = statusPill(row.status?.status, row.status?.max_stay_days);
   const tone = TONE_COLORS[pill.tone];
-  return (
-    <button
-      type="button"
-      className={styles.card}
-      aria-label={
-        passport && !pending
-          ? `${name}, ${pill.text}: ${cardHint(status).toLowerCase()}`
-          : `${name}: see the visa rules`
-      }
-      onClick={() => onPick(code)}
-    >
-      <span className={styles.photoWrap}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- small static photo */}
-        <img
-          src={`/images/visa/${code.toLowerCase()}.jpg`}
-          alt=""
-          className={styles.photo}
-          loading="lazy"
-        />
-        {passport && !pending ? (
-          <span className={styles.badge} style={{ color: tone.fg }}>
-            <ToneIcon tone={pill.tone} size={12} />
-            {pill.text}
-          </span>
-        ) : null}
-      </span>
-      <span className={styles.cardBody}>
-        <span className={styles.cardName}>
-          <CountryFlag code={code} width={22} />
-          <span className={styles.nameText}>{name}</span>
-        </span>
-        {passport ? (
-          <span className={styles.cardHint}>{pending ? "Checking…" : cardHint(status)}</span>
-        ) : null}
-        {passport && status?.status && !status.verified ? (
+  const content = (
+    <>
+      <CountryFlag code={row.code} width={24} />
+      <span className={styles.rowName}>
+        <span className={styles.nameText}>{row.name}</span>
+        {passport && row.status?.status && !row.status.verified ? (
           <span className={styles.unconfirmed} title="Not yet checked against an official source">
-            <InfoIcon size={12} /> Unconfirmed
+            Unconfirmed
           </span>
         ) : null}
-        <span className={styles.cardCta}>
-          Check requirements <ArrowRightIcon size={14} />
-        </span>
       </span>
-    </button>
+      {passport ? (
+        <span className={styles.pill} style={{ background: tone.bg, color: tone.fg }}>
+          <ToneIcon tone={pill.tone} size={12} />
+          {pill.text}
+        </span>
+      ) : null}
+      <ChevronRightIcon />
+    </>
   );
-}
-
-function AllCountries({
-  rows,
-  passport,
-  pending,
-  error,
-  filterLabel,
-  onShowAll,
-}: {
-  rows: DestinationStatus[];
-  passport: string;
-  pending: boolean;
-  error: string | null;
-  filterLabel: string | null;
-  onShowAll: () => void;
-}) {
-  const [query, setQuery] = useState("");
-  const [expanded, setExpanded] = useState(false);
-  const q = query.trim().toLowerCase();
-  const found = q ? rows.filter((d) => d.name.toLowerCase().includes(q)) : rows;
-  const shown = q || expanded ? found : found.slice(0, LIST_PAGE);
-
-  return (
-    <section className={styles.all} aria-labelledby="vc-all">
-      <div className={styles.allHead}>
-        <h3 id="vc-all" className={styles.h3}>
-          {filterLabel ? `${filterLabel} countries` : "All countries"}
-          {!pending && !error ? <span className={styles.h3Count}>{found.length}</span> : null}
-        </h3>
-        <label className={styles.filterBox}>
-          <SearchIcon size={15} />
-          <span className="sr-only">Find a country</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Find a country"
-            className={styles.filterInput}
-          />
-        </label>
-      </div>
-
-      {pending ? (
-        <p className={styles.empty}>Loading destinations…</p>
-      ) : error ? (
-        <p role="alert" className={styles.empty}>
-          {error}
-        </p>
-      ) : found.length === 0 ? (
-        <div className={styles.emptyBox}>
-          <p className={styles.empty}>
-            {q ? `No countries match “${query.trim()}”` : "No countries in this group"}
-            {filterLabel ? ` in ${filterLabel}.` : "."}
-          </p>
-          {filterLabel ? (
-            <button type="button" className={styles.linkButton} onClick={onShowAll}>
-              Search all destinations
-            </button>
-          ) : null}
-        </div>
-      ) : (
-        <>
-          <ul className={styles.list}>
-            {shown.map((d) => {
-              const pill = statusPill(d.status, d.max_stay_days);
-              const tone = TONE_COLORS[pill.tone];
-              return (
-                <li key={d.code}>
-                  <Link href={searchHref({ passport, destination: d.code })} className={styles.row}>
-                    <CountryFlag code={d.code} width={24} />
-                    <span className={styles.nameText}>{d.name}</span>
-                    <span className={styles.pill} style={{ background: tone.bg, color: tone.fg }}>
-                      <ToneIcon tone={pill.tone} size={12} />
-                      {pill.text}
-                    </span>
-                    <ChevronRightIcon />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          {shown.length < found.length ? (
-            <button type="button" className={styles.more} onClick={() => setExpanded(true)}>
-              Show all {found.length} countries
-            </button>
-          ) : null}
-        </>
-      )}
-    </section>
+  // with a passport the row opens the result; without, picking it asks for the passport
+  return passport ? (
+    <Link href={searchHref({ passport, destination: row.code })} className={styles.row}>
+      {content}
+    </Link>
+  ) : (
+    <button type="button" className={styles.row} onClick={() => onPick(row.code)}>
+      {content}
+    </button>
   );
 }
 
