@@ -69,7 +69,7 @@ export function Dropdown({
   // place the panel, and keep it attached to the field while the page scrolls or resizes
   useLayoutEffect(() => {
     if (!open) return;
-    const place = (first = false) => {
+    const place = () => {
       const panel = panelRef.current;
       const rects = latest.current.anchors
         .map((a) => a.current?.getBoundingClientRect())
@@ -93,13 +93,8 @@ export function Dropdown({
 
       const below = vh - bottom0 - GAP - EDGE;
       const wanted = Math.min(maxH, panel.scrollHeight);
-      // When opening without room below, scroll the page up a little so the whole panel
-      // fits under the field (the field stays on screen), rather than covering it.
-      if (first && below < wanted && top0 > 72) {
-        const before = window.scrollY;
-        window.scrollBy({ top: Math.min(wanted - below, top0 - 72), behavior: "instant" });
-        if (window.scrollY !== before) return place();
-      }
+      // Never scroll the page: open below, or above when only that side fits; when neither
+      // does, use the roomier side and let the panel scroll inside.
       const above = top0 - GAP - EDGE;
       const up = below < wanted && above > below;
 
@@ -109,7 +104,7 @@ export function Dropdown({
       panel.dataset.side = up ? "top" : "bottom";
       panel.style.visibility = "visible";
     };
-    place(true);
+    place();
     const follow = () => place();
     window.addEventListener("resize", follow);
     window.addEventListener("scroll", follow, true);

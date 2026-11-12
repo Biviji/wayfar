@@ -282,54 +282,54 @@ function PickerBody({ onClose, onApply, value, minDate, note }: DateRangePickerP
         </div>
       </div>
 
-      <div aria-live="polite" className={styles.summary} data-empty={!complete || undefined}>
-        {shown ? (
-          <>
-            <svg
-              aria-hidden="true"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              style={{ flexShrink: 0 }}
-            >
-              <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" />
-              <path d="m9 12 2 2 4-4" />
-            </svg>
-            <span>
-              <strong>
-                {formatDayShort(shown.start)} → {formatDayShort(shown.end)} · {days} day
-                {days === 1 ? "" : "s"}, {days - 1} night{days - 1 === 1 ? "" : "s"}
-              </strong>
-              {complete ? <> {note?.(complete)}</> : " · click to set the return date"}
-            </span>
-          </>
-        ) : (
-          <span>
-            <strong>{start ? "Step 2 of 2:" : "Step 1 of 2:"}</strong>{" "}
-            {start ? "now choose the day you come back." : "choose the day you leave."}
-          </span>
-        )}
-      </div>
-
       <div className={styles.footer}>
-        <button
-          type="button"
-          className={styles.clearDates}
-          disabled={!start}
-          onClick={() => {
-            setStart(null);
-            setEnd(null);
-            setEditing("start");
-          }}
-        >
-          Clear dates
-        </button>
-        <div style={{ display: "flex", gap: 10 }}>
+        <div aria-live="polite" className={styles.summary} data-empty={!complete || undefined}>
+          {shown ? (
+            <>
+              <svg
+                aria-hidden="true"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{ flexShrink: 0 }}
+              >
+                <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <span>
+                <strong>
+                  {formatDayShort(shown.start)} → {formatDayShort(shown.end)} · {days} day
+                  {days === 1 ? "" : "s"}, {days - 1} night{days - 1 === 1 ? "" : "s"}
+                </strong>
+                {complete ? <> {note?.(complete)}</> : " · click to set the return date"}
+              </span>
+            </>
+          ) : (
+            <span>
+              <strong>{start ? "Step 2 of 2:" : "Step 1 of 2:"}</strong>{" "}
+              {start ? "now choose the day you come back." : "choose the day you leave."}
+            </span>
+          )}
+        </div>
+
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.clearDates}
+            disabled={!start}
+            onClick={() => {
+              setStart(null);
+              setEnd(null);
+              setEditing("start");
+            }}
+          >
+            Clear dates
+          </button>
           <SecondaryButton onClick={() => onClose(true)}>Cancel</SecondaryButton>
           <SubmitButton
             type="button"
