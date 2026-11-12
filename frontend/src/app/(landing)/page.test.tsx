@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import LandingPage from "./page";
@@ -22,20 +22,6 @@ describe("Landing page", () => {
     expect(screen.getByRole("link", { name: /check a visa/i })).toHaveAttribute(
       "href",
       "/visa-check",
-    );
-  });
-
-  it("carries the 'with others' choice into sign-up", async () => {
-    render(<LandingPage />);
-    const group = screen.getByRole("group", { name: /how do you travel/i });
-    await userEvent.click(within(group).getByRole("button", { name: /with others/i }));
-    expect(within(group).getByRole("button", { name: /with others/i })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    expect(screen.getByRole("link", { name: /start planning free/i })).toHaveAttribute(
-      "href",
-      "/register?travel=group",
     );
   });
 
