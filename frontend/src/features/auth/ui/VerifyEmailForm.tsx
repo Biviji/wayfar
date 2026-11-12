@@ -10,7 +10,7 @@ import { toast } from "@/shared/lib/toast";
 import { FieldError, FormAlert, SubmitButton } from "@/shared/ui/form";
 import { CardHeading, CardIcon, FormCard, NoteBox, StepIndicator } from "@/shared/ui/FormCard";
 import { useLogout, useMe, useResendCode, useResendStatus, useVerifyEmail } from "../api/auth";
-import { applyServerErrors } from "../model/formErrors";
+import { applyServerErrors } from "@/shared/lib/formErrors";
 import { nextStepPath } from "../model/routing";
 import { codeSchema, type CodeValues } from "../model/validation";
 import { CodeInput, DevInboxHint, InfoIcon } from "./parts";

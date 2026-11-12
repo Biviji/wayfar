@@ -17,7 +17,7 @@ import {
 } from "@/shared/ui/form";
 import { CardHeading, FormCard, StepIndicator } from "@/shared/ui/FormCard";
 import { useMe, useRegister } from "../api/auth";
-import { applyServerErrors, fixSummary } from "../model/formErrors";
+import { applyServerErrors, fixSummary } from "@/shared/lib/formErrors";
 import { nextStepPath } from "../model/routing";
 import { passwordStrength, registerSchema, type RegisterValues } from "../model/validation";
 import {

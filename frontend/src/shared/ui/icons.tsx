@@ -157,3 +157,36 @@ export const DocIcon = make(
   </>,
   "DocIcon",
 );
+export const TrainIcon = make(
+  <>
+    <rect x="6" y="3" width="12" height="13" rx="3" />
+    <path d="M6 10h12M9 20l-1.5 1.5M15 20l1.5 1.5M9 13.5h.01M15 13.5h.01" />
+  </>,
+  "TrainIcon",
+);
+export const BowlIcon = make(
+  <>
+    <path d="M3 11h18a9 9 0 0 1-18 0z" />
+    <path d="M8 4c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3M16 4c0 1.5 1 1.5 1 3" />
+  </>,
+  "BowlIcon",
+);
+export const BagIcon = make(
+  <>
+    <path d="M5 8h14l-1 13H6z" />
+    <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+  </>,
+  "BagIcon",
+);
+export const SparkleIcon = make(
+  <path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4zM19 16l.7 2 2 .7-2 .7L19 21l-.7-1.6-2-.7 2-.7z" />,
+  "SparkleIcon",
+);
+export const PencilIcon = make(
+  <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4" />,
+  "PencilIcon",
+);
+export const TrashIcon = make(
+  <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />,
+  "TrashIcon",
+);

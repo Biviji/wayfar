@@ -18,7 +18,7 @@ import {
 } from "@/shared/ui/form";
 import { CardHeading, CardIcon, FormCard, InfoCard, NoteBox } from "@/shared/ui/FormCard";
 import { useForgotPassword, useResetInfo, useResetPassword } from "../api/auth";
-import { applyServerErrors, fixSummary } from "../model/formErrors";
+import { applyServerErrors, fixSummary } from "@/shared/lib/formErrors";
 import { nextStepPath } from "../model/routing";
 import {
   forgotSchema,

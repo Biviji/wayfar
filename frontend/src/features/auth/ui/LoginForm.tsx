@@ -17,7 +17,7 @@ import {
 } from "@/shared/ui/form";
 import { CardHeading, FormCard } from "@/shared/ui/FormCard";
 import { useLogin, useMe } from "../api/auth";
-import { applyServerErrors, fixSummary } from "../model/formErrors";
+import { applyServerErrors, fixSummary } from "@/shared/lib/formErrors";
 import { nextStepPath, safeNext } from "../model/routing";
 import { loginSchema, type LoginValues } from "../model/validation";
 import { LockIcon, MailIcon, OrDivider, SocialButtons } from "./parts";

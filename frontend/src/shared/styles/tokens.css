@@ -62,6 +62,20 @@
   --strength-track: #e9ecf1;
   --step-track: #e1e5ea;
 
+  /* Itinerary categories — icon colour on tint (board Plan) */
+  --cat-sightseeing: #3d7a46;
+  --cat-sightseeing-bg: #e4f0e2;
+  --cat-food: #b5622f;
+  --cat-food-bg: #f6e3d2;
+  --cat-transport: #1e63e9;
+  --cat-transport-bg: #eaf2fe;
+  --cat-shopping: #5b4db5;
+  --cat-shopping-bg: #ecebfa;
+  --cat-stay: #1e63e9;
+  --cat-stay-bg: #eaf2fe;
+  --cat-other: #4a5361;
+  --cat-other-bg: #eef0f3;
+
   /* Brand gradient extras (landing headline, glows) */
   --brand-violet: #7b5bd6;
   --brand-coral: #e07a5f;
