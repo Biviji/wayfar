@@ -102,6 +102,7 @@ export function TripView({ id, username }: { id: string; username?: string }) {
       <div className={styles.overview}>
         <div className={styles.mainCol}>
           <Hero trip={t} />
+          <PlanPanel trip={t} />
           <VisaPanel trip={t} />
           {t.notes ? (
             <section className={`${styles.card} ${styles.panel}`} aria-labelledby="trip-notes">
@@ -287,6 +288,37 @@ function VisaPanel({ trip }: { trip: Trip }) {
 }
 
 /** What's left to do: only things Wayfar actually knows about. */
+/** The way into the day-by-day plan (board Plan). */
+function PlanPanel({ trip }: { trip: Trip }) {
+  const dated = !!trip.start_date;
+  return (
+    <section
+      className={`${styles.card} ${styles.panel} ${styles.planPanel}`}
+      aria-labelledby="trip-plan"
+    >
+      <span className={styles.planIcon} aria-hidden="true">
+        <CalendarIcon size={18} />
+      </span>
+      <div className={styles.planText}>
+        <h2 id="trip-plan" className={styles.h2}>
+          Plan your days
+        </h2>
+        <p className={styles.muted}>
+          {dated
+            ? `Add sightseeing, meals and transfers to each of the ${trip.days} days.`
+            : "Add travel dates first, then plan what you'll do each day."}
+        </p>
+      </div>
+      <Link
+        href={dated ? `/trips/${trip.id}/plan` : `/trips/${trip.id}/edit`}
+        className={styles.primary}
+      >
+        {dated ? "Open the plan" : "Add dates"} <ArrowRightIcon size={14} />
+      </Link>
+    </section>
+  );
+}
+
 function NextSteps({ trip }: { trip: Trip }) {
   const visa = trip.visa;
   // Only a verified rule the trip fits counts as done: an unconfirmed rule still
