@@ -102,6 +102,8 @@ export function AppShell({ slug = "app", label = "Wayfar", active, children }: A
             <img
               src="/images/prototype/side.webp"
               alt=""
+              decoding="async"
+              fetchPriority="low"
               style={{
                 position: "absolute",
                 left: 0,

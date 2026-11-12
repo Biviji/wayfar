@@ -73,6 +73,8 @@ export function AuthLayout({
           <img
             src="/images/prototype/side.webp"
             alt=""
+            decoding="async"
+            fetchPriority="low"
             aria-hidden="true"
             style={{
               position: "absolute",
