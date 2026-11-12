@@ -151,7 +151,9 @@ def _mutuals(db: Session, viewer_id: str, target_id: str) -> MutualsOut:
 
 def profile_out(db: Session, viewer: User, profile: PublicProfile) -> ProfileOut:
     owner = auth.users_by_id(db, [profile.user_id])[profile.user_id]
-    trip_count, country_count = trips.stats(db, profile.user_id)
+    trip_count, country_count = trips.stats(
+        db, profile.user_id, is_owner=profile.user_id == viewer.id
+    )
     return ProfileOut(
         username=profile.username,
         name=owner.name,

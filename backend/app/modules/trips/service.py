@@ -151,8 +151,15 @@ def hidden_count(db: Session, owner_id: str, *, is_follower: bool) -> int:
     return sum(1 for t in mine(db, owner_id) if t.visibility == "followers" and state(t) != "draft")
 
 
-def stats(db: Session, owner_id: str) -> tuple[int, int]:
-    """(trips, countries) — every dated trip counts; countries are those of finished trips."""
-    trips = [t for t in mine(db, owner_id) if state(t) != "draft"]
+def stats(db: Session, owner_id: str, *, is_owner: bool) -> tuple[int, int]:
+    """(trips, countries) — dated trips count; countries are those of finished trips.
+
+    Private trips count only for their owner: others must not learn they exist. Trips for
+    followers do count, as the profile already says how many of those there are."""
+    trips = [
+        t
+        for t in mine(db, owner_id)
+        if state(t) != "draft" and (is_owner or t.visibility != "private")
+    ]
     countries = {t.destination for t in trips if state(t) == "past"}
     return len(trips), len(countries)
