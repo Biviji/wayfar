@@ -490,8 +490,14 @@ function Hero({ trip, travel, docs }: { trip: Trip; travel?: TravelFacts; docs?:
         data-photo={photo ? "" : undefined}
         style={photo ? { backgroundImage: `url(${photo})` } : undefined}
       >
-        <CountryFlag code={trip.destination} width={photo ? 40 : 48} />
+        {photo ? null : <CountryFlag code={trip.destination} width={48} />}
         <div className={styles.heroText}>
+          {photo ? (
+            <span className={styles.heroEyebrow}>
+              <CountryFlag code={trip.destination} width={20} />
+              {trip.destination_name}
+            </span>
+          ) : null}
           <Title id="trip-title" className={styles.heroTitle}>
             {trip.title}
           </Title>

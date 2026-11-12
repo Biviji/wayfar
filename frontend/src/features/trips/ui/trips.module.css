@@ -719,7 +719,8 @@
 }
 /* destination photo: title sits top-left over a dark wash, like the board */
 .heroTop[data-photo] {
-  min-height: 168px;
+  min-height: 210px;
+  padding: 26px 28px;
   align-items: flex-start;
   background-size: cover;
   background-position: center;
@@ -728,12 +729,16 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    100deg,
-    rgba(10, 18, 32, 0.72) 0%,
-    rgba(10, 18, 32, 0.25) 60%,
-    rgba(10, 18, 32, 0.1) 100%
-  );
+  /* a soft dark fade from the left, so the title and button read on any photo */
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 14, 26, 0.82) 0%,
+      rgba(8, 14, 26, 0.62) 26%,
+      rgba(8, 14, 26, 0.22) 52%,
+      rgba(8, 14, 26, 0) 72%
+    ),
+    linear-gradient(0deg, rgba(8, 14, 26, 0.25) 0%, rgba(8, 14, 26, 0) 40%);
 }
 .heroTop[data-photo] > * {
   position: relative;
@@ -1371,4 +1376,46 @@ a.docRow:focus-visible {
 }
 .shareCard .secondary {
   margin-top: auto;
+}
+
+/* photo hero: country above the title, everything on one left edge */
+.heroTop[data-photo] .heroText {
+  gap: 4px;
+}
+.heroEyebrow {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--on-night);
+}
+.heroEyebrow img,
+.heroEyebrow svg {
+  border-radius: 3px;
+}
+.heroTop[data-photo] .heroTitle {
+  font-size: 28px;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+.heroTop[data-photo] .heroSub {
+  color: var(--on-night-muted);
+  font-size: 14px;
+}
+.heroTop[data-photo] .heroCta {
+  margin-top: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+.heroTop[data-photo] .heroCta:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
