@@ -70,7 +70,7 @@ test("plan a trip day by day: add, check, edit, move and delete activities", asy
   await expect(rows.nth(0)).toContainText("Visit Senso-ji Temple");
   await expect(rows.nth(0)).toContainText("10:00–12:00 · Senso-ji, Asakusa");
   await expect(rows.nth(1)).toContainText("Any time");
-  await expect(page.getByText("1 of 7 days planned")).toBeVisible();
+  await expect(page.getByText("1 / 7 days")).toBeVisible();
 
   // edit: rename and move to day 3; the page follows it there
   await page.getByRole("button", { name: "Options for Visit Senso-ji Temple" }).click();
@@ -84,7 +84,7 @@ test("plan a trip day by day: add, check, edit, move and delete activities", asy
   await expect(page.getByText("Day 3 of 7")).toBeVisible();
   await expect(rows).toHaveCount(1);
   await expect(rows.nth(0)).toContainText("Senso-ji at sunrise");
-  await expect(page.getByText("2 of 7 days planned")).toBeVisible();
+  await expect(page.getByText("2 / 7 days")).toBeVisible();
 
   // the chosen day is in the URL, so a reload stays on it
   await expect(page).toHaveURL(new RegExp(`day=${iso(32)}`));
@@ -174,7 +174,7 @@ test("the trip flow: create → organize → plan → travel", async ({ browser 
   await expect(page.locator("#plan-day ol > li")).toContainText(["teamLab Planets"]);
 
   // 4. Travel: the overview with what's next
-  await page.getByRole("link", { name: "Continue to travel" }).click();
+  await page.getByRole("link", { name: "Continue", exact: true }).click();
   await expect(page.getByRole("heading", { level: 2, name: "Next up" })).toBeVisible();
   // the departure and the landing the next day
   await expect(page.getByRole("link", { name: /^Flight LH 714/ })).toHaveCount(2);

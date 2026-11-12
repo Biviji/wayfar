@@ -13,11 +13,13 @@ import {
   ArrowRightIcon,
   CalendarIcon,
   ChevronRightIcon,
+  DocIcon,
   MoreIcon,
   PencilIcon,
-  PinIcon,
   PlusIcon,
+  TicketIcon,
   TrashIcon,
+  UsersIcon,
 } from "@/shared/ui/icons";
 import { AlertIcon, Bone, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 import { Stepper } from "@/shared/ui/Stepper";
@@ -28,6 +30,7 @@ import { byDay, categoryLabel, dayChip, dayTitle, hhmm, tripDays } from "../mode
 import { ActivityDialog } from "./ActivityDialog";
 import { BookingIcon } from "./BookingIcon";
 import { CategoryIcon } from "./CategoryIcon";
+import { RouteMap } from "./RouteMap";
 import styles from "./itinerary.module.css";
 
 /** What the plan screen needs to know about the trip (the page loads it). */
@@ -43,7 +46,14 @@ export interface PlanTrip {
 }
 
 /** Board Plan ("Build your itinerary"): the trip's days, what's planned on each, add/edit. */
-export function PlanView({ trip }: { trip: PlanTrip }) {
+export function PlanView({
+  trip,
+  onAddDay,
+}: {
+  trip: PlanTrip;
+  /** Adds a day at the end of the trip (the trips feature, composed by the page). */
+  onAddDay?: () => Promise<unknown>;
+}) {
   const tripHref = `/trips/${encodeURIComponent(trip.id)}`;
 
   if (!trip.startDate || !trip.endDate) {
@@ -67,10 +77,20 @@ export function PlanView({ trip }: { trip: PlanTrip }) {
       </div>
     );
   }
-  return <Planner trip={trip} start={trip.startDate} end={trip.endDate} />;
+  return <Planner trip={trip} start={trip.startDate} end={trip.endDate} onAddDay={onAddDay} />;
 }
 
-function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: string }) {
+function Planner({
+  trip,
+  start,
+  end,
+  onAddDay,
+}: {
+  trip: PlanTrip;
+  start: string;
+  end: string;
+  onAddDay?: () => Promise<unknown>;
+}) {
   const params = useSearchParams();
   const items = usePlanItems(trip.id);
   const bookings = useBookings(trip.id);
@@ -98,6 +118,26 @@ function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: str
   const index = days.indexOf(day);
   const tripHref = `/trips/${encodeURIComponent(trip.id)}`;
 
+  // everything on the day in one timeline: bookings from Organize and the planned activities
+  const timeline: Entry[] = [
+    ...eventsOn(bookings.data ?? [], day).map((event) => ({
+      kind: "booking" as const,
+      key: event.key,
+      time: event.time,
+      event,
+    })),
+    ...(grouped.get(day) ?? []).map((item) => ({
+      kind: "item" as const,
+      key: item.id,
+      time: hhmm(item.start_time),
+      item,
+    })),
+  ].sort((a, b) => (a.time || "99").localeCompare(b.time || "99"));
+  const stops = (grouped.get(day) ?? [])
+    .filter((i) => i.on_map && i.place)
+    .map((i) => ({ key: i.id, title: i.title, time: hhmm(i.start_time) }));
+  const chip = dayChip(day);
+
   return (
     <div className={styles.page}>
       <div className={styles.headerRow}>
@@ -115,12 +155,18 @@ function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: str
         <Stepper steps={tripSteps(trip.id)} current={2} label="Trip steps" />
       </div>
 
-      <div className={styles.layout} data-step-content>
+      <div className={`${styles.layout} ${styles.planLayout}`} data-step-content>
         <div className={styles.main}>
-          <DayStrip days={days} day={day} grouped={grouped} onSelect={selectDay} />
+          <DayStrip
+            days={days}
+            day={day}
+            grouped={grouped}
+            onSelect={selectDay}
+            onAddDay={onAddDay}
+          />
 
           <section
-            className={styles.card}
+            className={`${styles.card} ${styles.dayCard}`}
             aria-labelledby="plan-day-title"
             id="plan-day"
             aria-busy={items.isPending || undefined}
@@ -129,17 +175,13 @@ function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: str
               <h2 id="plan-day-title" className={styles.dayTitle}>
                 {dayTitle(day)}
               </h2>
+              <DayMenu onAdd={openAdd} organizeHref={`${tripHref}/organize`} />
               <span className={styles.dayOf}>
                 Day {index + 1} of {days.length}
               </span>
             </div>
 
-            <Booked
-              events={eventsOn(bookings.data ?? [], day)}
-              organizeHref={`${tripHref}/organize`}
-            />
-
-            {items.isPending ? (
+            {items.isPending || bookings.isPending ? (
               <SkeletonGroup
                 label="Loading your plan…"
                 style={{ display: "flex", flexDirection: "column", gap: 10 }}
@@ -163,8 +205,23 @@ function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: str
               >
                 {items.error.message}
               </StatusScreen>
+            ) : timeline.length === 0 ? (
+              <div className={styles.empty}>
+                <p className={styles.emptyTitle}>Nothing planned for this day yet</p>
+                <p className={styles.muted}>
+                  Add places to visit, meals, transfers or free time. Times are optional.
+                </p>
+              </div>
             ) : (
-              <DayList items={grouped.get(day) ?? []} tripId={trip.id} onEdit={openEdit} />
+              <ol className={`${styles.list} ${styles.timeline}`}>
+                {timeline.map((e) =>
+                  e.kind === "booking" ? (
+                    <BookingRow key={e.key} event={e.event} organizeHref={`${tripHref}/organize`} />
+                  ) : (
+                    <PlanRow key={e.key} item={e.item} tripId={trip.id} onEdit={openEdit} />
+                  ),
+                )}
+              </ol>
             )}
 
             {items.isSuccess ? (
@@ -189,7 +246,8 @@ function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: str
         </div>
 
         <aside className={styles.side} aria-label="Trip summary">
-          <section className={styles.card}>
+          <RouteMap stops={stops} dayLabel={`${chip.weekday}, ${chip.date}`} />
+          <section className={`${styles.card} ${styles.tripCard}`}>
             <div className={styles.sideHead}>
               <h2 className={styles.sideTitle}>{trip.title}</h2>
               <Link
@@ -200,31 +258,43 @@ function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: str
                 <PencilIcon size={15} />
               </Link>
             </div>
-            <p className={styles.sideMeta}>
-              <PinIcon size={14} /> {trip.destinationName}
-            </p>
-            <p className={styles.sideMeta}>
-              <CalendarIcon size={14} /> {trip.dates}
-            </p>
-            <div className={styles.progressBlock}>
-              <span className={styles.progressLabel}>
-                <strong>{plannedDays}</strong> of {days.length} days planned
+            <p className={styles.sideDates}>{trip.dates}</p>
+            <div className={styles.sideRow}>
+              <span className={styles.sideMeta}>
+                <UsersIcon size={15} /> Just you
               </span>
-              <span className={styles.progress} aria-hidden="true">
-                <span style={{ width: `${(plannedDays / days.length) * 100}%` }} />
-              </span>
+              <Link href={tripHref} className={styles.inlineLink}>
+                View details
+              </Link>
             </div>
             <nav aria-label="Trip" className={styles.sideNav}>
+              <span className={styles.sideLink} aria-current="page">
+                <CalendarIcon size={16} />
+                <span className={styles.sideLinkText}>Itinerary</span>
+                <span className={styles.sideLinkMeta}>
+                  {plannedDays} / {days.length} days
+                </span>
+                <ChevronRightIcon size={14} />
+              </span>
+              <Link href={`${tripHref}/organize`} className={styles.sideLink}>
+                <TicketIcon size={16} />
+                <span className={styles.sideLinkText}>Bookings</span>
+                <ChevronRightIcon size={14} />
+              </Link>
               <Link href={tripHref} className={styles.sideLink}>
-                Trip overview and visa <ChevronRightIcon size={14} />
+                <DocIcon size={16} />
+                <span className={styles.sideLinkText}>Documents and entry</span>
+                <ChevronRightIcon size={14} />
               </Link>
               <Link href={`${tripHref}/edit`} className={styles.sideLink}>
-                Dates, destination and sharing <ChevronRightIcon size={14} />
+                <PencilIcon size={16} />
+                <span className={styles.sideLinkText}>Notes and sharing</span>
+                <ChevronRightIcon size={14} />
               </Link>
             </nav>
           </section>
           <Link href={tripHref} className={styles.continue}>
-            Continue to travel <ArrowRightIcon size={15} />
+            Continue <ArrowRightIcon size={15} />
           </Link>
         </aside>
       </div>
@@ -245,29 +315,84 @@ function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: str
   );
 }
 
-/* ---------------- what's booked that day (from Organize) ---------------- */
+type Entry =
+  | { kind: "booking"; key: string; time: string; event: DayEvent }
+  | { kind: "item"; key: string; time: string; item: PlanItem };
 
-function Booked({ events, organizeHref }: { events: DayEvent[]; organizeHref: string }) {
-  if (events.length === 0) return null;
+/* ---------------- the day's "…" menu ---------------- */
+
+function DayMenu({ onAdd, organizeHref }: { onAdd: () => void; organizeHref: string }) {
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
   return (
-    <div className={styles.booked}>
-      <p className={styles.bookedTitle}>
-        Booked for this day ·{" "}
-        <Link href={organizeHref} className={styles.inlineLink}>
-          Edit bookings
-        </Link>
-      </p>
-      {events.map((e) => (
-        <div key={e.key} className={styles.bookedRow}>
-          <span className={styles.time}>{e.time || "–"}</span>
-          <BookingIcon kind={e.kind} size={14} />
-          <span>
-            {e.title}
-            {e.detail ? <span className={styles.bookedDetail}> · {e.detail}</span> : null}
-          </span>
+    <>
+      <button
+        ref={button}
+        type="button"
+        className={styles.more}
+        aria-label="Day options"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <MoreIcon size={16} />
+      </button>
+      <Dropdown
+        open={open}
+        onClose={(returnFocus) => {
+          setOpen(false);
+          if (returnFocus) button.current?.focus();
+        }}
+        anchors={[button]}
+        label="Day options"
+        width={200}
+      >
+        <div role="menu" className={styles.menu}>
+          <button
+            type="button"
+            role="menuitem"
+            data-autofocus
+            className={styles.menuItem}
+            onClick={() => {
+              setOpen(false);
+              onAdd();
+            }}
+          >
+            <PlusIcon size={15} /> Add activity
+          </button>
+          <Link href={organizeHref} role="menuitem" className={styles.menuItem}>
+            <TicketIcon size={15} /> Edit bookings
+          </Link>
         </div>
-      ))}
-    </div>
+      </Dropdown>
+    </>
+  );
+}
+
+/* ---------------- a booking on the timeline (from Organize) ---------------- */
+
+function BookingRow({ event, organizeHref }: { event: DayEvent; organizeHref: string }) {
+  return (
+    <li className={styles.row}>
+      <span className={styles.time}>
+        {event.time || <span className={styles.anyTime}>Any time</span>}
+      </span>
+      <span className={styles.dot} aria-hidden="true" />
+      <div className={styles.item}>
+        <BookingIcon kind={event.kind} size={16} />
+        <div className={styles.itemText}>
+          <span className={styles.itemTitle}>{event.title}</span>
+          {event.detail ? <span className={styles.itemMeta}>{event.detail}</span> : null}
+        </div>
+        <Link
+          href={organizeHref}
+          className={styles.more}
+          aria-label={`Edit ${event.title} in your bookings`}
+        >
+          <PencilIcon size={14} />
+        </Link>
+      </div>
+    </li>
   );
 }
 
@@ -278,34 +403,29 @@ function DayStrip({
   day,
   grouped,
   onSelect,
+  onAddDay,
 }: {
   days: string[];
   day: string;
   grouped: Map<string, PlanItem[]>;
   onSelect: (day: string) => void;
+  onAddDay?: () => Promise<unknown>;
 }) {
   const index = days.indexOf(day);
   const strip = useRef<HTMLDivElement>(null);
+  const [adding, setAdding] = useState(false);
   const select = (d: string) => {
     onSelect(d);
-    // keep the chosen day in view when the arrows move past the edge
+    // keep the chosen day in view when the arrow moves past the edge
     requestAnimationFrame(() =>
       strip.current
         ?.querySelector(`[data-day="${d}"]`)
         ?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }),
     );
   };
+  const last = index >= days.length - 1;
   return (
     <nav className={styles.stripRow} aria-label="Trip days">
-      <button
-        type="button"
-        className={styles.stripArrow}
-        aria-label="Previous day"
-        disabled={index <= 0}
-        onClick={() => select(days[index - 1])}
-      >
-        <ArrowLeftIcon size={14} />
-      </button>
       <div ref={strip} className={styles.strip}>
         {days.map((d, i) => {
           const chip = dayChip(d);
@@ -333,12 +453,31 @@ function DayStrip({
       <button
         type="button"
         className={styles.stripArrow}
-        aria-label="Next day"
-        disabled={index >= days.length - 1}
-        onClick={() => select(days[index + 1])}
+        aria-label={last ? "Back to the first day" : "Next day"}
+        onClick={() => select(days[last ? 0 : index + 1])}
       >
-        <ArrowRightIcon size={14} />
+        <ChevronRightIcon size={14} style={last ? { transform: "rotate(180deg)" } : undefined} />
       </button>
+      {onAddDay ? (
+        <button
+          type="button"
+          className={styles.addDay}
+          disabled={adding}
+          onClick={async () => {
+            setAdding(true);
+            try {
+              await onAddDay();
+              toast("Day added to the trip");
+            } catch (e) {
+              toast(e instanceof Error ? e.message : "We couldn't add a day");
+            } finally {
+              setAdding(false);
+            }
+          }}
+        >
+          <PlusIcon size={14} /> {adding ? "Adding…" : "Add day"}
+        </button>
+      ) : null}
     </nav>
   );
 }

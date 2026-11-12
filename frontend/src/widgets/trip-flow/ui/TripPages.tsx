@@ -7,8 +7,10 @@ import {
   formatTripDates,
   TripView,
   useTrip,
+  useUpdateTrip,
   type Trip,
 } from "@/features/trips";
+import { addDays } from "@/shared/lib/dates";
 import { ApiError } from "@/shared/api/client";
 import { AlertIcon, Bone, MapIcon, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 
@@ -77,7 +79,18 @@ export function TripOrganizePage({ tripId }: { tripId: string }) {
 
 /** Step 3, board Plan. */
 export function TripPlanPage({ tripId }: { tripId: string }) {
-  return <WithTrip tripId={tripId}>{(t) => <PlanView trip={summary(t)} />}</WithTrip>;
+  return <WithTrip tripId={tripId}>{(t) => <Plan trip={t} />}</WithTrip>;
+}
+
+function Plan({ trip }: { trip: Trip }) {
+  const update = useUpdateTrip(trip.id);
+  const { start_date: start, end_date: end } = trip;
+  // "Add day": one more day at the end of the trip (both dates are sent, as the API asks)
+  const addDay =
+    start && end
+      ? () => update.mutateAsync({ start_date: start, end_date: addDays(end, 1) })
+      : undefined;
+  return <PlanView trip={summary(trip)} onAddDay={addDay} />;
 }
 
 const nextUp = (t: Trip) =>
