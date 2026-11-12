@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { HeaderSearch } from "@/features/profile";
 import { HeaderAccount } from "./HeaderAccount";
 import { PageTransition } from "./PageTransition";
 import { SideNav, type AppSection } from "./SideNav";
@@ -137,34 +138,7 @@ export function AppShell({ slug = "app", label = "Wayfar", active, children }: A
             }}
           >
             <div aria-hidden="true" style={{ flexGrow: 1 }} />
-            <Link
-              href="/search"
-              aria-label="Search"
-              style={{
-                width: 40,
-                height: 40,
-                borderRadius: 8,
-                color: "var(--ink)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <svg
-                aria-hidden="true"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-              </svg>
-            </Link>
+            <HeaderSearch />
             <HeaderAccount />
           </header>
 
