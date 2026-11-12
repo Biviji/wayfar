@@ -24,8 +24,6 @@ const OK_SVG =
 const BURGER_SVG =
   '<svg class="wf-ico-open" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="wf-ico-close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 
-const LOADING =
-  /^(Log in|Continue|Finish setup|Send reset link|Save new password|Save and continue|Create account|Save changes)$/;
 const AFTER: Record<string, string> = {
   "Save flight": "Flight MH 88 added to your trip",
   "Save stay": "Stay added to your trip",
@@ -535,19 +533,6 @@ export function PrototypeRuntime() {
       s?.addRange(r);
       target.addEventListener("blur", () => el.classList.remove("wf-focus"), { once: true });
     }
-    function loadingThen(a: HTMLElement, href: string) {
-      if (a.getAttribute("data-busy")) return;
-      a.setAttribute("data-busy", "1");
-      const saved = a.innerHTML;
-      a.style.minWidth = `${a.offsetWidth}px`;
-      a.innerHTML =
-        '<span class="wf-busy"><span class="wf-spinner" aria-hidden="true"></span><span>Please wait…</span></span>';
-      setTimeout(() => {
-        a.innerHTML = saved;
-        a.removeAttribute("data-busy");
-        router.push(href);
-      }, 750);
-    }
     const messageFor = (t: string) => {
       for (const [re, msg] of BTN_MSG) if (re.test(t)) return msg;
       return `“${t}” works in the full app`;
@@ -729,7 +714,6 @@ export function PrototypeRuntime() {
       if (ix && ix !== a && ix.contains(a) === false && ix.getAttribute("data-ix") !== "row")
         return;
       const label = text(a);
-      const href = a.getAttribute("href") || "";
       if (a.getAttribute("data-noop")) {
         e.preventDefault();
         e.stopPropagation();
@@ -737,11 +721,6 @@ export function PrototypeRuntime() {
         return;
       }
       if (AFTER[label]) pendingToast = AFTER[label];
-      if (LOADING.test(label) && href.startsWith("/")) {
-        e.preventDefault();
-        e.stopPropagation();
-        loadingThen(a, href);
-      }
     }
 
     /* ---------- one delegated listener ---------- */

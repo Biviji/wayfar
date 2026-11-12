@@ -144,11 +144,6 @@ input::placeholder {
     transform: scale(1);
   }
 }
-@keyframes wf-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 @keyframes wf-toast {
   from {
     opacity: 0;
@@ -245,22 +240,6 @@ input::placeholder {
 }
 .wf-check-pop svg {
   animation: wf-check 200ms ease;
-}
-.wf-busy {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-.wf-spinner {
-  flex-shrink: 0;
-  box-sizing: border-box;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  border-top-color: #ffffff;
-  animation: wf-spin 700ms linear infinite;
 }
 .wf-knob {
   transition:
