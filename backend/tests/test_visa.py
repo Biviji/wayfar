@@ -125,3 +125,11 @@ def test_destinations_without_data(client: TestClient) -> None:
 
 def test_destinations_unknown_passport(client: TestClient) -> None:
     assert client.get("/visa/passports/XX/destinations").status_code == 404
+
+
+def test_public_country_data_can_be_cached_but_accounts_cannot(client: TestClient) -> None:
+    assert client.get("/visa/countries").headers["cache-control"] == "public, max-age=86400"
+    res = client.get("/visa/passports/DE/destinations")
+    assert res.headers["cache-control"] == "public, max-age=300"
+    # anything tied to the session stays out of shared caches
+    assert client.get("/auth/me").headers["cache-control"] == "private, no-store"

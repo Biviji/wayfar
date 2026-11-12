@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, Response
 
 from app.core.db import DbSession
 from app.core.errors import ApiError
@@ -20,7 +20,9 @@ router = APIRouter(prefix="/visa", tags=["visa"])
 
 
 @router.get("/countries", response_model=list[CountryOut])
-def list_countries() -> list[CountryOut]:
+def list_countries(response: Response) -> list[CountryOut]:
+    # the same for everyone and fixed between data releases: let the browser keep it a day
+    response.headers["Cache-Control"] = "public, max-age=86400"
     return [CountryOut(code=c, name=n) for c, n in service.countries().items()]
 
 
@@ -42,8 +44,10 @@ def _rule_out(rule: VisaRule) -> VisaRuleOut:
 
 
 @router.get("/passports/{passport}/destinations", response_model=list[DestinationStatusOut])
-def destinations(passport: str, db: DbSession) -> list[DestinationStatusOut]:
+def destinations(passport: str, db: DbSession, response: Response) -> list[DestinationStatusOut]:
     """Short status for every destination, for one passport (country picker, popular cards)."""
+    # public data, but rules can be re-checked at any time: keep browser copies short
+    response.headers["Cache-Control"] = "public, max-age=300"
     passport = passport.upper()
     if not service.is_country(passport):
         raise ApiError(
