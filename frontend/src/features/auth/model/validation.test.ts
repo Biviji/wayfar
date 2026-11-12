@@ -43,6 +43,8 @@ describe("registerSchema", () => {
     ["name", " V ", MESSAGES.name],
     ["name", "1234", MESSAGES.nameLetters],
     ["name", "x".repeat(101), MESSAGES.nameTooLong],
+    ["name", "<script>alert(1)</script>", MESSAGES.nameChars],
+    ["name", "Viktoria 2", MESSAGES.nameChars],
     ["email", "", MESSAGES.email],
     ["email", "viktoria@", MESSAGES.email],
     ["email", "viktoria@example", MESSAGES.email],
@@ -56,6 +58,13 @@ describe("registerSchema", () => {
     expect(r.success).toBe(false);
     expect(errorsOf(r)[field]).toBe(message);
   });
+
+  it.each(["Anne-Marie O'Neil", "José Álvarez", "Мария Иванова", "अर्जुन मेहता", "J. R. Smith"])(
+    "accepts the real name %s",
+    (name) => {
+      expect(registerSchema.safeParse({ ...valid, name }).success).toBe(true);
+    },
+  );
 
   it("reports every problem at once", () => {
     const r = registerSchema.safeParse({

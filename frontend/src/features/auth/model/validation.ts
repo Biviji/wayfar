@@ -13,6 +13,7 @@ export const MESSAGES = {
   name: "Enter your full name",
   nameTooLong: "Use 100 characters or fewer",
   nameLetters: "Enter your name using letters",
+  nameChars: "Use only letters, spaces, hyphens and apostrophes",
   terms: "Please agree to the Terms of use to continue",
   code: "Enter the 6-digit code from the email",
   confirmRequired: "Repeat your new password",
@@ -32,12 +33,16 @@ export const newPasswordField = z
   .refine((v) => v.length >= 8 && /\d/.test(v), MESSAGES.password)
   .refine((v) => v.length <= 128, MESSAGES.passwordTooLong);
 
+/** Same rule as the server: letters in any alphabet (with accents and marks), spaces, . ' ’ - */
+export const NAME_CHARS = /^[\p{L}\p{M} .'’-]+$/u;
+
 export const nameField = z
   .string()
   .transform((v) => v.trim().replace(/\s+/g, " "))
   .refine((v) => v.length >= 2, MESSAGES.name)
   .refine((v) => v.length <= 100, MESSAGES.nameTooLong)
-  .refine((v) => v.length < 2 || /\p{L}/u.test(v), MESSAGES.nameLetters);
+  .refine((v) => v.length < 2 || /\p{L}/u.test(v), MESSAGES.nameLetters)
+  .refine((v) => !/\p{L}/u.test(v) || NAME_CHARS.test(v), MESSAGES.nameChars);
 
 export const registerSchema = z.object({
   name: nameField,

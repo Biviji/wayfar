@@ -59,3 +59,8 @@ def install_error_handlers(app: FastAPI) -> None:
         n = len(errors)
         detail = f"Fix {n} thing{'s' if n != 1 else ''} below to continue."
         return JSONResponse(_body(422, "validation_error", detail, errors), status_code=422)
+
+
+def problem_response(status: int, code: str, detail: str) -> JSONResponse:
+    """The same error shape as ApiError, for code that runs outside the routers (middleware)."""
+    return JSONResponse(_body(status, code, detail, None), status_code=status)

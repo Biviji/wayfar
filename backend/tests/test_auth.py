@@ -27,6 +27,8 @@ VALID = {
         ("name", " V ", "Enter your full name"),
         ("name", "1234", "Enter your name using letters"),
         ("name", "x" * 101, "Use 100 characters or fewer"),
+        ("name", "<script>alert(1)</script>", "Use only letters, spaces, hyphens and apostrophes"),
+        ("name", "Viktoria 2", "Use only letters, spaces, hyphens and apostrophes"),
         ("email", "", "Enter a full email address, like name@example.com"),
         ("email", "viktoria@", "Enter a full email address, like name@example.com"),
         ("email", "viktoria@example", "Enter a full email address, like name@example.com"),
@@ -302,3 +304,21 @@ def test_reset_with_unknown_token(client: TestClient) -> None:
 def test_registration_then_verified_profile_access(client: TestClient) -> None:
     user = register_verified(client)
     assert user["email_verified"] is True
+
+
+@pytest.mark.parametrize(
+    "name", ["Anne-Marie O'Neil", "José Álvarez", "Мария Иванова", "अर्जुन मेहता", "J. R. Smith"]
+)
+def test_real_names_in_any_alphabet_are_accepted(client: TestClient, name: str) -> None:
+    res = client.post("/auth/register", json={**VALID, "name": name})
+    assert res.status_code == 201, res.text
+
+
+def test_huge_requests_are_refused_before_reading(client: TestClient) -> None:
+    res = client.post(
+        "/auth/login",
+        content=b"{" + b" " * 1_100_000 + b"}",
+        headers={"content-type": "application/json"},
+    )
+    assert res.status_code == 413
+    assert res.json()["type"] == "too_large"

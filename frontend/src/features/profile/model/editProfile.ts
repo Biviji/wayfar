@@ -20,7 +20,9 @@ export const editProfileSchema = z.object({
         .string()
         .min(2, "Enter your full name")
         .max(100, "Use 100 characters or fewer")
-        .regex(/\p{L}/u, "Enter your name using letters"),
+        .regex(/\p{L}/u, "Enter your name using letters")
+        // same rule as the server: letters in any alphabet (with marks), spaces, . ' ’ -
+        .regex(/^[\p{L}\p{M} .'’-]+$/u, "Use only letters, spaces, hyphens and apostrophes"),
     ),
   username: z
     .string()

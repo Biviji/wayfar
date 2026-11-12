@@ -56,6 +56,8 @@ def test_edit_profile_validates(client: TestClient) -> None:
     assert bad.status_code == 422
     assert set(bad.json()["errors"]) == {"username", "bio", "name"}
     assert client.patch("/people/me", json={"username": "me"}).status_code == 422
+    markup = client.patch("/people/me", json={"name": "<b>Viktoria</b>"})
+    assert markup.json()["errors"] == {"name": "Use only letters, spaces, hyphens and apostrophes"}
 
     res = client.patch(
         "/people/me",

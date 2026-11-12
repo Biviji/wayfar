@@ -1,6 +1,7 @@
 """Request/response models. Validation messages are shown to people as-is: write them for humans."""
 
 import re
+import unicodedata
 from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, BeforeValidator, Field
@@ -29,14 +30,22 @@ def _password(v: str) -> str:
     return v
 
 
+NAME_PUNCTUATION = " .'’-"
+NAME_CHARS_MESSAGE = "Use only letters, spaces, hyphens and apostrophes"
+
+
 def _name(v: str) -> str:
     v = re.sub(r"\s+", " ", v)
     if len(v) < 2:
         raise ValueError("Enter your full name")
     if len(v) > 100:
         raise ValueError("Use 100 characters or fewer")
-    if not re.search(r"[^\W\d_]", v):
+    # letters in any alphabet (with accents and vowel marks), spaces and . ' ’ - only:
+    # no digits, symbols or markup in a name other travellers see
+    if not any(unicodedata.category(c).startswith("L") for c in v):
         raise ValueError("Enter your name using letters")
+    if not all(unicodedata.category(c)[0] in "LM" or c in NAME_PUNCTUATION for c in v):
+        raise ValueError(NAME_CHARS_MESSAGE)
     return v
 
 
