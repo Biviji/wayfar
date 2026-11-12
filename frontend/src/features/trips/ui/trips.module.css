@@ -1381,6 +1381,7 @@ a.docRow:focus-visible {
 /* photo hero: country above the title, everything on one left edge */
 .heroTop[data-photo] .heroText {
   gap: 4px;
+  align-self: stretch; /* full height, so the button can sit at the bottom */
 }
 .heroEyebrow {
   align-self: flex-start;
@@ -1406,11 +1407,12 @@ a.docRow:focus-visible {
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
 }
 .heroTop[data-photo] .heroSub {
+  margin-bottom: 18px; /* keeps the button clear of the dates when the card is short */
   color: var(--on-night-muted);
   font-size: 14px;
 }
 .heroTop[data-photo] .heroCta {
-  margin-top: 16px;
+  margin-top: auto;
   background: var(--surface);
   color: var(--ink);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
