@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 
 from app.main import create_app
 
-from .conftest import PASSWORD, register_verified
+from .conftest import PASSWORD, last_mail, register_verified
 
 
 def ready(client: TestClient, email: str = "viktoria@example.com") -> None:
@@ -78,6 +78,41 @@ def test_change_password_logs_out_other_devices() -> None:
         "/auth/login", json={"email": "viktoria@example.com", "password": "Mountains2027"}
     )
     assert relogin.status_code == 200
+    # the owner hears about it, in case it wasn't them
+    assert last_mail("viktoria@example.com").subject == "Your Wayfar password was changed"
+
+
+def test_guessing_the_password_in_settings_locks_and_logs_out() -> None:
+    here, other = TestClient(create_app()), TestClient(create_app())
+    ready(here)
+    other.post("/auth/login", json={"email": "viktoria@example.com", "password": PASSWORD})
+    guess = {"current_password": "guess12345", "new_password": "Mountains2027"}
+
+    for _ in range(9):
+        assert here.post("/auth/password", json=guess).status_code == 400
+    # the 10th wrong guess (same limit as logging in) locks the account everywhere
+    locked = here.post("/auth/password", json=guess)
+    assert locked.status_code == 429
+    assert here.get("/auth/me").status_code == 401
+    assert other.get("/auth/me").status_code == 401
+    # and the right password doesn't get in until the lock ends
+    again = other.post("/auth/login", json={"email": "viktoria@example.com", "password": PASSWORD})
+    assert again.status_code == 429
+
+
+def test_a_right_password_resets_the_wrong_guess_count() -> None:
+    here = TestClient(create_app())
+    ready(here)
+    wrong = {"password": "guess12345"}
+    for _ in range(9):
+        assert here.request("DELETE", "/auth/me", json=wrong).status_code == 400
+    ok = here.post(
+        "/auth/password", json={"current_password": PASSWORD, "new_password": "Mountains2027"}
+    )
+    assert ok.status_code == 204
+    # counting starts again, so one more slip doesn't lock the account
+    assert here.request("DELETE", "/auth/me", json=wrong).status_code == 400
+    assert here.get("/auth/me").status_code == 200
 
 
 def test_delete_account_removes_everything(client: TestClient) -> None:

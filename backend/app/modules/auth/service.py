@@ -296,22 +296,61 @@ def reset_password(db: Session, token: str, password: str) -> User:
     user.email_verified_at = user.email_verified_at or utcnow()
     # Log out every other device.
     db.execute(delete(UserSession).where(UserSession.user_id == user.id))
+    _tell_password_changed(db, user)
     return user
 
 
 # ---------------- account settings ----------------
 
 
-def _confirm_password(user: User, password: str, field: str) -> None:
-    if not verify_password(user.password_hash, password):
-        raise field_error(400, "wrong_password", field, "This password is incorrect")
+def _confirm_password(db: Session, user: User, password: str, field: str) -> None:
+    """Re-checks the password before a sensitive change. Wrong guesses count towards the same
+    lock as logging in, so a stolen or unattended session can't be used to guess it: at the
+    limit the account locks and every device is logged out."""
+    s = get_settings()
+    if user.locked_until and aware(user.locked_until) > utcnow():
+        minutes = max(1, _seconds_until(user.locked_until) // 60)
+        raise ApiError(
+            429,
+            "locked",
+            f"Too many failed attempts. Try again in {minutes} minutes or reset your password.",
+        )
+    if verify_password(user.password_hash, password):
+        user.failed_logins = 0
+        return
+    user.failed_logins += 1
+    if user.failed_logins >= s.login_max_failures:
+        user.locked_until = utcnow() + timedelta(minutes=s.login_lock_minutes)
+        user.failed_logins = 0
+        db.execute(delete(UserSession).where(UserSession.user_id == user.id))
+        db.commit()
+        raise ApiError(
+            429,
+            "locked",
+            "Too many wrong passwords, so we logged you out on every device. "
+            f"Try again in {s.login_lock_minutes} minutes or reset your password.",
+        )
+    db.commit()
+    raise field_error(400, "wrong_password", field, "This password is incorrect")
+
+
+def _tell_password_changed(db: Session, user: User) -> None:
+    s = get_settings()
+    mail.send(
+        db,
+        user.email,
+        "Your Wayfar password was changed",
+        f"Hi {user.name.split(' ')[0]},\n\nThe password for your Wayfar account was just "
+        "changed, and other devices were logged out.\n\nIf this wasn't you, reset your "
+        f"password now:\n{s.frontend_url}/forgot-password",
+    )
 
 
 def change_password(
     db: Session, user: User, current: str, new: str, keep_token: str | None
 ) -> None:
     """Sets a new password and logs out every other device (this one stays logged in)."""
-    _confirm_password(user, current, "current_password")
+    _confirm_password(db, user, current, "current_password")
     if current == new:
         raise field_error(
             400, "same_password", "new_password", "Choose a password you haven't used here"
@@ -321,6 +360,7 @@ def change_password(
     db.execute(
         delete(UserSession).where(UserSession.user_id == user.id, UserSession.token_hash != keep)
     )
+    _tell_password_changed(db, user)
     db.commit()
 
 
@@ -333,7 +373,7 @@ def update_account(db: Session, user: User, marketing_opt_in: bool | None) -> Us
 
 def delete_account(db: Session, user: User, password: str) -> None:
     """Removes the account; trips, profile, follows and sessions go with it (ON DELETE CASCADE)."""
-    _confirm_password(user, password, "password")
+    _confirm_password(db, user, password, "password")
     db.delete(user)
     db.commit()
 

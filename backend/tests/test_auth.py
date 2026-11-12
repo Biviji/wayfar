@@ -273,6 +273,7 @@ def test_reset_password_flow(client: TestClient) -> None:
     # logged in here, logged out everywhere else
     assert client.get("/auth/me").status_code == 200
     assert other_device.get("/auth/me").status_code == 401
+    assert last_mail("viktoria@example.com").subject == "Your Wayfar password was changed"
     # the link works once
     again = client.post("/auth/reset-password", json={"token": token, "password": "another2028"})
     assert again.status_code == 400
