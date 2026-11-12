@@ -1,0 +1,66 @@
+.stepper {
+  flex-shrink: 0;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+.step {
+  position: relative;
+  width: 70px;
+  display: flex;
+  justify-content: center;
+}
+/* the line between two dots */
+.step + .step::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 50%;
+  width: calc(100% - 28px);
+  margin-right: 14px;
+  height: 2px;
+  background: var(--step-track);
+}
+.step[data-state="done"] + .step::before,
+.step[data-state="current"]::before {
+  background: var(--accent-soft-2);
+}
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-size: 12px;
+}
+a.link:hover .label {
+  color: var(--accent);
+}
+.dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--divider);
+  color: var(--text);
+}
+.step[data-state="done"] .dot {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.step[data-state="current"] .dot {
+  background: var(--accent);
+  color: var(--surface);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.step[data-state="current"] .label {
+  color: var(--accent);
+  font-weight: 600;
+}

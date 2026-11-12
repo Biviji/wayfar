@@ -190,3 +190,7 @@ export const TrashIcon = make(
   <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />,
   "TrashIcon",
 );
+export const TicketIcon = make(
+  <path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2zM9 6v12" />,
+  "TicketIcon",
+);
