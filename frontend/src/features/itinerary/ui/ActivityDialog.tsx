@@ -1,0 +1,264 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect, useState } from "react";
+import { Controller, useForm, useWatch } from "react-hook-form";
+import { applyServerErrors } from "@/shared/lib/formErrors";
+import { toast } from "@/shared/lib/toast";
+import { Dialog } from "@/shared/ui/Dialog";
+import {
+  Field,
+  FieldError,
+  FormAlert,
+  SecondaryButton,
+  SubmitButton,
+  describedBy,
+  inputClassName,
+} from "@/shared/ui/form";
+import { CalendarIcon, CloseIcon, PinIcon } from "@/shared/ui/icons";
+import { Switch } from "@/shared/ui/Switch";
+import { useAddPlanItem, useUpdatePlanItem, type PlanItem } from "../api/itinerary";
+import {
+  activitySchema,
+  CATEGORIES,
+  dayChip,
+  dayTitle,
+  emptyActivity,
+  formToItem,
+  itemToForm,
+  SERVER_FIELDS,
+  type ActivityForm,
+  type ActivityValues,
+} from "../model/plan";
+import { CategoryIcon } from "./CategoryIcon";
+import styles from "./itinerary.module.css";
+
+interface ActivityDialogProps {
+  open: boolean;
+  onClose: () => void;
+  tripId: string;
+  tripTitle: string;
+  days: string[];
+  /** The day a new activity goes on. */
+  day: string;
+  /** Edit this item instead of adding a new one. */
+  item?: PlanItem | null;
+  /** The day the saved activity is on, so the page can show it. */
+  onSaved?: (day: string) => void;
+}
+
+const FORM_ID = "activity-form";
+
+/** Board AddActivity: add an activity to a day, or edit one. */
+export function ActivityDialog({
+  open,
+  onClose,
+  tripId,
+  tripTitle,
+  days,
+  day,
+  item,
+  onSaved,
+}: ActivityDialogProps) {
+  const add = useAddPlanItem(tripId);
+  const update = useUpdatePlanItem(tripId);
+  const [alert, setAlert] = useState<string | null>(null);
+  const {
+    register,
+    control,
+    handleSubmit,
+    reset,
+    setError,
+    setValue,
+    formState: { errors },
+  } = useForm<ActivityForm, unknown, ActivityValues>({
+    resolver: zodResolver(activitySchema),
+    defaultValues: emptyActivity(day),
+  });
+
+  // a fresh form every time the dialog opens
+  useEffect(() => {
+    if (!open) return;
+    reset(item ? itemToForm(item) : emptyActivity(day));
+  }, [open, item, day, reset]);
+
+  // the error message goes with the dialog, so the next opening starts clean
+  const close = () => {
+    setAlert(null);
+    onClose();
+  };
+
+  const saving = add.isPending || update.isPending;
+  const chosenDay = useWatch({ control, name: "day" });
+  const place = useWatch({ control, name: "place" });
+
+  const onSubmit = handleSubmit(async (values) => {
+    setAlert(null);
+    const body = formToItem(values);
+    try {
+      if (item) await update.mutateAsync({ id: item.id, ...body });
+      else await add.mutateAsync(body);
+      toast(item ? "Activity updated" : "Activity added");
+      onSaved?.(body.day);
+      close();
+    } catch (error) {
+      setAlert(applyServerErrors(error, setError, SERVER_FIELDS));
+    }
+  });
+
+  const editing = !!item;
+  return (
+    <Dialog
+      open={open}
+      onClose={close}
+      width={620}
+      title={editing ? "Edit activity" : "Add activity"}
+      subtitle={`${chosenDay ? dayTitle(chosenDay) : ""} · ${tripTitle}`}
+      footer={
+        <>
+          <SecondaryButton onClick={close}>Cancel</SecondaryButton>
+          <SubmitButton form={FORM_ID} loading={saving} className={styles.submit}>
+            {editing ? "Save changes" : "Add activity"}
+          </SubmitButton>
+        </>
+      }
+    >
+      <form id={FORM_ID} noValidate onSubmit={onSubmit} className={styles.form}>
+        {alert ? <FormAlert>{alert}</FormAlert> : null}
+
+        <Field id="act-title" label="Activity *" error={errors.title?.message}>
+          <input
+            id="act-title"
+            data-autofocus
+            className={inputClassName}
+            placeholder="E.g. Visit Senso-ji Temple"
+            autoComplete="off"
+            maxLength={140}
+            aria-invalid={!!errors.title}
+            aria-describedby={describedBy("act-title", errors.title?.message)}
+            {...register("title")}
+          />
+        </Field>
+
+        <Controller
+          control={control}
+          name="category"
+          render={({ field }) => (
+            <fieldset className={styles.fieldset}>
+              <legend className={styles.legend}>Category</legend>
+              <div className={styles.chips}>
+                {CATEGORIES.map((c) => (
+                  <label key={c.id} className={styles.chip}>
+                    <input
+                      type="radio"
+                      name={field.name}
+                      value={c.id}
+                      checked={field.value === c.id}
+                      onChange={() => field.onChange(c.id)}
+                      className="sr-only"
+                    />
+                    <CategoryIcon category={c.id} size={14} bare />
+                    {c.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+        />
+
+        <div className={styles.whenRow}>
+          <Field id="act-day" label="Day" icon={<CalendarIcon size={15} />}>
+            <select id="act-day" className={inputClassName} {...register("day")}>
+              {days.map((d, i) => {
+                const chip = dayChip(d);
+                return (
+                  <option key={d} value={d}>
+                    {chip.weekday}, {chip.date} · Day {i + 1}
+                  </option>
+                );
+              })}
+            </select>
+          </Field>
+          <Field id="act-start" label="Start">
+            <input
+              id="act-start"
+              type="time"
+              className={inputClassName}
+              aria-describedby="act-time-hint"
+              {...register("start")}
+            />
+          </Field>
+          <Field id="act-end" label="End" error={errors.end?.message}>
+            <input
+              id="act-end"
+              type="time"
+              className={inputClassName}
+              aria-invalid={!!errors.end}
+              aria-describedby={describedBy("act-end", errors.end?.message) ?? "act-time-hint"}
+              {...register("end")}
+            />
+          </Field>
+        </div>
+        <p id="act-time-hint" className={styles.hint}>
+          Times are optional. Activities without a time go at the end of the day.
+        </p>
+
+        <Field
+          id="act-place"
+          label="Place"
+          icon={<PinIcon size={15} />}
+          error={errors.place?.message}
+          trailing={
+            place ? (
+              <button
+                type="button"
+                className={styles.clearField}
+                aria-label="Clear the place"
+                onClick={() => setValue("place", "", { shouldDirty: true })}
+              >
+                <CloseIcon size={12} />
+              </button>
+            ) : null
+          }
+        >
+          <input
+            id="act-place"
+            className={inputClassName}
+            placeholder="E.g. Senso-ji, 2-3-1 Asakusa, Taito City"
+            autoComplete="off"
+            aria-invalid={!!errors.place}
+            aria-describedby={describedBy("act-place", errors.place?.message)}
+            {...register("place")}
+          />
+        </Field>
+
+        <div className={styles.fieldset}>
+          <label htmlFor="act-notes" className={styles.legend}>
+            Notes
+          </label>
+          <textarea
+            id="act-notes"
+            className={styles.textarea}
+            placeholder="E.g. Go early before the crowds."
+            aria-invalid={!!errors.notes}
+            aria-describedby={errors.notes ? "act-notes-error" : undefined}
+            {...register("notes")}
+          />
+          {errors.notes?.message ? (
+            <FieldError id="act-notes-error">{errors.notes.message}</FieldError>
+          ) : null}
+        </div>
+
+        <Controller
+          control={control}
+          name="onMap"
+          render={({ field }) => (
+            <Switch checked={field.value} onChange={field.onChange}>
+              Show on the route map
+            </Switch>
+          )}
+        />
+      </form>
+    </Dialog>
+  );
+}

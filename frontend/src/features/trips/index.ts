@@ -1,4 +1,5 @@
-export { tripsQuery, useTrips, type Trip } from "./api/trips";
+export { tripsQuery, useTrip, useTrips, type Trip } from "./api/trips";
+export { formatRange as formatTripDates } from "./model/format";
 export { EditTripView } from "./ui/EditTripView";
 export { FeedView } from "./ui/FeedView";
 export { MyTripsView } from "./ui/MyTripsView";

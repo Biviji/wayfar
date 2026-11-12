@@ -1,0 +1,95 @@
+import { expect, test } from "@playwright/test";
+import { traveller } from "./helpers";
+
+const iso = (offset: number) => {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() + offset);
+  return d.toISOString().slice(0, 10);
+};
+
+test("plan a trip day by day: add, check, edit, move and delete activities", async ({
+  browser,
+}) => {
+  const me = await traveller(browser, "Day Planner", "dayplanner");
+  const page = me.page;
+  const res = await me.context.request.post("/api/trips", {
+    data: { title: "Tokyo week", destination: "JP", start_date: iso(30), end_date: iso(36) },
+  });
+  expect(res.status()).toBe(201);
+  const trip = (await res.json()) as { id: string };
+
+  // from the trip overview into the plan
+  await page.goto(`/trips/${trip.id}`);
+  await page.getByRole("link", { name: "Open the plan" }).click();
+  await expect(page).toHaveURL(new RegExp(`/trips/${trip.id}/plan`));
+  await expect(page.getByRole("heading", { level: 1, name: "Build your itinerary" })).toBeVisible();
+  await expect(page.getByText("Nothing planned for this day yet")).toBeVisible();
+  await expect(page.getByText("Day 1 of 7")).toBeVisible();
+
+  // the form checks what the server checks
+  await page.getByRole("button", { name: "Add activity" }).click();
+  const dialog = page.getByRole("dialog", { name: "Add activity" });
+  await dialog.getByRole("button", { name: "Add activity" }).click();
+  await expect(dialog.getByText("Say what you're doing, e.g. Visit Senso-ji Temple")).toBeVisible();
+  await dialog.getByLabel("Activity *").fill("Visit Senso-ji Temple");
+  await dialog.getByLabel("Start").fill("12:00");
+  await dialog.getByLabel("End").fill("10:00");
+  await dialog.getByRole("button", { name: "Add activity" }).click();
+  await expect(dialog.getByText("The end time must be after the start")).toBeVisible();
+  await dialog.getByLabel("Start").fill("10:00");
+  await dialog.getByLabel("End").fill("12:00");
+  await dialog.getByLabel("Place").fill("Senso-ji, Asakusa");
+  await dialog.getByRole("button", { name: "Add activity" }).click();
+  await expect(dialog).toBeHidden();
+
+  // an untimed activity goes after the timed ones
+  await page.getByRole("button", { name: "Add activity" }).click();
+  await dialog.getByLabel("Activity *").fill("Buy a Suica card");
+  await dialog.getByText("Transport", { exact: true }).click();
+  await dialog.getByRole("button", { name: "Add activity" }).click();
+  await expect(dialog).toBeHidden();
+  const rows = page.locator("#plan-day ol > li");
+  await expect(rows).toHaveCount(2);
+  await expect(rows.nth(0)).toContainText("Visit Senso-ji Temple");
+  await expect(rows.nth(0)).toContainText("10:00–12:00 · Senso-ji, Asakusa");
+  await expect(rows.nth(1)).toContainText("Any time");
+  await expect(page.getByText("1 of 7 days planned")).toBeVisible();
+
+  // edit: rename and move to day 3; the page follows it there
+  await page.getByRole("button", { name: "Options for Visit Senso-ji Temple" }).click();
+  await page.getByRole("menuitem", { name: "Edit" }).click();
+  const edit = page.getByRole("dialog", { name: "Edit activity" });
+  await edit.getByLabel("Activity *").fill("Senso-ji at sunrise");
+  await edit.getByLabel("Day").selectOption(iso(32));
+  await edit.getByRole("button", { name: "Save changes" }).click();
+  await expect(edit).toBeHidden();
+  await expect(page.getByText("Day 3 of 7")).toBeVisible();
+  await expect(rows).toHaveCount(1);
+  await expect(rows.nth(0)).toContainText("Senso-ji at sunrise");
+  await expect(page.getByText("2 of 7 days planned")).toBeVisible();
+
+  // the chosen day is in the URL, so a reload stays on it
+  await expect(page).toHaveURL(new RegExp(`day=${iso(32)}`));
+  await page.reload();
+  await expect(page.getByText("Day 3 of 7")).toBeVisible();
+  await expect(rows.nth(0)).toContainText("Senso-ji at sunrise");
+
+  // delete, after confirming
+  await page.getByRole("button", { name: "Options for Senso-ji at sunrise" }).click();
+  await page.getByRole("menuitem", { name: "Delete" }).click();
+  await page
+    .getByRole("dialog", { name: "Delete this activity?" })
+    .getByRole("button", { name: "Delete" })
+    .click();
+  await expect(page.getByText("Nothing planned for this day yet")).toBeVisible();
+
+  // another traveller can't open this plan
+  const other = await traveller(browser, "Someone Else", "someoneelse");
+  await other.page.goto(`/trips/${trip.id}/plan`);
+  await expect(
+    other.page.getByRole("heading", { name: "We couldn't find this trip" }),
+  ).toBeVisible();
+
+  await other.context.close();
+  await me.context.close();
+});

@@ -1,7 +1,19 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { TripPlanPage } from "@/widgets/trip-plan";
 
-/** Not built yet: the trip overview has everything that's real so far. */
-export default async function Page({ params }: PageProps<"/trips/[tripId]/plan">) {
+export const metadata: Metadata = { title: "Plan your days" };
+
+/** Board Plan: build the trip's itinerary day by day. */
+export default function Page({ params }: PageProps<"/trips/[tripId]/plan">) {
+  return (
+    <Suspense>
+      <Plan params={params} />
+    </Suspense>
+  );
+}
+
+async function Plan({ params }: Pick<PageProps<"/trips/[tripId]/plan">, "params">) {
   const { tripId } = await params;
-  redirect(`/trips/${encodeURIComponent(tripId)}`);
+  return <TripPlanPage tripId={tripId} />;
 }
