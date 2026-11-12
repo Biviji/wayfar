@@ -109,3 +109,14 @@ export function coverPhoto(code: string): string | null {
   const c = code.toUpperCase();
   return COVER_PHOTOS.has(c) ? `/images/visa/${c.toLowerCase()}.jpg` : null;
 }
+
+/** Create → Organize → Plan → Travel (the shared Stepper). Without an id nothing links yet. */
+export function tripSteps(tripId?: string) {
+  const t = tripId ? `/trips/${encodeURIComponent(tripId)}` : null;
+  return [
+    { label: "Create", href: t ? `${t}/edit` : undefined },
+    { label: "Organize", href: t ? `${t}/organize` : undefined },
+    { label: "Plan", href: t ? `${t}/plan` : undefined },
+    { label: "Travel", href: t ?? undefined },
+  ];
+}

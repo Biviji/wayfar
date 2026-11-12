@@ -9,12 +9,14 @@ import { toast } from "@/shared/lib/toast";
 import { CountryFlag } from "@/shared/ui/CountryFlag";
 import { Dialog } from "@/shared/ui/Dialog";
 import { SecondaryButton } from "@/shared/ui/form";
+import { Stepper } from "@/shared/ui/Stepper";
 import {
   AlertIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
   CalendarIcon,
   CheckIcon,
+  DocIcon,
   ClockIcon,
   InfoIcon,
   MoreIcon,
@@ -37,6 +39,7 @@ import {
   formatRange,
   plural,
   VISIBILITY,
+  tripSteps,
   visaCheckHref,
   visaPill,
 } from "../model/format";
@@ -45,7 +48,16 @@ import styles from "./trips.module.css";
 const BORDER_NOTE = "Final entry decisions are made by border officials.";
 
 /** Board Travel (trip overview), with the entry rule for the owner's own passport. */
-export function TripView({ id, username }: { id: string; username?: string }) {
+export function TripView({
+  id,
+  username,
+  nextUp,
+}: {
+  id: string;
+  username?: string;
+  /** Board Travel "Next up" for your own trip (the itinerary feature, composed by the page). */
+  nextUp?: (trip: Trip) => ReactNode;
+}) {
   const trip = useTrip(id, username);
 
   if (trip.isPending) {
@@ -95,9 +107,12 @@ export function TripView({ id, username }: { id: string; username?: string }) {
   }
   return (
     <div className={styles.page}>
-      <Link href="/trips" className={styles.back}>
-        <ArrowLeftIcon size={14} /> My trips
-      </Link>
+      <div className={styles.headRow}>
+        <Link href="/trips" className={styles.back}>
+          <ArrowLeftIcon size={14} /> My trips
+        </Link>
+        <Stepper steps={tripSteps(t.id)} current={3} label="Trip steps" />
+      </div>
 
       <div className={styles.overview}>
         <div className={styles.mainCol}>
@@ -114,6 +129,7 @@ export function TripView({ id, username }: { id: string; username?: string }) {
           ) : null}
         </div>
         <div className={styles.sideCol}>
+          {nextUp ? nextUp(t) : null}
           <NextSteps trip={t} />
           <section className={`${styles.card} ${styles.panel}`} aria-labelledby="trip-seen">
             <h2 id="trip-seen" className={styles.h2}>
@@ -200,7 +216,11 @@ function Fact({ icon, label, value }: { icon: ReactNode; label: string; value: R
 }
 
 /** Entry rule for the traveller's passport. Follows the visa honesty rules. */
-function VisaPanel({ trip }: { trip: Trip }) {
+/**
+ * The entry rule for the owner's passport, with the honesty notes. With `documents`, also
+ * the list of what to have ready (board Organize, "Documents & entry requirements").
+ */
+export function VisaPanel({ trip, documents = false }: { trip: Trip; documents?: boolean }) {
   const visa = trip.visa;
   const pill = visaPill(visa);
   return (
@@ -282,8 +302,92 @@ function VisaPanel({ trip }: { trip: Trip }) {
           )}
         </>
       )}
+      {documents ? <DocumentList trip={trip} /> : null}
       <p className={styles.muted}>{BORDER_NOTE}</p>
     </section>
+  );
+}
+
+function visaDocument(trip: Trip): { text: string; badge: string; tone: "need" | "ok" | "bad" } {
+  const v = trip.visa;
+  const unsure = v && !v.verified ? " Confirm with the embassy." : "";
+  switch (v?.status) {
+    case "own_country":
+    case "free_movement":
+      return { text: "No visa needed with your passport.", badge: "Not needed", tone: "ok" };
+    case "visa_free":
+      return {
+        text: `No visa needed${v.max_stay_days ? ` for stays up to ${v.max_stay_days} days` : ""}.${unsure}`,
+        badge: "Not needed",
+        tone: "ok",
+      };
+    case "visa_on_arrival":
+      return {
+        text: `You get it at the border when you arrive.${unsure}`,
+        badge: "On arrival",
+        tone: "need",
+      };
+    case "eta":
+      return {
+        text: `Apply online for an ETA before you travel.${unsure}`,
+        badge: "Required",
+        tone: "need",
+      };
+    case "evisa":
+      return {
+        text: `Apply online for an e-Visa before you travel.${unsure}`,
+        badge: "Required",
+        tone: "need",
+      };
+    case "visa_required":
+      return {
+        text: `Apply at the embassy before you travel.${unsure}`,
+        badge: "Required",
+        tone: "need",
+      };
+    case "no_admission":
+      return { text: "Entry isn't allowed with this passport.", badge: "Not allowed", tone: "bad" };
+    default:
+      return { text: "We don't know yet. Confirm with the embassy.", badge: "Check", tone: "need" };
+  }
+}
+
+function DocumentList({ trip }: { trip: Trip }) {
+  const visa = visaDocument(trip);
+  const rows = [
+    {
+      icon: <DocIcon size={16} />,
+      name: "Passport",
+      text: `Must be valid for your whole stay in ${trip.destination_name}.`,
+      badge: "Required",
+      tone: "need",
+    },
+    { icon: <ShieldCheckIcon size={16} />, name: "Visa", ...visa },
+    {
+      icon: <InfoIcon size={16} />,
+      name: "Travel insurance",
+      text: "Not mandatory, but strongly recommended.",
+      badge: "Recommended",
+      tone: "soft",
+    },
+  ];
+  return (
+    <ul className={styles.docList}>
+      {rows.map((r) => (
+        <li key={r.name}>
+          <span className={styles.docIcon} aria-hidden="true">
+            {r.icon}
+          </span>
+          <span className={styles.docText}>
+            <strong>{r.name}</strong>
+            <span>{r.text}</span>
+          </span>
+          <span className={styles.docBadge} data-tone={r.tone}>
+            {r.badge}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -301,20 +405,25 @@ function PlanPanel({ trip }: { trip: Trip }) {
       </span>
       <div className={styles.planText}>
         <h2 id="trip-plan" className={styles.h2}>
-          Plan your days
+          Bookings and day plan
         </h2>
         <p className={styles.muted}>
           {dated
-            ? `Add sightseeing, meals and transfers to each of the ${trip.days} days.`
-            : "Add travel dates first, then plan what you'll do each day."}
+            ? `Keep flights, stays and tickets together, then plan each of the ${trip.days} days.`
+            : "Save places now. Add travel dates to book flights and plan each day."}
         </p>
       </div>
-      <Link
-        href={dated ? `/trips/${trip.id}/plan` : `/trips/${trip.id}/edit`}
-        className={styles.primary}
-      >
-        {dated ? "Open the plan" : "Add dates"} <ArrowRightIcon size={14} />
-      </Link>
+      <div className={styles.planActions}>
+        <Link href={`/trips/${trip.id}/organize`} className={styles.secondary}>
+          Organize
+        </Link>
+        <Link
+          href={dated ? `/trips/${trip.id}/plan` : `/trips/${trip.id}/edit`}
+          className={styles.primary}
+        >
+          {dated ? "Open the plan" : "Add dates"} <ArrowRightIcon size={14} />
+        </Link>
+      </div>
     </section>
   );
 }

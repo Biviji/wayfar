@@ -14,8 +14,9 @@ import { CountryFlag } from "@/shared/ui/CountryFlag";
 import { DateRangePicker } from "@/shared/ui/DateRangePicker";
 import { describedBy, Field, FormAlert, inputClassName } from "@/shared/ui/form";
 import { ArrowLeftIcon, CalendarIcon, InfoIcon, PinIcon, UsersIcon } from "@/shared/ui/icons";
+import { Stepper } from "@/shared/ui/Stepper";
 import { useCreateTrip, useUpdateTrip, type Trip } from "../api/trips";
-import { formatRange, plural, VISIBILITY } from "../model/format";
+import { formatRange, plural, tripSteps, VISIBILITY } from "../model/format";
 import {
   NOTES_MAX,
   tripFormSchema,
@@ -99,7 +100,8 @@ export function TripForm({
         toast(trip ? "Trip saved" : v.draft ? "Draft saved" : "Trip created", {
           afterNavigation: true,
         });
-        router.push(`/trips/${saved.id}`);
+        // a new dated trip goes on to step 2; drafts and edits go back to the trip
+        router.push(!trip && !v.draft ? `/trips/${saved.id}/organize` : `/trips/${saved.id}`);
       } catch (error) {
         if (!(error instanceof ApiError)) return setFormError("Something went wrong. Try again.");
         const fields = Object.entries(error.fieldErrors);
@@ -120,13 +122,16 @@ export function TripForm({
       <Link href={trip ? `/trips/${trip.id}` : "/trips"} className={styles.back}>
         <ArrowLeftIcon size={14} /> Back
       </Link>
-      <div className={styles.headText}>
-        <h1 className={styles.h1}>{trip ? "Edit trip" : "Create your trip"}</h1>
-        <p className={styles.lead}>
-          {trip
-            ? "Change the destination, dates, name or who can see it."
-            : "Add a destination and travel dates. We'll check the visa rules for your passport."}
-        </p>
+      <div className={styles.headRow}>
+        <div className={styles.headText}>
+          <h1 className={styles.h1}>{trip ? "Edit trip" : "Create your trip"}</h1>
+          <p className={styles.lead}>
+            {trip
+              ? "Change the destination, dates, name or who can see it."
+              : "Add a destination and travel dates. We'll check the visa rules for your passport."}
+          </p>
+        </div>
+        <Stepper steps={tripSteps(trip?.id)} current={0} label="Trip steps" />
       </div>
 
       <div className={styles.formLayout}>
