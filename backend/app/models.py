@@ -2,6 +2,7 @@
 
 from app.core.db import Base
 from app.modules.auth.models import EmailCode, PasswordReset, User, UserSession
+from app.modules.bookings.models import Booking
 from app.modules.itinerary.models import ItineraryItem
 from app.modules.mail.models import OutboxMessage
 from app.modules.people.models import Follow, PublicProfile
@@ -12,6 +13,7 @@ from app.modules.visa.models import DestinationPolicy, VisaRule
 
 __all__ = [
     "Base",
+    "Booking",
     "EmailCode",
     "Follow",
     "ItineraryItem",

@@ -440,6 +440,179 @@ export interface paths {
     patch: operations["update_item_trips__trip_id__items__item_id__patch"];
     trace?: never;
   };
+  "/trips/{trip_id}/bookings": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Bookings
+     * @description Everything organised for the trip: by date and time, unscheduled places last.
+     */
+    get: operations["list_bookings_trips__trip_id__bookings_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/bookings/flights": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Add Flight */
+    post: operations["add_flight_trips__trip_id__bookings_flights_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/bookings/flights/{booking_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Edit Flight */
+    put: operations["edit_flight_trips__trip_id__bookings_flights__booking_id__put"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/bookings/stays": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Add Stay */
+    post: operations["add_stay_trips__trip_id__bookings_stays_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/bookings/stays/{booking_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Edit Stay */
+    put: operations["edit_stay_trips__trip_id__bookings_stays__booking_id__put"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/bookings/tickets": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Add Ticket */
+    post: operations["add_ticket_trips__trip_id__bookings_tickets_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/bookings/tickets/{booking_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Edit Ticket */
+    put: operations["edit_ticket_trips__trip_id__bookings_tickets__booking_id__put"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/bookings/places": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Add Place */
+    post: operations["add_place_trips__trip_id__bookings_places_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/bookings/places/{booking_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Edit Place */
+    put: operations["edit_place_trips__trip_id__bookings_places__booking_id__put"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/bookings/{booking_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete Booking */
+    delete: operations["delete_booking_trips__trip_id__bookings__booking_id__delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/saved/destinations": {
     parameters: {
       query?: never;
@@ -591,6 +764,52 @@ export interface components {
       /** Processing */
       processing?: string | null;
     };
+    /** BookingOut */
+    BookingOut: {
+      /** Id */
+      id: string;
+      /** Trip Id */
+      trip_id: string;
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "flight" | "stay" | "ticket" | "place";
+      /** Title */
+      title: string;
+      /** Subtype */
+      subtype: ("attraction" | "tour" | "event" | "transport_pass" | "other") | null;
+      /** Start Date */
+      start_date: string | null;
+      /** Start Time */
+      start_time: string | null;
+      /** End Date */
+      end_date: string | null;
+      /** End Time */
+      end_time: string | null;
+      /** From Place */
+      from_place: string | null;
+      /** To Place */
+      to_place: string | null;
+      /** Address */
+      address: string | null;
+      /** Reference */
+      reference: string | null;
+      /** Quantity */
+      quantity: number | null;
+      /** Notes */
+      notes: string | null;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+    };
     /** ChangePasswordIn */
     ChangePasswordIn: {
       /** Current Password */
@@ -651,6 +870,26 @@ export interface components {
     FeedItemOut: {
       owner: components["schemas"]["PersonOut"];
       trip: components["schemas"]["TripOut"];
+    };
+    /** FlightIn */
+    FlightIn: {
+      /** Title */
+      title: string;
+      /**
+       * Start Date
+       * Format: date
+       */
+      start_date: string;
+      /** Start Time */
+      start_time?: string | null;
+      /** End Time */
+      end_time?: string | null;
+      /** From Place */
+      from_place?: string | null;
+      /** To Place */
+      to_place?: string | null;
+      /** Reference */
+      reference?: string | null;
     };
     /** ForgotPasswordIn */
     ForgotPasswordIn: {
@@ -814,6 +1053,15 @@ export interface components {
       /** Since */
       since?: string | null;
     };
+    /** PlaceIn */
+    PlaceIn: {
+      /** Title */
+      title: string;
+      /** Address */
+      address?: string | null;
+      /** Notes */
+      notes?: string | null;
+    };
     /** ProfileOut */
     ProfileOut: {
       /** Username */
@@ -958,6 +1206,60 @@ export interface components {
        * @enum {string}
        */
       fit: "fits" | "too_long" | "unknown" | "not_applicable";
+    };
+    /** StayIn */
+    StayIn: {
+      /** Title */
+      title: string;
+      /** Address */
+      address?: string | null;
+      /**
+       * Start Date
+       * Format: date
+       */
+      start_date: string;
+      /** Start Time */
+      start_time?: string | null;
+      /**
+       * End Date
+       * Format: date
+       */
+      end_date: string;
+      /** End Time */
+      end_time?: string | null;
+      /** Quantity */
+      quantity?: number | null;
+      /** Reference */
+      reference?: string | null;
+    };
+    /** TicketIn */
+    TicketIn: {
+      /** Title */
+      title: string;
+      /**
+       * Subtype
+       * @default attraction
+       * @enum {string}
+       */
+      subtype: "attraction" | "tour" | "event" | "transport_pass" | "other";
+      /**
+       * Start Date
+       * Format: date
+       */
+      start_date: string;
+      /** Start Time */
+      start_time?: string | null;
+      /** Quantity */
+      quantity?: number | null;
+      /** Address */
+      address?: string | null;
+      /** Reference */
+      reference?: string | null;
+      /**
+       * Add To Plan
+       * @default false
+       */
+      add_to_plan: boolean;
     };
     /** TravelProfileIn */
     TravelProfileIn: {
@@ -2356,6 +2658,371 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["ItemOut"];
         };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_bookings_trips__trip_id__bookings_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingOut"][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  add_flight_trips__trip_id__bookings_flights_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["FlightIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  edit_flight_trips__trip_id__bookings_flights__booking_id__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        booking_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["FlightIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  add_stay_trips__trip_id__bookings_stays_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["StayIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  edit_stay_trips__trip_id__bookings_stays__booking_id__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        booking_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["StayIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  add_ticket_trips__trip_id__bookings_tickets_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TicketIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  edit_ticket_trips__trip_id__bookings_tickets__booking_id__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        booking_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TicketIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  add_place_trips__trip_id__bookings_places_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PlaceIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  edit_place_trips__trip_id__bookings_places__booking_id__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        booking_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PlaceIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  delete_booking_trips__trip_id__bookings__booking_id__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        booking_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation Error */
       422: {
