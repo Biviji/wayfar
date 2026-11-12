@@ -15,6 +15,7 @@ const data = JSON.parse(readFileSync(resolve(root, "../data/wayfar-visa.json"), 
 const out = resolve(root, "public/flags");
 mkdirSync(out, { recursive: true });
 const codes = Object.keys(data.countries);
-for (const code of codes) copyFileSync(resolve(pkg, "3x2", `${code}.svg`), resolve(out, `${code}.svg`));
+for (const code of codes)
+  copyFileSync(resolve(pkg, "3x2", `${code}.svg`), resolve(out, `${code}.svg`));
 copyFileSync(resolve(pkg, "LICENSE"), resolve(out, "LICENSE"));
 console.log(`copied ${codes.length} flags`);
