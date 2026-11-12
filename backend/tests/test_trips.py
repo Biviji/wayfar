@@ -69,6 +69,12 @@ def test_validation(client: TestClient) -> None:
     assert one_date.json()["errors"]["end_date"] == (
         "Choose both the first and the last day of the trip"
     )
+    far = client.post("/trips", json=japan(start_date="9999-01-01", end_date="9999-01-05"))
+    assert far.json()["errors"]["end_date"] == "Choose dates within the next 5 years"
+    old = client.post("/trips", json=japan(start_date="1900-01-01", end_date="1900-01-05"))
+    assert old.json()["errors"]["end_date"] == "Choose dates from 1950 onwards"
+    past = client.post("/trips", json=japan(start_date=day(-400), end_date=day(-390)))
+    assert past.status_code == 201  # real past trips are fine
 
 
 def test_edit_and_delete_only_your_own() -> None:

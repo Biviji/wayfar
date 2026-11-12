@@ -1,5 +1,5 @@
 import re
-from datetime import date
+from datetime import date, timedelta
 from typing import Annotated, Literal
 
 from pydantic import (
@@ -16,6 +16,8 @@ from app.modules.visa import service as visa
 Visibility = Literal["private", "followers", "public"]
 TripState = Literal["draft", "upcoming", "ongoing", "past"]
 MAX_DAYS = 365
+MAX_YEARS_AHEAD = 5
+EARLIEST_DAY = date(1950, 1, 1)
 
 
 def _strip(v: object) -> object:
@@ -61,6 +63,11 @@ def check_dates(start: date | None, end: date | None) -> None:
             raise ValueError("The trip can't end before it starts")
         if (end - start).days + 1 > MAX_DAYS:
             raise ValueError(f"A trip can be up to {MAX_DAYS} days")
+        # past trips are fine (they count as countries visited), but not absurd years
+        if start < EARLIEST_DAY:
+            raise ValueError("Choose dates from 1950 onwards")
+        if end > date.today() + timedelta(days=MAX_YEARS_AHEAD * 365):
+            raise ValueError(f"Choose dates within the next {MAX_YEARS_AHEAD} years")
 
 
 class TripIn(BaseModel):
