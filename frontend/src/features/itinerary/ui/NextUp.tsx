@@ -31,11 +31,14 @@ export function NextUp({
   start,
   end,
   limit = 3,
+  hint,
 }: {
   tripId: string;
   start: string;
   end: string;
   limit?: number;
+  /** Quiet note at the right of the title, e.g. "in 3 days". */
+  hint?: string;
 }) {
   const bookings = useBookings(tripId);
   const items = usePlanItems(tripId);
@@ -74,9 +77,12 @@ export function NextUp({
 
   return (
     <section className={`${styles.card} ${styles.nextUp}`} aria-labelledby="next-up">
-      <h2 id="next-up" className={styles.dayTitle}>
-        Next up
-      </h2>
+      <div className={styles.nextHead}>
+        <h2 id="next-up" className={styles.dayTitle}>
+          Next up
+        </h2>
+        {hint ? <span className={styles.dayOf}>{hint}</span> : null}
+      </div>
       {next.length === 0 ? (
         <p className={styles.muted}>
           Nothing planned yet.{" "}

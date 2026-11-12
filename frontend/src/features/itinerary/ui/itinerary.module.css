@@ -1074,3 +1074,10 @@ label.legend {
   height: 32px;
   border-radius: 6px;
 }
+
+.nextHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}

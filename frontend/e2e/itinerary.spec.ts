@@ -37,7 +37,7 @@ test("plan a trip day by day: add, check, edit, move and delete activities", asy
 
   // from the trip overview into the plan
   await page.goto(`/trips/${trip.id}`);
-  await page.getByRole("link", { name: "Open the plan" }).click();
+  await page.getByRole("link", { name: "View itinerary" }).click();
   await expect(page).toHaveURL(new RegExp(`/trips/${trip.id}/plan`));
   await expect(page.getByRole("heading", { level: 1, name: "Build your itinerary" })).toBeVisible();
   await expect(page.getByText("Nothing planned for this day yet")).toBeVisible();

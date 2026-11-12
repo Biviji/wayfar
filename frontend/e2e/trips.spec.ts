@@ -22,7 +22,7 @@ test("plan a trip, see it in My trips, edit it and delete it", async ({ browser 
   await search.press("Enter");
   await page.getByRole("button", { name: "Save as draft" }).click();
   await expect(page).toHaveURL(/\/trips\/[0-9a-f-]{36}$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Georgia trip" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Georgia trip" })).toBeVisible();
   await expect(page.getByText(/Final entry decisions are made by border officials/)).toBeVisible();
   // the visa rule is for this traveller's own passport, never shown as certain if unverified
   await expect(page.getByText(/For your passport \(RU\) entering Georgia/)).toBeVisible();
@@ -34,9 +34,10 @@ test("plan a trip, see it in My trips, edit it and delete it", async ({ browser 
   // visited pages stay mounted but hidden (Next's cacheComponents), so pick the visible form
   await page.locator("label:visible").filter({ hasText: "Anyone on Wayfar" }).click();
   await page.getByRole("button", { name: "Save changes" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Tbilisi & Kazbegi" })).toBeVisible();
+  await expect(page).toHaveURL(/\/trips\/[0-9a-f-]{36}$/);
+  await expect(page.getByRole("heading", { name: "Tbilisi & Kazbegi" })).toBeVisible();
 
-  await page.getByRole("link", { name: "My trips", exact: true }).click();
+  await page.getByRole("link", { name: "Back", exact: true }).click();
   await page.getByRole("tab", { name: /Drafts/ }).click();
   await expect(page.getByRole("link", { name: "Tbilisi & Kazbegi" })).toBeVisible();
 

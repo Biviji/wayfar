@@ -1,7 +1,14 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { NextUp, OrganizeView, PlanView, type PlanTrip } from "@/features/itinerary";
+import {
+  NextUp,
+  OrganizeView,
+  PlanView,
+  useTravelSummary,
+  type PlanTrip,
+} from "@/features/itinerary";
+import { useTravelProfile } from "@/features/profile";
 import {
   EntryRequirementsPanel,
   formatTripDates,
@@ -10,7 +17,7 @@ import {
   useUpdateTrip,
   type Trip,
 } from "@/features/trips";
-import { addDays } from "@/shared/lib/dates";
+import { addDays, daysInclusive, todayIso } from "@/shared/lib/dates";
 import { ApiError } from "@/shared/api/client";
 import { AlertIcon, Bone, MapIcon, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 
@@ -93,12 +100,26 @@ function Plan({ trip }: { trip: Trip }) {
   return <PlanView trip={summary(trip)} onAddDay={addDay} />;
 }
 
+/** "in 3 days" before the trip, nothing once it has started. */
+function startsIn(start: string) {
+  const today = todayIso();
+  if (start <= today) return undefined;
+  const days = daysInclusive(today, start) - 1;
+  return days === 1 ? "tomorrow" : `in ${days} days`;
+}
+
 const nextUp = (t: Trip) =>
   t.start_date && t.end_date ? (
-    <NextUp tripId={t.id} start={t.start_date} end={t.end_date} />
+    <NextUp tripId={t.id} start={t.start_date} end={t.end_date} hint={startsIn(t.start_date)} />
   ) : null;
 
-/** Step 4, board Travel: the trip overview (its own error states), with "Next up". */
+/**
+ * Step 4, board Travel: the trip overview (its own error states), with "Next up", the
+ * bookings and plan (itinerary) and the passport's expiry (profile).
+ */
 export function TripTravelPage({ tripId }: { tripId: string }) {
-  return <TripView id={tripId} nextUp={nextUp} />;
+  const travel = useTravelSummary(tripId);
+  const profile = useTravelProfile();
+  const passportExpiry = profile.isPending ? undefined : (profile.data?.passport_expiry ?? null);
+  return <TripView id={tripId} nextUp={nextUp} travel={travel} passportExpiry={passportExpiry} />;
 }

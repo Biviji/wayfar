@@ -6,6 +6,7 @@ import {
   flightSchema,
   MESSAGES,
   staySchema,
+  travelSummary,
   ticketBody,
   ticketSchema,
   ticketForm,
@@ -109,5 +110,36 @@ describe("bookings model", () => {
     const values = ticketSchema.parse({ ...ticketForm(undefined, "2026-11-16"), title: "teamLab" });
     expect(ticketBody(values, false).add_to_plan).toBe(true);
     expect(ticketBody(values, true).add_to_plan).toBe(false);
+  });
+});
+
+describe("travelSummary", () => {
+  const flight = (id: string, date: string, from: string, to: string) =>
+    ({
+      id,
+      kind: "flight",
+      title: id,
+      start_date: date,
+      start_time: "10:00",
+      from_place: from,
+      to_place: to,
+    }) as Booking;
+  it("takes the first and last flight as the legs, with airport codes", () => {
+    const s = travelSummary(
+      [
+        flight("b", "2026-03-26", "NRT Tokyo Narita", "KUL Kuala Lumpur"),
+        flight("a", "2026-03-12", "KUL Kuala Lumpur", "NRT Tokyo Narita"),
+        { id: "s", kind: "stay" } as Booking,
+      ],
+      ["2026-03-12", "2026-03-12", "2026-03-13"],
+    );
+    expect(s.outbound).toEqual({ date: "2026-03-12", route: "KUL → NRT" });
+    expect(s.inbound).toEqual({ date: "2026-03-26", route: "NRT → KUL" });
+    expect([s.flights, s.stays, s.tickets, s.plannedDays]).toEqual([2, 1, 0, 2]);
+  });
+  it("has no return leg with a single flight", () => {
+    const s = travelSummary([flight("a", "2026-03-12", "Berlin", "Paris")], []);
+    expect(s.outbound?.route).toBe("Berlin → Paris");
+    expect(s.inbound).toBeNull();
   });
 });

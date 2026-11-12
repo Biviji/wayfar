@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ApiError } from "@/shared/api/client";
-import { formatDay } from "@/shared/lib/dates";
+import { formatDay, formatDayShort } from "@/shared/lib/dates";
 import { toast } from "@/shared/lib/toast";
 import { CountryFlag } from "@/shared/ui/CountryFlag";
 import { Dialog } from "@/shared/ui/Dialog";
@@ -14,13 +14,16 @@ import {
   AlertIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
+  BedIcon,
   CalendarIcon,
   CheckIcon,
+  ChevronRightIcon,
   DocIcon,
   ClockIcon,
   InfoIcon,
   MoreIcon,
   PinIcon,
+  PlaneIcon,
   ShieldCheckIcon,
   UsersIcon,
 } from "@/shared/ui/icons";
@@ -52,11 +55,17 @@ export function TripView({
   id,
   username,
   nextUp,
+  travel,
+  passportExpiry,
 }: {
   id: string;
   username?: string;
   /** Board Travel "Next up" for your own trip (the itinerary feature, composed by the page). */
   nextUp?: (trip: Trip) => ReactNode;
+  /** Flights, stays and planned days (the itinerary feature); undefined while loading. */
+  travel?: TravelFacts;
+  /** The traveller's passport expiry (profile): null without a passport, undefined while loading. */
+  passportExpiry?: string | null;
 }) {
   const trip = useTrip(id, username);
 
@@ -106,54 +115,357 @@ export function TripView({
     );
   }
   return (
+    <TravelOverview trip={t} nextUp={nextUp} travel={travel} passportExpiry={passportExpiry} />
+  );
+}
+
+/* ================= board Travel: "Everything when you need it" ================= */
+
+/** What the itinerary knows about the trip (bookings and the day plan; composed by the page). */
+export interface TravelFacts {
+  outbound: { date: string; route: string } | null;
+  inbound: { date: string; route: string } | null;
+  flights: number;
+  stays: number;
+  tickets: number;
+  plannedDays: number;
+}
+
+type Tab = "overview" | "documents";
+
+function TravelOverview({
+  trip,
+  nextUp,
+  travel,
+  passportExpiry,
+}: {
+  trip: Trip;
+  nextUp?: (trip: Trip) => ReactNode;
+  travel?: TravelFacts;
+  passportExpiry?: string | null;
+}) {
+  const [tab, setTab] = useState<Tab>("overview");
+  const docs = documentRows(trip, travel, passportExpiry);
+  const tripHref = `/trips/${trip.id}`;
+  const tabButton = (id: Tab, label: string) => (
+    <button
+      type="button"
+      className={styles.tab}
+      aria-current={tab === id ? "page" : undefined}
+      onClick={() => setTab(id)}
+    >
+      {label}
+    </button>
+  );
+
+  return (
     <div className={styles.page}>
       <div className={styles.headRow}>
-        <Link href="/trips" className={styles.back}>
-          <ArrowLeftIcon size={14} /> My trips
-        </Link>
-        <Stepper steps={tripSteps(t.id)} current={3} label="Trip steps" />
+        <div className={styles.headLeft}>
+          <Link href="/trips" className={styles.back}>
+            <ArrowLeftIcon size={14} /> Back
+          </Link>
+          <div className={styles.headText} data-step-content>
+            <h1 className={styles.h1}>Everything when you need it</h1>
+            <p className={styles.lead}>
+              Your itinerary and essential documents for {trip.title}, in one place.
+            </p>
+          </div>
+        </div>
+        <Stepper steps={tripSteps(trip.id)} current={3} label="Trip steps" />
       </div>
 
-      <div className={styles.overview} data-step-content>
-        <div className={styles.mainCol}>
-          <Hero trip={t} />
-          <PlanPanel trip={t} />
-          <VisaPanel trip={t} />
-          {t.notes ? (
-            <section className={`${styles.card} ${styles.panel}`} aria-labelledby="trip-notes">
-              <h2 id="trip-notes" className={styles.h2}>
-                Notes
-              </h2>
-              <p className={styles.notes}>{t.notes}</p>
-            </section>
-          ) : null}
-        </div>
-        <div className={styles.sideCol}>
-          {nextUp ? nextUp(t) : null}
-          <NextSteps trip={t} />
-          <section className={`${styles.card} ${styles.panel}`} aria-labelledby="trip-seen">
-            <h2 id="trip-seen" className={styles.h2}>
-              Who can see it
-            </h2>
-            <p className={styles.muted} style={{ fontSize: 13, color: "var(--text)" }}>
-              <strong style={{ color: "var(--ink)" }}>{VISIBILITY[t.visibility].label}</strong>
-              {" · "}
-              {VISIBILITY[t.visibility].hint}.
-              {t.state === "draft" && t.visibility !== "private"
-                ? " Drafts stay hidden until they have dates."
-                : ""}
-            </p>
-            <Link href={`/trips/${t.id}/edit`} className={styles.link}>
-              Change
-            </Link>
-          </section>
-        </div>
+      <div className={styles.tabsRow}>
+        <nav className={styles.tabs} aria-label="Trip sections">
+          {tabButton("overview", "Overview")}
+          {tabButton("documents", "Documents")}
+          <Link href={`${tripHref}/plan`} className={styles.tab}>
+            Itinerary
+          </Link>
+          <Link href={`${tripHref}/organize`} className={styles.tab}>
+            Bookings
+          </Link>
+        </nav>
+        <TripMenu trip={trip} boxed />
       </div>
+
+      {tab === "overview" ? (
+        <div className={styles.travelGrid} data-step-content>
+          <Hero trip={trip} travel={travel} docs={docs} />
+          {nextUp ? nextUp(trip) : <div />}
+          <EssentialDocuments rows={docs} />
+          <TravelChecklist trip={trip} travel={travel} passportExpiry={passportExpiry} />
+          <VisaPanel trip={trip} />
+          <ShareCard trip={trip} />
+        </div>
+      ) : (
+        <div className={styles.travelGrid} data-step-content>
+          <EssentialDocuments rows={docs} />
+          <VisaPanel trip={trip} documents />
+        </div>
+      )}
     </div>
   );
 }
 
-function Hero({ trip }: { trip: Trip }) {
+type DocRow = {
+  icon: ReactNode;
+  name: string;
+  text: string;
+  badge: string;
+  tone: "need" | "ok" | "bad" | "soft";
+  href?: string;
+};
+
+/** "15 Aug 2030" */
+const longDate = (iso: string) => `${formatDayShort(iso)} ${iso.slice(0, 4)}`;
+
+function documentRows(
+  trip: Trip,
+  travel: TravelFacts | undefined,
+  passportExpiry: string | null | undefined,
+): DocRow[] {
+  const end = trip.end_date ?? trip.start_date;
+  const passport: DocRow =
+    passportExpiry === null
+      ? {
+          icon: <DocIcon size={16} />,
+          name: "Passport",
+          text: "Add your passport to check it's valid for the trip.",
+          badge: "Add",
+          tone: "need",
+          href: "/settings",
+        }
+      : passportExpiry === undefined
+        ? {
+            icon: <DocIcon size={16} />,
+            name: "Passport",
+            text: `Must be valid for your whole stay in ${trip.destination_name}.`,
+            badge: "Check",
+            tone: "need",
+          }
+        : end && passportExpiry < end
+          ? {
+              icon: <DocIcon size={16} />,
+              name: "Passport",
+              text: `Expires ${longDate(passportExpiry)}, before the trip ends.`,
+              badge: "Renew",
+              tone: "bad",
+              href: "/settings",
+            }
+          : {
+              icon: <DocIcon size={16} />,
+              name: "Passport",
+              text: `Valid until ${longDate(passportExpiry)}`,
+              badge: "Valid",
+              tone: "ok",
+            };
+  const visa = visaDocument(trip);
+  const count = (n: number, one: string, many: string) =>
+    n === 0 ? "" : `${n} ${n === 1 ? one : many}`;
+  const organize = `/trips/${trip.id}/organize`;
+  return [
+    passport,
+    { icon: <ShieldCheckIcon size={16} />, name: "Visa", ...visa, href: visaCheckHref(trip) },
+    travel?.flights
+      ? {
+          icon: <PlaneIcon size={16} />,
+          name: "Flight tickets",
+          text: count(travel.flights, "flight", "flights"),
+          badge: "Added",
+          tone: "ok",
+          href: organize,
+        }
+      : {
+          icon: <PlaneIcon size={16} />,
+          name: "Flight tickets",
+          text: "No flights added yet.",
+          badge: "Add",
+          tone: "need",
+          href: organize,
+        },
+    travel?.stays
+      ? {
+          icon: <BedIcon size={16} />,
+          name: "Hotel bookings",
+          text: count(travel.stays, "booking", "bookings"),
+          badge: "Added",
+          tone: "ok",
+          href: organize,
+        }
+      : {
+          icon: <BedIcon size={16} />,
+          name: "Hotel bookings",
+          text: "No stays added yet.",
+          badge: "Add",
+          tone: "need",
+          href: organize,
+        },
+    {
+      icon: <InfoIcon size={16} />,
+      name: "Travel insurance",
+      text: "Not mandatory, but strongly recommended.",
+      badge: "Recommended",
+      tone: "soft",
+    },
+  ];
+}
+
+function EssentialDocuments({ rows }: { rows: DocRow[] }) {
+  const open = rows.filter((r) => r.tone === "need" || r.tone === "bad").length;
+  return (
+    <section className={`${styles.card} ${styles.panel}`} aria-labelledby="trip-docs">
+      <div className={styles.panelHead}>
+        <h2 id="trip-docs" className={styles.h2}>
+          Essential documents
+        </h2>
+        <span className={styles.readyNote} data-ready={open === 0 || undefined}>
+          {open === 0 ? "All ready" : `${open} to check`}
+        </span>
+      </div>
+      <ul className={`${styles.docList} ${styles.essentials}`}>
+        {rows.map((r) => {
+          const body = (
+            <>
+              <span className={styles.docTile} aria-hidden="true">
+                {r.icon}
+              </span>
+              <span className={styles.docText}>
+                <strong>{r.name}</strong>
+                <span>{r.text}</span>
+              </span>
+              <span className={styles.docBadge} data-tone={r.tone}>
+                {r.badge}
+              </span>
+              <span className={styles.docGo} aria-hidden="true">
+                {r.href ? <ChevronRightIcon size={14} /> : null}
+              </span>
+            </>
+          );
+          return (
+            <li key={r.name}>
+              {r.href ? (
+                <Link href={r.href} className={styles.docRow}>
+                  {body}
+                </Link>
+              ) : (
+                <div className={styles.docRow}>{body}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/** Things to do before the trip. Only what Wayfar actually knows about counts as done. */
+function TravelChecklist({
+  trip,
+  travel,
+  passportExpiry,
+}: {
+  trip: Trip;
+  travel?: TravelFacts;
+  passportExpiry?: string | null;
+}) {
+  const visa = trip.visa;
+  const end = trip.end_date ?? trip.start_date;
+  // only a verified rule the trip fits counts: an unconfirmed one still needs the embassy
+  const entryDone = !!visa?.status && !!visa.verified && visa.fit !== "too_long";
+  const t = `/trips/${trip.id}`;
+  const items = [
+    { done: !!trip.start_date, text: "Add travel dates", href: `${t}/edit` },
+    {
+      done: !!passportExpiry && !!end && passportExpiry >= end,
+      text: "Check passport validity",
+      href: "/settings",
+    },
+    {
+      done: entryDone,
+      text: visa?.fit === "too_long" ? "Fix the stay length" : "Check entry requirements",
+      href: visa ? visaCheckHref(trip) : "/settings",
+    },
+    { done: !!travel?.flights, text: "Book flights", href: `${t}/organize` },
+    { done: !!travel?.stays, text: "Book accommodation", href: `${t}/organize` },
+    {
+      done: !!trip.days && (travel?.plannedDays ?? 0) >= trip.days,
+      text: trip.days
+        ? `Plan every day (${travel?.plannedDays ?? 0}/${trip.days})`
+        : "Plan your days",
+      href: trip.start_date ? `${t}/plan` : `${t}/edit`,
+    },
+  ];
+  const done = items.filter((i) => i.done).length;
+  return (
+    <section className={`${styles.card} ${styles.panel}`} aria-labelledby="trip-check">
+      <div className={styles.panelHead}>
+        <h2 id="trip-check" className={styles.h2}>
+          Travel checklist
+        </h2>
+        <span className={styles.checkCount}>
+          <span>
+            {done}/{items.length}
+          </span>
+          <span
+            className={styles.progress}
+            role="progressbar"
+            aria-label="Trip preparation"
+            aria-valuemin={0}
+            aria-valuemax={items.length}
+            aria-valuenow={done}
+          >
+            <span style={{ width: `${(done / items.length) * 100}%` }} />
+          </span>
+        </span>
+      </div>
+      <ul className={styles.checkRows}>
+        {items.map((i) => (
+          <li key={i.text}>
+            <Link href={i.href} className={styles.checkRow}>
+              <span className={styles.checkBox} data-done={i.done || undefined} aria-hidden="true">
+                {i.done ? <CheckIcon size={12} /> : null}
+              </span>
+              <span className="sr-only">{i.done ? "Done: " : "To do: "}</span>
+              <span className={styles.checkText}>{i.text}</span>
+              <ChevronRightIcon size={14} />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function ShareCard({ trip }: { trip: Trip }) {
+  const v = VISIBILITY[trip.visibility];
+  return (
+    <section
+      className={`${styles.card} ${styles.panel} ${styles.shareCard}`}
+      aria-labelledby="trip-share"
+    >
+      <span className={styles.shareIcon} aria-hidden="true">
+        <UsersIcon size={18} />
+      </span>
+      <div className={styles.shareText}>
+        <h2 id="trip-share" className={styles.h2}>
+          Share trip
+        </h2>
+        <p className={styles.muted} style={{ fontSize: 13, color: "var(--text)" }}>
+          <strong style={{ color: "var(--ink)" }}>{v.label}</strong> · {v.hint}.
+          {trip.state === "draft" && trip.visibility !== "private"
+            ? " Drafts stay hidden until they have dates."
+            : ""}
+        </p>
+      </div>
+      <Link href={`/trips/${trip.id}/edit`} className={styles.secondary}>
+        Who can see it
+      </Link>
+    </section>
+  );
+}
+
+function Hero({ trip, travel, docs }: { trip: Trip; travel?: TravelFacts; docs?: DocRow[] }) {
   const sub =
     trip.start_date && trip.end_date
       ? formatRange(trip.start_date, trip.end_date)
@@ -168,6 +480,8 @@ function Hero({ trip }: { trip: Trip }) {
           : "Draft";
 
   const photo = coverPhoto(trip.destination);
+  // on the Travel board the page title is "Everything when you need it"
+  const Title = docs ? "h2" : "h1";
 
   return (
     <section className={`${styles.card} ${styles.hero}`} aria-labelledby="trip-title">
@@ -178,26 +492,80 @@ function Hero({ trip }: { trip: Trip }) {
       >
         <CountryFlag code={trip.destination} width={photo ? 40 : 48} />
         <div className={styles.heroText}>
-          <h1 id="trip-title" className={styles.heroTitle}>
+          <Title id="trip-title" className={styles.heroTitle}>
             {trip.title}
-          </h1>
+          </Title>
           <span className={styles.heroSub}>{sub}</span>
+          {docs && trip.start_date ? (
+            <Link href={`/trips/${trip.id}/plan`} className={styles.heroCta}>
+              View itinerary <ArrowRightIcon size={14} />
+            </Link>
+          ) : null}
         </div>
-        {trip.is_mine ? <TripMenu trip={trip} /> : null}
+        {trip.is_mine && !docs ? <TripMenu trip={trip} /> : null}
       </div>
-      <dl className={styles.facts}>
+      {docs ? (
+        <TravelFactsList trip={trip} travel={travel} docs={docs} />
+      ) : (
+        <dl className={styles.facts}>
+          <Fact icon={<PinIcon size={16} />} label="Destination" value={trip.destination_name} />
+          <Fact
+            icon={<CalendarIcon size={16} />}
+            label="Length"
+            value={trip.days ? plural(trip.days, "day") : "Not set"}
+          />
+          <Fact icon={<ClockIcon size={16} />} label="When" value={when} />
+          {trip.is_mine ? (
+            <Fact icon={<UsersIcon size={16} />} label="Travellers" value="Just you" />
+          ) : null}
+        </dl>
+      )}
+    </section>
+  );
+}
+
+/** Board Travel's strip under the photo: the flights there and back, travellers, documents. */
+function TravelFactsList({
+  trip,
+  travel,
+  docs,
+}: {
+  trip: Trip;
+  travel?: TravelFacts;
+  docs: DocRow[];
+}) {
+  const open = docs.filter((r) => r.tone === "need" || r.tone === "bad").length;
+  return (
+    <dl className={styles.facts}>
+      {travel?.outbound ? (
+        <Fact
+          icon={<PlaneIcon size={16} />}
+          label={travel.outbound.route || "Outbound flight"}
+          value={formatDayShort(travel.outbound.date)}
+        />
+      ) : (
         <Fact icon={<PinIcon size={16} />} label="Destination" value={trip.destination_name} />
+      )}
+      {travel?.inbound ? (
+        <Fact
+          icon={<PlaneIcon size={16} style={{ transform: "scaleX(-1)" }} />}
+          label={travel.inbound.route || "Return flight"}
+          value={formatDayShort(travel.inbound.date)}
+        />
+      ) : (
         <Fact
           icon={<CalendarIcon size={16} />}
           label="Length"
           value={trip.days ? plural(trip.days, "day") : "Not set"}
         />
-        <Fact icon={<ClockIcon size={16} />} label="When" value={when} />
-        {trip.is_mine ? (
-          <Fact icon={<UsersIcon size={16} />} label="Travellers" value="Just you" />
-        ) : null}
-      </dl>
-    </section>
+      )}
+      <Fact icon={<UsersIcon size={16} />} label="Travellers" value="Just you" />
+      <Fact
+        icon={<DocIcon size={16} />}
+        label={open === 0 ? "Documents ready" : "Documents"}
+        value={open === 0 ? "All set" : `${open} to check`}
+      />
+    </dl>
   );
 }
 
@@ -391,104 +759,7 @@ function DocumentList({ trip }: { trip: Trip }) {
   );
 }
 
-/** What's left to do: only things Wayfar actually knows about. */
-/** The way into the day-by-day plan (board Plan). */
-function PlanPanel({ trip }: { trip: Trip }) {
-  const dated = !!trip.start_date;
-  return (
-    <section
-      className={`${styles.card} ${styles.panel} ${styles.planPanel}`}
-      aria-labelledby="trip-plan"
-    >
-      <span className={styles.planIcon} aria-hidden="true">
-        <CalendarIcon size={18} />
-      </span>
-      <div className={styles.planText}>
-        <h2 id="trip-plan" className={styles.h2}>
-          Bookings and day plan
-        </h2>
-        <p className={styles.muted}>
-          {dated
-            ? `Keep flights, stays and tickets together, then plan each of the ${trip.days} days.`
-            : "Save places now. Add travel dates to book flights and plan each day."}
-        </p>
-      </div>
-      <div className={styles.planActions}>
-        <Link href={`/trips/${trip.id}/organize`} className={styles.secondary}>
-          Organize
-        </Link>
-        <Link
-          href={dated ? `/trips/${trip.id}/plan` : `/trips/${trip.id}/edit`}
-          className={styles.primary}
-        >
-          {dated ? "Open the plan" : "Add dates"} <ArrowRightIcon size={14} />
-        </Link>
-      </div>
-    </section>
-  );
-}
-
-function NextSteps({ trip }: { trip: Trip }) {
-  const visa = trip.visa;
-  // Only a verified rule the trip fits counts as done: an unconfirmed rule still
-  // needs the traveller to check with the embassy.
-  const entryDone = !!visa?.status && !!visa.verified && visa.fit !== "too_long";
-  const items = [
-    { done: true, text: `Destination chosen: ${trip.destination_name}` },
-    {
-      done: !!trip.start_date,
-      text: trip.start_date ? "Travel dates added" : "Add your travel dates",
-      href: trip.start_date ? undefined : `/trips/${trip.id}/edit`,
-    },
-    !visa
-      ? { done: false, text: "Add your passport", href: "/settings" }
-      : {
-          done: entryDone,
-          text: entryDone
-            ? "Entry rules checked"
-            : visa.fit === "too_long"
-              ? "Fix the stay length"
-              : "Confirm the entry rules",
-          href: visaCheckHref(trip),
-        },
-  ];
-  const doneCount = items.filter((i) => i.done).length;
-  return (
-    <section className={`${styles.card} ${styles.panel}`} aria-labelledby="trip-next">
-      <div className={styles.panelHead}>
-        <h2 id="trip-next" className={styles.h2}>
-          Before you go
-        </h2>
-        <span className={styles.progressLabel}>
-          {doneCount} of {items.length} done
-        </span>
-      </div>
-      <div
-        className={styles.progress}
-        role="progressbar"
-        aria-label="Trip preparation"
-        aria-valuemin={0}
-        aria-valuemax={items.length}
-        aria-valuenow={doneCount}
-      >
-        <span style={{ width: `${(doneCount / items.length) * 100}%` }} />
-      </div>
-      <ul className={styles.checklist}>
-        {items.map((i) => (
-          <li key={i.text}>
-            <span className={styles.dot} data-done={i.done || undefined} aria-hidden="true">
-              {i.done ? <CheckIcon size={12} /> : null}
-            </span>
-            <span className="sr-only">{i.done ? "Done: " : "To do: "}</span>
-            {i.href && !i.done ? <Link href={i.href}>{i.text}</Link> : <span>{i.text}</span>}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function TripMenu({ trip }: { trip: Trip }) {
+function TripMenu({ trip, boxed = false }: { trip: Trip; boxed?: boolean }) {
   const [open, setOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -521,7 +792,7 @@ function TripMenu({ trip }: { trip: Trip }) {
       <button
         ref={buttonRef}
         type="button"
-        className={styles.iconButton}
+        className={boxed ? styles.menuBoxed : styles.iconButton}
         aria-label="Trip options"
         aria-haspopup="menu"
         aria-expanded={open}

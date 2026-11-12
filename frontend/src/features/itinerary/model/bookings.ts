@@ -286,3 +286,47 @@ export const placeForm = (b?: Booking): PlaceForm => ({
   address: b?.address ?? "",
   notes: b?.notes ?? "",
 });
+
+/** "FRA Frankfurt" → "FRA"; anything without an airport code stays as it is. */
+const placeCode = (p: string | null | undefined) => (p ? (/^[A-Z]{3}\b/.exec(p)?.[0] ?? p) : "");
+
+export interface FlightLeg {
+  date: IsoDate;
+  /** "KUL → NRT" */
+  route: string;
+}
+
+/** What the Travel overview shows from the bookings and the day plan. */
+export interface TravelSummary {
+  outbound: FlightLeg | null;
+  /** The last flight, when there is more than one. */
+  inbound: FlightLeg | null;
+  flights: number;
+  stays: number;
+  tickets: number;
+  /** Days of the plan with at least one activity. */
+  plannedDays: number;
+}
+
+export function travelSummary(bookings: Booking[], planDays: IsoDate[]): TravelSummary {
+  const flights = bookings
+    .filter((b) => b.kind === "flight" && b.start_date)
+    .sort((a, b) =>
+      `${a.start_date}${a.start_time ?? ""}`.localeCompare(`${b.start_date}${b.start_time ?? ""}`),
+    );
+  const leg = (b: Booking | undefined): FlightLeg | null =>
+    b?.start_date
+      ? {
+          date: b.start_date,
+          route: [placeCode(b.from_place), placeCode(b.to_place)].filter(Boolean).join(" → "),
+        }
+      : null;
+  return {
+    outbound: leg(flights[0]),
+    inbound: flights.length > 1 ? leg(flights[flights.length - 1]) : null,
+    flights: flights.length,
+    stays: bookings.filter((b) => b.kind === "stay").length,
+    tickets: bookings.filter((b) => b.kind === "ticket").length,
+    plannedDays: new Set(planDays).size,
+  };
+}
