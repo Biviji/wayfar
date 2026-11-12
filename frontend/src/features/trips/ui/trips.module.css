@@ -1152,3 +1152,11 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* back link above the title, the trip steps at the right */
+.headLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}

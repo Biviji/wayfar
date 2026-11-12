@@ -100,16 +100,18 @@ function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: str
 
   return (
     <div className={styles.page}>
-      <Link href={tripHref} className={styles.back}>
-        <ArrowLeftIcon size={14} /> Back to trip
-      </Link>
       <div className={styles.headerRow}>
-        <header className={styles.header} data-step-content>
-          <h1 className={styles.title}>Build your itinerary</h1>
-          <p className={styles.subtitle}>
-            Plan what you&apos;ll do each day of {trip.title}, with times and places.
-          </p>
-        </header>
+        <div className={styles.headLeft}>
+          <Link href={tripHref} className={styles.back}>
+            <ArrowLeftIcon size={14} /> Back
+          </Link>
+          <header className={styles.header} data-step-content>
+            <h1 className={styles.title}>Build your itinerary</h1>
+            <p className={styles.subtitle}>
+              Arrange activities by day and view the complete route on the map.
+            </p>
+          </header>
+        </div>
         <Stepper steps={tripSteps(trip.id)} current={2} label="Trip steps" />
       </div>
 

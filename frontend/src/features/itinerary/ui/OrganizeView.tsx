@@ -152,14 +152,16 @@ export function OrganizeView({ trip, entry }: { trip: BookingTrip; entry: ReactN
 
   return (
     <div className={styles.page}>
-      <Link href={tripHref} className={styles.back}>
-        <ArrowLeftIcon size={14} /> Back to trip
-      </Link>
       <div className={styles.headerRow}>
-        <header className={styles.header} data-step-content>
-          <h1 className={styles.title}>Organize your trip</h1>
-          <p className={styles.subtitle}>Add flights, hotels, tickets and places.</p>
-        </header>
+        <div className={styles.headLeft}>
+          <Link href={tripHref} className={styles.back}>
+            <ArrowLeftIcon size={14} /> Back
+          </Link>
+          <header className={styles.header} data-step-content>
+            <h1 className={styles.title}>Organize your trip</h1>
+            <p className={styles.subtitle}>Add flights, hotels, tickets and places.</p>
+          </header>
+        </div>
         <Stepper steps={tripSteps(trip.id)} current={1} label="Trip steps" />
       </div>
 

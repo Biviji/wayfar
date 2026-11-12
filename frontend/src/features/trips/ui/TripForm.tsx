@@ -119,17 +119,19 @@ export function TripForm({
 
   return (
     <div className={styles.page}>
-      <Link href={trip ? `/trips/${trip.id}` : "/trips"} className={styles.back}>
-        <ArrowLeftIcon size={14} /> Back
-      </Link>
       <div className={styles.headRow}>
-        <div className={styles.headText} data-step-content>
-          <h1 className={styles.h1}>{trip ? "Edit trip" : "Create your trip"}</h1>
-          <p className={styles.lead}>
-            {trip
-              ? "Change the destination, dates, name or who can see it."
-              : "Add a destination and travel dates. We'll check the visa rules for your passport."}
-          </p>
+        <div className={styles.headLeft}>
+          <Link href={trip ? `/trips/${trip.id}` : "/trips"} className={styles.back}>
+            <ArrowLeftIcon size={14} /> Back
+          </Link>
+          <div className={styles.headText} data-step-content>
+            <h1 className={styles.h1}>{trip ? "Edit trip" : "Create your trip"}</h1>
+            <p className={styles.lead}>
+              {trip
+                ? "Change the destination, dates, name or who can see it."
+                : "Add a destination and travel dates. We'll check the visa rules for your passport."}
+            </p>
+          </div>
         </div>
         <Stepper steps={tripSteps(trip?.id)} current={0} label="Trip steps" />
       </div>
