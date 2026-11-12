@@ -117,7 +117,11 @@ export function ActivityDialog({
       footer={
         <>
           <SecondaryButton onClick={close}>Cancel</SecondaryButton>
-          <SubmitButton form={FORM_ID} loading={saving} className={styles.submit}>
+          <SubmitButton
+            form={FORM_ID}
+            loading={saving}
+            style={{ width: "auto", padding: "0 24px" }}
+          >
             {editing ? "Save changes" : "Add activity"}
           </SubmitButton>
         </>

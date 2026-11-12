@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { TripView } from "@/features/trips";
+import { TripTravelPage } from "@/widgets/trip-flow";
 
 export const metadata: Metadata = { title: "Trip" };
 
@@ -15,5 +15,5 @@ export default function Page({ params }: PageProps<"/trips/[tripId]">) {
 
 async function Trip({ params }: Pick<PageProps<"/trips/[tripId]">, "params">) {
   const { tripId } = await params;
-  return <TripView id={tripId} />;
+  return <TripTravelPage tripId={tripId} />;
 }

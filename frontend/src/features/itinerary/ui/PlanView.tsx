@@ -20,9 +20,13 @@ import {
   TrashIcon,
 } from "@/shared/ui/icons";
 import { AlertIcon, Bone, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
+import { Stepper } from "@/shared/ui/Stepper";
+import { useBookings } from "../api/bookings";
 import { useDeletePlanItem, usePlanItems, type PlanItem } from "../api/itinerary";
+import { eventsOn, tripSteps, type DayEvent } from "../model/bookings";
 import { byDay, categoryLabel, dayChip, dayTitle, hhmm, tripDays } from "../model/plan";
 import { ActivityDialog } from "./ActivityDialog";
+import { BookingIcon } from "./BookingIcon";
 import { CategoryIcon } from "./CategoryIcon";
 import styles from "./itinerary.module.css";
 
@@ -69,6 +73,7 @@ export function PlanView({ trip }: { trip: PlanTrip }) {
 function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: string }) {
   const params = useSearchParams();
   const items = usePlanItems(trip.id);
+  const bookings = useBookings(trip.id);
   const days = useMemo(() => tripDays(start, end), [start, end]);
   const grouped = useMemo(() => byDay(items.data ?? []), [items.data]);
 
@@ -98,12 +103,15 @@ function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: str
       <Link href={tripHref} className={styles.back}>
         <ArrowLeftIcon size={14} /> Back to trip
       </Link>
-      <header className={styles.header}>
-        <h1 className={styles.title}>Build your itinerary</h1>
-        <p className={styles.subtitle}>
-          Plan what you&apos;ll do each day of {trip.title}, with times and places.
-        </p>
-      </header>
+      <div className={styles.headerRow}>
+        <header className={styles.header}>
+          <h1 className={styles.title}>Build your itinerary</h1>
+          <p className={styles.subtitle}>
+            Plan what you&apos;ll do each day of {trip.title}, with times and places.
+          </p>
+        </header>
+        <Stepper steps={tripSteps(trip.id)} current={2} label="Trip steps" />
+      </div>
 
       <div className={styles.layout}>
         <div className={styles.main}>
@@ -123,6 +131,11 @@ function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: str
                 Day {index + 1} of {days.length}
               </span>
             </div>
+
+            <Booked
+              events={eventsOn(bookings.data ?? [], day)}
+              organizeHref={`${tripHref}/organize`}
+            />
 
             {items.isPending ? (
               <SkeletonGroup
@@ -209,7 +222,7 @@ function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: str
             </nav>
           </section>
           <Link href={tripHref} className={styles.continue}>
-            Done planning <ArrowRightIcon size={15} />
+            Continue to travel <ArrowRightIcon size={15} />
           </Link>
         </aside>
       </div>
@@ -226,6 +239,32 @@ function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: str
           if (saved !== day && days.includes(saved)) selectDay(saved);
         }}
       />
+    </div>
+  );
+}
+
+/* ---------------- what's booked that day (from Organize) ---------------- */
+
+function Booked({ events, organizeHref }: { events: DayEvent[]; organizeHref: string }) {
+  if (events.length === 0) return null;
+  return (
+    <div className={styles.booked}>
+      <p className={styles.bookedTitle}>
+        Booked for this day ·{" "}
+        <Link href={organizeHref} className={styles.inlineLink}>
+          Edit bookings
+        </Link>
+      </p>
+      {events.map((e) => (
+        <div key={e.key} className={styles.bookedRow}>
+          <span className={styles.time}>{e.time || "–"}</span>
+          <BookingIcon kind={e.kind} size={14} />
+          <span>
+            {e.title}
+            {e.detail ? <span className={styles.bookedDetail}> · {e.detail}</span> : null}
+          </span>
+        </div>
+      ))}
     </div>
   );
 }

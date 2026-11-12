@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { TripPlanPage } from "@/widgets/trip-plan";
+import { TripPlanPage } from "@/widgets/trip-flow";
 
 export const metadata: Metadata = { title: "Plan your days" };
 

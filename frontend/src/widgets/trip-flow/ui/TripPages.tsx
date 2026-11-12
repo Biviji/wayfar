@@ -1,18 +1,39 @@
 "use client";
 
-import { PlanView } from "@/features/itinerary";
-import { formatTripDates, useTrip } from "@/features/trips";
+import type { ReactNode } from "react";
+import { NextUp, OrganizeView, PlanView, type PlanTrip } from "@/features/itinerary";
+import {
+  EntryRequirementsPanel,
+  formatTripDates,
+  TripView,
+  useTrip,
+  type Trip,
+} from "@/features/trips";
 import { ApiError } from "@/shared/api/client";
 import { AlertIcon, Bone, MapIcon, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 
-/** Board Plan for one of your trips: the trips and itinerary features composed together. */
-export function TripPlanPage({ tripId }: { tripId: string }) {
-  const trip = useTrip(tripId);
+/*
+ * The trip flow, Create → Organize → Plan → Travel: the trips feature (the trip itself, its
+ * visa rule) and the itinerary feature (bookings, day plan) composed per step.
+ */
 
+const summary = (t: Trip): PlanTrip => ({
+  id: t.id,
+  title: t.title,
+  destination: t.destination,
+  destinationName: t.destination_name,
+  startDate: t.start_date,
+  endDate: t.end_date,
+  dates: t.start_date && t.end_date ? formatTripDates(t.start_date, t.end_date) : "No dates yet",
+});
+
+/** Loads one of your trips, with the loading, missing and error states of these steps. */
+function WithTrip({ tripId, children }: { tripId: string; children: (trip: Trip) => ReactNode }) {
+  const trip = useTrip(tripId);
   if (trip.isPending) {
     return (
       <SkeletonGroup
-        label="Loading your plan…"
+        label="Loading your trip…"
         style={{ display: "flex", flexDirection: "column", gap: 16 }}
       >
         <Bone width={90} height={10} />
@@ -40,20 +61,31 @@ export function TripPlanPage({ tripId }: { tripId: string }) {
       </StatusScreen>
     );
   }
+  return <>{children(trip.data)}</>;
+}
 
-  const t = trip.data;
+/** Step 2, board Organize. */
+export function TripOrganizePage({ tripId }: { tripId: string }) {
   return (
-    <PlanView
-      trip={{
-        id: t.id,
-        title: t.title,
-        destination: t.destination,
-        destinationName: t.destination_name,
-        startDate: t.start_date,
-        endDate: t.end_date,
-        dates:
-          t.start_date && t.end_date ? formatTripDates(t.start_date, t.end_date) : "No dates yet",
-      }}
-    />
+    <WithTrip tripId={tripId}>
+      {(t) => (
+        <OrganizeView trip={summary(t)} entry={<EntryRequirementsPanel trip={t} documents />} />
+      )}
+    </WithTrip>
   );
+}
+
+/** Step 3, board Plan. */
+export function TripPlanPage({ tripId }: { tripId: string }) {
+  return <WithTrip tripId={tripId}>{(t) => <PlanView trip={summary(t)} />}</WithTrip>;
+}
+
+const nextUp = (t: Trip) =>
+  t.start_date && t.end_date ? (
+    <NextUp tripId={t.id} start={t.start_date} end={t.end_date} />
+  ) : null;
+
+/** Step 4, board Travel: the trip overview (its own error states), with "Next up". */
+export function TripTravelPage({ tripId }: { tripId: string }) {
+  return <TripView id={tripId} nextUp={nextUp} />;
 }

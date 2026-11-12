@@ -1,7 +1,19 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { TripOrganizePage } from "@/widgets/trip-flow";
 
-/** Not built yet: the trip overview has everything that's real so far. */
-export default async function Page({ params }: PageProps<"/trips/[tripId]/organize">) {
+export const metadata: Metadata = { title: "Organize your trip" };
+
+/** Board Organize: flights, stays, tickets, places and entry requirements (step 2). */
+export default function Page({ params }: PageProps<"/trips/[tripId]/organize">) {
+  return (
+    <Suspense>
+      <Organize params={params} />
+    </Suspense>
+  );
+}
+
+async function Organize({ params }: Pick<PageProps<"/trips/[tripId]/organize">, "params">) {
   const { tripId } = await params;
-  redirect(`/trips/${encodeURIComponent(tripId)}`);
+  return <TripOrganizePage tripId={tripId} />;
 }

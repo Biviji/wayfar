@@ -1,1 +1,1 @@
-export { TripPlanPage } from "./ui/TripPlanPage";
+export { TripOrganizePage, TripPlanPage, TripTravelPage } from "./ui/TripPages";

@@ -93,3 +93,69 @@ test("plan a trip day by day: add, check, edit, move and delete activities", asy
   await other.context.close();
   await me.context.close();
 });
+
+test("the trip flow: create → organize → plan → travel", async ({ browser }) => {
+  const me = await traveller(browser, "Flow Traveller", "flow");
+  const page = me.page;
+
+  // 1. Create: a dated trip goes on to Organize
+  await page.goto(`/trips/new?to=JP&depart=${iso(20)}&return=${iso(26)}`);
+  await page.getByLabel("Trip name").fill("Tokyo flow");
+  await page.getByRole("button", { name: "Save and continue" }).click();
+  await expect(page).toHaveURL(/\/organize$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Organize your trip" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Trip steps" })).toContainText("Organize");
+  await expect(page.getByText("Final entry decisions are made by border officials.")).toBeVisible();
+
+  // 2. Organize: a flight (arriving the next day), a stay, a ticket that goes on the plan
+  await page.getByRole("button", { name: "Add flight" }).click();
+  const flight = page.getByRole("dialog", { name: "Add flight" });
+  await flight.getByLabel("Flight number *").fill("hello");
+  await flight.getByRole("button", { name: "Save flight" }).click();
+  await expect(flight.getByText("Enter the flight number, e.g. MH 88")).toBeVisible();
+  await flight.getByLabel("Flight number *").fill("lh 714");
+  await flight.getByLabel("Date *").fill(iso(20));
+  await flight.getByLabel("Departs").fill("21:40");
+  await flight.getByLabel("Arrives").fill("17:35");
+  await flight.getByLabel("From").fill("FRA Frankfurt");
+  await flight.getByLabel("To").fill("HND Tokyo Haneda");
+  await flight.getByRole("button", { name: "Save flight" }).click();
+  await expect(flight).toBeHidden();
+  await expect(page.getByText("Flight LH 714")).toBeVisible();
+  await expect(page.getByText(/17:35 \+1 day/)).toBeVisible();
+
+  await page.getByRole("button", { name: "Add stay" }).click();
+  const stay = page.getByRole("dialog", { name: "Add stay" });
+  await stay.getByLabel("Hotel or property *").fill("Shinjuku Granbell Hotel");
+  await stay.getByLabel("Check-in *").fill(iso(21));
+  await stay.getByLabel("Check-in time").fill("15:00");
+  await stay.getByLabel("Check-out *").fill(iso(26));
+  await stay.getByRole("button", { name: "Save stay" }).click();
+  await expect(stay).toBeHidden();
+  await expect(page.getByText(/5 nights/)).toBeVisible();
+
+  await page.getByRole("button", { name: "Add ticket" }).click();
+  const ticket = page.getByRole("dialog", { name: "Add ticket or activity" });
+  await ticket.getByLabel("Name *").fill("teamLab Planets");
+  await ticket.getByLabel("Date *").fill(iso(22));
+  await ticket.getByLabel("Time").fill("10:30");
+  await expect(ticket.getByLabel(/Also add to the itinerary/)).toBeChecked();
+  await ticket.getByRole("button", { name: "Save ticket" }).click();
+  await expect(ticket).toBeHidden();
+
+  // 3. Plan: the bookings show on their days, the ticket is already planned
+  await page.getByRole("link", { name: "Continue to plan" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Build your itinerary" })).toBeVisible();
+  await page.goto(`${page.url().split("?")[0]}?day=${iso(21)}`);
+  await expect(page.getByText("Check in: Shinjuku Granbell Hotel")).toBeVisible();
+  await expect(page.getByText("Flight LH 714 lands")).toBeVisible();
+  await page.goto(`${page.url().split("?")[0]}?day=${iso(22)}`);
+  await expect(page.locator("#plan-day ol > li")).toContainText(["teamLab Planets"]);
+
+  // 4. Travel: the overview with what's next
+  await page.getByRole("link", { name: "Continue to travel" }).click();
+  await expect(page.getByRole("heading", { level: 2, name: "Next up" })).toBeVisible();
+  // the departure and the landing the next day
+  await expect(page.getByRole("link", { name: /^Flight LH 714/ })).toHaveCount(2);
+  await me.context.close();
+});

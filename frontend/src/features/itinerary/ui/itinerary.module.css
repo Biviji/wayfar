@@ -591,10 +591,6 @@ label.legend {
   background: var(--surface);
   box-shadow: 0 0 0 3px rgba(30, 99, 233, 0.15);
 }
-.submit {
-  width: auto;
-  padding: 0 24px;
-}
 
 @media (max-width: 600px) {
   .title {
@@ -617,4 +613,204 @@ label.legend {
   .progress span {
     transition: none;
   }
+}
+
+/* ---------- header with the trip steps ---------- */
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+/* ---------- Organize ---------- */
+.kindIcon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.kindIcon[data-kind="flight"] {
+  background: var(--cat-transport-bg);
+  color: var(--cat-transport);
+}
+.kindIcon[data-kind="stay"] {
+  background: var(--cat-shopping-bg);
+  color: var(--cat-shopping);
+}
+.kindIcon[data-kind="ticket"] {
+  background: var(--cat-ticket-bg);
+  color: var(--cat-ticket);
+}
+.kindIcon[data-kind="place"] {
+  background: var(--cat-food-bg);
+  color: var(--cat-food);
+}
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+}
+.sectionText {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.addPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--surface);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.addPill:hover {
+  background: var(--accent-hover);
+}
+.emptyRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+}
+.emptyRow > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+}
+.emptyRow strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.inlineLink {
+  color: var(--accent);
+  font-weight: 600;
+}
+.bookingList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.bookingRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px 10px 0;
+  border-top: 1px solid var(--divider);
+}
+.bookingRow:first-child {
+  border-top: 0;
+}
+.tip {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.tip svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+@media (max-width: 480px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- bookings on a day of the plan ---------- */
+.booked {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-sunken);
+}
+.bookedTitle {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.bookedRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.bookedRow .time {
+  width: 44px;
+  flex-shrink: 0;
+}
+.bookedDetail {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.booked .kindIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+/* ---------- Next up (board Travel) ---------- */
+.nextUp {
+  gap: 10px;
+}
+.nextList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.nextRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--divider);
+  color: var(--text);
+}
+.nextList li:first-child .nextRow {
+  border-top: 0;
+}
+.nextRow:hover .itemTitle {
+  color: var(--accent);
+}
+.nextRow .kindIcon,
+.nextRow .catIcon {
+  width: 32px;
+  height: 32px;
 }
