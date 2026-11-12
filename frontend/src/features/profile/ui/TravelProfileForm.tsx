@@ -3,10 +3,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Controller, useFieldArray, useForm, useWatch, type FieldPath } from "react-hook-form";
+import { Controller, useFieldArray, useForm, type FieldPath } from "react-hook-form";
 import { ApiError } from "@/shared/api/client";
 import { CountrySelect } from "@/shared/ui/country";
 import { DateSelect } from "@/shared/ui/DateSelect";
+import { Select } from "@/shared/ui/Select";
 import {
   describedBy,
   Field,
@@ -54,22 +55,6 @@ const HomeIcon = () => (
 const PlaneIcon = () => (
   <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" {...stroke}>
     <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
-  </svg>
-);
-const Chevron = () => (
-  <svg
-    aria-hidden="true"
-    width="14"
-    height="14"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="var(--text-muted)"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    style={{ flexShrink: 0, pointerEvents: "none" }}
-  >
-    <path d="m6 9 6 6 6-6" />
   </svg>
 );
 
@@ -124,7 +109,6 @@ export function TravelProfileForm({ onSaved, onBack, initial, variant = "onboard
         },
   });
   const { fields, append, remove } = useFieldArray({ control, name: "citizenships" });
-  const currencyValue = useWatch({ control, name: "currency" });
   const { errors } = formState;
 
   const onSubmit = handleSubmit(async (values) => {
@@ -158,8 +142,6 @@ export function TravelProfileForm({ onSaved, onBack, initial, variant = "onboard
       ? `Fix ${errorCount} thing${errorCount === 1 ? "" : "s"} below to continue.`
       : null);
   const listsFailed = currencies.isError;
-
-  const emptyColor = (value: string) => ({ color: value ? "var(--ink)" : "var(--text-faint)" });
 
   return (
     <FormCard
@@ -452,28 +434,29 @@ export function TravelProfileForm({ onSaved, onBack, initial, variant = "onboard
               {...register("homeAirport")}
             />
           </Field>
-          <Field
-            id="pf-currency"
-            label="Currency"
-            trailing={<Chevron />}
-            error={errors.currency?.message}
-          >
-            <select
-              id="pf-currency"
-              className={inputClassName}
-              style={emptyColor(currencyValue)}
-              aria-invalid={!!errors.currency}
-              aria-describedby={describedBy("pf-currency", errors.currency?.message)}
-              disabled={currencies.isPending}
-              {...register("currency")}
-            >
-              <option value="">Choose a currency</option>
-              {(currencies.data ?? []).map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.code} – {c.name}
-                </option>
-              ))}
-            </select>
+          <Field id="pf-currency" label="Currency" error={errors.currency?.message}>
+            <Controller
+              control={control}
+              name="currency"
+              render={({ field: f }) => (
+                <Select
+                  id="pf-currency"
+                  ref={f.ref}
+                  label="Currency"
+                  value={f.value ?? ""}
+                  onChange={f.onChange}
+                  onBlur={f.onBlur}
+                  placeholder="Choose a currency"
+                  disabled={currencies.isPending}
+                  invalid={!!errors.currency}
+                  describedBy={describedBy("pf-currency", errors.currency?.message)}
+                  options={(currencies.data ?? []).map((c) => ({
+                    value: c.code,
+                    label: `${c.code} – ${c.name}`,
+                  }))}
+                />
+              )}
+            />
           </Field>
         </div>
       </div>

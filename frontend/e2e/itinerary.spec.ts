@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 import { traveller } from "./helpers";
 
 const iso = (offset: number) => {
@@ -6,6 +6,23 @@ const iso = (offset: number) => {
   d.setUTCDate(d.getUTCDate() + offset);
   return d.toISOString().slice(0, 10);
 };
+
+/** Opens the Wayfar calendar of a date field and picks the day (moving months if needed). */
+async function pickDate(scope: Locator, label: string, day: string) {
+  await scope.getByLabel(label).click();
+  const name = new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  const button = scope.getByRole("button", { name, exact: true });
+  for (let i = 0; i < 12 && !(await button.isVisible()); i++) {
+    await scope.getByRole("button", { name: "Next month" }).click();
+  }
+  await button.click();
+}
 
 test("plan a trip day by day: add, check, edit, move and delete activities", async ({
   browser,
@@ -60,7 +77,8 @@ test("plan a trip day by day: add, check, edit, move and delete activities", asy
   await page.getByRole("menuitem", { name: "Edit" }).click();
   const edit = page.getByRole("dialog", { name: "Edit activity" });
   await edit.getByLabel("Activity *").fill("Senso-ji at sunrise");
-  await edit.getByLabel("Day").selectOption(iso(32));
+  await edit.getByLabel("Day").click();
+  await edit.getByRole("option").nth(2).click();
   await edit.getByRole("button", { name: "Save changes" }).click();
   await expect(edit).toBeHidden();
   await expect(page.getByText("Day 3 of 7")).toBeVisible();
@@ -114,7 +132,7 @@ test("the trip flow: create → organize → plan → travel", async ({ browser 
   await flight.getByRole("button", { name: "Save flight" }).click();
   await expect(flight.getByText("Enter the flight number, e.g. MH 88")).toBeVisible();
   await flight.getByLabel("Flight number *").fill("lh 714");
-  await flight.getByLabel("Date *").fill(iso(20));
+  await pickDate(flight, "Date *", iso(20));
   await flight.getByLabel("Departs").fill("21:40");
   await flight.getByLabel("Arrives").fill("17:35");
   await flight.getByLabel("From").fill("FRA Frankfurt");
@@ -127,9 +145,12 @@ test("the trip flow: create → organize → plan → travel", async ({ browser 
   await page.getByRole("button", { name: "Add stay" }).click();
   const stay = page.getByRole("dialog", { name: "Add stay" });
   await stay.getByLabel("Hotel or property *").fill("Shinjuku Granbell Hotel");
-  await stay.getByLabel("Check-in *").fill(iso(21));
-  await stay.getByLabel("Check-in time").fill("15:00");
-  await stay.getByLabel("Check-out *").fill(iso(26));
+  await pickDate(stay, "Check-in *", iso(21));
+  await stay.getByRole("button", { name: "Choose a time" }).first().click();
+  await stay.getByRole("listbox", { name: "Hour" }).getByRole("option", { name: "15" }).click();
+  await stay.getByRole("listbox", { name: "Min" }).getByRole("option", { name: "00" }).click();
+  await expect(stay.getByLabel("Check-in time")).toHaveValue("15:00");
+  await pickDate(stay, "Check-out *", iso(26));
   await stay.getByRole("button", { name: "Save stay" }).click();
   await expect(stay).toBeHidden();
   await expect(page.getByText(/5 nights/)).toBeVisible();
@@ -137,8 +158,8 @@ test("the trip flow: create → organize → plan → travel", async ({ browser 
   await page.getByRole("button", { name: "Add ticket" }).click();
   const ticket = page.getByRole("dialog", { name: "Add ticket or activity" });
   await ticket.getByLabel("Name *").fill("teamLab Planets");
-  await ticket.getByLabel("Date *").fill(iso(22));
-  await ticket.getByLabel("Time").fill("10:30");
+  await pickDate(ticket, "Date *", iso(22));
+  await ticket.getByLabel("Time", { exact: true }).fill("10:30");
   await expect(ticket.getByLabel(/Also add to the itinerary/)).toBeChecked();
   await ticket.getByRole("button", { name: "Save ticket" }).click();
   await expect(ticket).toBeHidden();

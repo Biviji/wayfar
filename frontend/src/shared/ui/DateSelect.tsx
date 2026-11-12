@@ -2,6 +2,7 @@
 
 import {
   forwardRef,
+  useCallback,
   useEffect,
   useId,
   useRef,
@@ -17,6 +18,7 @@ import {
   todayIso,
   type IsoDate,
 } from "@/shared/lib/dates";
+import { Dropdown } from "./Dropdown";
 import styles from "./dateSelect.module.css";
 
 interface DateSelectProps {
@@ -69,9 +71,12 @@ export const DateSelect = forwardRef<HTMLButtonElement, DateSelectProps>(functio
   ref,
 ) {
   const [open, setOpen] = useState(false);
-  // open towards the left when there is no room on the right (right-hand fields, phones)
-  const [alignRight, setAlignRight] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
+  // the field's box (label row excluded): the calendar drops down from its edges
+  const boxRef = useRef<HTMLElement | null>(null);
+  // stable, so the box is already set when the dropdown places itself
+  const setBox = useCallback((el: HTMLDivElement | null) => {
+    boxRef.current = el?.parentElement ?? null;
+  }, []);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const popupId = useId();
 
@@ -81,21 +86,8 @@ export const DateSelect = forwardRef<HTMLButtonElement, DateSelectProps>(functio
     if (returnFocus) buttonRef.current?.focus();
   }
 
-  // click outside closes
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: PointerEvent) => {
-      if (!wrapRef.current?.contains(e.target as Node)) {
-        setOpen(false);
-        onBlur?.();
-      }
-    };
-    document.addEventListener("pointerdown", onDown);
-    return () => document.removeEventListener("pointerdown", onDown);
-  }, [open, onBlur]);
-
   return (
-    <div ref={wrapRef} className={styles.wrap}>
+    <div className={styles.wrap} ref={setBox}>
       <button
         ref={(el) => {
           buttonRef.current = el;
@@ -110,12 +102,7 @@ export const DateSelect = forwardRef<HTMLButtonElement, DateSelectProps>(functio
         aria-controls={open ? popupId : undefined}
         aria-describedby={describedBy}
         data-invalid={invalid || undefined}
-        onClick={() => {
-          if (open) return close(false);
-          const box = wrapRef.current?.parentElement?.getBoundingClientRect();
-          setAlignRight(!!box && box.left + 300 > window.innerWidth - 16);
-          setOpen(true);
-        }}
+        onClick={() => (open ? close(false) : setOpen(true))}
       >
         <span className={value ? styles.value : styles.placeholder}>
           {value ? formatShort(value) : placeholder}
@@ -135,10 +122,9 @@ export const DateSelect = forwardRef<HTMLButtonElement, DateSelectProps>(functio
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
-      {open ? (
+      <Dropdown open={open} onClose={close} anchors={[boxRef]} label="Choose a date" width={300}>
         <Calendar
           id={popupId}
-          alignRight={alignRight}
           value={value || null}
           min={min}
           max={max}
@@ -149,14 +135,13 @@ export const DateSelect = forwardRef<HTMLButtonElement, DateSelectProps>(functio
           }}
           onCancel={() => close(true)}
         />
-      ) : null}
+      </Dropdown>
     </div>
   );
 });
 
 function Calendar({
   id,
-  alignRight,
   value,
   min,
   max,
@@ -165,7 +150,6 @@ function Calendar({
   onCancel,
 }: {
   id: string;
-  alignRight: boolean;
   value: IsoDate | null;
   min?: IsoDate;
   max?: IsoDate;
@@ -254,15 +238,7 @@ function Calendar({
   const todayAllowed = inRange(today);
 
   return (
-    <div
-      id={id}
-      role="dialog"
-      aria-modal="false"
-      aria-labelledby={titleId}
-      className={styles.popup}
-      data-align={alignRight ? "right" : undefined}
-      onKeyDown={onKeyDown}
-    >
+    <div id={id} aria-labelledby={titleId} className={styles.popup} onKeyDown={onKeyDown}>
       <div className={styles.head}>
         <button
           type="button"

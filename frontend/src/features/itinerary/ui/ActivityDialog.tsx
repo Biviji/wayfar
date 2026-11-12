@@ -6,6 +6,8 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { applyServerErrors } from "@/shared/lib/formErrors";
 import { toast } from "@/shared/lib/toast";
 import { Dialog } from "@/shared/ui/Dialog";
+import { Select } from "@/shared/ui/Select";
+import { TimeSelect } from "@/shared/ui/TimeSelect";
 import {
   Field,
   FieldError,
@@ -172,34 +174,60 @@ export function ActivityDialog({
 
         <div className={styles.whenRow}>
           <Field id="act-day" label="Day" icon={<CalendarIcon size={15} />}>
-            <select id="act-day" className={inputClassName} {...register("day")}>
-              {days.map((d, i) => {
-                const chip = dayChip(d);
-                return (
-                  <option key={d} value={d}>
-                    {chip.weekday}, {chip.date} · Day {i + 1}
-                  </option>
-                );
-              })}
-            </select>
+            <Controller
+              control={control}
+              name="day"
+              render={({ field }) => (
+                <Select
+                  id="act-day"
+                  ref={field.ref}
+                  label="Day of the trip"
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  options={days.map((d, i) => {
+                    const chip = dayChip(d);
+                    return {
+                      value: d,
+                      label: `${chip.weekday}, ${chip.date}`,
+                      hint: `Day ${i + 1}`,
+                    };
+                  })}
+                />
+              )}
+            />
           </Field>
           <Field id="act-start" label="Start">
-            <input
-              id="act-start"
-              type="time"
-              className={inputClassName}
-              aria-describedby="act-time-hint"
-              {...register("start")}
+            <Controller
+              control={control}
+              name="start"
+              render={({ field }) => (
+                <TimeSelect
+                  id="act-start"
+                  ref={field.ref}
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  describedBy="act-time-hint"
+                />
+              )}
             />
           </Field>
           <Field id="act-end" label="End" error={errors.end?.message}>
-            <input
-              id="act-end"
-              type="time"
-              className={inputClassName}
-              aria-invalid={!!errors.end}
-              aria-describedby={describedBy("act-end", errors.end?.message) ?? "act-time-hint"}
-              {...register("end")}
+            <Controller
+              control={control}
+              name="end"
+              render={({ field }) => (
+                <TimeSelect
+                  id="act-end"
+                  ref={field.ref}
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  invalid={!!errors.end}
+                  describedBy={describedBy("act-end", errors.end?.message) ?? "act-time-hint"}
+                />
+              )}
             />
           </Field>
         </div>

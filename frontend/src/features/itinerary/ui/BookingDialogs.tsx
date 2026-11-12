@@ -13,6 +13,7 @@ import {
 } from "react-hook-form";
 import { applyServerErrors } from "@/shared/lib/formErrors";
 import { toast } from "@/shared/lib/toast";
+import { DateSelect } from "@/shared/ui/DateSelect";
 import { Dialog } from "@/shared/ui/Dialog";
 import {
   Checkbox,
@@ -25,6 +26,7 @@ import {
   inputClassName,
 } from "@/shared/ui/form";
 import { BedIcon, CalendarIcon, PinIcon, PlaneIcon, UsersIcon } from "@/shared/ui/icons";
+import { TimeSelect } from "@/shared/ui/TimeSelect";
 import { useSaveBooking, type Booking, type BookingKind } from "../api/bookings";
 import {
   TICKET_TYPES,
@@ -125,6 +127,86 @@ function TextInput({
   );
 }
 
+/** A date field with the Wayfar calendar (no browser date popup). */
+function DateInput<T extends FieldValues>({
+  id,
+  label,
+  control,
+  name,
+  error,
+  min,
+  max,
+}: {
+  id: string;
+  label: ReactNode;
+  control: Control<T>;
+  name: Path<T>;
+  error?: string;
+  min?: string;
+  max?: string;
+}) {
+  return (
+    <Field id={id} label={label} error={error} icon={<CalendarIcon size={15} />}>
+      <Controller
+        control={control}
+        name={name}
+        render={({ field }) => (
+          <DateSelect
+            id={id}
+            ref={field.ref}
+            value={field.value ?? ""}
+            onChange={field.onChange}
+            onBlur={field.onBlur}
+            min={min}
+            max={max}
+            openTo={min}
+            invalid={!!error}
+            describedBy={describedBy(id, error)}
+          />
+        )}
+      />
+    </Field>
+  );
+}
+
+/** A time field: typed or picked from the Wayfar hours | minutes list. */
+function TimeInput<T extends FieldValues>({
+  id,
+  label,
+  control,
+  name,
+  error,
+  hintId,
+}: {
+  id: string;
+  label: ReactNode;
+  control: Control<T>;
+  name: Path<T>;
+  error?: string;
+  /** A hint under the fields that describes this one. */
+  hintId?: string;
+}) {
+  return (
+    <Field id={id} label={label} error={error}>
+      <Controller
+        control={control}
+        name={name}
+        render={({ field }) => (
+          <TimeSelect
+            id={id}
+            ref={field.ref}
+            value={field.value ?? ""}
+            onChange={field.onChange}
+            onBlur={field.onBlur}
+            invalid={!!error}
+            describedBy={describedBy(id, error) ?? hintId}
+          />
+        )}
+      />
+    </Field>
+  );
+}
+
 function Shell({
   open,
   close,
@@ -192,7 +274,7 @@ export function FlightDialog({ open, onClose, trip, booking }: DialogProps) {
     resolver: zodResolver(flightSchema),
     defaultValues: flightForm(),
   });
-  const { register, handleSubmit, reset, setError, formState } = form;
+  const { register, handleSubmit, reset, setError, control, formState } = form;
   const errors = formState.errors;
   const save = useSave<FlightForm>(trip, "flight", booking, setError, FLIGHT_FIELDS, onClose);
   const close = () => {
@@ -232,14 +314,14 @@ export function FlightDialog({ open, onClose, trip, booking }: DialogProps) {
             error={errors.title?.message}
             registration={register("title")}
           />
-          <TextInput
+          <DateInput
             id="fl-date"
             label="Date *"
-            type="date"
+            control={control}
+            name="date"
             min={range?.min}
             max={range?.max}
             error={errors.date?.message}
-            registration={register("date")}
           />
         </div>
         <div className={styles.pair}>
@@ -259,20 +341,20 @@ export function FlightDialog({ open, onClose, trip, booking }: DialogProps) {
           />
         </div>
         <div className={styles.pair}>
-          <TextInput
+          <TimeInput
             id="fl-departs"
             label="Departs"
-            type="time"
+            control={control}
+            name="departs"
             error={errors.departs?.message}
-            registration={register("departs")}
           />
-          <TextInput
+          <TimeInput
             id="fl-arrives"
             label="Arrives"
-            type="time"
-            aria-describedby="fl-arrives-hint"
+            control={control}
+            name="arrives"
             error={errors.arrives?.message}
-            registration={register("arrives")}
+            hintId="fl-arrives-hint"
           />
         </div>
         <p id="fl-arrives-hint" className={styles.hint}>
@@ -308,7 +390,7 @@ export function StayDialog({ open, onClose, trip, booking }: DialogProps) {
     resolver: zodResolver(staySchema),
     defaultValues: stayForm(),
   });
-  const { register, handleSubmit, reset, setError, formState } = form;
+  const { register, handleSubmit, reset, setError, control, formState } = form;
   const errors = formState.errors;
   const save = useSave<StayForm>(trip, "stay", booking, setError, STAY_FIELDS, onClose);
   const close = () => {
@@ -356,37 +438,32 @@ export function StayDialog({ open, onClose, trip, booking }: DialogProps) {
           registration={register("address")}
         />
         <div className={styles.pair}>
-          <TextInput
+          <DateInput
             id="st-in"
             label="Check-in *"
-            type="date"
+            control={control}
+            name="checkIn"
             min={range?.min}
             max={range?.max}
             error={errors.checkIn?.message}
-            registration={register("checkIn")}
           />
-          <TextInput
-            id="st-in-time"
-            label="Check-in time"
-            type="time"
-            registration={register("checkInTime")}
-          />
+          <TimeInput id="st-in-time" label="Check-in time" control={control} name="checkInTime" />
         </div>
         <div className={styles.pair}>
-          <TextInput
+          <DateInput
             id="st-out"
             label="Check-out *"
-            type="date"
+            control={control}
+            name="checkOut"
             min={range?.min}
             max={range?.max}
             error={errors.checkOut?.message}
-            registration={register("checkOut")}
           />
-          <TextInput
+          <TimeInput
             id="st-out-time"
             label="Check-out time"
-            type="time"
-            registration={register("checkOutTime")}
+            control={control}
+            name="checkOutTime"
           />
         </div>
         <div className={styles.pair}>
@@ -491,16 +568,16 @@ export function TicketDialog({ open, onClose, trip, booking }: DialogProps) {
           )}
         />
         <div className={styles.whenRow}>
-          <TextInput
+          <DateInput
             id="tk-date"
             label="Date *"
-            type="date"
+            control={control}
+            name="date"
             min={trip.startDate ?? undefined}
             max={trip.endDate ?? undefined}
             error={errors.date?.message}
-            registration={register("date")}
           />
-          <TextInput id="tk-time" label="Time" type="time" registration={register("time")} />
+          <TimeInput id="tk-time" label="Time" control={control} name="time" />
           <TextInput
             id="tk-count"
             label="Tickets"

@@ -127,7 +127,7 @@ test("verify email, then travel profile with validation, then the app", async ({
   await pickCountry(page, "Citizenship (passport country) *", "Russia");
   // an expired passport can't be picked: past days are disabled in the calendar
   await page.getByLabel("Passport expiry date *").click();
-  const calendar = page.getByRole("dialog", { name: /choose a year/ });
+  const calendar = page.getByRole("dialog", { name: "Choose a date" });
   await expect(calendar).toBeVisible();
   await expect(calendar.getByRole("button", { name: "Previous month" })).toBeDisabled();
   await page.keyboard.press("Escape");
@@ -148,7 +148,8 @@ test("verify email, then travel profile with validation, then the app", async ({
 
   await pickCountry(page, "Country of residence", "Malaysia");
   await page.getByLabel("Home airport").fill("Kuala Lumpur (KUL)");
-  await page.getByLabel("Currency").selectOption("MYR");
+  await page.getByLabel("Currency").click();
+  await page.getByRole("option", { name: /^MYR/ }).click();
   await page.getByRole("button", { name: "Finish setup" }).click();
   await expect(page).toHaveURL(/\/trips\/new$/);
 });
