@@ -3,6 +3,8 @@
 }
 .rail {
   position: relative;
+  --fade: 320ms;
+  --fade-delay: 0ms; /* negative to pick up a fade part-way (Stepper.tsx) */
 }
 .list {
   list-style: none;
@@ -11,41 +13,28 @@
   display: flex;
 }
 
-/* one line under all the dots, and the part that's done on top of it */
-.track,
-.fill {
+/* the line between two dots: grey, fading to faint blue once the step before it is done */
+.segment {
   position: absolute;
   top: 11px;
-  left: 35px; /* centre of the first dot */
   height: 2px;
-  border-radius: 2px;
-}
-.track {
   background: var(--step-track);
 }
-.fill {
-  background: var(--accent);
-  opacity: 0.35;
-}
-/* the blue circle behind the current step: it glides from step to step */
-.bubble {
+.segment::after {
+  content: "";
   position: absolute;
-  top: 0;
-  left: 23px; /* centre of the first dot, minus half the circle */
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
+  inset: 0;
+  background: color-mix(in srgb, var(--accent) 35%, var(--step-track));
+  opacity: 0;
+  transition: opacity var(--fade) ease var(--fade-delay);
 }
-/* moved by Stepper.tsx with the sidebar pill's spring */
-.bubble {
-  will-change: transform;
+.segment[data-on="true"]::after {
+  opacity: 1;
 }
 
 .step {
   position: relative;
-  z-index: 1; /* dots and labels above the line and the bubble */
+  z-index: 1; /* dots and labels above the line */
   width: 70px;
   display: flex;
   justify-content: center;
@@ -76,10 +65,11 @@ a.link:hover .dot {
   font-weight: 600;
   background: var(--divider);
   color: var(--text);
+  box-shadow: 0 0 0 0 var(--accent-soft);
   transition:
-    background-color 300ms ease,
-    color 300ms ease,
-    box-shadow 200ms ease;
+    background-color var(--fade) ease var(--fade-delay),
+    color var(--fade) ease var(--fade-delay),
+    box-shadow var(--fade) ease var(--fade-delay);
 }
 /* tick and number sit on top of each other and cross-fade */
 .tick,
@@ -90,8 +80,8 @@ a.link:hover .dot {
   align-items: center;
   justify-content: center;
   transition:
-    opacity 260ms ease,
-    transform 260ms ease;
+    opacity var(--fade) ease var(--fade-delay),
+    transform var(--fade) ease var(--fade-delay);
 }
 .tick {
   opacity: 0;
@@ -109,22 +99,30 @@ a.link:hover .dot {
   background: var(--accent-soft);
   color: var(--accent);
 }
-/* the bubble behind it is the background */
 .step[data-state="current"] .dot {
-  background: transparent;
+  background: var(--accent);
   color: var(--surface);
-  /* wait for the bubble to arrive under it */
-  transition-delay: 200ms;
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 .label {
-  transition: color 300ms ease;
+  transition: color var(--fade) ease var(--fade-delay);
 }
 .step[data-state="current"] .label {
   color: var(--accent);
   font-weight: 600;
 }
 
+/* set for a moment by Stepper.tsx to show the old colours before fading */
+.rail[data-instant] .segment::after,
+.rail[data-instant] .dot,
+.rail[data-instant] .tick,
+.rail[data-instant] .num,
+.rail[data-instant] .label {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .segment::after,
   .dot,
   .tick,
   .num,
