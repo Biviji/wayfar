@@ -102,7 +102,7 @@ export function visaCheckHref(trip: Trip): string {
 }
 
 /** Destinations we have a cover photo for (public/images/visa/<code>.jpg). */
-const COVER_PHOTOS = new Set(["AE", "FR", "GE", "ID", "IN", "JP", "TH", "TR", "US", "VN"]);
+const COVER_PHOTOS = new Set(["AE", "AF", "FR", "GE", "ID", "IN", "JP", "TH", "TR", "US", "VN"]);
 
 /** Cover photo for a trip's destination, or null when we don't have one. */
 export function coverPhoto(code: string): string | null {
