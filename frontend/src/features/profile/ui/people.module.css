@@ -160,13 +160,24 @@
 .stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 32px;
+  gap: 12px 32px;
   margin: 0;
 }
 .stat {
   display: flex;
   flex-direction: column-reverse;
   gap: 2px;
+  margin: -6px -10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: background-color 160ms ease;
+}
+a.stat:hover {
+  background: var(--bg);
+}
+a.stat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .stat dt {
   font-size: 12px;

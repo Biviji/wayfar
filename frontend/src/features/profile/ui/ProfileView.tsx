@@ -205,8 +205,8 @@ function ProfileHeader({ profile }: { profile: Profile }) {
       ) : null}
 
       <dl className={styles.stats}>
-        <Stat label="Countries" value={stats.countries} />
-        <Stat label="Trips" value={stats.trips} />
+        <Stat label="Countries" value={stats.countries} href={`${base}?tab=countries`} />
+        <Stat label="Trips" value={stats.trips} href={base} />
         <Stat label="Followers" value={stats.followers} href={`${base}/followers`} />
         <Stat label="Following" value={stats.following} href={`${base}/followers?tab=following`} />
       </dl>

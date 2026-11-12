@@ -7,7 +7,7 @@ import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import { navStart } from "./PageTransition";
 import styles from "./nav.module.css";
 
-export type AppSection = "trip-plan" | "trips" | "visa-check" | "saved" | "settings";
+export type AppSection = "trip-plan" | "trips" | "visa-check" | "saved" | "following" | "settings";
 
 const icon = (paths: ReactNode) => (
   <svg
@@ -66,6 +66,18 @@ const NAV: { id: AppSection; href: string; label: string; icon: ReactNode }[] = 
     ),
   },
   {
+    id: "following",
+    href: "/feed",
+    label: "Following",
+    icon: icon(
+      <>
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5" />
+        <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.9.8 3.1 2.6 3.5 5.2" />
+      </>,
+    ),
+  },
+  {
     id: "settings",
     href: "/settings",
     label: "Settings",
@@ -84,6 +96,7 @@ export function sectionFor(pathname: string): AppSection | undefined {
   if (pathname === "/trips" || pathname.startsWith("/trips/")) return "trips";
   if (pathname.startsWith("/visa-check")) return "visa-check";
   if (pathname.startsWith("/saved")) return "saved";
+  if (pathname.startsWith("/feed")) return "following";
   if (pathname.startsWith("/settings")) return "settings";
   return undefined;
 }
@@ -129,37 +142,6 @@ export function SideNav({ active }: { active?: AppSection | null }) {
           <span>{item.label}</span>
         </Link>
       ))}
-    </nav>
-  );
-}
-
-const SECTIONS = [
-  ["/trips", "Trips"],
-  ["/feed", "Following"],
-  ["/saved", "Saved"],
-] as const;
-
-/** "Trips · Following · Saved" in the top bar; an underline glides to the current one. */
-export function SectionNav() {
-  const { path, onNavigate } = useOptimisticPath();
-  return (
-    <nav aria-label="Sections" className={styles.sections}>
-      <SlidingIndicator variant="underline" />
-      {SECTIONS.map(([href, label]) => {
-        const on = path === href || path.startsWith(`${href}/`);
-        return (
-          <Link
-            key={href}
-            href={href}
-            aria-current={on ? "page" : undefined}
-            data-label={label}
-            className={styles.section}
-            onClick={onNavigate(href)}
-          >
-            {label}
-          </Link>
-        );
-      })}
     </nav>
   );
 }
