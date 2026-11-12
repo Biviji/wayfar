@@ -1,32 +1,58 @@
 .stepper {
   flex-shrink: 0;
 }
+.rail {
+  position: relative;
+}
 .list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
 }
+
+/* one line under all the dots, and the part that's done on top of it */
+.track,
+.fill {
+  position: absolute;
+  top: 11px;
+  left: 35px; /* centre of the first dot */
+  height: 2px;
+  border-radius: 2px;
+}
+.track {
+  background: var(--step-track);
+}
+.fill {
+  background: var(--accent);
+  opacity: 0.35;
+}
+/* the blue circle behind the current step: it glides from step to step */
+.bubble {
+  position: absolute;
+  top: 0;
+  left: 23px; /* centre of the first dot, minus half the circle */
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+/* the same soft spring as the sidebar pill (shared/ui/SlidingIndicator) */
+.fill,
+.bubble {
+  will-change: transform, width;
+  transition:
+    transform 520ms cubic-bezier(0.32, 0.72, 0, 1),
+    width 520ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 .step {
   position: relative;
+  z-index: 1; /* dots and labels above the line and the bubble */
   width: 70px;
   display: flex;
   justify-content: center;
-}
-/* the line between two dots */
-.step + .step::before {
-  content: "";
-  position: absolute;
-  top: 12px;
-  right: 50%;
-  width: calc(100% - 28px);
-  margin-right: 14px;
-  height: 2px;
-  background: var(--step-track);
-}
-.step[data-state="done"] + .step::before,
-.step[data-state="current"]::before {
-  background: var(--accent-soft-2);
 }
 .link {
   display: flex;
@@ -39,6 +65,9 @@
 a.link:hover .label {
   color: var(--accent);
 }
+a.link:hover .dot {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
 .dot {
   width: 24px;
   height: 24px;
@@ -50,17 +79,33 @@ a.link:hover .label {
   font-weight: 600;
   background: var(--divider);
   color: var(--text);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    box-shadow 200ms ease;
 }
 .step[data-state="done"] .dot {
   background: var(--accent-soft);
   color: var(--accent);
 }
+/* the bubble behind it is the background */
 .step[data-state="current"] .dot {
-  background: var(--accent);
+  background: transparent;
   color: var(--surface);
-  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.label {
+  transition: color 300ms ease;
 }
 .step[data-state="current"] .label {
   color: var(--accent);
   font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .bubble,
+  .dot,
+  .label {
+    transition: none;
+  }
 }

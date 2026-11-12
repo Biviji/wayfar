@@ -12,6 +12,20 @@ export function navStart() {
 }
 
 const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+/** The trip a step of the trip flow belongs to (Create/edit, Organize, Plan, Travel). */
+const FLOW = /^\/trips\/([^/]+)(?:\/(?:edit|organize|plan))?$/;
+const flowOf = (path: string) => (path === "/trips/new" ? "new" : (FLOW.exec(path)?.[1] ?? null));
+
+/**
+ * Moving between the steps of one trip (or from a new trip to its next step): the header and
+ * the step indicator stay put and glide, so only the step's own content fades in.
+ */
+function isStepChange(from: string, to: string) {
+  const a = flowOf(from);
+  const b = flowOf(to);
+  return !!a && !!b && (a === b || a === "new");
+}
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
@@ -23,6 +37,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const first = useRef(true);
+  const previous = useRef(pathname);
 
   useEffect(() => {
     let safety = 0;
@@ -48,12 +63,27 @@ export function PageTransition({ children }: { children: ReactNode }) {
     if (!el) return;
     const wasLeaving = el.hasAttribute("data-leaving");
     el.removeAttribute("data-leaving");
+    const from = previous.current;
+    previous.current = pathname;
     if (bar.current?.dataset.state === "running") bar.current.dataset.state = "done";
     if (first.current) {
       first.current = false;
       return;
     }
     if (reduced()) return;
+    if (isStepChange(from, pathname)) {
+      const parts = el.querySelectorAll<HTMLElement>("[data-step-content]");
+      parts.forEach((part, i) =>
+        part.animate(
+          [
+            { opacity: 0, transform: "translate3d(0, 8px, 0)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 420, delay: i * 40, easing: EASE_OUT, fill: "backwards" },
+        ),
+      );
+      return;
+    }
     el.animate(
       [
         {

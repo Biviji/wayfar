@@ -114,7 +114,7 @@ export function TripView({
         <Stepper steps={tripSteps(t.id)} current={3} label="Trip steps" />
       </div>
 
-      <div className={styles.overview}>
+      <div className={styles.overview} data-step-content>
         <div className={styles.mainCol}>
           <Hero trip={t} />
           <PlanPanel trip={t} />

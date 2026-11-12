@@ -156,7 +156,7 @@ export function OrganizeView({ trip, entry }: { trip: BookingTrip; entry: ReactN
         <ArrowLeftIcon size={14} /> Back to trip
       </Link>
       <div className={styles.headerRow}>
-        <header className={styles.header}>
+        <header className={styles.header} data-step-content>
           <h1 className={styles.title}>Organize your trip</h1>
           <p className={styles.subtitle}>Add flights, hotels, tickets and places.</p>
         </header>
@@ -176,7 +176,7 @@ export function OrganizeView({ trip, entry }: { trip: BookingTrip; entry: ReactN
         </StatusScreen>
       ) : null}
 
-      <div className={styles.layout}>
+      <div className={styles.layout} data-step-content>
         <div className={styles.main}>
           {section(SECTIONS[0])}
           {section(SECTIONS[1])}

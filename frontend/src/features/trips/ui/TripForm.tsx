@@ -123,7 +123,7 @@ export function TripForm({
         <ArrowLeftIcon size={14} /> Back
       </Link>
       <div className={styles.headRow}>
-        <div className={styles.headText}>
+        <div className={styles.headText} data-step-content>
           <h1 className={styles.h1}>{trip ? "Edit trip" : "Create your trip"}</h1>
           <p className={styles.lead}>
             {trip
@@ -134,7 +134,7 @@ export function TripForm({
         <Stepper steps={tripSteps(trip?.id)} current={0} label="Trip steps" />
       </div>
 
-      <div className={styles.formLayout}>
+      <div className={styles.formLayout} data-step-content>
         <form
           noValidate
           className={`${styles.card} ${styles.form}`}

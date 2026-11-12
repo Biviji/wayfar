@@ -104,7 +104,7 @@ function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: str
         <ArrowLeftIcon size={14} /> Back to trip
       </Link>
       <div className={styles.headerRow}>
-        <header className={styles.header}>
+        <header className={styles.header} data-step-content>
           <h1 className={styles.title}>Build your itinerary</h1>
           <p className={styles.subtitle}>
             Plan what you&apos;ll do each day of {trip.title}, with times and places.
@@ -113,7 +113,7 @@ function Planner({ trip, start, end }: { trip: PlanTrip; start: string; end: str
         <Stepper steps={tripSteps(trip.id)} current={2} label="Trip steps" />
       </div>
 
-      <div className={styles.layout}>
+      <div className={styles.layout} data-step-content>
         <div className={styles.main}>
           <DayStrip days={days} day={day} grouped={grouped} onSelect={selectDay} />
 
