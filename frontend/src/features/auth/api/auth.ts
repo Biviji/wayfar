@@ -45,6 +45,8 @@ export function useLogout() {
   return useMutation({
     mutationFn: () => api<void>("/auth/logout", { method: "POST" }),
     onSettled: () => {
+      // logging out on purpose: don't leave this person's name and email on a shared device
+      forgetLastUser();
       qc.setQueryData(meKey, null);
       qc.removeQueries({ predicate: (q) => q.queryKey[0] !== "auth" });
     },
