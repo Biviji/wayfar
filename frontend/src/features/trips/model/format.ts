@@ -111,6 +111,7 @@ const COVER_PHOTOS = new Set([
   "ID",
   "IN",
   "JP",
+  "KP",
   "KR",
   "TH",
   "TR",
@@ -120,6 +121,7 @@ const COVER_PHOTOS = new Set([
 
 /** Which part of a photo the header shows, when its middle isn't the best part. */
 export const COVER_FOCUS: Record<string, string> = {
+  KP: "center 12%", // the towers with their domes
   KR: "center 78%", // the skyline under the sky
 };
 
