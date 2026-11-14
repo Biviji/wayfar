@@ -1,4 +1,5 @@
 import re
+from datetime import date
 from typing import Annotated
 
 from pydantic import AfterValidator, BaseModel, BeforeValidator
@@ -128,3 +129,26 @@ class FeedItemOut(BaseModel):
 
     owner: PersonOut
     trip: TripOut
+
+
+class CountryVisitOut(BaseModel):
+    """A country on a traveller's Countries tab."""
+
+    code: str  # ISO-2
+    name: str
+    region: str  # "Asia", "Europe", "Middle East"…
+    trips: int
+    # visited: when the latest trip there ended; want to go: when the next one starts
+    when: date
+
+
+class ProfileCountriesOut(BaseModel):
+    """Countries from the trips this viewer can see: finished ones are visited, coming ones
+    are where the traveller wants to go."""
+
+    visited: list[CountryVisitOut]
+    want: list[CountryVisitOut]
+    # how many countries there are to visit (all destinations Wayfar knows)
+    of: int
+    # days spent on the visited trips
+    days: int

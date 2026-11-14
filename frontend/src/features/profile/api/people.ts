@@ -47,6 +47,8 @@ export function useFollow() {
       // counts and buttons elsewhere (your own profile, lists) change too
       void qc.invalidateQueries({ queryKey: ["people", "list"] });
       void qc.invalidateQueries({ queryKey: peopleKeys.profile("me") });
+      // following can show trips (and so countries) shared with followers
+      void qc.invalidateQueries({ queryKey: ["people", "countries", profile.username] });
     },
   });
 }
@@ -96,4 +98,14 @@ export const useSearchPeople = (q: string) =>
     queryFn: ({ signal }) => api<Person[]>(`/people/search?q=${encodeURIComponent(q)}`, { signal }),
     enabled: q.trim().length >= 2,
     staleTime: 30_000,
+  });
+
+export type ProfileCountries = Schemas["ProfileCountriesOut"];
+export type CountryVisit = Schemas["CountryVisitOut"];
+
+/** A profile's Countries tab: from the trips this viewer may see. */
+export const useProfileCountries = (username: string) =>
+  useQuery({
+    queryKey: ["people", "countries", username],
+    queryFn: () => api<ProfileCountries>(`/people/${encodeURIComponent(username)}/countries`),
   });

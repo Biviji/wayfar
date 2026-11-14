@@ -9,6 +9,7 @@ from app.modules.people.schemas import (
     FeedItemOut,
     PeoplePage,
     PersonOut,
+    ProfileCountriesOut,
     ProfileOut,
     ProfileTripsOut,
     ProfileUpdateIn,
@@ -59,6 +60,12 @@ def follow(username: str, user: CurrentUser, db: DbSession) -> ProfileOut:
 @router.delete("/{username}/follow", response_model=ProfileOut)
 def unfollow(username: str, user: CurrentUser, db: DbSession) -> ProfileOut:
     return service.profile_out(db, user, service.unfollow(db, user, username))
+
+
+@router.get("/{username}/countries", response_model=ProfileCountriesOut)
+def profile_countries(username: str, user: CurrentUser, db: DbSession) -> ProfileCountriesOut:
+    """Countries visited and wanted, from the trips this viewer can see."""
+    return service.profile_countries(db, user, username)
 
 
 @router.get("/{username}/trips", response_model=ProfileTripsOut)

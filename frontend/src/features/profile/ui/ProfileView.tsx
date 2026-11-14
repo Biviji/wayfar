@@ -14,6 +14,7 @@ import {
   StatusScreen,
 } from "@/shared/ui/states";
 import { usePeople, useProfile, type Profile, type ProfileRef } from "../api/people";
+import { CountriesTab } from "./CountriesTab";
 import { EditProfileDialog } from "./EditProfileDialog";
 import { OwnerNotice } from "./OwnerNotice";
 import { Avatar, FollowButton, formatCount, shareProfile } from "./PeopleParts";
@@ -127,6 +128,12 @@ export function ProfileView({
               firstName: profile.name.split(" ")[0],
             })}
           </div>
+        ) : tab === "countries" ? (
+          <CountriesTab
+            username={profile.username}
+            firstName={profile.name.split(" ")[0]}
+            isMine={mine}
+          />
         ) : (
           <TabContent tab={tab} profile={profile} />
         )}

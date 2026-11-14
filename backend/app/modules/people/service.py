@@ -2,7 +2,7 @@
 
 import secrets
 import unicodedata
-from datetime import datetime
+from datetime import date, datetime
 from typing import Literal
 
 from sqlalchemy import and_, delete, func, select
@@ -16,10 +16,12 @@ from app.modules.people.models import Follow, PublicProfile
 from app.modules.people.schemas import (
     RESERVED,
     USERNAME_RE,
+    CountryVisitOut,
     FeedItemOut,
     MutualsOut,
     PeoplePage,
     PersonOut,
+    ProfileCountriesOut,
     ProfileOut,
     ProfileStats,
     ProfileTripsOut,
@@ -27,7 +29,9 @@ from app.modules.people.schemas import (
     Relation,
 )
 from app.modules.trips import service as trips
+from app.modules.trips.models import Trip
 from app.modules.trips.schemas import TripOut
+from app.modules.visa import service as visa
 
 PAGE_SIZE = 20
 
@@ -151,9 +155,11 @@ def _mutuals(db: Session, viewer_id: str, target_id: str) -> MutualsOut:
 
 def profile_out(db: Session, viewer: User, profile: PublicProfile) -> ProfileOut:
     owner = auth.users_by_id(db, [profile.user_id])[profile.user_id]
-    trip_count, country_count = trips.stats(
-        db, profile.user_id, is_owner=profile.user_id == viewer.id
-    )
+    trip_count, _ = trips.stats(db, profile.user_id, is_owner=profile.user_id == viewer.id)
+    # the countries this viewer can see, so the number matches the Countries tab
+    is_owner, is_follower = _can_see(db, viewer, profile.user_id)
+    shown = trips.visible(db, profile.user_id, is_owner=is_owner, is_follower=is_follower)
+    country_count = len({t.destination for t in shown if trips.state(t) == "past"})
     return ProfileOut(
         username=profile.username,
         name=owner.name,
@@ -341,3 +347,41 @@ def feed(db: Session, viewer: User, limit: int = 30) -> list[FeedItemOut]:
             )
     items.sort(key=lambda pair: pair[0], reverse=True)
     return [item for _, item in items[:limit]]
+
+
+def profile_countries(db: Session, viewer: User, username: str) -> ProfileCountriesOut:
+    """The Countries tab: from the trips this viewer may see (as on the Trips tab)."""
+    owner = by_username(db, username)
+    is_owner, is_follower = _can_see(db, viewer, owner.user_id)
+    shown = trips.visible(db, owner.user_id, is_owner=is_owner, is_follower=is_follower)
+    names = visa.countries()
+    past: dict[str, list[Trip]] = {}
+    coming: dict[str, list[Trip]] = {}
+    for t in shown:
+        s = trips.state(t)
+        if s == "past":
+            past.setdefault(t.destination, []).append(t)
+        elif s in ("ongoing", "upcoming"):
+            coming.setdefault(t.destination, []).append(t)
+
+    def row(code: str, group: list[Trip], when: date) -> CountryVisitOut:
+        return CountryVisitOut(
+            code=code,
+            name=names.get(code, code),
+            region=visa.region_of(code) or "Other",
+            trips=len(group),
+            when=when,
+        )
+
+    visited = [row(c, g, max(t.end_date for t in g if t.end_date)) for c, g in past.items()]
+    want = [
+        row(c, g, min(t.start_date for t in g if t.start_date))
+        for c, g in coming.items()
+        if c not in past
+    ]
+    return ProfileCountriesOut(
+        visited=sorted(visited, key=lambda c: c.when, reverse=True),
+        want=sorted(want, key=lambda c: c.when),
+        of=len(names),
+        days=sum(trips.days(t) or 0 for g in past.values() for t in g),
+    )

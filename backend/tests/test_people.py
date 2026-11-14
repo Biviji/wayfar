@@ -168,3 +168,54 @@ def test_search_feed_and_follow_times() -> None:
     row = viktoria.get(f"/people/{v_handle}/followers").json()["items"][0]
     assert row["since"] is not None
     assert row["since"].endswith(("Z", "+00:00"))  # UTC, so browsers show the right time
+
+
+def test_countries_tab_follows_what_the_viewer_may_see() -> None:
+    viktoria, mei = two_travellers()
+
+    def trip(destination: str, start: int, end: int, visibility: str = "public") -> None:
+        res = mei.post(
+            "/trips",
+            json={
+                "title": f"{destination} trip",
+                "destination": destination,
+                "start_date": (date.today() + timedelta(days=start)).isoformat(),
+                "end_date": (date.today() + timedelta(days=end)).isoformat(),
+                "visibility": visibility,
+            },
+        )
+        assert res.status_code == 201, res.text
+
+    trip("JP", -40, -31)  # 10 days
+    trip("JP", -10, -8)  # 3 days, the latest
+    trip("AF", -100, -96, "followers")  # 5 days
+    trip("GE", -200, -199, "private")
+    trip("TH", 30, 35)  # coming: want to go
+    trip("JP", 50, 52)  # coming, but visited already
+
+    own = mei.get("/people/meiling.eats/countries").json()
+    assert [c["code"] for c in own["visited"]] == ["JP", "AF", "GE"]  # the latest first
+    japan = own["visited"][0]
+    assert (japan["name"], japan["region"], japan["trips"]) == ("Japan", "Asia", 2)
+    assert japan["when"] == (date.today() - timedelta(days=8)).isoformat()
+    assert [c["code"] for c in own["want"]] == ["TH"]
+    assert own["of"] == 199
+    assert own["days"] == 10 + 3 + 5 + 2
+
+    # someone else sees only public trips, and the profile count says the same
+    seen = viktoria.get("/people/meiling.eats/countries").json()
+    assert [c["code"] for c in seen["visited"]] == ["JP"]
+    assert viktoria.get("/people/meiling.eats").json()["stats"]["countries"] == 1
+    # a follower sees the followers-only trip too (never the private one)
+    viktoria.put("/people/meiling.eats/follow")
+    seen = viktoria.get("/people/meiling.eats/countries").json()
+    assert [c["code"] for c in seen["visited"]] == ["JP", "AF"]
+    assert viktoria.get("/people/meiling.eats").json()["stats"]["countries"] == 2
+    assert viktoria.get("/people/nobody.here/countries").status_code == 404
+
+
+def test_every_destination_has_a_region() -> None:
+    from app.modules.visa.regions import REGION_OF
+    from app.modules.visa.service import countries
+
+    assert set(countries()) <= set(REGION_OF)

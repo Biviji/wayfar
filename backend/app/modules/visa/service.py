@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.modules.visa.models import DestinationPolicy, VisaRule
+from app.modules.visa.regions import region_of as region_of
 
 
 @lru_cache

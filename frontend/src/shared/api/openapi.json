@@ -1193,6 +1193,65 @@
         }
       }
     },
+    "/people/{username}/countries": {
+      "get": {
+        "tags": [
+          "people"
+        ],
+        "summary": "Profile Countries",
+        "description": "Countries visited and wanted, from the trips this viewer can see.",
+        "operationId": "profile_countries_people__username__countries_get",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Username"
+            }
+          },
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileCountriesOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/people/{username}/trips": {
       "get": {
         "tags": [
@@ -3948,6 +4007,41 @@
         ],
         "title": "CountryOut"
       },
+      "CountryVisitOut": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "trips": {
+            "type": "integer",
+            "title": "Trips"
+          },
+          "when": {
+            "type": "string",
+            "format": "date",
+            "title": "When"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "region",
+          "trips",
+          "when"
+        ],
+        "title": "CountryVisitOut",
+        "description": "A country on a traveller's Countries tab."
+      },
       "CurrencyOut": {
         "properties": {
           "code": {
@@ -4913,6 +5007,41 @@
         ],
         "title": "PlaceOut",
         "description": "A place found by the search or under a map point."
+      },
+      "ProfileCountriesOut": {
+        "properties": {
+          "visited": {
+            "items": {
+              "$ref": "#/components/schemas/CountryVisitOut"
+            },
+            "type": "array",
+            "title": "Visited"
+          },
+          "want": {
+            "items": {
+              "$ref": "#/components/schemas/CountryVisitOut"
+            },
+            "type": "array",
+            "title": "Want"
+          },
+          "of": {
+            "type": "integer",
+            "title": "Of"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "visited",
+          "want",
+          "of",
+          "days"
+        ],
+        "title": "ProfileCountriesOut",
+        "description": "Countries from the trips this viewer can see: finished ones are visited, coming ones\nare where the traveller wants to go."
       },
       "ProfileOut": {
         "properties": {

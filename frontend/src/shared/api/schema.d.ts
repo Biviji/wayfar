@@ -316,6 +316,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/people/{username}/countries": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Profile Countries
+     * @description Countries visited and wanted, from the trips this viewer can see.
+     */
+    get: operations["profile_countries_people__username__countries_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/people/{username}/trips": {
     parameters: {
       query?: never;
@@ -963,6 +983,25 @@ export interface components {
       /** Name */
       name: string;
     };
+    /**
+     * CountryVisitOut
+     * @description A country on a traveller's Countries tab.
+     */
+    CountryVisitOut: {
+      /** Code */
+      code: string;
+      /** Name */
+      name: string;
+      /** Region */
+      region: string;
+      /** Trips */
+      trips: number;
+      /**
+       * When
+       * Format: date
+       */
+      when: string;
+    };
     /** CurrencyOut */
     CurrencyOut: {
       /** Code */
@@ -1258,6 +1297,21 @@ export interface components {
       kind?: string | null;
       /** Group */
       group?: ("sight" | "food" | "shop" | "transport" | "stay" | "other") | null;
+    };
+    /**
+     * ProfileCountriesOut
+     * @description Countries from the trips this viewer can see: finished ones are visited, coming ones
+     *     are where the traveller wants to go.
+     */
+    ProfileCountriesOut: {
+      /** Visited */
+      visited: components["schemas"]["CountryVisitOut"][];
+      /** Want */
+      want: components["schemas"]["CountryVisitOut"][];
+      /** Of */
+      of: number;
+      /** Days */
+      days: number;
     };
     /** ProfileOut */
     ProfileOut: {
@@ -2477,6 +2531,39 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["ProfileOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  profile_countries_people__username__countries_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        username: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProfileCountriesOut"];
         };
       };
       /** @description Validation Error */
