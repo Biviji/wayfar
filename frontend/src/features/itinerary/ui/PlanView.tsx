@@ -26,7 +26,16 @@ import { Stepper } from "@/shared/ui/Stepper";
 import { useBookings } from "../api/bookings";
 import { useDeletePlanItem, usePlanItems, type PlanItem } from "../api/itinerary";
 import { eventsOn, tripSteps, type DayEvent } from "../model/bookings";
-import { byDay, categoryLabel, dayChip, dayTitle, hhmm, tripDays } from "../model/plan";
+import {
+  byDay,
+  categoryLabel,
+  dayChip,
+  dayTitle,
+  hhmm,
+  spotToActivity,
+  tripDays,
+  type ActivityForm,
+} from "../model/plan";
 import { ActivityDialog } from "./ActivityDialog";
 import { BookingIcon } from "./BookingIcon";
 import { CategoryIcon } from "./CategoryIcon";
@@ -107,7 +116,12 @@ function Planner({
   // days is instant (router.replace would ask the server to render the page again)
   const selectDay = (d: string) => window.history.replaceState(null, "", `?day=${d}`);
 
-  const [dialog, setDialog] = useState<{ open: boolean; item: PlanItem | null }>({
+  const [dialog, setDialog] = useState<{
+    open: boolean;
+    item: PlanItem | null;
+    /** A new activity started from the map: the sight's name and pin. */
+    prefill?: Partial<ActivityForm>;
+  }>({
     open: false,
     item: null,
   });
@@ -140,6 +154,7 @@ function Planner({
       key: i.id,
       title: i.title,
       time: hhmm(i.start_time),
+      category: i.category,
       lat: i.lat,
       lng: i.lng,
     }));
@@ -254,7 +269,12 @@ function Planner({
         </div>
 
         <aside className={styles.side} aria-label="Trip summary">
-          <RouteMap stops={stops} dayLabel={`${chip.weekday}, ${chip.date}`} area={area.data} />
+          <RouteMap
+            stops={stops}
+            dayLabel={`${chip.weekday}, ${chip.date}`}
+            area={area.data}
+            onPick={(spot) => setDialog({ open: true, item: null, prefill: spotToActivity(spot) })}
+          />
           <section className={`${styles.card} ${styles.tripCard}`}>
             <div className={styles.sideHead}>
               <h2 className={styles.sideTitle}>{trip.title}</h2>
@@ -316,6 +336,7 @@ function Planner({
         days={days}
         day={day}
         item={dialog.item}
+        prefill={dialog.prefill}
         onSaved={(saved) => {
           if (saved !== day && days.includes(saved)) selectDay(saved);
         }}

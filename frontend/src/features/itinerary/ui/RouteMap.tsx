@@ -1,11 +1,18 @@
-import { MapView, mapsEnabled, type MapArea } from "@/shared/ui/MapView";
-import { MapIcon } from "@/shared/ui/icons";
+"use client";
+
+import { useState } from "react";
+import { Dialog } from "@/shared/ui/Dialog";
+import { MapView, mapsEnabled, type MapArea, type MapSpot } from "@/shared/ui/MapView";
+import { ExpandIcon, MapIcon } from "@/shared/ui/icons";
+import type { Category } from "../api/itinerary";
+import { CategoryIcon } from "./CategoryIcon";
 import styles from "./itinerary.module.css";
 
 export interface RouteStop {
   key: string;
   title: string;
   time: string;
+  category?: Category;
   /** Set when the place was picked from the search. */
   lat?: number | null;
   lng?: number | null;
@@ -52,12 +59,16 @@ export function RouteMap({
   stops,
   dayLabel,
   area,
+  onPick,
 }: {
   stops: RouteStop[];
   dayLabel: string;
   /** Where to look when nothing is pinned (the trip's country). */
   area?: MapArea | null;
+  /** A sight clicked on the map, to add to the day. */
+  onPick?: (spot: MapSpot) => void;
 }) {
+  const [big, setBig] = useState(false);
   if (!mapsEnabled) return <RouteSketch stops={stops} dayLabel={dayLabel} />;
   const pinned = stops.filter(
     (s): s is RouteStop & { lat: number; lng: number } => s.lat != null && s.lng != null,
@@ -69,21 +80,68 @@ export function RouteMap({
     lng: s.lng,
     label: String(i + 1),
     title: `${i + 1}. ${s.title}${s.time ? `, ${s.time}` : ""}`,
+    name: s.title,
+    icon: s.category ? <CategoryIcon category={s.category} size={13} bare /> : undefined,
   }));
+  const pickLabel = `Add to ${dayLabel}`;
+  // the expanded map is used instead of the small one, so picking from it closes it
+  const pickBig = onPick
+    ? (spot: MapSpot) => {
+        setBig(false);
+        onPick(spot);
+      }
+    : undefined;
   return (
     <section className={`${styles.card} ${styles.mapCard}`} aria-labelledby="route-title">
       <h2 id="route-title" className="sr-only">
         Route for {dayLabel}
       </h2>
       <div className={styles.liveMap}>
-        <MapView pins={pins} area={area} label={`Map of ${dayLabel}`} />
+        <MapView
+          pins={pins}
+          area={area}
+          label={`Map of ${dayLabel}`}
+          onPick={onPick}
+          pickLabel={pickLabel}
+        />
+        <button
+          type="button"
+          className={styles.mapExpand}
+          aria-label="Expand the map"
+          title="Expand the map"
+          onClick={() => setBig(true)}
+        >
+          <ExpandIcon size={16} />
+        </button>
       </div>
       <p className={styles.mapCaption}>
         {pinned.length
           ? `${plural(pinned.length, "stop", "stops")} on ${dayLabel}`
-          : `Nothing pinned on ${dayLabel} yet. Pick a place from the search when adding an activity.`}
-        {unpinned ? ` · ${plural(unpinned, "place", "places")} without a pin` : ""}
+          : `Nothing pinned on ${dayLabel} yet`}
+        {unpinned ? ` · ${plural(unpinned, "place", "places")} without a pin` : ""}.{" "}
+        {onPick
+          ? "Zoom in to see sights, and click one to add it."
+          : "Pick a place from the search when adding an activity."}
       </p>
+      <Dialog
+        open={big}
+        onClose={() => setBig(false)}
+        title={`Route for ${dayLabel}`}
+        subtitle={pinned.length ? plural(pinned.length, "stop", "stops") : undefined}
+        width={1100}
+      >
+        {big ? (
+          <div className={styles.bigMap}>
+            <MapView
+              pins={pins}
+              area={area}
+              label={`Large map of ${dayLabel}`}
+              onPick={pickBig}
+              pickLabel={pickLabel}
+            />
+          </div>
+        ) : null}
+      </Dialog>
     </section>
   );
 }

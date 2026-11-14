@@ -9,6 +9,7 @@ import {
   formToItem,
   hhmm,
   MESSAGES,
+  spotToActivity,
   tripDays,
 } from "./plan";
 
@@ -96,5 +97,20 @@ describe("plan model", () => {
     };
     expect(itemToForm(item).pin).toEqual({ lat: 35.7, lng: 139.8, placeId: null });
     expect(itemToForm({ ...item, lat: null, lng: null }).pin).toBeNull();
+  });
+
+  it("turns a sight clicked on the map into a pinned activity", () => {
+    const at = { lat: 35.7162, lng: 139.7589 };
+    expect(spotToActivity({ name: "Ueno Zoo", group: "sight", ...at })).toEqual({
+      title: "Visit Ueno Zoo",
+      category: "sightseeing",
+      place: "Ueno Zoo",
+      pin: { ...at, placeId: null },
+    });
+    expect(spotToActivity({ name: "Ichiran", group: "food", ...at })).toMatchObject({
+      title: "Eat at Ichiran",
+      category: "food",
+    });
+    expect(spotToActivity({ name: "Ameyoko", group: "shop", ...at }).category).toBe("shopping");
   });
 });

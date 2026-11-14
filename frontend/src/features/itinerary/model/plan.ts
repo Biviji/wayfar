@@ -108,6 +108,19 @@ export const itemToForm = (item: PlanItem): ActivityForm => ({
       : null,
 });
 
+/** A sight clicked on the map, as a new activity: "Visit Sensō-ji", pinned where it is. */
+export const spotToActivity = (spot: {
+  name: string;
+  lat: number;
+  lng: number;
+  group: "sight" | "food" | "shop";
+}): Partial<ActivityForm> => ({
+  title: `${spot.group === "food" ? "Eat at" : "Visit"} ${spot.name}`.slice(0, 120),
+  category: spot.group === "food" ? "food" : spot.group === "shop" ? "shopping" : "sightseeing",
+  place: spot.name.slice(0, 200),
+  pin: { lat: spot.lat, lng: spot.lng, placeId: null },
+});
+
 /** The API body: blank optional fields are sent as null (which also clears them on edit). */
 export const formToItem = (v: ActivityValues): PlanItemInput => ({
   title: v.title,

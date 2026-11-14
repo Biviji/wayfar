@@ -48,6 +48,8 @@ interface ActivityDialogProps {
   day: string;
   /** Edit this item instead of adding a new one. */
   item?: PlanItem | null;
+  /** Starting values for a new activity (e.g. a sight picked on the map). */
+  prefill?: Partial<ActivityForm>;
   /** The day the saved activity is on, so the page can show it. */
   onSaved?: (day: string) => void;
 }
@@ -64,6 +66,7 @@ export function ActivityDialog({
   days,
   day,
   item,
+  prefill,
   onSaved,
 }: ActivityDialogProps) {
   const add = useAddPlanItem(tripId);
@@ -85,8 +88,8 @@ export function ActivityDialog({
   // a fresh form every time the dialog opens
   useEffect(() => {
     if (!open) return;
-    reset(item ? itemToForm(item) : emptyActivity(day));
-  }, [open, item, day, reset]);
+    reset(item ? itemToForm(item) : { ...emptyActivity(day), ...prefill });
+  }, [open, item, day, prefill, reset]);
 
   // the error message goes with the dialog, so the next opening starts clean
   const close = () => {
