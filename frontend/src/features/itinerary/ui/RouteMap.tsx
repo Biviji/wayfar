@@ -6,12 +6,15 @@ import { MapView, mapsEnabled, type MapArea, type MapSpot } from "@/shared/ui/Ma
 import { ExpandIcon, MapIcon } from "@/shared/ui/icons";
 import type { Category } from "../api/itinerary";
 import { CategoryIcon } from "./CategoryIcon";
+import { SearchableMap } from "./SearchableMap";
 import styles from "./itinerary.module.css";
 
 export interface RouteStop {
   key: string;
   title: string;
   time: string;
+  /** Its number in the day's plan (1 = the day's first activity), also on its pin. */
+  n: number;
   category?: Category;
   /** Set when the place was picked from the search. */
   lat?: number | null;
@@ -60,6 +63,7 @@ export function RouteMap({
   dayLabel,
   area,
   onPick,
+  country,
 }: {
   stops: RouteStop[];
   dayLabel: string;
@@ -67,6 +71,8 @@ export function RouteMap({
   area?: MapArea | null;
   /** A sight clicked on the map, to add to the day. */
   onPick?: (spot: MapSpot) => void;
+  /** The trip's country: the expanded map's search looks there. */
+  country?: string;
 }) {
   const [big, setBig] = useState(false);
   if (!mapsEnabled) return <RouteSketch stops={stops} dayLabel={dayLabel} />;
@@ -74,12 +80,12 @@ export function RouteMap({
     (s): s is RouteStop & { lat: number; lng: number } => s.lat != null && s.lng != null,
   );
   const unpinned = stops.length - pinned.length;
-  const pins = pinned.map((s, i) => ({
+  const pins = pinned.map((s) => ({
     id: s.key,
     lat: s.lat,
     lng: s.lng,
-    label: String(i + 1),
-    title: `${i + 1}. ${s.title}${s.time ? `, ${s.time}` : ""}`,
+    label: String(s.n),
+    title: `${s.n}. ${s.title}${s.time ? `, ${s.time}` : ""}`,
     name: s.title,
     icon: s.category ? <CategoryIcon category={s.category} size={13} bare /> : undefined,
   }));
@@ -139,17 +145,17 @@ export function RouteMap({
                 </li>
               ) : null}
               {stops.map((s) => {
-                const n = pinned.findIndex((p) => p.key === s.key);
+                const off = s.lat == null || s.lng == null;
                 return (
                   <li key={s.key} className={styles.bigStop}>
-                    <span className={styles.bigNum} data-off={n < 0 || undefined}>
-                      {n < 0 ? "–" : n + 1}
+                    <span className={styles.bigNum} data-off={off || undefined}>
+                      {s.n}
                     </span>
                     <span className={styles.bigText}>
                       <strong>{s.title}</strong>
                       <span>
                         {s.time || "Any time"}
-                        {n < 0 ? " · not on the map" : ""}
+                        {off ? " · not on the map" : ""}
                       </span>
                     </span>
                   </li>
@@ -157,7 +163,8 @@ export function RouteMap({
               })}
             </ol>
             <div className={styles.bigMap}>
-              <MapView
+              <SearchableMap
+                country={country}
                 pins={pins}
                 area={area}
                 label={`Large map of ${dayLabel}`}

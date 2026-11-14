@@ -32,6 +32,7 @@ import {
   dayChip,
   dayTitle,
   hhmm,
+  inPlanOrder,
   spotToActivity,
   tripDays,
   type ActivityForm,
@@ -154,10 +155,14 @@ function Planner({
       item,
     })),
   ].sort((a, b) => (a.time || "99").localeCompare(b.time || "99"));
-  const stops = (grouped.get(day) ?? [])
-    .filter((i) => i.on_map && i.place)
-    .map((i) => ({
+  // numbered by the day's plan (1 = first activity of the day); every one with a place is
+  // on the map (those without a pin are listed as "not on the map")
+  const stops = inPlanOrder(grouped.get(day) ?? [], (i) => hhmm(i.start_time))
+    .map((i, index) => ({ i, n: index + 1 }))
+    .filter(({ i }) => i.place)
+    .map(({ i, n }) => ({
       key: i.id,
+      n,
       title: i.title,
       time: hhmm(i.start_time),
       category: i.category,
@@ -285,6 +290,7 @@ function Planner({
             stops={stops}
             dayLabel={`${chip.weekday}, ${chip.date}`}
             area={area.data}
+            country={trip.destination}
             onPick={(spot) => void addFromMap(spot)}
           />
           <section className={`${styles.card} ${styles.tripCard}`}>

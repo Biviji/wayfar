@@ -7,13 +7,24 @@ export type CountryArea = Schemas["AreaOut"];
 const DAY = 24 * 60 * 60 * 1000;
 
 /** Places matching the text, in the trip's country (the backend asks the map provider). */
-export function usePlaceSearch(q: string, country?: string) {
+export function usePlaceSearch(
+  q: string,
+  country?: string,
+  /** Prefer places near here (e.g. the middle of the map). */
+  near?: { lat: number; lng: number } | null,
+) {
   const text = q.trim().replace(/\s+/g, " ");
+  // ~1 km steps, so a map moved a little reuses the answer
+  const at = near ? { lat: +near.lat.toFixed(2), lng: +near.lng.toFixed(2) } : null;
   return useQuery({
-    queryKey: ["places", "search", text.toLowerCase(), country ?? ""],
+    queryKey: ["places", "search", text.toLowerCase(), country ?? "", at?.lat, at?.lng],
     queryFn: ({ signal }) => {
       const params = new URLSearchParams({ q: text });
       if (country) params.set("country", country);
+      if (at) {
+        params.set("lat", String(at.lat));
+        params.set("lng", String(at.lng));
+      }
       return api<FoundPlace[]>(`/places/search?${params}`, { signal });
     },
     enabled: text.length >= 2,

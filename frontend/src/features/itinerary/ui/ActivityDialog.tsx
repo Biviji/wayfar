@@ -19,7 +19,6 @@ import {
 } from "@/shared/ui/form";
 import { CalendarIcon, CloseIcon, MapIcon } from "@/shared/ui/icons";
 import type { MapArea, MapPin, MapSpot } from "@/shared/ui/MapView";
-import { Switch } from "@/shared/ui/Switch";
 import { useAddPlanItem, useUpdatePlanItem, type PlanItem } from "../api/itinerary";
 import { spotPlace } from "../api/places";
 import {
@@ -28,6 +27,8 @@ import {
   dayChip,
   dayTitle,
   emptyActivity,
+  hhmm,
+  inPlanOrder,
   formToItem,
   itemToForm,
   SERVER_FIELDS,
@@ -113,28 +114,44 @@ export function ActivityDialog({
   const place = useWatch({ control, name: "place" });
   const pin = useWatch({ control, name: "pin" });
   const title = useWatch({ control, name: "title" });
+  const start = useWatch({ control, name: "start" });
 
-  // the chosen day's other stops (and this one's pin), so the picker shows where things are
-  const pickerPins: MapPin[] = planItems
-    .filter((i) => i.day === chosenDay && i.lat != null && i.lng != null && i.id !== item?.id)
-    .map((i, n) => ({
-      id: i.id,
-      lat: i.lat!,
-      lng: i.lng!,
-      label: String(n + 1),
-      title: `${n + 1}. ${i.title}`,
-      name: i.title,
-    }));
-  if (pin) {
-    pickerPins.push({
-      id: "this",
-      lat: pin.lat,
-      lng: pin.lng,
-      label: "•",
-      title: `This activity: ${place || "chosen place"}`,
-      name: place || "This activity",
-    });
-  }
+  // the chosen day's plan with this activity in it (where its time puts it), numbered like
+  // the day's list, so the picker shows the route as it will be
+  const dayPlan = inPlanOrder(
+    [
+      ...planItems
+        .filter((i) => i.day === chosenDay && i.id !== item?.id)
+        .map((i) => ({
+          id: i.id,
+          time: hhmm(i.start_time),
+          title: i.title,
+          at: i.lat != null && i.lng != null ? { lat: i.lat, lng: i.lng } : null,
+        })),
+      {
+        id: "this",
+        time: start ?? "",
+        title: title?.trim() || place || "This activity",
+        at: pin ? { lat: pin.lat, lng: pin.lng } : null,
+      },
+    ],
+    (s) => s.time,
+  );
+  const pickerPins: MapPin[] = dayPlan.flatMap((s, index) =>
+    s.at
+      ? [
+          {
+            id: s.id,
+            ...s.at,
+            label: String(index + 1),
+            title: `${index + 1}. ${s.title}${s.id === "this" ? " (this activity)" : ""}`,
+            name: s.title,
+            // every planned pin opens a card; this activity's offers Remove
+            selectable: true,
+          },
+        ]
+      : [],
+  );
 
   /** A place chosen on the map: it fills the Place field (and the title, if still empty). */
   async function applySpot(spot: MapSpot) {
@@ -369,16 +386,6 @@ export function ActivityDialog({
             <FieldError id="act-notes-error">{errors.notes.message}</FieldError>
           ) : null}
         </div>
-
-        <Controller
-          control={control}
-          name="onMap"
-          render={({ field }) => (
-            <Switch checked={field.value} onChange={field.onChange}>
-              Show on the route map
-            </Switch>
-          )}
-        />
       </form>
       <PlaceMapPicker
         open={picking}
@@ -387,6 +394,12 @@ export function ActivityDialog({
         pins={pickerPins}
         area={area}
         dayLabel={chosenDay ? dayTitle(chosenDay) : tripTitle}
+        country={country}
+        chosen={pin ? { lat: pin.lat, lng: pin.lng, name: place || "Chosen place" } : null}
+        onRemove={() => {
+          setValue("place", "", { shouldDirty: true });
+          setValue("pin", null, { shouldDirty: true });
+        }}
       />
     </Dialog>
   );

@@ -8,6 +8,7 @@ import {
   itemToForm,
   formToItem,
   hhmm,
+  inPlanOrder,
   MESSAGES,
   spotToActivity,
   tripDays,
@@ -124,5 +125,20 @@ describe("plan model", () => {
       place: "",
       pin: { ...at, placeId: null },
     });
+  });
+
+  it("puts a day's activities in plan order, untimed last, for the map's numbers", () => {
+    const day = [
+      { t: "", name: "Lunch at cafe" },
+      { t: "09:00", name: "Travel to hotel" },
+      { t: "08:00", name: "Arrive" },
+      { t: "", name: "Walk" },
+    ];
+    expect(inPlanOrder(day, (x) => x.t).map((x) => x.name)).toEqual([
+      "Arrive",
+      "Travel to hotel",
+      "Lunch at cafe",
+      "Walk",
+    ]);
   });
 });

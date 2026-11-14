@@ -34,6 +34,21 @@ export const dayChip = (iso: IsoDate) => ({
   date: fmt(iso, { day: "numeric", month: "short" }),
 });
 
+/**
+ * A day's activities in plan order, as the day's list shows them: by start time ("08:00"
+ * before "09:00"), activities without a time last; ties keep their order. The map numbers
+ * its pins by this order, so pin 1 is the day's first activity.
+ */
+export function inPlanOrder<T>(list: T[], time: (t: T) => string): T[] {
+  return list
+    .map((x, i) => ({ x, i, t: time(x) }))
+    .sort((a, b) => {
+      if (!a.t !== !b.t) return a.t ? -1 : 1;
+      return a.t.localeCompare(b.t) || a.i - b.i;
+    })
+    .map((e) => e.x);
+}
+
 /** Items grouped by day, keeping the server's plan order inside each day. */
 export function byDay(items: PlanItem[]): Map<IsoDate, PlanItem[]> {
   const map = new Map<IsoDate, PlanItem[]>();
@@ -147,7 +162,8 @@ export const formToItem = (v: ActivityValues): PlanItemInput => ({
   end_time: v.end || null,
   place: v.place || null,
   notes: v.notes || null,
-  on_map: v.onMap,
+  // every activity with a pinned place shows on the map (the old on/off switch is gone)
+  on_map: true,
   // a pin only goes with a place
   lat: v.place && v.pin ? v.pin.lat : null,
   lng: v.place && v.pin ? v.pin.lng : null,
