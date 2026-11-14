@@ -74,8 +74,12 @@ const FILTERS: { id: MapFilter; label: string }[] = [
   { id: "services", label: "Services" },
 ];
 
-const KEY = process.env.NEXT_PUBLIC_MAPTILER_KEY;
-const STYLE = (key: string) => `https://api.maptiler.com/maps/streets-v2/style.json?key=${key}`;
+/**
+ * The map comes through our own /maptiler/… route, which adds the MapTiler key on the server:
+ * the key never reaches the browser. NEXT_PUBLIC_MAPS is set by next.config from MAPTILER_KEY.
+ */
+const ENABLED = process.env.NEXT_PUBLIC_MAPS === "on";
+const STYLE = () => `${window.location.origin}/maptiler/maps/streets-v2/style.json`;
 const ROUTE = "wf-route";
 const ARROWS = "wf-route-arrows";
 /** The page's own places (`places`): dots from street level, names closer in. */
@@ -119,7 +123,7 @@ const LAYER_GROUPS: Record<string, MapFilter> = {
 };
 
 /** Whether a map can be shown at all (a key is configured). */
-export const mapsEnabled = !!KEY;
+export const mapsEnabled = ENABLED;
 
 const BIG_SIGHTS = [
   "attraction",
@@ -290,7 +294,7 @@ export function MapView({
 
   // create the map once
   useEffect(() => {
-    if (!KEY || !box.current) return;
+    if (!ENABLED || !box.current) return;
     let gone = false;
     void import("maplibre-gl")
       .then((m) => {
@@ -301,7 +305,7 @@ export function MapView({
         const el = box.current;
         const instance = new m.Map({
           container: el,
-          style: STYLE(KEY),
+          style: STYLE(),
           center: [0, 20],
           zoom: 1,
           attributionControl: { compact: true },
@@ -604,7 +608,7 @@ export function MapView({
     return () => cancelAnimationFrame(frameId);
   }, [bodies]);
 
-  if (!KEY) return null;
+  if (!ENABLED) return null;
   return (
     <div className={`${styles.wrap} ${className ?? ""}`}>
       <div ref={box} className={styles.map} role="region" aria-label={label} />
