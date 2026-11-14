@@ -16,6 +16,12 @@ class Settings(BaseSettings):
     # SQLite keeps local development install-free; CI and production use Postgres.
     database_url: str = "sqlite:///./wayfar.db"
     frontend_url: str = "http://localhost:3100"
+    # Sign in with Google (Google Auth Platform → Clients); without both it's off
+    google_client_id: str | None = None
+    google_client_secret: str | None = None
+    # where Google sends the browser back: this backend's /auth/google/callback (in production
+    # the site's https address, e.g. https://wayfar.app/api/auth/google/callback)
+    google_redirect_uri: str = "http://localhost:8000/auth/google/callback"
 
     session_cookie: str = "wayfar_session"
     # "Keep me logged in" → long session; otherwise the session ends after a working day.

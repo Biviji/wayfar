@@ -1,10 +1,11 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Cookie, Depends, Response, status
+from fastapi import APIRouter, Cookie, Depends, Query, Response, status
+from fastapi.responses import RedirectResponse
 
 from app.core.config import get_settings
 from app.core.db import DbSession
-from app.modules.auth import service
+from app.modules.auth import oauth, service
 from app.modules.auth.models import User
 from app.modules.auth.schemas import (
     AccountUpdateIn,
@@ -124,3 +125,64 @@ def reset_password(data: ResetPasswordIn, response: Response, db: DbSession) -> 
     _set_cookie(response, service.start_session(db, user, remember=False))
     db.commit()
     return service.to_out(db, user)
+
+
+# ---------------- Sign in with Google ----------------
+
+GoogleDep = Annotated[oauth.Provider | None, Depends(oauth.get_google)]
+OAUTH_COOKIE = "wayfar_oauth"
+
+
+def _to_login(error: str | None = None, next_path: str | None = None) -> RedirectResponse:
+    """Back to the app's login page: it moves a signed-in traveller on (or shows the error)."""
+    q = f"?oauth_error={error}" if error else (f"?next={next_path}" if next_path else "")
+    response = RedirectResponse(f"{get_settings().frontend_url}/login{q}", status_code=303)
+    response.delete_cookie(OAUTH_COOKIE, path="/")
+    return response
+
+
+@router.get("/google/start", include_in_schema=False)
+def google_start(
+    db: DbSession,
+    google: GoogleDep,
+    next: Annotated[str | None, Query(max_length=300)] = None,  # noqa: A002
+) -> RedirectResponse:
+    """Sends the browser to Google to choose an account."""
+    if google is None:
+        return _to_login("unavailable")
+    url, state = oauth.start(db, google, next)
+    response = RedirectResponse(url, status_code=303)
+    response.set_cookie(
+        OAUTH_COOKIE,
+        state,
+        max_age=oauth.ATTEMPT_MINUTES * 60,
+        httponly=True,
+        secure=get_settings().secure_cookies,
+        samesite="lax",  # sent when Google sends the browser back (a top-level GET)
+        path="/",
+    )
+    return response
+
+
+@router.get("/google/callback", include_in_schema=False)
+def google_callback(
+    db: DbSession,
+    google: GoogleDep,
+    state: Annotated[str | None, Query(max_length=200)] = None,
+    code: Annotated[str | None, Query(max_length=2000)] = None,
+    error: Annotated[str | None, Query(max_length=200)] = None,
+    cookie_state: Annotated[str | None, Cookie(alias=OAUTH_COOKIE)] = None,
+) -> RedirectResponse:
+    """Google sends the browser back here: sign the traveller in and return to the app."""
+    if google is None:
+        return _to_login("unavailable")
+    if error:  # e.g. they pressed Cancel at Google
+        return _to_login("cancelled")
+    try:
+        user, next_path = oauth.finish(db, google, state, cookie_state, code)
+    except oauth.OAuthError as failed:
+        return _to_login(failed.code)
+    response = _to_login(next_path=next_path)
+    _set_cookie(response, service.start_session(db, user, remember=True))
+    db.commit()
+    return response

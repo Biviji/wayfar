@@ -20,7 +20,7 @@ import { useLogin, useMe } from "../api/auth";
 import { applyServerErrors, fixSummary } from "@/shared/lib/formErrors";
 import { nextStepPath, safeNext } from "../model/routing";
 import { loginSchema, type LoginValues } from "../model/validation";
-import { LockIcon, MailIcon, OrDivider, SocialButtons } from "./parts";
+import { LockIcon, MailIcon, OrDivider, SocialButtons, oauthErrorMessage } from "./parts";
 
 export function LoginForm() {
   const router = useRouter();
@@ -62,7 +62,9 @@ export function LoginForm() {
 
   const errorCount = Object.keys(errors).length;
   const alert =
-    serverAlert ?? (formState.submitCount > 0 && errorCount > 0 ? fixSummary(errorCount) : null);
+    serverAlert ??
+    (formState.submitCount > 0 && errorCount > 0 ? fixSummary(errorCount) : null) ??
+    oauthErrorMessage(params.get("oauth_error"));
 
   return (
     <FormCard maxWidth={400} onSubmit={onSubmit} aria-labelledby="login-title">
@@ -74,7 +76,7 @@ export function LoginForm() {
         Log in to see your trips and documents.
       </CardHeading>
 
-      <SocialButtons verb="Continue" />
+      <SocialButtons verb="Continue" next={next} />
       <OrDivider text="or log in with email" />
 
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>

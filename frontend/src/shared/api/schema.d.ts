@@ -951,7 +951,10 @@ export interface components {
     };
     /** ChangePasswordIn */
     ChangePasswordIn: {
-      /** Current Password */
+      /**
+       * Current Password
+       * @default
+       */
       current_password: string;
       /** New Password */
       new_password: string;
@@ -991,7 +994,10 @@ export interface components {
     };
     /** DeleteAccountIn */
     DeleteAccountIn: {
-      /** Password */
+      /**
+       * Password
+       * @default
+       */
       password: string;
     };
     /**
@@ -1657,6 +1663,10 @@ export interface components {
       email_verified: boolean;
       /** Marketing Opt In */
       marketing_opt_in: boolean;
+      /** Has Password */
+      has_password: boolean;
+      /** Sign In With */
+      sign_in_with: ("google" | "apple")[];
       /**
        * Onboarding
        * @enum {string}

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { forwardRef, useState, type ComponentProps } from "react";
 import { toast } from "@/shared/lib/toast";
 import type { Strength } from "../model/validation";
@@ -62,13 +64,24 @@ const socialStyle = {
   width: "100%",
 } as const;
 
-/** Google and Apple sign-in. Not connected yet, so they explain that instead of failing silently. */
-export function SocialButtons({ verb }: { verb: "Continue" | "Sign up" }) {
+/**
+ * Google and Apple sign-in. Google goes through the backend (it sends the browser to Google and
+ * back, then signs the traveller in); Apple isn't connected yet, so it says so.
+ */
+export function SocialButtons({
+  verb,
+  next,
+}: {
+  verb: "Continue" | "Sign up";
+  next?: string | null;
+}) {
   const notYet = (provider: string) =>
     toast(`${provider} sign-in isn't available yet. Use your email for now.`);
+  const google = `/api/auth/google/start${next ? `?${new URLSearchParams({ next })}` : ""}`;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      <button type="button" style={socialStyle} onClick={() => notYet("Google")}>
+      {/* a plain link: the browser leaves for Google and comes back signed in */}
+      <a href={google} style={{ ...socialStyle, textDecoration: "none" }}>
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24">
           <path
             fill="#4285F4"
@@ -85,7 +98,7 @@ export function SocialButtons({ verb }: { verb: "Continue" | "Sign up" }) {
           />
         </svg>
         <span>{verb} with Google</span>
-      </button>
+      </a>
       <button type="button" style={socialStyle} onClick={() => notYet("Apple")}>
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24">
           <path
@@ -95,8 +108,41 @@ export function SocialButtons({ verb }: { verb: "Continue" | "Sign up" }) {
         </svg>
         <span>{verb} with Apple</span>
       </button>
+      <p
+        style={{
+          margin: 0,
+          fontSize: 12,
+          lineHeight: 1.5,
+          color: "var(--text-muted)",
+          textAlign: "center",
+        }}
+      >
+        By continuing with Google or Apple, you agree to the{" "}
+        <Link href="/terms" style={{ color: "var(--accent)" }}>
+          Terms
+        </Link>{" "}
+        and{" "}
+        <Link href="/privacy" style={{ color: "var(--accent)" }}>
+          Privacy Policy
+        </Link>
+        .
+      </p>
     </div>
   );
+}
+
+/** What went wrong when Google sent the traveller back (?oauth_error= on the login page). */
+export function oauthErrorMessage(code: string | null): string | null {
+  if (!code) return null;
+  const messages: Record<string, string> = {
+    cancelled: "You cancelled signing in with Google.",
+    expired: "That sign-in took too long or started in another browser. Try again.",
+    email_unverified:
+      "Your Google account's email isn't verified, so we can't use it to sign you in.",
+    provider_failed: "We couldn't finish signing in with Google. Try again in a moment.",
+    unavailable: "Google sign-in isn't available right now. Use your email instead.",
+  };
+  return messages[code] ?? "Signing in with Google didn't work. Try again.";
 }
 
 export function OrDivider({ text }: { text: string }) {

@@ -9,7 +9,14 @@ import { ApiError } from "@/shared/api/client";
 import { useIsClient } from "@/shared/lib/hooks";
 import { toast } from "@/shared/lib/toast";
 import { Dialog } from "@/shared/ui/Dialog";
-import { describedBy, Field, PasswordInput, SecondaryButton, SubmitButton } from "@/shared/ui/form";
+import {
+  describedBy,
+  Field,
+  inputClassName,
+  PasswordInput,
+  SecondaryButton,
+  SubmitButton,
+} from "@/shared/ui/form";
 import { AlertIcon, LockIcon } from "@/shared/ui/icons";
 import {
   useChangePassword,
@@ -75,11 +82,32 @@ function Row({
 export function SecuritySettings() {
   const [changing, setChanging] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const me = useMe();
+  // an account that only signs in with Google has no password yet (it can set one)
+  const hasPassword = me.data?.has_password ?? true;
+  const google = me.data?.sign_in_with.includes("google") ?? false;
   return (
     <div>
-      <Row label="Password" text="Changing it logs you out on every other device">
+      {google ? (
+        <>
+          <Row label="Google" text={`You can sign in with Google (${me.data?.email ?? ""})`}>
+            <span style={{ fontSize: 12, fontWeight: 600, color: "var(--status-free-text)" }}>
+              Connected
+            </span>
+          </Row>
+          <div style={{ borderTop: "1px solid var(--border)" }} />
+        </>
+      ) : null}
+      <Row
+        label="Password"
+        text={
+          hasPassword
+            ? "Changing it logs you out on every other device"
+            : "You sign in with Google. Set a password to log in with your email too"
+        }
+      >
         <button type="button" style={smallButton} onClick={() => setChanging(true)}>
-          Change
+          {hasPassword ? "Change" : "Set password"}
         </button>
       </Row>
       <div style={{ borderTop: "1px solid var(--border)" }} />
@@ -100,8 +128,16 @@ export function SecuritySettings() {
           Delete
         </button>
       </Row>
-      <ChangePasswordDialog open={changing} onClose={() => setChanging(false)} />
-      <DeleteAccountDialog open={deleting} onClose={() => setDeleting(false)} />
+      <ChangePasswordDialog
+        open={changing}
+        onClose={() => setChanging(false)}
+        hasPassword={hasPassword}
+      />
+      <DeleteAccountDialog
+        open={deleting}
+        onClose={() => setDeleting(false)}
+        hasPassword={hasPassword}
+      />
     </div>
   );
 }
@@ -213,36 +249,54 @@ const passwordSchema = z
     message: "Choose a password you haven't used here",
   });
 
-function ChangePasswordDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+function ChangePasswordDialog({
+  open,
+  onClose,
+  hasPassword,
+}: {
+  open: boolean;
+  onClose: () => void;
+  hasPassword: boolean;
+}) {
   return (
     <Dialog
       open={open}
       onClose={onClose}
-      title="Change password"
-      subtitle="You'll stay logged in here; other devices are logged out."
+      title={hasPassword ? "Change password" : "Set a password"}
+      subtitle={
+        hasPassword
+          ? "You'll stay logged in here; other devices are logged out."
+          : "Then you can log in with your email and this password, as well as with Google."
+      }
       icon={<LockIcon size={18} />}
       width={460}
     >
-      {open ? <ChangePasswordForm onDone={onClose} /> : null}
+      {open ? <ChangePasswordForm onDone={onClose} hasPassword={hasPassword} /> : null}
     </Dialog>
   );
 }
 
-function ChangePasswordForm({ onDone }: { onDone: () => void }) {
+/** Setting a first password (Google-only account): there's no current one to type. */
+const firstPasswordSchema = z.object({ current: z.string(), next: newPasswordField });
+
+function ChangePasswordForm({ onDone, hasPassword }: { onDone: () => void; hasPassword: boolean }) {
   const change = useChangePassword();
   const {
     register,
     handleSubmit,
     setError,
     formState: { errors },
-  } = useForm<z.input<typeof passwordSchema>>({ resolver: zodResolver(passwordSchema) });
+  } = useForm<z.input<typeof passwordSchema>>({
+    resolver: zodResolver(hasPassword ? passwordSchema : firstPasswordSchema),
+    defaultValues: { current: "", next: "" },
+  });
 
   const onSubmit = handleSubmit((v) =>
     change.mutate(
       { current_password: v.current, new_password: v.next },
       {
         onSuccess: () => {
-          toast("Password changed");
+          toast(hasPassword ? "Password changed" : "Password set");
           onDone();
         },
         onError: (error) => {
@@ -263,16 +317,18 @@ function ChangePasswordForm({ onDone }: { onDone: () => void }) {
       onSubmit={onSubmit}
       style={{ display: "flex", flexDirection: "column", gap: 16 }}
     >
-      <Field id="cp-current" label="Current password" error={errors.current?.message}>
-        <PasswordInput
-          id="cp-current"
-          autoComplete="current-password"
-          data-autofocus
-          aria-invalid={!!errors.current}
-          aria-describedby={describedBy("cp-current", errors.current?.message)}
-          {...register("current")}
-        />
-      </Field>
+      {hasPassword ? (
+        <Field id="cp-current" label="Current password" error={errors.current?.message}>
+          <PasswordInput
+            id="cp-current"
+            autoComplete="current-password"
+            data-autofocus
+            aria-invalid={!!errors.current}
+            aria-describedby={describedBy("cp-current", errors.current?.message)}
+            {...register("current")}
+          />
+        </Field>
+      ) : null}
       <Field
         id="cp-next"
         label="New password"
@@ -290,14 +346,22 @@ function ChangePasswordForm({ onDone }: { onDone: () => void }) {
       <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
         <SecondaryButton onClick={onDone}>Cancel</SecondaryButton>
         <SubmitButton loading={change.isPending} style={{ width: "auto", padding: "0 24px" }}>
-          Change password
+          {hasPassword ? "Change password" : "Set password"}
         </SubmitButton>
       </div>
     </form>
   );
 }
 
-function DeleteAccountDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+function DeleteAccountDialog({
+  open,
+  onClose,
+  hasPassword,
+}: {
+  open: boolean;
+  onClose: () => void;
+  hasPassword: boolean;
+}) {
   return (
     <Dialog
       open={open}
@@ -307,15 +371,28 @@ function DeleteAccountDialog({ open, onClose }: { open: boolean; onClose: () => 
       icon={<AlertIcon size={18} />}
       width={480}
     >
-      {open ? <DeleteAccountForm onCancel={onClose} /> : null}
+      {open ? <DeleteAccountForm onCancel={onClose} hasPassword={hasPassword} /> : null}
     </Dialog>
   );
 }
 
-function DeleteAccountForm({ onCancel }: { onCancel: () => void }) {
+function DeleteAccountForm({
+  onCancel,
+  hasPassword,
+}: {
+  onCancel: () => void;
+  hasPassword: boolean;
+}) {
   const remove = useDeleteAccount();
   const router = useRouter();
-  const schema = z.object({ password: z.string().min(1, MESSAGES.passwordRequired) });
+  // with a password it's typed again; a Google-only account types DELETE instead
+  const schema = hasPassword
+    ? z.object({ password: z.string().min(1, MESSAGES.passwordRequired) })
+    : z.object({
+        password: z.string().refine((v) => v.trim().toUpperCase() === "DELETE", {
+          message: "Type DELETE to confirm",
+        }),
+      });
   const {
     register,
     handleSubmit,
@@ -325,7 +402,7 @@ function DeleteAccountForm({ onCancel }: { onCancel: () => void }) {
 
   const onSubmit = handleSubmit((v) =>
     remove.mutate(
-      { password: v.password },
+      { password: hasPassword ? v.password : "" },
       {
         onSuccess: () => {
           toast("Your account was deleted", { afterNavigation: true });
@@ -350,17 +427,29 @@ function DeleteAccountForm({ onCancel }: { onCancel: () => void }) {
     >
       <Field
         id="da-password"
-        label="Enter your password to confirm"
+        label={hasPassword ? "Enter your password to confirm" : "Type DELETE to confirm"}
         error={errors.password?.message}
       >
-        <PasswordInput
-          id="da-password"
-          autoComplete="current-password"
-          data-autofocus
-          aria-invalid={!!errors.password}
-          aria-describedby={describedBy("da-password", errors.password?.message)}
-          {...register("password")}
-        />
+        {hasPassword ? (
+          <PasswordInput
+            id="da-password"
+            autoComplete="current-password"
+            data-autofocus
+            aria-invalid={!!errors.password}
+            aria-describedby={describedBy("da-password", errors.password?.message)}
+            {...register("password")}
+          />
+        ) : (
+          <input
+            id="da-password"
+            className={inputClassName}
+            autoComplete="off"
+            data-autofocus
+            aria-invalid={!!errors.password}
+            aria-describedby={describedBy("da-password", errors.password?.message)}
+            {...register("password")}
+          />
+        )}
       </Field>
       <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
         <SecondaryButton onClick={onCancel}>Cancel</SecondaryButton>

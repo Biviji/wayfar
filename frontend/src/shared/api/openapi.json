@@ -3912,7 +3912,9 @@
         "properties": {
           "current_password": {
             "type": "string",
-            "title": "Current Password"
+            "maxLength": 128,
+            "title": "Current Password",
+            "default": ""
           },
           "new_password": {
             "type": "string",
@@ -3921,7 +3923,6 @@
         },
         "type": "object",
         "required": [
-          "current_password",
           "new_password"
         ],
         "title": "ChangePasswordIn"
@@ -4001,13 +4002,12 @@
         "properties": {
           "password": {
             "type": "string",
-            "title": "Password"
+            "maxLength": 128,
+            "title": "Password",
+            "default": ""
           }
         },
         "type": "object",
-        "required": [
-          "password"
-        ],
         "title": "DeleteAccountIn"
       },
       "DestinationStatusOut": {
@@ -6137,6 +6137,21 @@
             "type": "boolean",
             "title": "Marketing Opt In"
           },
+          "has_password": {
+            "type": "boolean",
+            "title": "Has Password"
+          },
+          "sign_in_with": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "google",
+                "apple"
+              ]
+            },
+            "type": "array",
+            "title": "Sign In With"
+          },
           "onboarding": {
             "type": "string",
             "enum": [
@@ -6154,6 +6169,8 @@
           "name",
           "email_verified",
           "marketing_opt_in",
+          "has_password",
+          "sign_in_with",
           "onboarding"
         ],
         "title": "UserOut"

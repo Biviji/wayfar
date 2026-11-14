@@ -18,6 +18,7 @@ from app.core.security import (
     same,
     verify_password,
 )
+from app.modules.auth import oauth
 from app.modules.auth.models import EmailCode, PasswordReset, User, UserSession
 from app.modules.auth.schemas import RegisterIn, UserOut
 from app.modules.mail import service as mail
@@ -37,6 +38,8 @@ def to_out(db: Session, user: User) -> UserOut:
         name=user.name,
         email_verified=user.email_verified_at is not None,
         marketing_opt_in=user.marketing_opt_in,
+        has_password=user.password_hash is not None,
+        sign_in_with=oauth.providers_of(db, user.id),
         onboarding=step,
     )
 
@@ -349,8 +352,10 @@ def _tell_password_changed(db: Session, user: User) -> None:
 def change_password(
     db: Session, user: User, current: str, new: str, keep_token: str | None
 ) -> None:
-    """Sets a new password and logs out every other device (this one stays logged in)."""
-    _confirm_password(db, user, current, "current_password")
+    """Sets a new password and logs out every other device (this one stays logged in). An
+    account that only signs in with Google or Apple sets its first one without a current one."""
+    if user.password_hash is not None:
+        _confirm_password(db, user, current, "current_password")
     if current == new:
         raise field_error(
             400, "same_password", "new_password", "Choose a password you haven't used here"
@@ -372,8 +377,11 @@ def update_account(db: Session, user: User, marketing_opt_in: bool | None) -> Us
 
 
 def delete_account(db: Session, user: User, password: str) -> None:
-    """Removes the account; trips, profile, follows and sessions go with it (ON DELETE CASCADE)."""
-    _confirm_password(db, user, password, "password")
+    """Removes the account; trips, profile, follows and sessions go with it (ON DELETE CASCADE).
+    The password is asked again; an account without one (Google/Apple only) is confirmed by the
+    dialog alone."""
+    if user.password_hash is not None:
+        _confirm_password(db, user, password, "password")
     db.delete(user)
     db.commit()
 
