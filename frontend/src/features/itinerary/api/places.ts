@@ -24,6 +24,12 @@ export function usePlaceSearch(q: string, country?: string) {
   });
 }
 
+/** What is at a point on the map (a street or a building), or null. */
+export const placeAt = (lat: number, lng: number) =>
+  api<FoundPlace | null>(
+    `/places/reverse?${new URLSearchParams({ lat: String(lat), lng: String(lng) })}`,
+  );
+
 /** Where the trip's country is, to show it before any place is pinned. */
 export const useCountryArea = (country: string, name: string) =>
   useQuery({

@@ -39,7 +39,8 @@ import {
 import { ActivityDialog } from "./ActivityDialog";
 import { BookingIcon } from "./BookingIcon";
 import { CategoryIcon } from "./CategoryIcon";
-import { useCountryArea } from "../api/places";
+import type { MapSpot } from "@/shared/ui/MapView";
+import { placeAt, useCountryArea } from "../api/places";
 import { RouteMap } from "./RouteMap";
 import styles from "./itinerary.module.css";
 
@@ -126,6 +127,22 @@ function Planner({
     item: null,
   });
   const openAdd = () => setDialog({ open: true, item: null });
+  /** A place picked on the map; a dropped pin first gets the address there. */
+  async function addFromMap(spot: MapSpot) {
+    const prefill = spotToActivity(spot);
+    if (spot.dropped) {
+      const found = await placeAt(spot.lat, spot.lng).catch(() => null);
+      // "31 Taito, Taito, Tokyo…" already names the street; else "Name, address"
+      const name = !found
+        ? ""
+        : found.address.includes(found.name)
+          ? found.address
+          : [found.name, found.address].filter(Boolean).join(", ");
+      prefill.place = name.slice(0, 200) || `${spot.lat.toFixed(5)}, ${spot.lng.toFixed(5)}`;
+      prefill.pin = { lat: spot.lat, lng: spot.lng, placeId: found?.id ?? null };
+    }
+    setDialog({ open: true, item: null, prefill });
+  }
   const openEdit = (item: PlanItem) => setDialog({ open: true, item });
 
   const outside = (items.data ?? []).filter((i) => !days.includes(i.day));
@@ -279,7 +296,7 @@ function Planner({
             stops={stops}
             dayLabel={`${chip.weekday}, ${chip.date}`}
             area={area.data}
-            onPick={(spot) => setDialog({ open: true, item: null, prefill: spotToActivity(spot) })}
+            onPick={(spot) => void addFromMap(spot)}
           />
           <section className={`${styles.card} ${styles.tripCard}`}>
             <div className={styles.sideHead}>

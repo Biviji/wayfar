@@ -108,18 +108,35 @@ export const itemToForm = (item: PlanItem): ActivityForm => ({
       : null,
 });
 
-/** A sight clicked on the map, as a new activity: "Visit Sensō-ji", pinned where it is. */
+type SpotGroup = "sight" | "food" | "shop" | "transport" | "stay" | "other";
+
+const SPOT_ACTIVITY: Record<SpotGroup, { verb: string; category: Category }> = {
+  sight: { verb: "Visit", category: "sightseeing" },
+  food: { verb: "Eat at", category: "food" },
+  shop: { verb: "Shop at", category: "shopping" },
+  transport: { verb: "Go to", category: "transport" },
+  stay: { verb: "Stay at", category: "stay" },
+  other: { verb: "Go to", category: "other" },
+};
+
+/**
+ * A place clicked on the map, as a new activity: "Visit Sensō-ji", "Shop at Lawson", pinned
+ * where it is. A dropped pin has no name yet: its address (if found) becomes the place.
+ */
 export const spotToActivity = (spot: {
   name: string;
   lat: number;
   lng: number;
-  group: "sight" | "food" | "shop";
-}): Partial<ActivityForm> => ({
-  title: `${spot.group === "food" ? "Eat at" : "Visit"} ${spot.name}`.slice(0, 120),
-  category: spot.group === "food" ? "food" : spot.group === "shop" ? "shopping" : "sightseeing",
-  place: spot.name.slice(0, 200),
-  pin: { lat: spot.lat, lng: spot.lng, placeId: null },
-});
+  group: SpotGroup;
+}): Partial<ActivityForm> => {
+  const { verb, category } = SPOT_ACTIVITY[spot.group];
+  return {
+    title: spot.name ? `${verb} ${spot.name}`.slice(0, 120) : "",
+    category,
+    place: spot.name.slice(0, 200),
+    pin: { lat: spot.lat, lng: spot.lng, placeId: null },
+  };
+};
 
 /** The API body: blank optional fields are sent as null (which also clears them on edit). */
 export const formToItem = (v: ActivityValues): PlanItemInput => ({

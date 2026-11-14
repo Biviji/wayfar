@@ -120,7 +120,7 @@ export function RouteMap({
           : `Nothing pinned on ${dayLabel} yet`}
         {unpinned ? ` · ${plural(unpinned, "place", "places")} without a pin` : ""}.{" "}
         {onPick
-          ? "Zoom in to see sights, and click one to add it."
+          ? "Click a place on the map, or anywhere to drop a pin, to add it."
           : "Pick a place from the search when adding an activity."}
       </p>
       <Dialog
@@ -131,14 +131,41 @@ export function RouteMap({
         width={1100}
       >
         {big ? (
-          <div className={styles.bigMap}>
-            <MapView
-              pins={pins}
-              area={area}
-              label={`Large map of ${dayLabel}`}
-              onPick={pickBig}
-              pickLabel={pickLabel}
-            />
+          <div className={styles.bigLayout}>
+            <ol className={styles.bigStops} aria-label={`Plan for ${dayLabel}`}>
+              {stops.length === 0 ? (
+                <li className={styles.bigEmpty}>
+                  Nothing planned yet. Click a place on the map, or anywhere to drop a pin.
+                </li>
+              ) : null}
+              {stops.map((s) => {
+                const n = pinned.findIndex((p) => p.key === s.key);
+                return (
+                  <li key={s.key} className={styles.bigStop}>
+                    <span className={styles.bigNum} data-off={n < 0 || undefined}>
+                      {n < 0 ? "–" : n + 1}
+                    </span>
+                    <span className={styles.bigText}>
+                      <strong>{s.title}</strong>
+                      <span>
+                        {s.time || "Any time"}
+                        {n < 0 ? " · not on the map" : ""}
+                      </span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+            <div className={styles.bigMap}>
+              <MapView
+                pins={pins}
+                area={area}
+                label={`Large map of ${dayLabel}`}
+                onPick={pickBig}
+                pickLabel={pickLabel}
+                filters
+              />
+            </div>
           </div>
         ) : null}
       </Dialog>

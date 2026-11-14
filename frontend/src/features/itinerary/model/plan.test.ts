@@ -112,5 +112,17 @@ describe("plan model", () => {
       category: "food",
     });
     expect(spotToActivity({ name: "Ameyoko", group: "shop", ...at }).category).toBe("shopping");
+    expect(spotToActivity({ name: "Lawson", group: "shop", ...at }).title).toBe("Shop at Lawson");
+    expect(spotToActivity({ name: "Ueno", group: "transport", ...at })).toMatchObject({
+      title: "Go to Ueno",
+      category: "transport",
+    });
+    expect(spotToActivity({ name: "Hotel Gracery", group: "stay", ...at }).category).toBe("stay");
+    // a dropped pin: no name yet, the traveller says what they'll do there
+    expect(spotToActivity({ name: "", group: "other", ...at })).toMatchObject({
+      title: "",
+      place: "",
+      pin: { ...at, placeId: null },
+    });
   });
 });
