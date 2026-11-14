@@ -9,6 +9,7 @@ import math
 import re
 import sqlite3
 import threading
+import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
@@ -41,6 +42,24 @@ CREATE TABLE IF NOT EXISTS imported (country TEXT PRIMARY KEY, release TEXT, pla
 
 # a map view wider than this (degrees) shows too much to list: zoom in first
 MAX_SPAN = 0.6
+# a search near a point looks this far around it first (~15 km), at up to this many places
+NEAR_DEGREES = 0.14
+NEAR_CANDIDATES = 60_000
+# then up to this many matches from the whole country
+WIDE_CANDIDATES = 400
+
+
+def _plain(text: str) -> str:
+    """Lower case without accents: "Café" → "cafe"."""
+    return "".join(
+        c for c in unicodedata.normalize("NFKD", text.casefold()) if not unicodedata.combining(c)
+    )
+
+
+def _matches(row: sqlite3.Row, words: list[str]) -> bool:
+    """Every word starts a word of the place's name, kind or address."""
+    text = re.findall(r"\w+", _plain(f"{row['name']} {row['category'] or ''} {row['address']}"))
+    return all(any(t.startswith(w) for t in text) for w in words)
 
 
 def _km(a: tuple[float, float], b: tuple[float, float]) -> float:
@@ -74,28 +93,51 @@ class LocalPlaces:
     def search(
         self, q: str, country: str | None, near: tuple[float, float] | None, limit: int = 10
     ) -> list[PlaceOut]:
-        words = re.findall(r"\w+", q.casefold())
+        """Places whose name, kind or address has words starting with each word of `q`: the
+        nearest good matches around `near` first, then from the rest of the country."""
+        words = re.findall(r"\w+", _plain(q))
         if not words:
             return []
-        # every word, each as the start of a word: "kolola pu" finds "Kolola Pushta"
-        match = " ".join(f'{{name category address}} : "{w}"*' for w in words)
-        if country:
-            match = f'country : "{country.lower()}" AND {match}'
-        sql = (
-            "SELECT p.*, bm25(place_text, 10.0, 3.0, 1.0, 0.0) AS rank FROM place_text"
-            " JOIN place p ON p.rowid = place_text.rowid WHERE place_text MATCH ?"
-            " ORDER BY rank LIMIT 300"
-        )
-        args: list[object] = [match]
+        found: dict[str, sqlite3.Row] = {}
+        if near:
+            # around the map's middle first: a quick look at the places in a box, no index
+            for row in self._near(near, NEAR_DEGREES):
+                if _matches(row, words):
+                    found[row["id"]] = row
+        if len(found) < limit:
+            # then the whole country, through the text index; the first matches are enough
+            # (ranking every match of "ca" in a country of millions is what made it slow)
+            match = " ".join(f'{{name category address}} : "{w}"*' for w in words)
+            if country:
+                match = f'country : "{country.lower()}" AND {match}'
+            with self._lock:
+                rows = self._db.execute(
+                    "SELECT p.* FROM place_text JOIN place p ON p.rowid = place_text.rowid"
+                    " WHERE place_text MATCH ? LIMIT ?",
+                    [match, WIDE_CANDIDATES],
+                ).fetchall()
+            for row in rows:
+                found.setdefault(row["id"], row)
+
+        def order(r: sqlite3.Row) -> tuple[int, float, int]:
+            # the words in the name before only in the kind or address, then the nearer
+            in_name = all(
+                any(t.startswith(w) for t in re.findall(r"\w+", _plain(r["name"]))) for w in words
+            )
+            far = _km(near, (r["lat"], r["lng"])) if near else 0.0
+            return (0 if in_name else 1, round(far, 1), -int(r["score"]))
+
+        return [_out(r) for r in sorted(found.values(), key=order)[:limit]]
+
+    def _near(self, at: tuple[float, float], degrees: float) -> list[sqlite3.Row]:
+        lat, lng = at
         with self._lock:
-            rows = self._db.execute(sql, args).fetchall()
-
-        def order(r: sqlite3.Row) -> float:
-            # a better match first; among similar ones the nearer (bm25: lower is better)
-            far = math.log1p(_km(near, (r["lat"], r["lng"]))) if near else 0.0
-            return float(r["rank"]) + 1.5 * far - 0.2 * float(r["score"])
-
-        return [_out(r) for r in sorted(rows, key=order)[:limit]]
+            return self._db.execute(
+                "SELECT p.* FROM place_where w JOIN place p ON p.rowid = w.id"
+                " WHERE w.min_lat <= ? AND w.max_lat >= ? AND w.min_lng <= ? AND w.max_lng >= ?"
+                " LIMIT ?",
+                [lat + degrees, lat - degrees, lng + degrees, lng - degrees, NEAR_CANDIDATES],
+            ).fetchall()
 
     def around(
         self,
