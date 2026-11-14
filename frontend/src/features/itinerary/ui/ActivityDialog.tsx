@@ -416,7 +416,11 @@ export function ActivityDialog({
       </form>
       <PlaceMapPicker
         open={picking}
-        onClose={() => setPicking(false)}
+        onClose={() => {
+          setPicking(false);
+          // back in the form at the place field (the map button stays plain, no ring)
+          requestAnimationFrame(() => document.getElementById("act-place")?.focus());
+        }}
         onPick={(spot) => void applySpot(spot)}
         pins={pickerPins}
         area={area}

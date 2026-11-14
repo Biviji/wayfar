@@ -53,6 +53,9 @@ export function Dialog({
       aria-labelledby={titleId}
       onCancel={(e) => {
         e.preventDefault(); // we decide when to close (keeps React state in charge)
+        // a dialog opened from another one: Esc closes only this one (React would pass the
+        // event on to the dialog it was opened from)
+        e.stopPropagation();
         onClose();
       }}
       onClick={(e) => {

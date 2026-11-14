@@ -1373,10 +1373,10 @@ label.legend {
   background: transparent;
   color: var(--accent);
   cursor: pointer;
-  transition: background-color 140ms ease;
+  transition: color 140ms ease;
 }
 .placeMapButton:hover {
-  background: var(--accent-soft);
+  color: var(--accent-hover);
 }
 .placeMapButton:focus-visible {
   outline: 2px solid var(--accent);
