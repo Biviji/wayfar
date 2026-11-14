@@ -23,6 +23,14 @@ export interface MapPin {
   /** Shown beside the pin, e.g. "Ichiran Ramen". */
   name?: string;
   icon?: ReactNode;
+  /** The pin can be clicked: it opens a card like a place on the map (see `card`). */
+  selectable?: boolean;
+}
+
+/** What a place's card says and offers, instead of the single "pick" button. */
+export interface MapCard {
+  note?: string;
+  actions: { label: string; tone?: "primary" | "secondary" | "danger"; run: () => void }[];
 }
 
 export interface MapArea {
@@ -182,6 +190,10 @@ export function MapView({
   onPick,
   pickLabel = "Add",
   filters = false,
+  overlay,
+  focus,
+  onCenter,
+  card,
 }: {
   pins: MapPin[];
   area?: MapArea | null;
@@ -194,6 +206,17 @@ export function MapView({
   pickLabel?: string;
   /** Show chips to hide kinds of places (sights, food, shops…). */
   filters?: boolean;
+  /** Shown over the top of the map, above the filter chips (e.g. a place search). */
+  overlay?: ReactNode;
+  /** Fly to this place and open its card (e.g. a search result). Change `key` to repeat. */
+  focus?: (MapSpot & { key: string }) | null;
+  /** The map's centre after each move, e.g. to search near what is on screen. */
+  onCenter?: (center: { lat: number; lng: number }) => void;
+  /**
+   * A card of its own for a place (e.g. "Chosen for this activity" with Remove), or null for
+   * the usual one. A selectable pin's spot has `pinId`.
+   */
+  card?: (spot: MapSpot & { pinId?: string }) => MapCard | null;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
@@ -202,7 +225,9 @@ export function MapView({
   const lib = useRef<typeof import("maplibre-gl") | null>(null);
   /** Puts the pins (or the area) in view; kept for when the box changes size. */
   const frame = useRef<(animate: boolean) => void>(() => {});
-  const pick = useRef({ onPick, pickLabel });
+  const pick = useRef({ onPick, pickLabel, onCenter, card });
+  /** Opens a place's card (set once the map exists). */
+  const showSpot = useRef<(spot: MapSpot, at: [number, number], y: number) => void>(() => {});
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [hidden, setHidden] = useState<ReadonlySet<MapFilter>>(new Set());
@@ -210,7 +235,7 @@ export function MapView({
   const [bodies, setBodies] = useState<{ el: HTMLElement; pin: MapPin }[]>([]);
 
   useEffect(() => {
-    pick.current = { onPick, pickLabel };
+    pick.current = { onPick, pickLabel, onCenter, card };
   });
 
   // create the map once
@@ -248,25 +273,35 @@ export function MapView({
         });
 
         // a place clicked: its name and a button to add it. Anywhere else: a dropped pin.
-        const show = (spot: MapSpot, at: [number, number], y: number) => {
+        const show = (spot: MapSpot & { pinId?: string }, at: [number, number], y: number) => {
+          const custom = pick.current.card?.(spot) ?? null;
           const body = document.createElement("div");
           body.className = styles.popup;
           const title = document.createElement("strong");
           title.textContent = spot.dropped ? "Dropped pin" : spot.name;
           const what = document.createElement("span");
-          what.textContent = spot.dropped
-            ? "We'll look up the address"
-            : spot.kind.replace(/_/g, " ");
+          what.textContent =
+            custom?.note ??
+            (spot.dropped ? "We'll look up the address" : spot.kind.replace(/_/g, " "));
           body.append(title, what);
-          const add = document.createElement("button");
-          add.type = "button";
-          add.className = styles.popupButton;
-          add.textContent = pick.current.pickLabel;
-          add.addEventListener("click", () => {
-            popup.current?.remove();
-            pick.current.onPick?.(spot);
-          });
-          body.append(add);
+          const actions: MapCard["actions"] = custom
+            ? custom.actions
+            : [{ label: pick.current.pickLabel, run: () => pick.current.onPick?.(spot) }];
+          const row = document.createElement("div");
+          row.className = styles.popupActions;
+          for (const a of actions) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = styles.popupButton;
+            button.dataset.tone = a.tone ?? "primary";
+            button.textContent = a.label;
+            button.addEventListener("click", () => {
+              popup.current?.remove();
+              a.run();
+            });
+            row.append(button);
+          }
+          if (actions.length) body.append(row);
           popup.current?.remove();
           popup.current = new m.Popup({
             closeButton: true,
@@ -279,6 +314,7 @@ export function MapView({
             .setDOMContent(body)
             .addTo(instance);
         };
+        showSpot.current = show;
         const placesAt = (point: [number, number]) =>
           instance.queryRenderedFeatures(point, {
             layers: Object.keys(LAYER_GROUPS).filter((id) => instance.getLayer(id)),
@@ -313,7 +349,23 @@ export function MapView({
 
         map.current = instance;
         // pin names that would cover another pin or name are hidden (the number stays)
-        instance.on("moveend", () => declutter(el));
+        // and again whenever the map moves or settles (at most once a frame): the pins can be
+        // drawn mid-move, and a move that ends before them leaves stale names hidden
+        let queued = 0;
+        const recheck = () => {
+          if (queued) return;
+          queued = requestAnimationFrame(() => {
+            queued = 0;
+            declutter(el);
+          });
+        };
+        instance.on("move", recheck);
+        instance.on("idle", recheck);
+        instance.on("moveend", () => {
+          declutter(el);
+          const c = instance.getCenter();
+          pick.current.onCenter?.({ lat: c.lat, lng: c.lng });
+        });
         if (process.env.NODE_ENV !== "production") {
           // lets the browser tests find what's on the map
           (el as HTMLElement & { wfMap?: MapLibreMap }).wfMap = instance;
@@ -339,6 +391,10 @@ export function MapView({
   const pinsKey = JSON.stringify(pins.map((p) => [p.id, p.lat, p.lng, p.label, p.title, p.name]));
   const areaKey = JSON.stringify(area ?? null);
   const latestPins = useRef(pins);
+  const selectableKey = pins
+    .filter((p) => p.selectable)
+    .map((p) => p.id)
+    .join();
   useEffect(() => {
     latestPins.current = pins;
   });
@@ -346,6 +402,7 @@ export function MapView({
   // pins, the curved route between them, and the view
   useEffect(() => {
     void pinsKey;
+    void selectableKey;
     const pins = latestPins.current;
     const area = JSON.parse(areaKey) as MapArea | null;
     const m = map.current;
@@ -356,6 +413,22 @@ export function MapView({
     const made = pins.map((pin) => {
       const el = document.createElement("div");
       el.className = styles.marker;
+      if (pin.selectable) {
+        // a pin that opens its card; the click stays off the map (no dropped pin under it)
+        el.dataset.selectable = "";
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const spot = {
+            name: pin.name ?? pin.title,
+            lat: pin.lat,
+            lng: pin.lng,
+            kind: "planned",
+            group: "other" as const,
+            pinId: pin.id,
+          };
+          showSpot.current(spot, [pin.lng, pin.lat], 999);
+        });
+      }
       // the number's centre sits on the place; the name runs to the right
       const marker = new L.Marker({ element: el, anchor: "left", offset: [-14, 0] })
         .setLngLat([pin.lng, pin.lat])
@@ -430,7 +503,22 @@ export function MapView({
     };
     m.resize();
     frame.current(!reducedMotion());
-  }, [ready, pinsKey, areaKey, route]);
+  }, [ready, pinsKey, selectableKey, areaKey, route]);
+
+  // a place to show (a search result): fly there and open its card
+  const focusKey = focus?.key;
+  const latestFocus = useRef(focus);
+  useEffect(() => {
+    latestFocus.current = focus;
+  });
+  useEffect(() => {
+    const spot = latestFocus.current;
+    const m = map.current;
+    if (!ready || !m || !spot || !focusKey) return;
+    const at: [number, number] = [spot.lng, spot.lat];
+    m.flyTo({ center: at, zoom: Math.max(m.getZoom(), 16), animate: !reducedMotion() });
+    m.once("moveend", () => showSpot.current(spot, at, 999));
+  }, [ready, focusKey]);
 
   // the filter chips: hide the layers of the kinds switched off
   useEffect(() => {
@@ -444,33 +532,41 @@ export function MapView({
 
   // once the pins' names are on screen, hide the ones that overlap
   useEffect(() => {
-    if (box.current) declutter(box.current);
+    const el = box.current;
+    if (!el) return;
+    const frameId = requestAnimationFrame(() => declutter(el));
+    return () => cancelAnimationFrame(frameId);
   }, [bodies]);
 
   if (!KEY) return null;
   return (
     <div className={`${styles.wrap} ${className ?? ""}`}>
       <div ref={box} className={styles.map} role="region" aria-label={label} />
-      {filters ? (
-        <div className={styles.filters} role="group" aria-label="Show on the map">
-          {FILTERS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              className={styles.filter}
-              aria-pressed={!hidden.has(f.id)}
-              onClick={() =>
-                setHidden((h) => {
-                  const next = new Set(h);
-                  if (next.has(f.id)) next.delete(f.id);
-                  else next.add(f.id);
-                  return next;
-                })
-              }
-            >
-              {f.label}
-            </button>
-          ))}
+      {overlay || filters ? (
+        <div className={styles.top}>
+          {overlay}
+          {filters ? (
+            <div className={styles.filters} role="group" aria-label="Show on the map">
+              {FILTERS.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  className={styles.filter}
+                  aria-pressed={!hidden.has(f.id)}
+                  onClick={() =>
+                    setHidden((h) => {
+                      const next = new Set(h);
+                      if (next.has(f.id)) next.delete(f.id);
+                      else next.add(f.id);
+                      return next;
+                    })
+                  }
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          ) : null}
         </div>
       ) : null}
       {bodies.map(({ el, pin }) =>
