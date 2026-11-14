@@ -184,6 +184,7 @@ function Planner({
   // reordering the day: drag a row, or Move earlier / later in its menu
   const reorder = useReorderPlanItems(trip.id);
   const update = useUpdatePlanItem(trip.id);
+  const remove = useDeletePlanItem(trip.id);
   const dayIds = (grouped.get(day) ?? []).map((i) => i.id);
   type Drag = { id: string; over?: { id: string; where: "before" | "after" } } | null;
   const [drag, setDragState] = useState<Drag>(null);
@@ -358,6 +359,26 @@ function Planner({
             onEditStop={(id) => {
               const found = (items.data ?? []).find((i) => i.id === id);
               if (found) openEdit(found);
+            }}
+            onSetPlace={(id, spot) =>
+              void spotPlace(spot).then(({ place, pin }) => {
+                const found = (items.data ?? []).find((i) => i.id === id);
+                update.mutate(
+                  { id, place, lat: pin.lat, lng: pin.lng, place_id: pin.placeId },
+                  {
+                    onSuccess: () => toast(`${found?.title ?? "Activity"}: place set to ${place}`),
+                    onError: (e) =>
+                      toast(e instanceof Error ? e.message : "We couldn't change the place"),
+                  },
+                );
+              })
+            }
+            onDeleteStop={(id) => {
+              const found = (items.data ?? []).find((i) => i.id === id);
+              remove.mutate(id, {
+                onSuccess: () => toast(`Deleted ${found?.title ?? "the activity"}`),
+                onError: (e) => toast(e instanceof Error ? e.message : "We couldn't delete it"),
+              });
             }}
             onRemovePlace={(id) => {
               const found = (items.data ?? []).find((i) => i.id === id);

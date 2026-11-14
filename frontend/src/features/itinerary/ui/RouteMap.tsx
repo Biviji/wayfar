@@ -10,7 +10,7 @@ import {
   type MapSpot,
 } from "@/shared/ui/MapView";
 import { metresBetween } from "../model/plan";
-import { ExpandIcon, MapIcon } from "@/shared/ui/icons";
+import { CloseIcon, ExpandIcon, MapIcon, PencilIcon, PinIcon, TrashIcon } from "@/shared/ui/icons";
 import type { Category } from "../api/itinerary";
 import { CategoryIcon } from "./CategoryIcon";
 import { SearchableMap } from "./SearchableMap";
@@ -60,6 +60,10 @@ function curve(pts: { x: number; y: number }[]) {
 
 const short = (s: string, max = 15) => (s.length > max ? `${s.slice(0, max - 1)}…` : s);
 
+/** A new key each time a stop is shown, so showing it again flies there again. */
+const focusCount = { n: 0 };
+const nextFocus = () => ++focusCount.n;
+
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /**
@@ -98,6 +102,8 @@ export function RouteMap({
   country,
   onEditStop,
   onRemovePlace,
+  onSetPlace,
+  onDeleteStop,
 }: {
   stops: RouteStop[];
   dayLabel: string;
@@ -111,8 +117,23 @@ export function RouteMap({
   onEditStop?: (id: string) => void;
   /** A stop's card on the map: take its place off (the activity stays). */
   onRemovePlace?: (id: string) => void;
+  /** Give an activity this place (from the expanded map). */
+  onSetPlace?: (id: string, spot: MapSpot) => void;
+  /** Delete an activity (from the expanded map's list). */
+  onDeleteStop?: (id: string) => void;
 }) {
   const [big, setBig] = useState(false);
+  /** The activity whose place the next click on the expanded map sets. */
+  const [placing, setPlacing] = useState<string | null>(null);
+  /** The stop the expanded map shows (clicked in its list). */
+  const [focus, setFocus] = useState<(MapSpot & { key: string; pinId?: string }) | null>(null);
+  const [deleting, setDeleting] = useState<string | null>(null);
+  const openBig = (placeFor: string | null = null) => {
+    setPlacing(placeFor);
+    setFocus(null);
+    setDeleting(null);
+    setBig(true);
+  };
   if (!mapsEnabled) return <RouteSketch stops={stops.filter((s) => s.place)} dayLabel={dayLabel} />;
   const pinned = stops.filter(
     (s): s is RouteStop & { lat: number; lng: number } => s.lat != null && s.lng != null,
@@ -146,6 +167,12 @@ export function RouteMap({
           onEditStop(s.key);
         },
       });
+    if (onSetPlace)
+      actions.push({
+        label: "Change place",
+        tone: "secondary",
+        run: () => (closeBig ? setPlacing(s.key) : openBig(s.key)),
+      });
     if (onRemovePlace)
       actions.push({ label: "Remove from map", tone: "danger", run: () => onRemovePlace(s.key) });
     return {
@@ -154,6 +181,42 @@ export function RouteMap({
     };
   };
   const pickLabel = `Add to ${dayLabel}`;
+  const placingStop = placing ? stops.find((s) => s.key === placing) : undefined;
+  // choosing a place for an activity: any place (or a dropped pin) can become it
+  const bigCard = (spot: MapSpot & { pinId?: string }): MapCard | null => {
+    if (placingStop && onSetPlace && spot.pinId !== placingStop.key && !stopAt(spot)) {
+      return {
+        note: `Set as the place for "${placingStop.title}"`,
+        actions: [
+          {
+            label: "Use this place",
+            run: () => {
+              onSetPlace(placingStop.key, spot);
+              setPlacing(null);
+            },
+          },
+          { label: "Cancel", tone: "secondary", run: () => setPlacing(null) },
+        ],
+      };
+    }
+    return stopCard(true)(spot);
+  };
+  const showStop = (s: RouteStop) => {
+    if (s.lat == null || s.lng == null) {
+      setPlacing(s.key);
+      return;
+    }
+    setPlacing(null);
+    setFocus({
+      key: `${s.key}-${nextFocus()}`,
+      pinId: s.key,
+      name: s.title,
+      lat: s.lat,
+      lng: s.lng,
+      kind: "planned",
+      group: "other",
+    });
+  };
   // the expanded map is used instead of the small one, so picking from it closes it
   const pickBig = onPick
     ? (spot: MapSpot) => {
@@ -180,7 +243,7 @@ export function RouteMap({
           className={styles.mapExpand}
           aria-label="Expand the map"
           title="Expand the map"
-          onClick={() => setBig(true)}
+          onClick={() => openBig()}
         >
           <ExpandIcon size={16} />
         </button>
@@ -193,7 +256,10 @@ export function RouteMap({
       </p>
       <Dialog
         open={big}
-        onClose={() => setBig(false)}
+        onClose={() => {
+          setBig(false);
+          setPlacing(null);
+        }}
         title={`Route for ${dayLabel}`}
         subtitle={pinned.length ? plural(pinned.length, "stop", "stops") : undefined}
         width={1100}
@@ -208,18 +274,104 @@ export function RouteMap({
               ) : null}
               {stops.map((s) => {
                 const off = s.lat == null || s.lng == null;
+                const confirming = deleting === s.key;
                 return (
-                  <li key={s.key} className={styles.bigStop}>
-                    <span className={styles.bigNum} data-off={off || undefined}>
-                      {s.n}
-                    </span>
-                    <span className={styles.bigText}>
-                      <strong>{s.title}</strong>
-                      <span>
-                        {s.time || "Any time"}
-                        {off ? " · not on the map" : ""}
+                  <li
+                    key={s.key}
+                    className={styles.bigStop}
+                    data-active={placing === s.key || undefined}
+                  >
+                    <button
+                      type="button"
+                      className={styles.bigShow}
+                      onClick={() => showStop(s)}
+                      title={off ? "Choose its place on the map" : "Show on the map"}
+                    >
+                      <span className={styles.bigNum} data-off={off || undefined}>
+                        {s.n}
                       </span>
-                    </span>
+                      <span className={styles.bigText}>
+                        <strong>{s.title}</strong>
+                        <span>
+                          {s.time || "Any time"}
+                          {off ? " · not on the map" : s.place ? ` · ${s.place}` : ""}
+                        </span>
+                      </span>
+                    </button>
+                    {confirming ? (
+                      <span className={styles.bigConfirm}>
+                        Delete?
+                        <button
+                          type="button"
+                          className={styles.bigDanger}
+                          onClick={() => {
+                            setDeleting(null);
+                            onDeleteStop?.(s.key);
+                          }}
+                        >
+                          Delete
+                        </button>
+                        <button
+                          type="button"
+                          className={styles.bigLink}
+                          onClick={() => setDeleting(null)}
+                        >
+                          Keep
+                        </button>
+                      </span>
+                    ) : (
+                      <span className={styles.bigActions}>
+                        {onEditStop ? (
+                          <button
+                            type="button"
+                            className={styles.bigIcon}
+                            aria-label={`Edit ${s.title}`}
+                            title="Edit"
+                            onClick={() => {
+                              setBig(false);
+                              onEditStop(s.key);
+                            }}
+                          >
+                            <PencilIcon size={14} />
+                          </button>
+                        ) : null}
+                        {onSetPlace ? (
+                          <button
+                            type="button"
+                            className={styles.bigIcon}
+                            aria-label={`${off ? "Choose" : "Change"} the place of ${s.title} on the map`}
+                            title={off ? "Choose its place on the map" : "Change its place"}
+                            aria-pressed={placing === s.key}
+                            onClick={() => setPlacing(placing === s.key ? null : s.key)}
+                          >
+                            <PinIcon size={14} />
+                          </button>
+                        ) : null}
+                        {onRemovePlace && !off ? (
+                          <button
+                            type="button"
+                            className={styles.bigIcon}
+                            aria-label={`Remove ${s.title} from the map`}
+                            title="Remove from the map"
+                            onClick={() => onRemovePlace(s.key)}
+                          >
+                            <CloseIcon size={12} />
+                          </button>
+                        ) : null}
+                        {onDeleteStop ? (
+                          <button
+                            type="button"
+                            className={styles.bigIcon}
+                            data-danger
+                            aria-label={`Delete ${s.title}`}
+                            title="Delete the activity"
+                            onClick={() => setDeleting(s.key)}
+                          >
+                            <TrashIcon size={14} />
+                          </button>
+                        ) : null}
+                      </span>
+                    )}
                   </li>
                 );
               })}
@@ -232,9 +384,23 @@ export function RouteMap({
                 label={`Large map of ${dayLabel}`}
                 onPick={pickBig}
                 pickLabel={pickLabel}
-                card={stopCard(true)}
+                card={bigCard}
+                focus={focus}
+                onFocus={setFocus}
                 filters
               />
+              {placingStop ? (
+                <div className={styles.placing} role="status">
+                  <PinIcon size={14} />
+                  <span>
+                    Choose a place for <strong>{placingStop.title}</strong>: click a place, search,
+                    or click anywhere to drop a pin.
+                  </span>
+                  <button type="button" onClick={() => setPlacing(null)}>
+                    Cancel
+                  </button>
+                </div>
+              ) : null}
             </div>
           </div>
         ) : null}

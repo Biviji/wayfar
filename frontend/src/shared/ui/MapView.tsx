@@ -219,7 +219,7 @@ export function MapView({
   /** Shown over the top of the map, above the filter chips (e.g. a place search). */
   overlay?: ReactNode;
   /** Fly to this place and open its card (e.g. a search result). Change `key` to repeat. */
-  focus?: (MapSpot & { key: string }) | null;
+  focus?: (MapSpot & { key: string; pinId?: string }) | null;
   /** The map's centre after each move, e.g. to search near what is on screen. */
   onCenter?: (center: { lat: number; lng: number }) => void;
   /**

@@ -5,15 +5,24 @@ import { MapView, type MapApi, type MapSpot } from "@/shared/ui/MapView";
 import { MapSearch } from "./MapSearch";
 
 /** A map with a place search over it that looks near what is on screen. */
+type Focus = (MapSpot & { key: string; pinId?: string }) | null;
+
 export function SearchableMap({
   country,
+  focus: shown,
+  onFocus,
   ...map
 }: Omit<ComponentProps<typeof MapView>, "overlay" | "focus" | "onCenter" | "onReady"> & {
   /** The trip's country (ISO code): results come from there. */
   country?: string;
+  /** The place shown (with `onFocus`, the page decides, e.g. a stop clicked in a list). */
+  focus?: Focus;
+  onFocus?: (focus: Focus) => void;
 }) {
   const [center, setCenter] = useState<{ lat: number; lng: number } | null>(null);
-  const [focus, setFocus] = useState<(MapSpot & { key: string }) | null>(null);
+  const [own, setOwn] = useState<Focus>(null);
+  const focus = onFocus ? (shown ?? null) : own;
+  const setFocus = onFocus ?? setOwn;
   const [api, setApi] = useState<MapApi | null>(null);
   return (
     <MapView

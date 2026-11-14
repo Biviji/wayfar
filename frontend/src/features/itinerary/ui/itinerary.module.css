@@ -1112,7 +1112,7 @@ label.legend {
 /* the expanded map: the day's plan beside it */
 .bigLayout {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: 330px minmax(0, 1fr);
   gap: 16px;
   height: min(70vh, 640px);
 }
@@ -1132,11 +1132,143 @@ label.legend {
 }
 .bigStop {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 8px 10px;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 4px;
   border: 1px solid var(--border);
   border-radius: 10px;
+  transition: border-color 140ms ease;
+}
+.bigStop:hover,
+.bigStop[data-active] {
+  border-color: var(--accent);
+}
+.bigStop[data-active] {
+  background: var(--accent-soft);
+}
+.bigShow {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bigShow:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+.bigShow .bigText span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bigActions {
+  flex-shrink: 0;
+  display: flex;
+  gap: 2px;
+  opacity: 0.55;
+  transition: opacity 140ms ease;
+}
+.bigStop:hover .bigActions,
+.bigStop:focus-within .bigActions,
+.bigStop[data-active] .bigActions {
+  opacity: 1;
+}
+.bigIcon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.bigIcon:hover,
+.bigIcon[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.bigIcon[data-danger]:hover {
+  background: var(--status-denied-bg);
+  color: var(--status-denied-text);
+}
+.bigIcon:focus-visible,
+.bigLink:focus-visible,
+.bigDanger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.bigConfirm {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink);
+}
+.bigDanger,
+.bigLink {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bigDanger {
+  background: var(--status-denied-bg);
+  color: var(--status-denied-text);
+}
+.bigLink {
+  background: none;
+  color: var(--text);
+}
+/* choosing a place for an activity on the expanded map */
+.bigMap {
+  position: relative;
+}
+.placing {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  z-index: 3;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 13px;
+}
+.placing > svg {
+  flex-shrink: 0;
+}
+.placing button {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
 }
 .bigNum {
   flex-shrink: 0;
