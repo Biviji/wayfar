@@ -423,15 +423,20 @@ function BookingRow({ event, organizeHref }: { event: DayEvent; organizeHref: st
       </span>
       <span className={styles.dot} aria-hidden="true" />
       <div className={styles.item}>
-        <BookingIcon kind={event.kind} size={16} />
-        <div className={styles.itemText}>
-          <span className={styles.itemTitle}>{event.title}</span>
-          {event.detail ? <span className={styles.itemMeta}>{event.detail}</span> : null}
-        </div>
+        {/* the whole booking opens it in Organize, where bookings are edited */}
+        <Link href={organizeHref} className={styles.itemOpen}>
+          <BookingIcon kind={event.kind} size={16} />
+          <span className={styles.itemText}>
+            <span className="sr-only">Edit in your bookings: </span>
+            <span className={styles.itemTitle}>{event.title}</span>
+            {event.detail ? <span className={styles.itemMeta}>{event.detail}</span> : null}
+          </span>
+        </Link>
         <Link
           href={organizeHref}
           className={styles.more}
           aria-label={`Edit ${event.title} in your bookings`}
+          tabIndex={-1}
         >
           <PencilIcon size={14} />
         </Link>
@@ -588,15 +593,19 @@ function PlanRow({
       </span>
       <span className={styles.dot} aria-hidden="true" />
       <div className={styles.item}>
-        <CategoryIcon category={item.category} />
-        <div className={styles.itemText}>
-          <span className={styles.itemTitle}>{item.title}</span>
-          <span className={styles.itemMeta}>
-            <span className="sr-only">{categoryLabel(item.category)}. </span>
-            {details.join(" · ")}
+        {/* the activity itself opens Edit; the "…" menu keeps Edit and Delete */}
+        <button type="button" className={styles.itemOpen} onClick={() => onEdit(item)}>
+          <CategoryIcon category={item.category} />
+          <span className={styles.itemText}>
+            <span className="sr-only">Edit: </span>
+            <span className={styles.itemTitle}>{item.title}</span>
+            <span className={styles.itemMeta}>
+              <span className="sr-only">{categoryLabel(item.category)}. </span>
+              {details.join(" · ")}
+            </span>
+            {item.notes ? <span className={styles.itemNotes}>{item.notes}</span> : null}
           </span>
-          {item.notes ? <span className={styles.itemNotes}>{item.notes}</span> : null}
-        </div>
+        </button>
         <button
           ref={menuButton}
           type="button"

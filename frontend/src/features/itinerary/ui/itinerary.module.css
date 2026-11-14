@@ -1255,3 +1255,32 @@ label.legend {
   border-radius: 10px;
   overflow: hidden;
 }
+
+/* a row's icon and text: one button (or link) that opens it for editing */
+.itemOpen {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: -4px;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.itemOpen:hover .itemTitle {
+  color: var(--accent);
+}
+.itemOpen:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+.item:has(.itemOpen:hover) {
+  border-color: var(--border-strong);
+}
