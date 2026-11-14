@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     # place search and addresses of map points (MapTiler); without a key, search is off
     maptiler_key: str | None = None
     places_per_minute: int = 60  # searches one traveller can make in a minute
+    # roads between the day's stops (an OSRM server: the public demo is fine for development,
+    # use your own or a paid one in production); empty turns road routes off
+    routing_url: str | None = "https://router.project-osrm.org/route/v1/driving"
 
 
 @lru_cache

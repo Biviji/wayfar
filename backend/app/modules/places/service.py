@@ -2,10 +2,12 @@
 
 The browser never talks to the provider for these: the key stays on the server, repeated
 searches come from a cache, and each traveller gets a fair share of searches. Only the search
-text, the trip's country and a map point are sent: nothing about the traveller.
+text, the trip's country and map points are sent: nothing about the traveller. Roads between
+stops come from a road router (OSRM) the same way.
 """
 
 import logging
+import math
 import threading
 import time
 from collections import OrderedDict, deque
@@ -17,7 +19,7 @@ import httpx
 
 from app.core.config import get_settings
 from app.core.errors import ApiError
-from app.modules.places.schemas import AreaOut, PlaceOut
+from app.modules.places.schemas import AreaOut, LegOut, PlaceOut, RouteOut
 
 # httpx logs each request URL, and MapTiler's URLs carry the key
 logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -238,4 +240,105 @@ def area(provider: Provider | None, user_id: str, name: str, country: str) -> Ar
     except ProviderError:
         raise ApiError(502, "places_unavailable", UNAVAILABLE) from None
     _remember(key, found or False)
+    return found
+
+
+# ---- roads between stops (OSRM)
+
+
+class Router(Protocol):
+    def route(self, points: list[tuple[float, float]]) -> list[LegOut | None]: ...
+
+
+# farther apart than this (straight line), two stops are a flight or a long trip: no roads
+MAX_LEG_METRES = 300_000
+
+
+def _metres(a: tuple[float, float], b: tuple[float, float]) -> float:
+    """Roughly how far apart two (lat, lng) points are (fine for this check)."""
+    k = math.cos(math.radians((a[0] + b[0]) / 2))
+    return math.hypot((a[0] - b[0]) * 111_000, (a[1] - b[1]) * 111_000 * k)
+
+
+class Osrm:
+    """An OSRM server's /route service, e.g. https://router.project-osrm.org/route/v1/driving."""
+
+    def __init__(self, url: str) -> None:
+        self._url = url.rstrip("/")
+        self._http = httpx.Client(timeout=8, headers={"User-Agent": "Wayfar trip planner"})
+
+    def route(self, points: list[tuple[float, float]]) -> list[LegOut | None]:
+        where = ";".join(f"{lng},{lat}" for lat, lng in points)
+        try:
+            res = self._http.get(
+                f"{self._url}/{where}",
+                params={"overview": "false", "steps": "true", "geometries": "geojson"},
+            )
+            body = res.json()
+            if body.get("code") in ("NoRoute", "NoSegment"):
+                return [None] * (len(points) - 1)
+            res.raise_for_status()
+            legs = body["routes"][0]["legs"]
+            out: list[LegOut | None] = []
+            for i, leg in enumerate(legs):
+                a, b = points[i], points[i + 1]
+                # from the pin itself, along the roads, to the next pin
+                path = [(a[1], a[0])]
+                for step in leg["steps"]:
+                    for lng, lat in step["geometry"]["coordinates"]:
+                        p = (round(float(lng), 5), round(float(lat), 5))
+                        if p != path[-1]:
+                            path.append(p)
+                path.append((b[1], b[0]))
+                out.append(
+                    LegOut(path=path, metres=float(leg["distance"]), seconds=float(leg["duration"]))
+                )
+        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as error:
+            raise ProviderError(type(error).__name__) from None
+        if len(out) != len(points) - 1:
+            raise ProviderError("legs")
+        return out
+
+
+@lru_cache(maxsize=1)
+def _osrm(url: str) -> Osrm:
+    return Osrm(url)
+
+
+def get_router() -> Router | None:
+    """The configured road router, or None when routes are off (tests swap in a fake one)."""
+    url = get_settings().routing_url
+    return _osrm(url) if url else None
+
+
+def route(router: Router | None, user_id: str, points: list[tuple[float, float]]) -> RouteOut:
+    """Roads between the stops in order. Legs too long to drive, or that the router can't
+    find, are null (the map draws those as a plain curve)."""
+    if router is None:
+        raise ApiError(503, "routes_off", "Routes aren't set up yet.")
+    # ~10 m: the same stops are one lookup
+    points = [(round(lat, 4), round(lng, 4)) for lat, lng in points]
+    key = ("route", tuple(points))
+    hit = _cached(key)
+    if hit is not None:
+        return cast(RouteOut, hit)
+    # only legs short enough to drive go to the router; each stretch of those in one request
+    near = [_metres(points[i], points[i + 1]) <= MAX_LEG_METRES for i in range(len(points) - 1)]
+    legs: list[LegOut | None] = [None] * (len(points) - 1)
+    i = 0
+    while i < len(near):
+        if not near[i]:
+            i += 1
+            continue
+        j = i
+        while j < len(near) and near[j]:
+            j += 1
+        _take_turn(user_id)
+        try:
+            legs[i:j] = router.route(points[i : j + 1])
+        except ProviderError:
+            raise ApiError(502, "routes_unavailable", "Routes aren't working right now.") from None
+        i = j
+    found = RouteOut(legs=legs)
+    _remember(key, found)
     return found
