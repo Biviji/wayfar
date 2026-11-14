@@ -55,24 +55,28 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  margin-bottom: 2px;
 }
+/* just the flag, lifted by a shadow (no white box), the same height as the chips */
 .flagChip {
   display: flex;
-  padding: 3px;
-  border-radius: 5px;
-  background: var(--surface);
+  align-items: center;
+  height: 24px;
+  filter: drop-shadow(0 1px 2px rgba(8, 14, 26, 0.45));
 }
 .statusChip,
 .ghostChip {
-  height: 22px;
+  height: 24px;
+  box-sizing: border-box;
   padding: 0 10px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 11px;
+  gap: 5px;
+  font-size: 12px;
   font-weight: 600;
+  line-height: 1;
 }
 .statusChip {
   background: var(--surface);
@@ -83,12 +87,13 @@
   color: var(--on-night);
 }
 .ghostChip {
-  background: rgba(255, 255, 255, 0.22);
-  color: inherit;
+  background: rgba(8, 14, 26, 0.35);
+  color: var(--on-night);
   backdrop-filter: blur(4px);
 }
 .cover:not([data-photo]) .ghostChip {
   background: var(--surface);
+  color: var(--ink);
 }
 .title {
   margin: 4px 0 0;
@@ -127,7 +132,8 @@
   gap: 8px;
 }
 .chip {
-  height: 22px;
+  height: 24px;
+  box-sizing: border-box;
   padding: 0 10px;
   border-radius: 999px;
   display: inline-flex;

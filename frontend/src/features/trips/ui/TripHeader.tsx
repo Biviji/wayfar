@@ -106,7 +106,7 @@ export function TripHeader({
         <div className={styles.coverText}>
           <div className={styles.coverChips}>
             <span className={styles.flagChip}>
-              <CountryFlag code={trip.destination} width={20} />
+              <CountryFlag code={trip.destination} width={24} />
             </span>
             <span className={styles.statusChip} data-live={trip.state === "ongoing" || undefined}>
               {status}

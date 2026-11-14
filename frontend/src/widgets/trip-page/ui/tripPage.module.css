@@ -5,6 +5,7 @@
   gap: 20px;
 }
 .tabs {
+  margin-top: -4px;
   display: flex;
   gap: 28px;
   border-bottom: 1px solid var(--border);
@@ -17,7 +18,7 @@
   border-bottom: 2px solid transparent;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-size: 15px;
   color: var(--text);
   text-decoration: none;
@@ -35,13 +36,19 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+/* a small grey count beside the tab name, centred on its text */
 .count {
-  padding: 1px 7px;
+  height: 18px;
+  box-sizing: border-box;
+  padding: 0 6px;
   border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
   background: var(--divider);
-  color: var(--text);
+  color: var(--text-muted);
   font-size: 11px;
   font-weight: 600;
+  line-height: 1;
 }
 .tab[aria-current="page"] .count {
   background: var(--accent-soft);
