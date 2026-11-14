@@ -82,9 +82,13 @@
   background: var(--surface);
   color: var(--ink);
 }
-.statusChip[data-live] {
-  background: var(--accent);
-  color: var(--on-night);
+/* travelling now: white like the other states, with a small live dot */
+.statusChip[data-live]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--live-green);
 }
 .ghostChip {
   background: rgba(8, 14, 26, 0.35);
