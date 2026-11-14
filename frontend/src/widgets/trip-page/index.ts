@@ -1,1 +1,1 @@
-export { TripEntryPage, TripPageShell, TripScheduleTab } from "./ui/TripPage";
+export { TripEntryPage, TripJournalTab, TripPageShell, TripScheduleTab } from "./ui/TripPage";

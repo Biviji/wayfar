@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { ScheduleView, useBookings, usePlanItems } from "@/features/itinerary";
+import { JournalView, type PlanDay } from "@/features/journal";
 import { useProfile } from "@/features/profile";
 import {
   EntryRequirementsPanel,
@@ -161,6 +162,46 @@ function Schedule({ trip }: { trip: Trip }) {
     );
   }
   return <ScheduleView tripId={trip.id} start={trip.start_date} end={trip.end_date} />;
+}
+
+/** The Journal tab: a row per day, with the day's planned places as suggestions. */
+export function TripJournalTab({ tripId }: { tripId: string }) {
+  const trip = useTrip(tripId);
+  const items = usePlanItems(tripId);
+  if (trip.isPending || items.isPending) return <Skeleton h={520} r={14} />;
+  if (!trip.data) return null; // the shell shows the error
+  const t = trip.data;
+  if (!t.start_date || !t.end_date) {
+    return (
+      <StatusScreen
+        framed
+        headingLevel={2}
+        icon={<MapIcon />}
+        title="Add dates to start the journal"
+        actions={[{ label: "Add dates", href: `/trips/${t.id}/edit`, primary: true }]}
+      >
+        The journal has a page for each day of the trip once it has dates.
+      </StatusScreen>
+    );
+  }
+  // where you meant to go each day (getting there and sleeping aren't places to remember)
+  const plan: Record<string, PlanDay> = {};
+  for (const item of items.data ?? []) {
+    if (item.category === "transport" || item.category === "stay") continue;
+    const name = (item.place || item.title).split(",")[0].trim();
+    if (!name) continue;
+    const day = (plan[item.day] ??= { places: [] });
+    if (!day.places.includes(name)) day.places.push(name);
+  }
+  return (
+    <JournalView
+      tripId={t.id}
+      tripTitle={t.title}
+      start={t.start_date}
+      end={t.end_date}
+      plan={plan}
+    />
+  );
 }
 
 /**

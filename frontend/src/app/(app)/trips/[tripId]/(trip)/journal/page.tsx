@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
-import { StatusScreen } from "@/shared/ui/states";
+import { Suspense } from "react";
+import { TripJournalTab } from "@/widgets/trip-page";
 
 export const metadata: Metadata = { title: "Trip journal" };
 
-/** wayfar trip-pages TripJournal: built after Documents. */
-export default function Page() {
+/** wayfar trip-pages TripJournal: the Journal tab. */
+export default function Page({ params }: PageProps<"/trips/[tripId]/journal">) {
   return (
-    <StatusScreen framed headingLevel={2} icon={null} title="The journal is coming soon">
-      Photos and notes for each day of the trip will live here, and become your trip&apos;s public
-      recap when you publish it.
-    </StatusScreen>
+    <Suspense>
+      <Journal params={params} />
+    </Suspense>
   );
+}
+
+async function Journal({ params }: Pick<PageProps<"/trips/[tripId]/journal">, "params">) {
+  const { tripId } = await params;
+  return <TripJournalTab tripId={tripId} />;
 }
