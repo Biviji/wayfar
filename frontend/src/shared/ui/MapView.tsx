@@ -27,6 +27,15 @@ export interface MapPin {
   selectable?: boolean;
 }
 
+/** What the page can ask the map once it is ready. */
+export interface MapApi {
+  /**
+   * Places of these map classes (e.g. ["cafe"]) around what is on screen, nearest to the
+   * middle first, from the map data already loaded. Empty when zoomed out too far.
+   */
+  nearby: (classes: string[], limit?: number) => (MapSpot & { distance: number })[];
+}
+
 /** What a place's card says and offers, instead of the single "pick" button. */
 export interface MapCard {
   note?: string;
@@ -194,6 +203,7 @@ export function MapView({
   focus,
   onCenter,
   card,
+  onReady,
 }: {
   pins: MapPin[];
   area?: MapArea | null;
@@ -217,6 +227,8 @@ export function MapView({
    * the usual one. A selectable pin's spot has `pinId`.
    */
   card?: (spot: MapSpot & { pinId?: string }) => MapCard | null;
+  /** Called once the map has loaded, with ways to ask it things (see MapApi). */
+  onReady?: (api: MapApi) => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
@@ -225,7 +237,7 @@ export function MapView({
   const lib = useRef<typeof import("maplibre-gl") | null>(null);
   /** Puts the pins (or the area) in view; kept for when the box changes size. */
   const frame = useRef<(animate: boolean) => void>(() => {});
-  const pick = useRef({ onPick, pickLabel, onCenter, card });
+  const pick = useRef({ onPick, pickLabel, onCenter, card, onReady });
   /** Opens a place's card (set once the map exists). */
   const showSpot = useRef<(spot: MapSpot, at: [number, number], y: number) => void>(() => {});
   const [ready, setReady] = useState(false);
@@ -235,7 +247,7 @@ export function MapView({
   const [bodies, setBodies] = useState<{ el: HTMLElement; pin: MapPin }[]>([]);
 
   useEffect(() => {
-    pick.current = { onPick, pickLabel, onCenter, card };
+    pick.current = { onPick, pickLabel, onCenter, card, onReady };
   });
 
   // create the map once
@@ -264,6 +276,7 @@ export function MapView({
           if (gone) return;
           readable(instance);
           addSpots(instance, el);
+          pick.current.onReady?.({ nearby: (classes, limit) => nearby(instance, classes, limit) });
           setReady(true);
         });
         instance.on("error", (e) => {
@@ -608,6 +621,34 @@ function declutter(root: HTMLElement) {
       tag.style.visibility = "hidden";
     } else taken.push(box);
   }
+}
+
+/** Named places of these classes in the loaded map data, nearest to the middle first. */
+function nearby(m: MapLibreMap, classes: string[], limit = 8) {
+  const source = Object.entries(m.getStyle().sources).find(([, s]) => s.type === "vector")?.[0];
+  if (!source) return [];
+  const c = m.getCenter();
+  const k = Math.cos((c.lat * Math.PI) / 180);
+  const seen = new Set<string>();
+  const found: (MapSpot & { distance: number })[] = [];
+  for (const f of m.querySourceFeatures(source, {
+    sourceLayer: "poi",
+    filter: ["all", ["has", "name"], ["match", ["get", "class"], classes, true, false]],
+  })) {
+    if (f.geometry.type !== "Point") continue;
+    const props = f.properties as Record<string, string | undefined>;
+    const name = props["name:en"] ?? props["name:latin"] ?? props.name;
+    if (!name) continue;
+    const [lng, lat] = f.geometry.coordinates;
+    // the same place comes once from each tile it sits on
+    const key = `${name}|${lat.toFixed(4)}|${lng.toFixed(4)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const kind = props.class ?? classes[0];
+    const distance = Math.hypot((lat - c.lat) * 111_000, (lng - c.lng) * 111_000 * k);
+    found.push({ name, lat, lng, kind, group: groupOf("", kind), distance });
+  }
+  return found.sort((a, b) => a.distance - b.distance).slice(0, limit);
 }
 
 /** Labels in English where the map data has them (else the local name). */

@@ -49,6 +49,33 @@ export const MapIcon = make(
   "MapIcon",
 );
 export const ExpandIcon = make(<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />, "ExpandIcon");
+export const CoffeeIcon = make(
+  <>
+    <path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z" />
+    <path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3" />
+  </>,
+  "CoffeeIcon",
+);
+export const MuseumIcon = make(
+  <>
+    <path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" />
+  </>,
+  "MuseumIcon",
+);
+export const PillIcon = make(
+  <>
+    <rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)" />
+    <path d="m9.5 9.5 5 5" />
+  </>,
+  "PillIcon",
+);
+export const TreeIcon = make(
+  <>
+    <path d="M12 3 6 11h3l-4 6h14l-4-6h3z" />
+    <path d="M12 17v4" />
+  </>,
+  "TreeIcon",
+);
 export const HeartIcon = make(
   <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />,
   "HeartIcon",
