@@ -119,6 +119,13 @@ export function ProfileView({
         ))}
       </nav>
 
+      {mine && tab === "trips" ? (
+        // above both columns, so the trip cards and the side cards start level
+        <p className={styles.tabNote}>
+          Only trips you made visible are shown to others. Private trips and drafts are shown here
+          only to you.
+        </p>
+      ) : null}
       <div className={styles.body}>
         {tab === "trips" && renderTrips ? (
           <div>

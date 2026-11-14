@@ -72,12 +72,6 @@ export function ProfileTrips({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      {isMine ? (
-        <p className={styles.muted}>
-          Only trips you made visible are shown to others. Private trips and drafts are shown here
-          only to you.
-        </p>
-      ) : null}
       {current.length ? (
         <div className={styles.grid}>
           {current.map((t) => (
