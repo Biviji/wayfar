@@ -10,7 +10,15 @@ import {
   type MapSpot,
 } from "@/shared/ui/MapView";
 import { metresBetween } from "../model/plan";
-import { CloseIcon, ExpandIcon, MapIcon, PencilIcon, PinIcon, TrashIcon } from "@/shared/ui/icons";
+import {
+  CloseIcon,
+  ExpandIcon,
+  MapIcon,
+  PencilIcon,
+  PinIcon,
+  PlusIcon,
+  TrashIcon,
+} from "@/shared/ui/icons";
 import type { Category } from "../api/itinerary";
 import { CategoryIcon } from "./CategoryIcon";
 import { SearchableMap } from "./SearchableMap";
@@ -104,6 +112,7 @@ export function RouteMap({
   onRemovePlace,
   onSetPlace,
   onDeleteStop,
+  onAdd,
 }: {
   stops: RouteStop[];
   dayLabel: string;
@@ -121,6 +130,8 @@ export function RouteMap({
   onSetPlace?: (id: string, spot: MapSpot) => void;
   /** Delete an activity (from the expanded map's list). */
   onDeleteStop?: (id: string) => void;
+  /** Open Add activity for the day (from the expanded map's list). */
+  onAdd?: () => void;
 }) {
   const [big, setBig] = useState(false);
   /** The activity whose place the next click on the expanded map sets. */
@@ -162,10 +173,8 @@ export function RouteMap({
     if (onEditStop)
       actions.push({
         label: "Edit",
-        run: () => {
-          if (closeBig) setBig(false);
-          onEditStop(s.key);
-        },
+        // the form opens over the map; the map stays, and shows the change
+        run: () => onEditStop(s.key),
       });
     if (onSetPlace)
       actions.push({
@@ -217,13 +226,8 @@ export function RouteMap({
       group: "other",
     });
   };
-  // the expanded map is used instead of the small one, so picking from it closes it
-  const pickBig = onPick
-    ? (spot: MapSpot) => {
-        setBig(false);
-        onPick(spot);
-      }
-    : undefined;
+  // the Add activity form opens over the expanded map, which stays open behind it
+  const pickBig = onPick;
   return (
     <section className={`${styles.card} ${styles.mapCard}`} aria-labelledby="route-title">
       <h2 id="route-title" className="sr-only">
@@ -327,10 +331,7 @@ export function RouteMap({
                             className={styles.bigIcon}
                             aria-label={`Edit ${s.title}`}
                             title="Edit"
-                            onClick={() => {
-                              setBig(false);
-                              onEditStop(s.key);
-                            }}
+                            onClick={() => onEditStop(s.key)}
                           >
                             <PencilIcon size={14} />
                           </button>
@@ -375,6 +376,13 @@ export function RouteMap({
                   </li>
                 );
               })}
+              {onAdd ? (
+                <li className={styles.bigAddRow}>
+                  <button type="button" className={styles.bigAdd} onClick={onAdd}>
+                    <PlusIcon size={15} /> Add activity
+                  </button>
+                </li>
+              ) : null}
             </ol>
             <div className={styles.bigMap}>
               <SearchableMap

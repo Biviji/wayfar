@@ -137,6 +137,16 @@ export function ActivityDialog({
     ],
     (s) => s.time,
   );
+  // the search prefers places near the day's stops (else the trip's country)
+  const dayPins = dayPlan.filter((s) => s.at && s.id !== "this").map((s) => s.at!);
+  const searchNear = dayPins.length
+    ? {
+        lat: dayPins.reduce((sum, a) => sum + a.lat, 0) / dayPins.length,
+        lng: dayPins.reduce((sum, a) => sum + a.lng, 0) / dayPins.length,
+      }
+    : area
+      ? { lat: area.lat, lng: area.lng }
+      : null;
   const pickerPins: MapPin[] = dayPlan.flatMap((s, index) =>
     s.at
       ? [
@@ -369,6 +379,7 @@ export function ActivityDialog({
                 value={field.value}
                 pin={pin}
                 country={country}
+                near={searchNear}
                 invalid={!!errors.place}
                 describedBy={describedBy("act-place", errors.place?.message, placeHint)}
                 onBlur={field.onBlur}

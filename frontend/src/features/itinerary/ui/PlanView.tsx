@@ -360,6 +360,7 @@ function Planner({
               const found = (items.data ?? []).find((i) => i.id === id);
               if (found) openEdit(found);
             }}
+            onAdd={openAdd}
             onSetPlace={(id, spot) =>
               void spotPlace(spot).then(({ place, pin }) => {
                 const found = (items.data ?? []).find((i) => i.id === id);

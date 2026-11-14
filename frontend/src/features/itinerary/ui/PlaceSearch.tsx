@@ -35,6 +35,7 @@ export function PlaceSearch({
   value,
   pin,
   country,
+  near,
   invalid,
   describedBy,
   onText,
@@ -47,6 +48,8 @@ export function PlaceSearch({
   pin: PickedPin | null;
   /** Only suggest places in this country (the trip's destination). */
   country?: string;
+  /** Prefer places near here (e.g. the day's other stops). */
+  near?: { lat: number; lng: number } | null;
   invalid?: boolean;
   describedBy?: string;
   onText: (text: string) => void;
@@ -70,7 +73,7 @@ export function PlaceSearch({
   const [active, setActive] = useState(-1);
 
   const query = useSettled(open ? value : "");
-  const search = usePlaceSearch(query, country);
+  const search = usePlaceSearch(query, country, near);
   const results = open && query.trim().length >= 2 ? (search.data ?? []) : [];
   const off =
     search.error instanceof ApiError && [502, 503, 429].includes(search.error.status)
