@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { todayIso } from "@/shared/lib/dates";
 import { toast } from "@/shared/lib/toast";
 import { Dialog } from "@/shared/ui/Dialog";
@@ -180,17 +180,18 @@ function Planner({
       lng: i.lng,
     }));
   const area = useCountryArea(trip.destination, trip.destinationName);
-  // the pin number of each activity on the map, shown in the day's list too
-  const pinNumber = new Map(stops.filter((s) => s.lat != null).map((s) => [s.key, s.n]));
 
   // reordering the day: drag a row, or Move earlier / later in its menu
   const reorder = useReorderPlanItems(trip.id);
   const update = useUpdatePlanItem(trip.id);
   const dayIds = (grouped.get(day) ?? []).map((i) => i.id);
-  const [drag, setDrag] = useState<{
-    id: string;
-    over?: { id: string; where: "before" | "after" };
-  } | null>(null);
+  type Drag = { id: string; over?: { id: string; where: "before" | "after" } } | null;
+  const [drag, setDragState] = useState<Drag>(null);
+  const dragNow = useRef<Drag>(null);
+  const setDrag = (next: Drag) => {
+    dragNow.current = next;
+    setDragState(next);
+  };
   function applyOrder(ids: string[]) {
     if (ids.join() === dayIds.join()) return;
     reorder.mutate(
@@ -211,18 +212,19 @@ function Planner({
       },
       dragging: drag?.id === id,
       drop: drag && drag.id !== id && drag.over?.id === id ? drag.over.where : undefined,
-      onDragStart: () => setDrag({ id }),
-      onDragOver: (where: "before" | "after") =>
-        setDrag((d) =>
-          d && (d.over?.id !== id || d.over.where !== where) ? { ...d, over: { id, where } } : d,
-        ),
-      onDrop: () => {
-        if (drag && drag.id !== id && drag.over) {
-          applyOrder(moveId(dayIds, drag.id, id, drag.over.where));
-        }
-        setDrag(null);
+      dragStart: () => setDrag({ id }),
+      dragOver: (target: string, where: "before" | "after") => {
+        const d = dragNow.current;
+        if (d && (d.over?.id !== target || d.over.where !== where))
+          setDrag({ ...d, over: { id: target, where } });
       },
-      onDragEnd: () => setDrag(null),
+      dragEnd: (commit: boolean) => {
+        const d = dragNow.current;
+        setDrag(null);
+        if (commit && d?.over?.id && d.over.id !== d.id) {
+          applyOrder(moveId(dayIds, d.id, d.over.id, d.over.where));
+        }
+      },
     };
   };
   const chip = dayChip(day);
@@ -312,7 +314,6 @@ function Planner({
                       item={e.item}
                       tripId={trip.id}
                       onEdit={openEdit}
-                      pin={pinNumber.get(e.item.id)}
                       order={rowOrder(e.item.id)}
                     />
                   ),
@@ -653,10 +654,105 @@ interface RowOrder {
   dragging: boolean;
   /** A dragged row would land before or after this one. */
   drop?: "before" | "after";
-  onDragStart: () => void;
-  onDragOver: (where: "before" | "after") => void;
-  onDrop: () => void;
-  onDragEnd: () => void;
+  dragStart: () => void;
+  /** The dragged row would land before or after the row `target` ("": where it was). */
+  dragOver: (target: string, where: "before" | "after") => void;
+  /** Let go (`commit`) or Esc. */
+  dragEnd: (commit: boolean) => void;
+}
+
+/** How far the pointer moves before a press on the card becomes a drag (a click opens it). */
+const DRAG_START = 6;
+
+/**
+ * Drag a card by any part of it (the card is a button, which the browser's own drag and drop
+ * can't start from, so this follows the pointer itself). The card moves with the pointer,
+ * kept inside the day's list; the row it would land by shows a line.
+ */
+function useCardDrag(order: RowOrder | undefined) {
+  const row = useRef<HTMLLIElement>(null);
+  /** A drag just ended: the click that follows the release must not open the card. */
+  const dragged = useRef(false);
+
+  function onPointerDown(e: ReactPointerEvent<HTMLElement>) {
+    const li = row.current;
+    const list = li?.closest("ol");
+    if (!order || order.count < 2 || !li || !list) return;
+    // touch scrolls the page (it uses Move earlier / later); the "…" menu is its own button
+    if (e.button !== 0 || e.pointerType === "touch") return;
+    if ((e.target as HTMLElement).closest("[data-no-drag]")) return;
+
+    const startY = e.clientY;
+    // where everything was when the press started (the cards move, the slots don't)
+    const rows = [...list.querySelectorAll<HTMLElement>("li[data-reorder]")];
+    const cards = rows.map((r) => r.querySelector<HTMLElement>("[data-card]")!);
+    const boxes = cards.map((c) => c.getBoundingClientRect());
+    const from = rows.indexOf(li);
+    const listBox = list.getBoundingClientRect();
+    const own = boxes[from];
+    // how far a card slides to make room: the dragged card's height plus the gap
+    const gap = boxes.length > 1 ? boxes[1].top - boxes[0].bottom : 0;
+    const step = own.height + Math.max(0, gap);
+    let dragging = false;
+
+    const move = (ev: PointerEvent) => {
+      const dy = ev.clientY - startY;
+      if (!dragging) {
+        if (Math.abs(dy) < DRAG_START) return;
+        dragging = true;
+        order.dragStart();
+        document.body.dataset.reordering = "";
+      }
+      ev.preventDefault();
+      // the card follows the pointer, but stays inside the list
+      const shift = Math.max(listBox.top - own.top, Math.min(listBox.bottom - own.bottom, dy));
+      cards[from].style.transform = `translateY(${shift}px)`;
+      // where it would land: past the middle of the cards it has been dragged over
+      const middle = own.top + own.height / 2 + shift;
+      let to = from;
+      boxes.forEach((b, k) => {
+        const mid = b.top + b.height / 2;
+        if (k > from && middle >= mid) to = Math.max(to, k);
+        if (k < from && middle <= mid) to = Math.min(to, k);
+      });
+      // the cards in between slide over to make room
+      cards.forEach((c, k) => {
+        if (k === from) return;
+        const by =
+          from < to && k > from && k <= to ? -step : to < from && k >= to && k < from ? step : 0;
+        c.style.transform = by ? `translateY(${by}px)` : "";
+      });
+      const target = rows[to]?.dataset.id;
+      if (to !== from && target) order.dragOver(target, to > from ? "after" : "before");
+      else order.dragOver("", "before");
+    };
+    const finish = (commit: boolean) => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", cancel);
+      window.removeEventListener("keydown", key, true);
+      for (const c of cards) c.style.transform = "";
+      delete document.body.dataset.reordering;
+      if (!dragging) return;
+      dragged.current = true;
+      setTimeout(() => (dragged.current = false), 0);
+      order.dragEnd(commit);
+    };
+    const up = () => finish(true);
+    const cancel = () => finish(false);
+    const key = (ev: KeyboardEvent) => {
+      if (ev.key !== "Escape" || !dragging) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      finish(false);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", cancel);
+    window.addEventListener("keydown", key, true);
+  }
+
+  return { row, dragged, onPointerDown };
 }
 
 function PlanRow({
@@ -664,18 +760,16 @@ function PlanRow({
   tripId,
   onEdit,
   showDay,
-  pin,
   order,
 }: {
   item: PlanItem;
   tripId: string;
   onEdit: (item: PlanItem) => void;
   showDay?: boolean;
-  /** Its number on the day's map, when it has a pin there. */
-  pin?: number;
   /** Moving it in the day: drag and drop, or Move earlier / later. */
   order?: RowOrder;
 }) {
+  const { row: rowRef, dragged, onPointerDown: startCardDrag } = useCardDrag(order);
   const [menu, setMenu] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const remove = useDeletePlanItem(tripId);
@@ -690,60 +784,32 @@ function PlanRow({
 
   return (
     <li
+      ref={rowRef}
       className={styles.row}
+      data-id={item.id}
       data-reorder={order && order.count > 1 ? "" : undefined}
       data-dragging={order?.dragging || undefined}
       data-drop={order?.drop}
-      onDragOver={(e) => {
-        if (!order) return;
-        e.preventDefault();
-        e.dataTransfer.dropEffect = "move";
-        const r = e.currentTarget.getBoundingClientRect();
-        order.onDragOver(e.clientY < r.top + r.height / 2 ? "before" : "after");
-      }}
-      onDrop={(e) => {
-        if (!order) return;
-        e.preventDefault();
-        order.onDrop();
-      }}
     >
       <span className={styles.time}>
         {start || <span className={styles.anyTime}>Any time</span>}
       </span>
-      {pin ? (
-        <span className={styles.dotNum} title={`Stop ${pin} on the map`}>
-          <span className="sr-only">Stop </span>
-          {pin}
-          <span className="sr-only"> on the map. </span>
-        </span>
-      ) : (
-        <span className={styles.dot} aria-hidden="true" />
-      )}
-      <div className={styles.item}>
+      <span className={styles.dot} aria-hidden="true" />
+      <div className={styles.item} data-card onPointerDown={startCardDrag}>
         {order && order.count > 1 ? (
-          // the handle to drag the row by (the rest of the row is a button, which can't be
-          // dragged); keyboard and touch use Move earlier / later in the menu
-          <span
-            className={styles.grip}
-            aria-hidden="true"
-            title="Drag to reorder"
-            draggable
-            onDragStart={(e) => {
-              const li = e.currentTarget.closest("li");
-              e.dataTransfer.effectAllowed = "move";
-              e.dataTransfer.setData("text/plain", item.id);
-              if (li) e.dataTransfer.setDragImage(li, 24, li.offsetHeight / 2);
-              // restyle the row after the browser has taken its picture (a change during
-              // dragstart can cancel the drag)
-              setTimeout(order.onDragStart, 0);
-            }}
-            onDragEnd={() => order.onDragEnd()}
-          >
+          // a hint that the card can be dragged (by any part of it)
+          <span className={styles.grip} aria-hidden="true">
             <GripIcon size={14} />
           </span>
         ) : null}
         {/* the activity itself opens Edit; the "…" menu keeps Edit and Delete */}
-        <button type="button" className={styles.itemOpen} onClick={() => onEdit(item)}>
+        <button
+          type="button"
+          className={styles.itemOpen}
+          onClick={() => {
+            if (!dragged.current) onEdit(item);
+          }}
+        >
           <CategoryIcon category={item.category} />
           <span className={styles.itemText}>
             <span className="sr-only">Edit: </span>
@@ -759,6 +825,7 @@ function PlanRow({
           ref={menuButton}
           type="button"
           className={styles.more}
+          data-no-drag
           aria-label={`Options for ${item.title}`}
           aria-haspopup="menu"
           aria-expanded={menu}

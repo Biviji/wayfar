@@ -1440,32 +1440,23 @@ label.legend {
   color: var(--text);
 }
 
-/* an activity's pin number from the day's map, in place of its dot */
-.dotNum {
-  position: relative;
-  z-index: 1;
-  justify-self: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 4px;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--accent);
-  color: var(--surface);
-  font-size: 11px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  box-shadow: 0 0 0 3px var(--surface);
-}
-
-/* reordering the day: a grip to drag by, the dragged row faded, a line where it lands */
+/* reordering the day: drag a card by any part; it follows the pointer inside the list */
 .row[data-reorder] {
   position: relative;
 }
 .row[data-reorder] .item {
   padding-left: 22px;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+.row[data-dragging] .item {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .row[data-reorder] .item {
+    transition: none;
+  }
 }
 .grip {
   position: absolute;
@@ -1474,35 +1465,26 @@ label.legend {
   transform: translateY(-50%);
   display: flex;
   padding: 6px 1px;
-  border-radius: 4px;
   color: var(--text-faint);
-  cursor: grab;
+  pointer-events: none;
   transition: color 120ms ease;
-}
-.grip:active {
-  cursor: grabbing;
 }
 .row[data-reorder]:hover .grip {
   color: var(--text);
 }
+:global(body[data-reordering]) {
+  cursor: grabbing;
+  user-select: none;
+}
+:global(body[data-reordering]) .item {
+  cursor: grabbing;
+}
 .row[data-dragging] {
-  opacity: 0.45;
+  z-index: 2;
 }
-.row[data-drop]::after {
-  content: "";
-  position: absolute;
-  left: 76px;
-  right: 0;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--accent);
-  pointer-events: none;
-}
-.row[data-drop="before"]::after {
-  top: -6px;
-}
-.row[data-drop="after"]::after {
-  bottom: -6px;
+.row[data-dragging] .item {
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 14%, transparent);
 }
 .menuItem:disabled {
   opacity: 0.45;
