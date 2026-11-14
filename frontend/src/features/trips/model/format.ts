@@ -1,3 +1,4 @@
+import covers from "./covers.json";
 import { daysInclusive, todayIso, toUtc } from "@/shared/lib/dates";
 import type { Trip, Visibility } from "../api/trips";
 
@@ -102,39 +103,23 @@ export function visaCheckHref(trip: Trip): string {
 }
 
 /**
- * Cover photos by destination: the ones chosen for Wayfar live in public/images/countries,
- * named after the country; the older small ones are still in public/images/visa.
+ * Cover photos by destination (public/images/countries/<country>.jpg): picked by the
+ * traveller, or from Pixabay by data/scripts/fetch_covers.py, which keeps this list.
+ * `focus` is the part of the photo the header shows when its middle isn't the best part.
  */
-const COVER_PHOTOS: Record<string, string> = {
-  AE: "visa/ae.jpg",
-  AF: "countries/afghanistan.jpg",
-  CN: "countries/china.jpg",
-  FR: "visa/fr.jpg",
-  GE: "visa/ge.jpg",
-  ID: "visa/id.jpg",
-  IN: "visa/in.jpg",
-  JP: "countries/japan.jpg",
-  KP: "countries/north-korea.jpg",
-  KR: "countries/south-korea.jpg",
-  MY: "countries/malaysia.jpg",
-  NL: "countries/netherlands.jpg",
-  TH: "visa/th.jpg",
-  TR: "visa/tr.jpg",
-  US: "visa/us.jpg",
-  VN: "visa/vn.jpg",
-};
+export interface Cover {
+  file: string;
+  by: "traveller" | "pixabay";
+  author?: string;
+  page?: string;
+  focus?: string;
+}
+const COVERS = covers as Record<string, Cover>;
 
-/** Which part of a photo the header shows, when its middle isn't the best part. */
-export const COVER_FOCUS: Record<string, string> = {
-  KP: "center 12%", // the towers with their domes
-  KR: "center 78%", // the skyline under the sky
-  MY: "center 22%", // the Petronas Towers with their spires
-};
-
-/** Cover photo for a trip's destination, or null when we don't have one. */
-export function coverPhoto(code: string): string | null {
-  const file = COVER_PHOTOS[code.toUpperCase()];
-  return file ? `/images/${file}` : null;
+/** A destination's cover photo, or null when we don't have one. */
+export function coverPhoto(code: string): { src: string; focus?: string } | null {
+  const cover = COVERS[code.toUpperCase()];
+  return cover ? { src: `/images/${cover.file}`, focus: cover.focus } : null;
 }
 
 /** Create → Organize → Plan → Travel (the shared Stepper). Without an id nothing links yet. */
