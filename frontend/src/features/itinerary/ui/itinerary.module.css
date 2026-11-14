@@ -907,11 +907,11 @@ label.legend {
   height: 8px;
   box-shadow: 0 0 0 3px var(--surface);
 }
-.dayCard .addButton {
+.dayCard .addButton[data-indent] {
   margin-left: 76px;
 }
 @media (max-width: 560px) {
-  .dayCard .addButton {
+  .dayCard .addButton[data-indent] {
     margin-left: 0;
   }
 }

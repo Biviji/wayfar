@@ -248,7 +248,13 @@ function Planner({
             )}
 
             {items.isSuccess ? (
-              <button type="button" className={styles.addButton} onClick={openAdd}>
+              <button
+                type="button"
+                className={styles.addButton}
+                // under the timeline it lines up with the rows; under the empty day, full width
+                data-indent={timeline.length > 0 || undefined}
+                onClick={openAdd}
+              >
                 <PlusIcon size={15} /> Add activity
               </button>
             ) : null}
