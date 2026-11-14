@@ -62,3 +62,50 @@ export async function api<T>(
   }
   return data as T;
 }
+
+/**
+ * Sends a file (multipart form) through the same `/api` proxy, reporting how much has gone
+ * (0–1) so a progress bar can follow. Fails with ApiError like `api()`.
+ */
+export function upload<T>(
+  path: string,
+  form: FormData,
+  onProgress?: (done: number) => void,
+  signal?: AbortSignal,
+): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `/api${path}`);
+    xhr.withCredentials = true;
+    xhr.responseType = "json";
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgress?.(e.loaded / e.total);
+    };
+    xhr.onload = () => {
+      const data = xhr.response as Record<string, unknown> | null;
+      if (xhr.status >= 200 && xhr.status < 300) {
+        onProgress?.(1);
+        resolve(data as T);
+        return;
+      }
+      const body = (data ?? {}) as {
+        type?: string;
+        detail?: string;
+        errors?: Record<string, string>;
+      };
+      reject(
+        new ApiError(
+          xhr.status,
+          body.type ?? "http_error",
+          body.detail ??
+            (xhr.status >= 500 ? "Something went wrong on our side. Try again." : NETWORK_MESSAGE),
+          body.errors ?? {},
+        ),
+      );
+    };
+    xhr.onerror = () => reject(new ApiError(0, "network_error", NETWORK_MESSAGE));
+    xhr.onabort = () => reject(new DOMException("Upload cancelled", "AbortError"));
+    signal?.addEventListener("abort", () => xhr.abort(), { once: true });
+    xhr.send(form);
+  });
+}

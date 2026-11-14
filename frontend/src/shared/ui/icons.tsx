@@ -147,6 +147,23 @@ export const WifiOffIcon = make(
   "WifiOffIcon",
 );
 export const ChevronRightIcon = make(<path d="m9 6 6 6-6 6" />, "ChevronRightIcon");
+export const DownloadIcon = make(<path d="M12 4v11M7 10l5 5 5-5M5 20h14" />, "DownloadIcon");
+export const UploadIcon = make(<path d="M12 20V9M7 14l5-5 5 5M5 4h14" />, "UploadIcon");
+export const CameraIcon = make(
+  <>
+    <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+    <circle cx="12" cy="13" r="3.5" />
+  </>,
+  "CameraIcon",
+);
+export const IdCardIcon = make(
+  <>
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <circle cx="9" cy="11" r="2" />
+    <path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 14h3" />
+  </>,
+  "IdCardIcon",
+);
 export const ShareIcon = make(
   <>
     <circle cx="18" cy="5" r="2.5" />

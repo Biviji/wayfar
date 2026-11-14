@@ -653,6 +653,140 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/trips/{trip_id}/documents": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Documents */
+    get: operations["list_documents_trips__trip_id__documents_get"];
+    put?: never;
+    /**
+     * Upload Document
+     * @description Adds a file to the trip (its type is read from the file itself, never its name).
+     */
+    post: operations["upload_document_trips__trip_id__documents_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/documents/{doc_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete Document */
+    delete: operations["delete_document_trips__trip_id__documents__doc_id__delete"];
+    options?: never;
+    head?: never;
+    /** Update Document */
+    patch: operations["update_document_trips__trip_id__documents__doc_id__patch"];
+    trace?: never;
+  };
+  "/trips/{trip_id}/documents/{doc_id}/file": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Document File
+     * @description The file: shown in the browser, or saved with its own name (`?download=true`).
+     */
+    get: operations["document_file_trips__trip_id__documents__doc_id__file_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/journal": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Journal
+     * @description The days that have a note, places or photos.
+     */
+    get: operations["journal_trips__trip_id__journal_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/journal/{day}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Save Day
+     * @description Saves a day's title, note and places (days still ahead can't be written yet).
+     */
+    put: operations["save_day_trips__trip_id__journal__day__put"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/journal/{day}/photos": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Add Photo */
+    post: operations["add_photo_trips__trip_id__journal__day__photos_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/journal/photos/{photo_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Photo File */
+    get: operations["photo_file_trips__trip_id__journal_photos__photo_id__get"];
+    put?: never;
+    post?: never;
+    /** Delete Photo */
+    delete: operations["delete_photo_trips__trip_id__journal_photos__photo_id__delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/saved/destinations": {
     parameters: {
       query?: never;
@@ -897,6 +1031,26 @@ export interface components {
       /** Processing */
       processing?: string | null;
     };
+    /** Body_add_photo_trips__trip_id__journal__day__photos_post */
+    Body_add_photo_trips__trip_id__journal__day__photos_post: {
+      /**
+       * File
+       * @description JPG, PNG or WebP, up to 20 MB
+       */
+      file: string;
+    };
+    /** Body_upload_document_trips__trip_id__documents_post */
+    Body_upload_document_trips__trip_id__documents_post: {
+      /**
+       * File
+       * @description PDF, JPG or PNG, up to 20 MB
+       */
+      file: string;
+      /** Title */
+      title?: string | null;
+      /** Category */
+      category?: ("identity" | "flights" | "stays" | "tickets" | "other") | null;
+    };
     /** BookingOut */
     BookingOut: {
       /** Id */
@@ -1026,6 +1180,48 @@ export interface components {
       max_stay_days: number | null;
       /** Verified */
       verified: boolean;
+    };
+    /** DocumentOut */
+    DocumentOut: {
+      /** Id */
+      id: string;
+      /**
+       * Category
+       * @enum {string}
+       */
+      category: "identity" | "flights" | "stays" | "tickets" | "other";
+      /**
+       * File Type
+       * @enum {string}
+       */
+      file_type: "pdf" | "jpg" | "png";
+      /** Title */
+      title: string;
+      /** Subtitle */
+      subtitle: string | null;
+      /** Filename */
+      filename: string;
+      /** Size */
+      size: number;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Url */
+      url: string;
+    };
+    /**
+     * DocumentUpdateIn
+     * @description Rename, move to another group, or change the line under the title.
+     */
+    DocumentUpdateIn: {
+      /** Title */
+      title?: string | null;
+      /** Category */
+      category?: ("identity" | "flights" | "stays" | "tickets" | "other") | null;
+      /** Subtitle */
+      subtitle?: string | null;
     };
     /**
      * FeedItemOut
@@ -1175,6 +1371,40 @@ export interface components {
       /** On Map */
       on_map?: boolean | null;
     };
+    /**
+     * JournalDayIn
+     * @description Save a day: its title, the note and the places (all optional).
+     */
+    JournalDayIn: {
+      /** Title */
+      title?: string | null;
+      /**
+       * Note
+       * @default
+       */
+      note: string;
+      /**
+       * Places
+       * @default []
+       */
+      places: string[];
+    };
+    /** JournalDayOut */
+    JournalDayOut: {
+      /**
+       * Day
+       * Format: date
+       */
+      day: string;
+      /** Title */
+      title: string | null;
+      /** Note */
+      note: string;
+      /** Places */
+      places: string[];
+      /** Photos */
+      photos: components["schemas"]["PhotoOut"][];
+    };
     /** LoginIn */
     LoginIn: {
       /** Email */
@@ -1236,6 +1466,13 @@ export interface components {
       relation: components["schemas"]["Relation"];
       /** Since */
       since?: string | null;
+    };
+    /** PhotoOut */
+    PhotoOut: {
+      /** Id */
+      id: string;
+      /** Url */
+      url: string;
     };
     /** PlaceIn */
     PlaceIn: {
@@ -3334,6 +3571,353 @@ export interface operations {
       path: {
         trip_id: string;
         booking_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_documents_trips__trip_id__documents_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["DocumentOut"][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  upload_document_trips__trip_id__documents_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "multipart/form-data": components["schemas"]["Body_upload_document_trips__trip_id__documents_post"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["DocumentOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  delete_document_trips__trip_id__documents__doc_id__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        doc_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  update_document_trips__trip_id__documents__doc_id__patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        doc_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["DocumentUpdateIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["DocumentOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  document_file_trips__trip_id__documents__doc_id__file_get: {
+    parameters: {
+      query?: {
+        download?: boolean;
+      };
+      header?: never;
+      path: {
+        trip_id: string;
+        doc_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  journal_trips__trip_id__journal_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["JournalDayOut"][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  save_day_trips__trip_id__journal__day__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        day: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["JournalDayIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["JournalDayOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  add_photo_trips__trip_id__journal__day__photos_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        day: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "multipart/form-data": components["schemas"]["Body_add_photo_trips__trip_id__journal__day__photos_post"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PhotoOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  photo_file_trips__trip_id__journal_photos__photo_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        photo_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  delete_photo_trips__trip_id__journal_photos__photo_id__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        photo_id: string;
       };
       cookie?: {
         wayfar_session?: string | null;

@@ -3,7 +3,9 @@
 from app.core.db import Base
 from app.modules.auth.models import EmailCode, PasswordReset, User, UserSession
 from app.modules.bookings.models import Booking
+from app.modules.documents.models import TripDocument
 from app.modules.itinerary.models import ItineraryItem
+from app.modules.journal.models import JournalDay, JournalPhoto
 from app.modules.mail.models import OutboxMessage
 from app.modules.people.models import Follow, PublicProfile
 from app.modules.profile.models import TravelProfile
@@ -17,12 +19,15 @@ __all__ = [
     "EmailCode",
     "Follow",
     "ItineraryItem",
+    "JournalDay",
+    "JournalPhoto",
     "PublicProfile",
     "OutboxMessage",
     "PasswordReset",
     "SavedDestination",
     "TravelProfile",
     "Trip",
+    "TripDocument",
     "User",
     "UserSession",
     "VisaRule",

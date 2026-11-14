@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
-import { StatusScreen } from "@/shared/ui/states";
+import { Suspense } from "react";
+import { DocumentsView } from "@/features/documents";
 
 export const metadata: Metadata = { title: "Trip documents" };
 
-/** wayfar trip-pages TripDocuments: built in the next step (uploads need the API first). */
-export default function Page() {
+/** wayfar trip-pages TripDocuments: the Documents tab. */
+export default function Page({ params }: PageProps<"/trips/[tripId]/documents">) {
   return (
-    <StatusScreen framed headingLevel={2} icon={null} title="Documents are coming next">
-      Passports, tickets and bookings for this trip will live here, available offline.
-    </StatusScreen>
+    <Suspense>
+      <Documents params={params} />
+    </Suspense>
   );
+}
+
+async function Documents({ params }: Pick<PageProps<"/trips/[tripId]/documents">, "params">) {
+  const { tripId } = await params;
+  return <DocumentsView tripId={tripId} />;
 }

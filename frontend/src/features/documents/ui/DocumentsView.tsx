@@ -1,0 +1,293 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { toast } from "@/shared/lib/toast";
+import { Dialog } from "@/shared/ui/Dialog";
+import { SecondaryButton } from "@/shared/ui/form";
+import { DownloadIcon, MoreIcon, SearchIcon, TrashIcon, UploadIcon } from "@/shared/ui/icons";
+import { AlertIcon, Skeleton, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
+import { fileUrl, useDeleteDocument, useDocuments, type TripDocument } from "../api/documents";
+import { ACCEPT, fileSize, groupDocuments } from "../model/documents";
+import { DocumentDialog } from "./DocumentDialog";
+import { CategoryIcon, FileBadge } from "./parts";
+import styles from "./documents.module.css";
+
+/**
+ * wayfar trip-pages TripDocuments: the trip's files by group (Identity & entry, Flights,
+ * Stays, Tickets, Other), with search, upload (button or drop) and a menu per file.
+ */
+export function DocumentsView({ tripId }: { tripId: string }) {
+  const docs = useDocuments(tripId);
+  const [query, setQuery] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+  const [editing, setEditing] = useState<TripDocument | null>(null);
+  const [deleting, setDeleting] = useState<TripDocument | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
+  const remove = useDeleteDocument(tripId);
+
+  const pick = () => picker.current?.click();
+  const onDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    const f = e.dataTransfer.files?.[0];
+    if (f) setFile(f);
+  };
+  const dropProps = {
+    onDragOver: (e: React.DragEvent) => {
+      e.preventDefault();
+      setDragging(true);
+    },
+    onDragLeave: () => setDragging(false),
+    onDrop,
+  };
+
+  if (docs.isPending) {
+    return (
+      <SkeletonGroup
+        label="Loading documents…"
+        style={{ display: "flex", flexDirection: "column", gap: 16 }}
+      >
+        <Skeleton w="min(240px, 60%)" h={36} r={999} />
+        {[0, 1].map((i) => (
+          <Skeleton key={i} h={180} r={14} />
+        ))}
+      </SkeletonGroup>
+    );
+  }
+  if (docs.isError) {
+    return (
+      <StatusScreen
+        framed
+        headingLevel={2}
+        tone="danger"
+        icon={<AlertIcon />}
+        title="We couldn't load the documents"
+        actions={[{ label: "Try again", onClick: () => void docs.refetch(), primary: true }]}
+      >
+        {docs.error.message}
+      </StatusScreen>
+    );
+  }
+
+  const groups = groupDocuments(docs.data, query);
+  const empty = docs.data.length === 0;
+
+  return (
+    <div className={styles.wrap}>
+      <input
+        ref={picker}
+        type="file"
+        accept={ACCEPT}
+        hidden
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          e.target.value = "";
+          if (f) setFile(f);
+        }}
+      />
+
+      {!empty ? (
+        <div className={styles.toolbar}>
+          <label className={styles.search}>
+            <SearchIcon size={14} />
+            <span className="sr-only">Search documents</span>
+            <input
+              type="search"
+              placeholder="Search documents"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
+          <button type="button" className={styles.primary} onClick={pick}>
+            <UploadIcon size={16} /> Upload
+          </button>
+        </div>
+      ) : null}
+
+      {groups.map((g) => (
+        <section key={g.id} className={styles.group} aria-labelledby={`docs-${g.id}`}>
+          <h2 id={`docs-${g.id}`} className={styles.groupHead}>
+            <CategoryIcon category={g.id} size={16} />
+            {g.label}
+            <span className={styles.count}>{g.docs.length}</span>
+          </h2>
+          <ul className={styles.rows}>
+            {g.docs.map((d) => (
+              <li key={d.id} className={styles.row}>
+                <FileBadge type={d.file_type} />
+                <a className={styles.rowText} href={fileUrl(d)} target="_blank" rel="noreferrer">
+                  <span className={styles.rowTitle}>{d.title}</span>
+                  <span className={styles.rowSub}>
+                    {d.subtitle || `${d.filename} · ${fileSize(d.size)}`}
+                  </span>
+                </a>
+                <a
+                  className={styles.iconButton}
+                  href={fileUrl(d, true)}
+                  download
+                  aria-label={`Download ${d.title}`}
+                  title="Download"
+                >
+                  <DownloadIcon size={16} />
+                </a>
+                <RowMenu doc={d} onEdit={() => setEditing(d)} onDelete={() => setDeleting(d)} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      {!empty && groups.length === 0 ? (
+        <p className={styles.nothing}>No documents match “{query.trim()}”.</p>
+      ) : null}
+
+      <div
+        className={styles.drop}
+        data-dragging={dragging || undefined}
+        data-empty={empty || undefined}
+        {...dropProps}
+      >
+        <UploadIcon size={20} />
+        <p className={styles.dropTitle}>
+          {empty ? "Keep this trip's documents here. " : ""}
+          Drop files here or{" "}
+          <button type="button" className={styles.browse} onClick={pick}>
+            browse
+          </button>
+        </p>
+        <p className={styles.dropHint}>PDF, JPG or PNG · up to 20 MB</p>
+      </div>
+
+      <DocumentDialog
+        key={file ? `${file.name}-${file.size}-${file.lastModified}` : "none"}
+        tripId={tripId}
+        file={file}
+        open={!!file}
+        onClose={() => setFile(null)}
+      />
+      <DocumentDialog
+        key={editing?.id ?? "none-edit"}
+        tripId={tripId}
+        doc={editing}
+        open={!!editing}
+        onClose={() => setEditing(null)}
+      />
+      <Dialog
+        open={!!deleting}
+        onClose={() => setDeleting(null)}
+        title={`Delete ${deleting?.title ?? "document"}?`}
+        subtitle="The file is removed from this trip. This can't be undone."
+        icon={<TrashIcon size={18} />}
+        width={440}
+        footer={
+          <>
+            <SecondaryButton onClick={() => setDeleting(null)}>Cancel</SecondaryButton>
+            <button
+              type="button"
+              className={styles.danger}
+              disabled={remove.isPending}
+              onClick={() =>
+                deleting &&
+                remove.mutate(deleting.id, {
+                  onSuccess: () => {
+                    toast("Document deleted");
+                    setDeleting(null);
+                  },
+                  onError: (e) => toast(e.message),
+                })
+              }
+            >
+              {remove.isPending ? "Deleting…" : "Delete"}
+            </button>
+          </>
+        }
+      >
+        <p className={styles.hintPlain}>{deleting?.filename}</p>
+      </Dialog>
+    </div>
+  );
+}
+
+/** The "⋯" menu on a document: open, edit (rename, change group), delete. */
+function RowMenu({
+  doc,
+  onEdit,
+  onDelete,
+}: {
+  doc: TripDocument;
+  onEdit: () => void;
+  onDelete: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    root.current?.querySelector<HTMLElement>("[role=menuitem]")?.focus();
+    const onPointer = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  const choose = (run: () => void) => () => {
+    setOpen(false);
+    run();
+  };
+  return (
+    <div className={styles.menuWrap} ref={root}>
+      <button
+        ref={button}
+        type="button"
+        className={styles.iconButton}
+        aria-label={`Options for ${doc.title}`}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <MoreIcon size={16} />
+      </button>
+      {open ? (
+        <div className={styles.menu} role="menu" aria-label={doc.title}>
+          <a
+            role="menuitem"
+            className={styles.menuItem}
+            href={fileUrl(doc)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open
+          </a>
+          <button
+            type="button"
+            role="menuitem"
+            className={styles.menuItem}
+            onClick={choose(onEdit)}
+          >
+            Rename or change category
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            className={styles.menuItem}
+            data-danger=""
+            onClick={choose(onDelete)}
+          >
+            Delete
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}

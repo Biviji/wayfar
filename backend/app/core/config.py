@@ -46,6 +46,8 @@ class Settings(BaseSettings):
     # our own places (Foursquare's open data, see scripts/import_places.py) and the Hugging Face
     # token the import downloads it with
     places_db_file: Path = REPO_ROOT / "data" / "places.sqlite"
+    # uploaded trip documents and journal photos (see app/core/storage.py)
+    upload_dir: Path = REPO_ROOT / "backend" / "uploads"
     hf_token: str | None = None
 
 
