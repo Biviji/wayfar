@@ -91,6 +91,9 @@ def _fill(b: Booking, data: AnyIn) -> None:
         "from_place",
         "to_place",
         "address",
+        "lat",
+        "lng",
+        "place_id",
         "reference",
         "quantity",
         "notes",
@@ -124,6 +127,9 @@ def create(db: Session, owner_id: str, trip_id: str, data: AnyIn) -> Booking:
                 title=data.title,
                 category="transport" if data.subtype == "transport_pass" else "sightseeing",
                 place=data.address,
+                lat=data.lat,
+                lng=data.lng,
+                place_id=data.place_id,
             ),
         )
     return b

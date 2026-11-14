@@ -1,6 +1,6 @@
 from datetime import date, datetime, time
 
-from sqlalchemy import Boolean, Date, ForeignKey, String, Text, Time
+from sqlalchemy import Boolean, Date, Float, ForeignKey, String, Text, Time
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base, IdMixin, utcnow
@@ -21,6 +21,10 @@ class ItineraryItem(Base, IdMixin):
     category: Mapped[str] = mapped_column(String(20), default="sightseeing")
     place: Mapped[str | None] = mapped_column(String(200), default=None)
     notes: Mapped[str | None] = mapped_column(Text, default=None)
+    # set when the place was picked from the place search or the map (see app/core/geo.py)
+    lat: Mapped[float | None] = mapped_column(Float, default=None)
+    lng: Mapped[float | None] = mapped_column(Float, default=None)
+    place_id: Mapped[str | None] = mapped_column(String(100), default=None)
     on_map: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(default=utcnow, onupdate=utcnow)

@@ -13,6 +13,7 @@ from pydantic import (
     field_validator,
 )
 
+from app.core.geo import Lat, Lng, Located, PlaceId
 from app.core.types import UtcDatetime
 
 Kind = Literal["flight", "stay", "ticket", "place"]
@@ -74,7 +75,7 @@ class FlightIn(BaseModel):
     reference: Reference = None
 
 
-class StayIn(BaseModel):
+class StayIn(Located):
     title: Annotated[
         str,
         BeforeValidator(_strip),
@@ -97,7 +98,7 @@ class StayIn(BaseModel):
         return end
 
 
-class TicketIn(BaseModel):
+class TicketIn(Located):
     title: Annotated[
         str, BeforeValidator(_strip), AfterValidator(_required("Enter what the ticket is for", 120))
     ]
@@ -111,7 +112,7 @@ class TicketIn(BaseModel):
     add_to_plan: bool = False
 
 
-class PlaceIn(BaseModel):
+class PlaceIn(Located):
     title: Annotated[
         str, BeforeValidator(_strip), AfterValidator(_required("Enter the place's name", 120))
     ]
@@ -132,6 +133,9 @@ class BookingOut(BaseModel):
     from_place: str | None
     to_place: str | None
     address: str | None
+    lat: Lat | None
+    lng: Lng | None
+    place_id: PlaceId | None
     reference: str | None
     quantity: int | None
     notes: str | None

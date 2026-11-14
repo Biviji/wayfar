@@ -1,6 +1,6 @@
 from datetime import date, datetime, time
 
-from sqlalchemy import Date, ForeignKey, Integer, String, Text, Time
+from sqlalchemy import Date, Float, ForeignKey, Integer, String, Text, Time
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base, IdMixin, utcnow
@@ -29,6 +29,10 @@ class Booking(Base, IdMixin):
     from_place: Mapped[str | None] = mapped_column(String(80), default=None)
     to_place: Mapped[str | None] = mapped_column(String(80), default=None)
     address: Mapped[str | None] = mapped_column(String(200), default=None)
+    # set when the place was picked from the place search or the map (see app/core/geo.py)
+    lat: Mapped[float | None] = mapped_column(Float, default=None)
+    lng: Mapped[float | None] = mapped_column(Float, default=None)
+    place_id: Mapped[str | None] = mapped_column(String(100), default=None)
     reference: Mapped[str | None] = mapped_column(String(60), default=None)
     quantity: Mapped[int | None] = mapped_column(Integer, default=None)
     notes: Mapped[str | None] = mapped_column(Text, default=None)

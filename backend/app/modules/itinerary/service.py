@@ -84,6 +84,9 @@ def update(
     for field in ("place", "notes"):
         if field in sent:
             setattr(item, field, getattr(data, field))
+    if sent & {"place", "lat", "lng", "place_id"}:
+        # the pin belongs to the place: a new place without one has no pin
+        item.lat, item.lng, item.place_id = data.lat, data.lng, data.place_id
     if "start_time" in sent or "end_time" in sent:
         start = data.start_time if "start_time" in sent else item.start_time
         end = data.end_time if "end_time" in sent else item.end_time

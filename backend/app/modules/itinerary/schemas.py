@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, BeforeValidator, ValidationInfo, field_validator
 
+from app.core.geo import Lat, Lng, Located, PlaceId
 from app.core.types import UtcDatetime
 
 Category = Literal["sightseeing", "food", "transport", "shopping", "stay", "other"]
@@ -47,7 +48,7 @@ def check_times(start: time | None, end: time | None) -> None:
         raise ValueError("The end time must be after the start")
 
 
-class ItemIn(BaseModel):
+class ItemIn(Located):
     day: date
     start_time: time | None = None
     end_time: time | None = None
@@ -64,8 +65,11 @@ class ItemIn(BaseModel):
         return end
 
 
-class ItemUpdateIn(BaseModel):
-    """Only the fields sent change. Send null to clear a time, the place or the notes."""
+class ItemUpdateIn(Located):
+    """Only the fields sent change. Send null to clear a time, the place or the notes.
+
+    Changing the place without sending lat/lng clears its pin (it was typed by hand).
+    """
 
     day: date | None = None
     start_time: time | None = None
@@ -87,6 +91,9 @@ class ItemOut(BaseModel):
     category: Category
     place: str | None
     notes: str | None
+    lat: Lat | None
+    lng: Lng | None
+    place_id: PlaceId | None
     on_map: bool
     created_at: UtcDatetime
     updated_at: UtcDatetime
