@@ -1,115 +1,90 @@
-import { Bone, SkeletonGroup } from "@/shared/ui/states";
+import { SkeletonGroup, Skeleton } from "@/shared/ui/states";
+import styles from "./skeletons.module.css";
 
-const card = {
-  background: "var(--surface)",
-  border: "1px solid var(--border)",
-  borderRadius: 10,
-  overflow: "hidden",
-} as const;
-
-/** Board TripsLoading: title, tabs and three trip cards while My trips loads. */
+/** wayfar-states TripsLoading: the real title, everything else shimmering. */
 export function TripsSkeleton() {
   return (
-    <>
-      <div style={{ display: "flex", justifyContent: "space-between", gap: 16 }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <h1
-            style={{
-              margin: 0,
-              fontSize: 28,
-              fontWeight: 700,
-              letterSpacing: "-0.02em",
-              color: "var(--heading-2)",
-            }}
-          >
-            My trips
-          </h1>
-          <Bone width={320} height={10} />
+    <SkeletonGroup label="Loading your trips…" style={{ display: "flex", flexDirection: "column" }}>
+      <div className={styles.tripsHead}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}>
+          <h1 className={styles.title}>My trips</h1>
+          <Skeleton w="min(320px, 70vw)" h={10} />
         </div>
-        <Bone width={150} height={40} />
+        <Skeleton w={150} h={40} r={999} />
       </div>
-      <SkeletonGroup label="Loading your trips…">
-        <div
-          style={{
-            display: "flex",
-            gap: 28,
-            paddingBottom: 14,
-            borderBottom: "1px solid var(--border)",
-          }}
-        >
-          <Bone width={86} height={10} />
-          <Bone width={58} height={10} />
-          <Bone width={58} height={10} />
-        </div>
-        <div
-          style={{
-            marginTop: 20,
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(240px, 276px))",
-            gap: 16,
-          }}
-        >
-          {[0, 1, 2].map((i) => (
-            <div key={i} style={card}>
-              <Bone height={150} shape="block" />
-              <div style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
-                <Bone width="55%" height={14} />
-                <Bone width="75%" height={8} />
-                <Bone width="40%" height={8} />
-                <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
-                  <Bone width={70} height={20} />
-                  <Bone width={90} height={20} />
-                </div>
+      <div className={styles.tabs}>
+        <Skeleton w={90} h={10} />
+        <Skeleton w={60} h={10} />
+        <Skeleton w={60} h={10} />
+      </div>
+      <div className={styles.tripGrid}>
+        {[0, 1, 2].map((i) => (
+          <div key={i} className={styles.card}>
+            <Skeleton h={150} r={0} />
+            <div style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
+              <Skeleton w="55%" h={14} />
+              <Skeleton w="72%" h={8} />
+              <Skeleton w="40%" h={8} />
+              <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+                <Skeleton w={70} h={20} r={999} />
+                <Skeleton w={90} h={20} r={999} />
               </div>
             </div>
-          ))}
-        </div>
-      </SkeletonGroup>
-    </>
+          </div>
+        ))}
+      </div>
+    </SkeletonGroup>
   );
 }
 
-/** Visa check while the page is prepared: hero text, search card and destination cards. */
+const PILLS = [80, 120, 130, 100, 150];
+
+/** wayfar-states StateSkeleton: the visa requirements page while its data loads. */
 export function VisaCheckSkeleton() {
   return (
-    <>
-      <SkeletonGroup
-        label="Loading visa check…"
-        style={{ display: "flex", flexDirection: "column", gap: 20 }}
-      >
-        <div style={{ display: "flex", flexDirection: "column", gap: 14, paddingTop: 8 }}>
-          <Bone width={150} height={26} />
-          <Bone width={260} height={36} shape="box" />
-          <Bone width={420} height={12} />
-          <Bone width={520} height={10} />
-        </div>
-        <div style={{ ...card, padding: 18, display: "flex", flexDirection: "column", gap: 16 }}>
-          <Bone width={300} height={40} shape="box" />
-          <div style={{ display: "flex", gap: 12, alignItems: "flex-end" }}>
-            <Bone height={40} shape="box" style={{ flex: "1 1 0" }} />
-            <Bone width={40} height={40} />
-            <Bone height={40} shape="box" style={{ flex: "1.6 1 0" }} />
-            <Bone width={200} height={40} />
+    <SkeletonGroup
+      label="Loading visa requirements…"
+      style={{ display: "flex", flexDirection: "column", gap: 20 }}
+    >
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <Skeleton w="min(320px, 80vw)" h={34} r={8} />
+        <Skeleton w="min(460px, 90vw)" h={12} />
+      </div>
+      <div className={`${styles.card} ${styles.search}`}>
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} style={{ display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
+            <Skeleton w="60%" h={10} />
+            <Skeleton h={48} r={10} />
           </div>
+        ))}
+      </div>
+      <div className={`${styles.card} ${styles.explore}`}>
+        <div className={styles.exploreHead}>
+          <Skeleton w="min(240px, 50%)" h={22} />
+          {/* the one thing a screen reader can't see, said by the group's label */}
+          <span className={styles.loadingNote}>
+            <span className={styles.spinner} />
+            Loading destinations…
+          </span>
         </div>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))",
-            gap: 12,
-          }}
-        >
-          {Array.from({ length: 10 }, (_, i) => (
-            <div key={i} style={card}>
-              <Bone height={78} shape="block" />
-              <div style={{ padding: 12, display: "flex", flexDirection: "column", gap: 10 }}>
-                <Bone width="70%" height={12} />
-                <Bone width={70} height={18} />
+        <div className={styles.pills}>
+          {PILLS.map((w) => (
+            <Skeleton key={w} w={w} h={40} r={999} />
+          ))}
+        </div>
+        <div className={styles.rows}>
+          {Array.from({ length: 8 }, (_, i) => (
+            <div key={i} className={styles.row}>
+              <Skeleton w={32} h={24} r={4} />
+              <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8 }}>
+                <Skeleton w={`${46 + (i % 3) * 6}%`} h={12} />
+                <Skeleton w="38%" h={10} />
               </div>
+              <Skeleton w={120} h={28} r={999} />
             </div>
           ))}
         </div>
-      </SkeletonGroup>
-    </>
+      </div>
+    </SkeletonGroup>
   );
 }

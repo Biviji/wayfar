@@ -1,0 +1,67 @@
+/* wayfar-states motion.css: the moving parts of the loading and error states. */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -56;
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes shim {
+  0% {
+    background-position: -480px 0;
+  }
+  100% {
+    background-position: 480px 0;
+  }
+}
+
+.art {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 1s linear infinite;
+}
+.dash {
+  stroke-dasharray: 6 8;
+  animation: dash 2.2s linear infinite;
+}
+.bob {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bob 3.2s ease-in-out infinite;
+}
+.shim {
+  background: linear-gradient(90deg, var(--shim-base) 0, var(--bg) 40px, var(--shim-base) 80px)
+    var(--shim-base);
+  background-size: 960px 100%;
+  animation: shim 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash,
+  .bob,
+  .shim {
+    animation: none;
+  }
+  /* the loader still turns, slowly, so it keeps reading as "loading" */
+  .spin {
+    animation-duration: 3s;
+  }
+}

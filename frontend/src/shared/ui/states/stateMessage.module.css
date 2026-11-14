@@ -1,0 +1,116 @@
+/* wayfar-states StateMessage: 404, 500 and offline. */
+.state {
+  flex-grow: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+.kicker {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+.kicker[data-tone="danger"] {
+  color: var(--status-denied-text);
+}
+.kicker[data-tone="warning"] {
+  color: var(--status-required-text);
+}
+.kicker[data-tone="neutral"] {
+  color: var(--text);
+}
+.title {
+  margin: -10px 0 0;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.text {
+  margin: 0;
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.primary,
+.secondary {
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 20px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    600 14px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+.primary {
+  border: 0;
+  background: var(--accent);
+  color: var(--on-night);
+}
+.primary:hover {
+  background: var(--accent-hover);
+}
+.secondary {
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  color: var(--ink);
+}
+.secondary:hover {
+  border-color: var(--accent);
+}
+.primary:focus-visible,
+.secondary:focus-visible,
+.footer :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.footer {
+  margin-top: -6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .title {
+    font-size: 28px;
+  }
+  .text {
+    font-size: 15px;
+  }
+}

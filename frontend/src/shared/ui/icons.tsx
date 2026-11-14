@@ -147,6 +147,14 @@ export const WifiOffIcon = make(
   "WifiOffIcon",
 );
 export const ChevronRightIcon = make(<path d="m9 6 6 6-6 6" />, "ChevronRightIcon");
+export const ExternalIcon = make(
+  <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
+  "ExternalIcon",
+);
+export const RefreshIcon = make(
+  <path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4" />,
+  "RefreshIcon",
+);
 export const ArrowLeftIcon = make(<path d="M19 12H5M11 6l-6 6 6 6" />, "ArrowLeftIcon");
 export const SearchIcon = make(
   <>

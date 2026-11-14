@@ -96,6 +96,17 @@
   --night-red: #e08a7a;
   --live-green: #3fa36b;
 
+  /* Loading and error states (wayfar-states: illustrations, loader ring, skeleton shimmer) */
+  --illu-shadow: #dce3ec;
+  --illu-storm: #c9d3e0;
+  --illu-bolt: #e9a23b;
+  --illu-rain: #9fb0c6;
+  --illu-alert: #d1495b;
+  --loader-track: #e2eaf7;
+  --loader-from: #43cbf7;
+  --loader-glow: #eef4ff;
+  --shim-base: #eceef2;
+
   /* Avatar tints */
   --avatar-blue: #dce8fd;
   --avatar-amber: #fbebd3;

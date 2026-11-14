@@ -1,6 +1,6 @@
-import { PageLoading } from "@/shared/ui/states";
+import { AppLoader } from "@/shared/ui/states";
 
-/** Shown while any page without its own loading screen is being prepared. */
+/** wayfar-states StateLoading: first load, and pages without their own skeleton. */
 export default function Loading() {
-  return <PageLoading />;
+  return <AppLoader />;
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Suspense } from "react";
-import { OfflineBanner } from "@/shared/ui/states";
 import { PrototypeChrome, PrototypeRuntime } from "@/widgets/prototype";
 import { Providers } from "./providers";
 import "./globals.css";
@@ -28,7 +27,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <Providers>
           {children}
-          <OfflineBanner />
           <PrototypeChrome />
           <Suspense fallback={null}>
             <PrototypeRuntime />

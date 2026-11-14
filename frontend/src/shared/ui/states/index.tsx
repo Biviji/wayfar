@@ -4,6 +4,12 @@ import Link from "next/link";
 import { useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import styles from "./states.module.css";
 
+export { AppLoader } from "./AppLoader";
+export { NoSignalArt, StormArt, WrongTurnArt } from "./illustrations";
+export { OfflineState } from "./OfflineState";
+export { Skeleton } from "./Skeleton";
+export { StateMessage, type StateAction } from "./StateMessage";
+
 /* ---------------- skeleton ---------------- */
 
 /** Grey shimmering placeholder while content loads. Decorative: wrap groups in <SkeletonGroup>. */
@@ -145,24 +151,6 @@ export function useOffline(): boolean {
     subscribeOnline,
     () => !navigator.onLine,
     () => false,
-  );
-}
-
-/** Board Offline: dark bar shown while the connection is lost. Hides itself when it is back. */
-export function OfflineBanner() {
-  const offline = useOffline();
-  if (!offline) return null;
-  return (
-    <div className={styles.offline} role="status" aria-live="polite">
-      <WifiOffIcon />
-      <div>
-        <strong>You&apos;re offline</strong>
-        <span>
-          Pages you already opened still show. Changes can&apos;t be saved until you reconnect; the
-          latest data loads again by itself when you&apos;re back.
-        </span>
-      </div>
-    </div>
   );
 }
 
