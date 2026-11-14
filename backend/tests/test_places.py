@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 from app.main import create_app
 from app.modules.places import service
-from app.modules.places.schemas import PlaceOut
+from app.modules.places.schemas import AreaOut, PlaceOut
 
 from .test_itinerary import item, trip_id
 from .test_trips import ready
@@ -36,6 +36,10 @@ class FakeProvider:
 
     def reverse(self, lat: float, lng: float) -> PlaceOut | None:
         return SENSOJI if lat > 0 else None
+
+    def area(self, name: str, country: str) -> AreaOut | None:
+        self.searches.append((name, country, None))
+        return AreaOut(lat=35.0, lng=139.0, bbox=(129.0, 30.0, 146.0, 46.0)) if country else None
 
 
 @pytest.fixture(autouse=True)
@@ -95,6 +99,21 @@ def test_reverse_gives_the_place_at_a_point(client: TestClient) -> None:
     res = client.get("/places/reverse", params={"lat": 35.7134, "lng": 139.7955})
     assert res.json()["name"] == "Sensō-ji"
     assert client.get("/places/reverse", params={"lat": -10, "lng": 0}).json() is None
+
+
+def test_area_frames_a_country_once(client: TestClient, fake: FakeProvider) -> None:
+    ready(client, "viktoria@example.com")
+    for _ in range(2):
+        res = client.get("/places/area", params={"country": "JP", "name": "Japan"})
+        assert res.json() == {"lat": 35.0, "lng": 139.0, "bbox": [129.0, 30.0, 146.0, 46.0]}
+    assert fake.searches == [("Japan", "JP", None)]
+
+
+def test_wide_countries_are_framed_by_their_centre() -> None:
+    usa = {"center": [-98.5, 39.8], "bbox": [144.4, -14.8, -64.4, 71.6]}
+    assert service._area(usa).bbox is None
+    georgia = {"center": [43.4, 42.3], "bbox": [39.9, 41.1, 46.7, 43.6]}
+    assert service._area(georgia).bbox == (39.9, 41.1, 46.7, 43.6)
 
 
 def test_each_traveller_gets_a_fair_share(

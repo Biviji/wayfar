@@ -17,7 +17,7 @@ import httpx
 
 from app.core.config import get_settings
 from app.core.errors import ApiError
-from app.modules.places.schemas import PlaceOut
+from app.modules.places.schemas import AreaOut, PlaceOut
 
 # httpx logs each request URL, and MapTiler's URLs carry the key
 logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -35,6 +35,8 @@ class Provider(Protocol):
     ) -> list[PlaceOut]: ...
 
     def reverse(self, lat: float, lng: float) -> PlaceOut | None: ...
+
+    def area(self, name: str, country: str) -> AreaOut | None: ...
 
 
 def _place(feature: dict[str, Any]) -> PlaceOut:
@@ -92,10 +94,32 @@ class MapTiler:
         found = self._get(f"{lng},{lat}.json", {"limit": "1"})
         return _place(found[0]) if found else None
 
+    def area(self, name: str, country: str) -> AreaOut | None:
+        found = self._get(
+            f"{quote(name, safe='')}.json",
+            {"limit": "1", "types": "country", "country": country.lower()},
+        )
+        return _area(found[0]) if found else None
+
 
 @lru_cache(maxsize=1)
 def _maptiler(key: str) -> MapTiler:
     return MapTiler(key)  # one client, so connections are reused
+
+
+# wider than this (degrees of longitude), a country is framed by its centre instead
+MAX_FRAME = 40
+
+
+def _area(feature: dict[str, Any]) -> AreaOut:
+    lng, lat = feature["center"]
+    box = feature.get("bbox")
+    bbox = None
+    if box and len(box) == 4:
+        w, s, e, n = (float(v) for v in box)
+        if w < e and e - w <= MAX_FRAME:
+            bbox = (w, s, e, n)
+    return AreaOut(lat=float(lat), lng=float(lng), bbox=bbox)
 
 
 def get_provider() -> Provider | None:
@@ -196,6 +220,21 @@ def reverse(provider: Provider | None, user_id: str, lat: float, lng: float) -> 
     _take_turn(user_id)
     try:
         found = p.reverse(lat, lng)
+    except ProviderError:
+        raise ApiError(502, "places_unavailable", UNAVAILABLE) from None
+    _remember(key, found or False)
+    return found
+
+
+def area(provider: Provider | None, user_id: str, name: str, country: str) -> AreaOut | None:
+    p = _need(provider)
+    key = ("area", country.upper())
+    hit = _cached(key)
+    if hit is not None:
+        return hit if isinstance(hit, AreaOut) else None
+    _take_turn(user_id)
+    try:
+        found = p.area(" ".join(name.split()), country)
     except ProviderError:
         raise ApiError(502, "places_unavailable", UNAVAILABLE) from None
     _remember(key, found or False)

@@ -688,6 +688,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/places/area": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Area
+     * @description Where a country is on the map (null when the map data doesn't know it).
+     */
+    get: operations["area_places_area_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/visa/countries": {
     parameters: {
       query?: never;
@@ -789,6 +809,18 @@ export interface components {
     AccountUpdateIn: {
       /** Marketing Opt In */
       marketing_opt_in?: boolean | null;
+    };
+    /**
+     * AreaOut
+     * @description Where a country is, to show it on a map before any place is picked.
+     */
+    AreaOut: {
+      /** Lat */
+      lat: number;
+      /** Lng */
+      lng: number;
+      /** Bbox */
+      bbox: [number, number, number, number] | null;
     };
     /**
      * AuthorizationOut
@@ -3290,6 +3322,42 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["PlaceOut"] | null;
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  area_places_area_get: {
+    parameters: {
+      query: {
+        /** @description ISO code, e.g. JP */
+        country: string;
+        /** @description The country's name, e.g. Japan */
+        name: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AreaOut"] | null;
         };
       };
       /** @description Validation Error */

@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, Query
 from app.core.geo import Lat, Lng
 from app.modules.auth.router import CurrentUser
 from app.modules.places import service
-from app.modules.places.schemas import CountryCode, PlaceOut
+from app.modules.places.schemas import AreaOut, CountryCode, PlaceOut
 from app.modules.places.schemas import Query as SearchText
 
 router = APIRouter(prefix="/places", tags=["places"])
@@ -36,3 +36,14 @@ def reverse(
 ) -> PlaceOut | None:
     """What is at a point on the map (null when nothing is known there, e.g. the sea)."""
     return service.reverse(provider, user.id, lat, lng)
+
+
+@router.get("/area", response_model=AreaOut | None)
+def area(
+    user: CurrentUser,
+    provider: ProviderDep,
+    country: Annotated[CountryCode, Query(description="ISO code, e.g. JP")],
+    name: Annotated[SearchText, Query(description="The country's name, e.g. Japan")],
+) -> AreaOut | None:
+    """Where a country is on the map (null when the map data doesn't know it)."""
+    return service.area(provider, user.id, name, country)
