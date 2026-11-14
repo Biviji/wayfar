@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { todayIso } from "@/shared/lib/dates";
 import { toast } from "@/shared/lib/toast";
 import { Dialog } from "@/shared/ui/Dialog";
@@ -43,6 +49,7 @@ import {
   hhmm,
   inPlanOrder,
   moveId,
+  openingDay,
   spotToActivity,
   tripDays,
   type ActivityForm,
@@ -119,14 +126,23 @@ function Planner({
   const days = useMemo(() => tripDays(start, end), [start, end]);
   const grouped = useMemo(() => byDay(items.data ?? []), [items.data]);
 
-  // the chosen day lives in the URL, so a reload or a shared link opens the same day
+  // the chosen day lives in the URL, so a reload or a shared link opens the same day;
+  // without one, the plan opens on the next day to fill in (once the plan has loaded)
   const today = todayIso();
-  const fallback = days.includes(today) ? today : days[0];
+  const fallback = items.isSuccess
+    ? openingDay(days, (d) => grouped.has(d), today)
+    : days.includes(today)
+      ? today
+      : days[0];
   const asked = params.get("day");
   const day = asked && days.includes(asked) ? asked : fallback;
   // the browser's own history API: Next keeps useSearchParams in sync with it, so switching
   // days is instant (router.replace would ask the server to render the page again)
   const selectDay = (d: string) => window.history.replaceState(null, "", `?day=${d}`);
+  // keep the opening day once chosen: adding to it mustn't move the page to the next one
+  useEffect(() => {
+    if (!asked && items.isSuccess) selectDay(day);
+  }, [asked, items.isSuccess, day]);
 
   const [dialog, setDialog] = useState<{
     open: boolean;

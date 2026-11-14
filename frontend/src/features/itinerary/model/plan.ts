@@ -96,6 +96,14 @@ export function metresBetween(a: { lat: number; lng: number }, b: { lat: number;
   return Math.hypot((a.lat - b.lat) * 111_000, (a.lng - b.lng) * 111_000 * k);
 }
 
+/**
+ * The day the plan opens on: the first day with nothing planned yet (the next one to fill
+ * in). With every day planned: today during the trip, else the first day.
+ */
+export function openingDay(days: IsoDate[], planned: (day: IsoDate) => boolean, today: IsoDate) {
+  return days.find((d) => !planned(d)) ?? (days.includes(today) ? today : days[0]);
+}
+
 /** Items grouped by day, keeping the server's plan order inside each day. */
 export function byDay(items: PlanItem[]): Map<IsoDate, PlanItem[]> {
   const map = new Map<IsoDate, PlanItem[]>();

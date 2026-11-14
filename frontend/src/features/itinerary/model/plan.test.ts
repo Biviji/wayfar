@@ -11,6 +11,7 @@ import {
   inPlanOrder,
   MESSAGES,
   moveId,
+  openingDay,
   reorderDay,
   shiftEnd,
   spotToActivity,
@@ -183,5 +184,16 @@ describe("plan model", () => {
     expect(shiftEnd("09:00:00", "08:00:00", "10:00:00")).toBe("11:00:00");
     expect(shiftEnd("22:00:00", "08:00:00", "11:00:00")).toBeNull();
     expect(shiftEnd(null, "08:00:00", "09:00:00")).toBeNull();
+  });
+
+  it("opens on the next day to fill in", () => {
+    const days = ["2026-11-12", "2026-11-13", "2026-11-14"];
+    const planned = (set: string[]) => (d: string) => set.includes(d);
+    // the 12th is planned: the 13th is next, even when today is the 14th
+    expect(openingDay(days, planned(["2026-11-12"]), "2026-11-14")).toBe("2026-11-13");
+    expect(openingDay(days, planned([]), "2026-11-14")).toBe("2026-11-12");
+    // all planned: today during the trip, else the first day
+    expect(openingDay(days, planned(days), "2026-11-13")).toBe("2026-11-13");
+    expect(openingDay(days, planned(days), "2027-01-01")).toBe("2026-11-12");
   });
 });
