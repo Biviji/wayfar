@@ -175,11 +175,11 @@ export function MapSearch({
   // a kind: the map's own places of it nearby, then name matches from the search
   const typed = kind ? "" : settled.trim();
   const search = usePlaceSearch(kind ? kind.word : typed, country, near);
-  const local = useMemo(
-    () => (kind && nearby && open ? nearby(kind.classes, 10) : []),
-    // near: the view moved, so "nearest" changed
-    [kind, nearby, open, near],
-  );
+  const local = useMemo(() => {
+    // the map's middle (near) moved: "nearest" changed, so ask the map again
+    if (!kind || !nearby || !open || !near) return [];
+    return nearby(kind.classes, 10);
+  }, [kind, nearby, open, near]);
 
   let options: Option[] = [];
   if (kind) {
