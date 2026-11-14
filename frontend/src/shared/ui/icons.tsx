@@ -76,6 +76,19 @@ export const TreeIcon = make(
   </>,
   "TreeIcon",
 );
+export const GripIcon = make(
+  <>
+    <circle cx="9" cy="6" r="1" />
+    <circle cx="15" cy="6" r="1" />
+    <circle cx="9" cy="12" r="1" />
+    <circle cx="15" cy="12" r="1" />
+    <circle cx="9" cy="18" r="1" />
+    <circle cx="15" cy="18" r="1" />
+  </>,
+  "GripIcon",
+);
+export const ArrowUpIcon = make(<path d="M12 19V5M5 12l7-7 7 7" />, "ArrowUpIcon");
+export const ArrowDownIcon = make(<path d="M12 5v14M19 12l-7 7-7-7" />, "ArrowDownIcon");
 export const HeartIcon = make(
   <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />,
   "HeartIcon",

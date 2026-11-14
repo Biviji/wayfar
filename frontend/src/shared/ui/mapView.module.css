@@ -114,6 +114,10 @@
 }
 
 /* a place clicked on the map */
+/* above the search box and the chips (the search's own list sits higher still) */
+.map :global(.maplibregl-popup) {
+  z-index: 2;
+}
 .map :global(.maplibregl-popup-content) {
   padding: 12px 28px 12px 14px;
   border-radius: 10px;

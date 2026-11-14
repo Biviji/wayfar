@@ -404,6 +404,7 @@ export function MapView({
   const pinsKey = JSON.stringify(pins.map((p) => [p.id, p.lat, p.lng, p.label, p.title, p.name]));
   const areaKey = JSON.stringify(area ?? null);
   const latestPins = useRef(pins);
+  const hasTop = !!overlay || filters;
   const selectableKey = pins
     .filter((p) => p.selectable)
     .map((p) => p.id)
@@ -497,7 +498,8 @@ export function MapView({
         for (const p of pins) b.extend([p.lng, p.lat]);
         // room for the names right of the pins, the zoom buttons and the credits
         m.fitBounds(b, {
-          padding: { top: 48, right: 130, bottom: 48, left: 40 },
+          // more room on top under the search box and filter chips
+          padding: { top: hasTop ? 120 : 48, right: 130, bottom: 48, left: 40 },
           maxZoom: 15,
           animate,
         });
@@ -516,7 +518,7 @@ export function MapView({
     };
     m.resize();
     frame.current(!reducedMotion());
-  }, [ready, pinsKey, selectableKey, areaKey, route]);
+  }, [ready, pinsKey, selectableKey, areaKey, route, hasTop]);
 
   // a place to show (a search result): fly there and open its card
   const focusKey = focus?.key;
