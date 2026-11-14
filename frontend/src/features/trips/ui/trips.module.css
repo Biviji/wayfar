@@ -221,18 +221,22 @@
 }
 .search svg {
   position: absolute;
-  left: 12px;
+  left: 14px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--text-muted);
 }
 .search input {
   width: 100%;
-  height: 36px;
+  height: 38px;
   box-sizing: border-box;
-  padding: 0 12px 0 34px;
+  /* a pill, like the filter chips and the map search */
+  padding: 0 16px 0 38px;
   border: 1px solid var(--field-border);
-  border-radius: 8px;
+  border-radius: 999px;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
   background: var(--surface);
   font:
     400 13px var(--font-inter),
@@ -240,6 +244,12 @@
     system-ui,
     sans-serif;
   color: var(--ink);
+}
+.search input:hover {
+  border-color: var(--control-border);
+}
+.search input::placeholder {
+  color: var(--text-faint);
 }
 .search input:focus {
   outline: none;
