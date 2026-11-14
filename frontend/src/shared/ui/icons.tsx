@@ -48,6 +48,7 @@ export const MapIcon = make(
   </>,
   "MapIcon",
 );
+export const ExpandIcon = make(<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />, "ExpandIcon");
 export const HeartIcon = make(
   <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />,
   "HeartIcon",
