@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     visa_data_file: Path = REPO_ROOT / "data" / "wayfar-visa.json"
     visa_sqlite_file: Path = REPO_ROOT / "data" / "wayfar-visa.sqlite"
 
+    # place search and addresses of map points (MapTiler); without a key, search is off
+    maptiler_key: str | None = None
+    places_per_minute: int = 60  # searches one traveller can make in a minute
+
 
 @lru_cache
 def get_settings() -> Settings:

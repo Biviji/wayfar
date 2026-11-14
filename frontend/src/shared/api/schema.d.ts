@@ -648,6 +648,46 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/places/search": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Search
+     * @description Places matching the text: sights, restaurants, stations, streets and towns.
+     */
+    get: operations["search_places_search_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/places/reverse": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Reverse
+     * @description What is at a point on the map (null when nothing is known there, e.g. the sea).
+     */
+    get: operations["reverse_places_reverse_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/visa/countries": {
     parameters: {
       query?: never;
@@ -793,6 +833,12 @@ export interface components {
       to_place: string | null;
       /** Address */
       address: string | null;
+      /** Lat */
+      lat: number | null;
+      /** Lng */
+      lng: number | null;
+      /** Place Id */
+      place_id: string | null;
       /** Reference */
       reference: string | null;
       /** Quantity */
@@ -903,6 +949,12 @@ export interface components {
     };
     /** ItemIn */
     ItemIn: {
+      /** Lat */
+      lat?: number | null;
+      /** Lng */
+      lng?: number | null;
+      /** Place Id */
+      place_id?: string | null;
       /**
        * Day
        * Format: date
@@ -956,6 +1008,12 @@ export interface components {
       place: string | null;
       /** Notes */
       notes: string | null;
+      /** Lat */
+      lat: number | null;
+      /** Lng */
+      lng: number | null;
+      /** Place Id */
+      place_id: string | null;
       /** On Map */
       on_map: boolean;
       /**
@@ -972,8 +1030,16 @@ export interface components {
     /**
      * ItemUpdateIn
      * @description Only the fields sent change. Send null to clear a time, the place or the notes.
+     *
+     *     Changing the place without sending lat/lng clears its pin (it was typed by hand).
      */
     ItemUpdateIn: {
+      /** Lat */
+      lat?: number | null;
+      /** Lng */
+      lng?: number | null;
+      /** Place Id */
+      place_id?: string | null;
       /** Day */
       day?: string | null;
       /** Start Time */
@@ -1055,12 +1121,36 @@ export interface components {
     };
     /** PlaceIn */
     PlaceIn: {
+      /** Lat */
+      lat?: number | null;
+      /** Lng */
+      lng?: number | null;
+      /** Place Id */
+      place_id?: string | null;
       /** Title */
       title: string;
       /** Address */
       address?: string | null;
       /** Notes */
       notes?: string | null;
+    };
+    /**
+     * PlaceOut
+     * @description A place found by the search or under a map point.
+     */
+    PlaceOut: {
+      /** Id */
+      id: string;
+      /** Name */
+      name: string;
+      /** Address */
+      address: string;
+      /** Lat */
+      lat: number;
+      /** Lng */
+      lng: number;
+      /** Kind */
+      kind?: string | null;
     };
     /** ProfileOut */
     ProfileOut: {
@@ -1209,6 +1299,12 @@ export interface components {
     };
     /** StayIn */
     StayIn: {
+      /** Lat */
+      lat?: number | null;
+      /** Lng */
+      lng?: number | null;
+      /** Place Id */
+      place_id?: string | null;
       /** Title */
       title: string;
       /** Address */
@@ -1234,6 +1330,12 @@ export interface components {
     };
     /** TicketIn */
     TicketIn: {
+      /** Lat */
+      lat?: number | null;
+      /** Lng */
+      lng?: number | null;
+      /** Place Id */
+      place_id?: string | null;
       /** Title */
       title: string;
       /**
@@ -3116,6 +3218,79 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  search_places_search_get: {
+    parameters: {
+      query: {
+        /** @description What to look for, e.g. Senso-ji */
+        q: string;
+        /** @description Only in this country */
+        country?: string | null;
+        /** @description Prefer places near here */
+        lat?: number | null;
+        lng?: number | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PlaceOut"][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  reverse_places_reverse_get: {
+    parameters: {
+      query: {
+        lat: number;
+        lng: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PlaceOut"] | null;
+        };
       };
       /** @description Validation Error */
       422: {
