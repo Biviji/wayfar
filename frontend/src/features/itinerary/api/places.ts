@@ -1,4 +1,5 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import type { MapSpot, MapView } from "@/shared/ui/MapView";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { api, type Schemas } from "@/shared/api/client";
 
@@ -100,4 +101,56 @@ export function useRoadRoute(stops: { lat: number; lng: number }[]) {
   // one array per answer, so the map redraws only when the roads change
   const paths = useMemo(() => legs?.map((l) => l?.path ?? null), [legs]);
   return fits ? { legs, paths } : undefined;
+}
+
+/** From this zoom in, the map shows our own places for what is on screen. */
+const PLACES_ZOOM = 13;
+
+/**
+ * Our own places (Foursquare's open data) in the part of the map on screen, as map spots, and
+ * the `onView` to give the map. Nothing loads while zoomed out.
+ */
+export function useMapPlaces() {
+  const [view, setView] = useState<MapView | null>(null);
+  // ~100 m steps, so a map nudged a little asks nothing new
+  const box =
+    view && view.zoom >= PLACES_ZOOM
+      ? [
+          Math.floor(view.west * 1000) / 1000,
+          Math.floor(view.south * 1000) / 1000,
+          Math.ceil(view.east * 1000) / 1000,
+          Math.ceil(view.north * 1000) / 1000,
+        ]
+      : null;
+  const query = useQuery({
+    queryKey: ["places", "around", box],
+    queryFn: ({ signal }) => {
+      const [west, south, east, north] = box!;
+      const params = new URLSearchParams({
+        west: String(west),
+        south: String(south),
+        east: String(east),
+        north: String(north),
+      });
+      return api<FoundPlace[]>(`/places/around?${params}`, { signal });
+    },
+    enabled: !!box,
+    staleTime: DAY,
+    retry: false,
+    // the dots stay while the next part of the map loads
+    placeholderData: keepPreviousData,
+  });
+  const data = box ? query.data : undefined;
+  const places = useMemo<MapSpot[] | undefined>(
+    () =>
+      data?.map((p) => ({
+        name: p.name,
+        lat: p.lat,
+        lng: p.lng,
+        kind: p.kind ?? "place",
+        group: p.group ?? "other",
+      })),
+    [data],
+  );
+  return { places, onView: setView };
 }

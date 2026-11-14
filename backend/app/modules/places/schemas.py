@@ -1,8 +1,11 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
 from app.core.geo import Lat, Lng, PlaceId
+
+# what kind of activity a place makes (and which map filter shows it)
+Group = Literal["sight", "food", "shop", "transport", "stay", "other"]
 
 
 class PlaceOut(BaseModel):
@@ -15,6 +18,8 @@ class PlaceOut(BaseModel):
     lng: Lng
     # what it is, when the map data knows: "attraction", "restaurant", "railway station"…
     kind: str | None = None
+    # from our own places data; null from the map provider's search
+    group: Group | None = None
 
 
 class AreaOut(BaseModel):

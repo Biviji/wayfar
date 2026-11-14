@@ -6,18 +6,21 @@ from app.core.errors import ApiError
 from app.core.geo import Lat, Lng
 from app.modules.auth.router import CurrentUser
 from app.modules.places import service
-from app.modules.places.schemas import AreaOut, CountryCode, PlaceOut, RouteOut, Via
+from app.modules.places.local import LocalPlaces, get_local
+from app.modules.places.schemas import AreaOut, CountryCode, Group, PlaceOut, RouteOut, Via
 from app.modules.places.schemas import Query as SearchText
 
 router = APIRouter(prefix="/places", tags=["places"])
 
 ProviderDep = Annotated[service.Provider | None, Depends(service.get_provider)]
+LocalDep = Annotated[LocalPlaces | None, Depends(get_local)]
 
 
 @router.get("/search", response_model=list[PlaceOut])
 def search(
     user: CurrentUser,
     provider: ProviderDep,
+    local: LocalDep,
     q: Annotated[SearchText, Query(description="What to look for, e.g. Senso-ji")],
     country: Annotated[CountryCode | None, Query(description="Only in this country")] = None,
     lat: Annotated[Lat | None, Query(description="Prefer places near here")] = None,
@@ -25,7 +28,26 @@ def search(
 ) -> list[PlaceOut]:
     """Places matching the text: sights, restaurants, stations, streets and towns."""
     near = (lat, lng) if lat is not None and lng is not None else None
-    return service.search(provider, user.id, q, country, near)
+    return service.search(provider, user.id, q, country, near, local)
+
+
+@router.get("/around", response_model=list[PlaceOut])
+def around(
+    user: CurrentUser,
+    local: LocalDep,
+    west: Annotated[Lng, Query()],
+    south: Annotated[Lat, Query()],
+    east: Annotated[Lng, Query()],
+    north: Annotated[Lat, Query()],
+    groups: Annotated[
+        list[Group] | None, Query(description="Only these kinds, e.g. sight, food")
+    ] = None,
+) -> list[PlaceOut]:
+    """Places in this part of the map, from our own places data (empty when zoomed out too far,
+    or for a country not imported yet)."""
+    if west > east or south > north:
+        raise ApiError(422, "bad_area", "That part of the map is upside down.")
+    return service.around(local, (west, south, east, north), set(groups) if groups else None)
 
 
 @router.get("/reverse", response_model=PlaceOut | None)

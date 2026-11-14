@@ -1,4 +1,5 @@
 from collections.abc import Iterator
+from pathlib import Path
 
 import httpx
 import pytest
@@ -6,7 +7,9 @@ from fastapi.testclient import TestClient
 
 from app.main import create_app
 from app.modules.places import service
+from app.modules.places.local import LocalPlaces, get_local
 from app.modules.places.schemas import AreaOut, LegOut, PlaceOut
+from scripts import import_places
 
 from .test_itinerary import item, trip_id
 from .test_trips import ready
@@ -58,6 +61,7 @@ def fake() -> FakeProvider:
 def client(fake: FakeProvider) -> TestClient:
     app = create_app()
     app.dependency_overrides[service.get_provider] = lambda: fake
+    app.dependency_overrides[get_local] = lambda: None  # not the real imported file
     return TestClient(app)
 
 
@@ -319,3 +323,149 @@ def test_osrm_answers_become_legs() -> None:
     osrm._http = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(500)))
     with pytest.raises(service.ProviderError):
         osrm.route([(1, 1), (2, 2)])
+
+
+# ---- our own places (Foursquare's open data)
+
+
+def _fsq(
+    id: str, name: str, lat: float, lng: float, labels: list[str], **more: object
+) -> dict[str, object]:
+    return {
+        "fsq_place_id": id,
+        "name": name,
+        "latitude": lat,
+        "longitude": lng,
+        "address": more.get("address"),
+        "locality": "Kabul",
+        "region": "Kabul Province",
+        "country": more.get("country", "AF"),
+        "fsq_category_labels": labels,
+        "website": more.get("website"),
+        "tel": None,
+        "date_refreshed": None,
+    }
+
+
+GARDENS = _fsq(
+    "a1",
+    "Bagh-e Babur",
+    34.5026,
+    69.1584,
+    ["Landmarks and Outdoors > Park > Garden"],
+    website="https://x",
+    address="Babur St",
+)
+ROWS = [
+    GARDENS,
+    _fsq(
+        "a2",
+        "Kabul Coffee House",
+        34.53,
+        69.17,
+        ["Dining and Drinking > Cafe, Coffee, and Tea House > Café"],
+    ),
+    _fsq("a3", "Serena Hotel", 34.52, 69.18, ["Travel and Transportation > Lodging > Hotel"]),
+    _fsq("a4", "Some Accountants", 34.52, 69.18, ["Business and Professional Services > Office"]),
+    _fsq(
+        "a5",
+        "Shah-Do Shamshira Mosque",
+        34.515,
+        69.177,
+        ["Community and Government > Spiritual Center > Mosque"],
+    ),
+    _fsq("j1", "Café Tokyo", 35.7, 139.7, ["Dining and Drinking > Café"], country="JP"),
+]
+
+
+@pytest.fixture
+def ours(tmp_path: Path) -> LocalPlaces:
+    db = tmp_path / "places.sqlite"
+    counts = import_places.import_countries(db, ["AF"], ROWS, "2026-10-15")
+    # offices and other countries are left out
+    assert counts == {"AF": 4}
+    return LocalPlaces(db)
+
+
+def test_import_keeps_trip_places_and_replaces_a_country(tmp_path: Path) -> None:
+    db = tmp_path / "places.sqlite"
+    import_places.import_countries(db, ["AF"], ROWS, "r1")
+    import_places.import_countries(db, ["AF"], [GARDENS], "r2")
+    places = LocalPlaces(db)
+    assert places.countries() == {"AF"}
+    assert [p.name for p in places.search("bagh", "AF", None)] == ["Bagh-e Babur"]
+    assert places.search("coffee", "AF", None) == []  # gone with the old import
+
+
+def test_our_places_are_searched_by_name_and_category(ours: LocalPlaces) -> None:
+    [cafe] = ours.search("cafe", "AF", None)  # "Café" by its category, accents or not
+    assert cafe.name == "Kabul Coffee House"
+    assert cafe.group == "food"
+    assert cafe.id == "fsq.a2"
+    [garden] = ours.search("bagh e bab", "af", None)  # each word as a start
+    assert garden.address == "Babur St, Kabul, Kabul Province"
+    assert ours.search("cafe", "JP", None) == []
+    assert ours.search("!!", "AF", None) == []
+
+
+def test_around_lists_the_places_on_screen(ours: LocalPlaces) -> None:
+    box = (69.1, 34.4, 69.3, 34.6)
+    names = [p.name for p in ours.around(box)]
+    assert names[0] == "Bagh-e Babur"  # the most complete record first
+    assert len(names) == 4
+    assert [p.name for p in ours.around(box, {"stay"})] == ["Serena Hotel"]
+    assert ours.around((69.0, 34.0, 70.0, 35.0)) == []  # too far out
+
+
+def test_search_puts_our_places_first_without_doubles(
+    fake: FakeProvider, ours: LocalPlaces
+) -> None:
+    near_ours = PlaceOut(id="poi.1", name="Bagh-e Babur", address="", lat=34.5027, lng=69.1585)
+    elsewhere = PlaceOut(id="poi.2", name="Babur Street", address="", lat=34.51, lng=69.16)
+    fake.search = lambda q, country, near: [near_ours, elsewhere]  # type: ignore[method-assign]
+    found = service.search(fake, "u1", "babur", "AF", None, ours)
+    assert [p.id for p in found] == ["fsq.a1", "poi.2"]
+    # the provider down: ours still answer
+    fake.broken = True
+    service.reset()
+    fake.search = FakeProvider.search.__get__(fake)  # type: ignore[method-assign]
+    assert [p.id for p in service.search(fake, "u1", "babur", "AF", None, ours)] == ["fsq.a1"]
+    # no provider at all: ours alone
+    assert service.search(None, "u1", "hotel", "AF", None, ours)[0].name == "Serena Hotel"
+
+
+def test_around_endpoint(client: TestClient, ours: LocalPlaces) -> None:
+    ready(client, "viktoria@example.com")
+    box = {"west": 69.1, "south": 34.4, "east": 69.3, "north": 34.6}
+    assert client.get("/places/around", params=box).json() == []  # nothing imported
+    client.app.dependency_overrides[get_local] = lambda: ours  # type: ignore[attr-defined]
+    res = client.get("/places/around", params={**box, "groups": ["food", "sight"]})
+    assert res.status_code == 200, res.text
+    assert {p["name"] for p in res.json()} == {
+        "Bagh-e Babur",
+        "Kabul Coffee House",
+        "Shah-Do Shamshira Mosque",
+    }
+    assert client.get("/places/around", params={**box, "west": 70}).status_code == 422
+
+
+def test_import_reads_parquet(tmp_path: Path) -> None:
+    import duckdb
+
+    file = tmp_path / "places.parquet"
+    duckdb.sql(
+        "SELECT * FROM (VALUES"
+        " ('a1', 'Bagh-e Babur', 34.5, 69.15, NULL, 'Kabul', NULL, 'AF',"
+        "  ['Landmarks and Outdoors > Park'], NULL, NULL, NULL::DATE, NULL::DATE, NULL::VARCHAR[]),"
+        " ('a2', 'Closed Cafe', 34.5, 69.15, NULL, 'Kabul', NULL, 'AF',"
+        "  ['Dining and Drinking > Café'], NULL, NULL, NULL, DATE '2024-01-01', NULL),"
+        " ('a3', 'Flagged Cafe', 34.5, 69.15, NULL, 'Kabul', NULL, 'AF',"
+        "  ['Dining and Drinking > Café'], NULL, NULL, NULL, NULL, ['duplicate']),"
+        " ('j1', 'Senso-ji', 35.7, 139.79, NULL, 'Tokyo', NULL, 'JP',"
+        "  ['Community and Government > Spiritual Center > Buddhist Temple'],"
+        "  NULL, NULL, NULL, NULL, NULL))"
+        " AS t(fsq_place_id, name, latitude, longitude, address, locality, region, country,"
+        " fsq_category_labels, website, tel, date_refreshed, date_closed, unresolved_flags)"
+    ).write_parquet(str(file))
+    rows = list(import_places.rows_from(str(file), ["AF"], None))
+    assert [r["name"] for r in rows] == ["Bagh-e Babur"]

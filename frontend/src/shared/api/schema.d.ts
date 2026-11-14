@@ -688,6 +688,27 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/places/around": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Around
+     * @description Places in this part of the map, from our own places data (empty when zoomed out too far,
+     *     or for a country not imported yet).
+     */
+    get: operations["around_places_around_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/places/reverse": {
     parameters: {
       query?: never;
@@ -1235,6 +1256,8 @@ export interface components {
       lng: number;
       /** Kind */
       kind?: string | null;
+      /** Group */
+      group?: ("sight" | "food" | "shop" | "transport" | "stay" | "other") | null;
     };
     /** ProfileOut */
     ProfileOut: {
@@ -3383,6 +3406,44 @@ export interface operations {
         /** @description Prefer places near here */
         lat?: number | null;
         lng?: number | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PlaceOut"][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  around_places_around_get: {
+    parameters: {
+      query: {
+        west: number;
+        south: number;
+        east: number;
+        north: number;
+        /** @description Only these kinds, e.g. sight, food */
+        groups?: ("sight" | "food" | "shop" | "transport" | "stay" | "other")[] | null;
       };
       header?: never;
       path?: never;

@@ -19,7 +19,8 @@ import httpx
 
 from app.core.config import get_settings
 from app.core.errors import ApiError
-from app.modules.places.schemas import AreaOut, LegOut, PlaceOut, RouteOut
+from app.modules.places.local import LocalPlaces
+from app.modules.places.schemas import AreaOut, Group, LegOut, PlaceOut, RouteOut
 
 # httpx logs each request URL, and MapTiler's URLs carry the key
 logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -85,7 +86,7 @@ class MapTiler:
     def search(
         self, q: str, country: str | None, near: tuple[float, float] | None
     ) -> list[PlaceOut]:
-        params = {"limit": "6", "types": self.TYPES}
+        params = {"limit": "10", "types": self.TYPES}
         if country:
             params["country"] = country.lower()
         if near:
@@ -188,14 +189,36 @@ def _need(provider: Provider | None) -> Provider:
     return provider
 
 
+# how many places a search lists, and how close two finds must be to be the same place
+SEARCH_LIMIT = 15
+SAME_PLACE_METRES = 150
+
+
+def _merge(ours: list[PlaceOut], theirs: list[PlaceOut]) -> list[PlaceOut]:
+    """Our places first, then the provider's that aren't one of ours (same name, close by)."""
+    out = list(ours)
+    for t in theirs:
+        if not any(
+            o.name.casefold() == t.name.casefold()
+            and _metres((o.lat, o.lng), (t.lat, t.lng)) < SAME_PLACE_METRES
+            for o in ours
+        ):
+            out.append(t)
+    return out[:SEARCH_LIMIT]
+
+
 def search(
     provider: Provider | None,
     user_id: str,
     q: str,
     country: str | None = None,
     near: tuple[float, float] | None = None,
+    local: LocalPlaces | None = None,
 ) -> list[PlaceOut]:
-    p = _need(provider)
+    """Places matching the text: from our own places data (free, no limit) and the provider
+    (streets, towns and anything ours misses)."""
+    if provider is None and local is None:
+        _need(provider)
     q = " ".join(q.split())
     # nearby points round to ~1 km so a moving map keeps hitting the cache
     near = (round(near[0], 2), round(near[1], 2)) if near else None
@@ -203,11 +226,40 @@ def search(
     hit = _cached(key)
     if hit is not None:
         return list(cast(list[PlaceOut], hit))
-    _take_turn(user_id)
-    try:
-        found = p.search(q, country, near)
-    except ProviderError:
-        raise ApiError(502, "places_unavailable", UNAVAILABLE) from None
+    ours = local.search(q, country, near, limit=10) if local else []
+    theirs: list[PlaceOut] = []
+    if provider is not None:
+        _take_turn(user_id)
+        try:
+            theirs = provider.search(q, country, near)
+        except ProviderError:
+            if not ours:
+                raise ApiError(502, "places_unavailable", UNAVAILABLE) from None
+    found = _merge(ours, theirs)
+    _remember(key, found)
+    return found
+
+
+def around(
+    local: LocalPlaces | None,
+    box: tuple[float, float, float, float],
+    groups: set[Group] | None,
+) -> list[PlaceOut]:
+    """Our places in this part of the map (none before any country is imported)."""
+    if local is None:
+        return []
+    # ~100 m steps, so a map nudged a little reuses the answer
+    box = (
+        math.floor(box[0] * 1000) / 1000,
+        math.floor(box[1] * 1000) / 1000,
+        math.ceil(box[2] * 1000) / 1000,
+        math.ceil(box[3] * 1000) / 1000,
+    )
+    key = ("around", box, tuple(sorted(groups or ())))
+    hit = _cached(key)
+    if hit is not None:
+        return list(cast(list[PlaceOut], hit))
+    found = local.around(box, groups)
     _remember(key, found)
     return found
 

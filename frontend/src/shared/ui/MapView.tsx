@@ -64,11 +64,12 @@ export interface MapSpot {
 }
 
 /** What the filter chips show or hide. */
-export type MapFilter = "sights" | "food" | "shops" | "transport" | "services";
+export type MapFilter = "sights" | "food" | "shops" | "stays" | "transport" | "services";
 const FILTERS: { id: MapFilter; label: string }[] = [
   { id: "sights", label: "Sights" },
   { id: "food", label: "Food" },
   { id: "shops", label: "Shops" },
+  { id: "stays", label: "Hotels" },
   { id: "transport", label: "Transport" },
   { id: "services", label: "Services" },
 ];
@@ -78,6 +79,25 @@ const STYLE = (key: string) => `https://api.maptiler.com/maps/streets-v2/style.j
 const ROUTE = "wf-route";
 const ARROWS = "wf-route-arrows";
 const CASING = "wf-route-casing";
+/** The page's own places (`places`): dots from street level, names closer in. */
+const PLACES = "wf-places";
+const PLACES_LABEL = "wf-places-label";
+const FILTER_OF: Record<MapSpot["group"], MapFilter> = {
+  sight: "sights",
+  food: "food",
+  shop: "shops",
+  stay: "stays",
+  transport: "transport",
+  other: "services",
+};
+/** The map area on screen (degrees) and how far in it is zoomed. */
+export interface MapView {
+  west: number;
+  south: number;
+  east: number;
+  north: number;
+  zoom: number;
+}
 /**
  * The places the map can show, by layer: the style's own (with icons, from street level) and
  * ours, the big sights from city level, before the style's icons appear.
@@ -224,6 +244,8 @@ export function MapView({
   onCenter,
   card,
   onReady,
+  places,
+  onView,
 }: {
   pins: MapPin[];
   area?: MapArea | null;
@@ -254,6 +276,10 @@ export function MapView({
   card?: (spot: MapSpot & { pinId?: string }) => MapCard | null;
   /** Called once the map has loaded, with ways to ask it things (see MapApi). */
   onReady?: (api: MapApi) => void;
+  /** More places to show as dots (e.g. from our own places data), clickable like the map's. */
+  places?: MapSpot[];
+  /** What is on screen, once loaded and after each move (e.g. to load `places` for it). */
+  onView?: (view: MapView) => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
@@ -262,7 +288,7 @@ export function MapView({
   const lib = useRef<typeof import("maplibre-gl") | null>(null);
   /** Puts the pins (or the area) in view; kept for when the box changes size. */
   const frame = useRef<(animate: boolean) => void>(() => {});
-  const pick = useRef({ onPick, pickLabel, onCenter, card, onReady });
+  const pick = useRef({ onPick, pickLabel, onCenter, card, onReady, onView });
   /** Opens a place's card (set once the map exists). */
   const showSpot = useRef<(spot: MapSpot, at: [number, number], y: number) => void>(() => {});
   const [ready, setReady] = useState(false);
@@ -272,7 +298,7 @@ export function MapView({
   const [bodies, setBodies] = useState<{ el: HTMLElement; pin: MapPin }[]>([]);
 
   useEffect(() => {
-    pick.current = { onPick, pickLabel, onCenter, card, onReady };
+    pick.current = { onPick, pickLabel, onCenter, card, onReady, onView };
   });
 
   // create the map once
@@ -301,6 +327,8 @@ export function MapView({
           if (gone) return;
           readable(instance);
           addSpots(instance, el);
+          addPlaces(instance, el);
+          pick.current.onView?.(viewOf(instance));
           pick.current.onReady?.({ nearby: (classes, limit) => nearby(instance, classes, limit) });
           setReady(true);
         });
@@ -355,7 +383,9 @@ export function MapView({
         showSpot.current = show;
         const placesAt = (point: [number, number]) =>
           instance.queryRenderedFeatures(point, {
-            layers: Object.keys(LAYER_GROUPS).filter((id) => instance.getLayer(id)),
+            layers: [PLACES, PLACES_LABEL, ...Object.keys(LAYER_GROUPS)].filter((id) =>
+              instance.getLayer(id),
+            ),
           });
         instance.on("click", (e) => {
           if (!pick.current.onPick) return;
@@ -364,12 +394,10 @@ export function MapView({
           const name = props["name:en"] ?? props["name:latin"] ?? props.name;
           if (f && f.geometry.type === "Point" && name) {
             const at = f.geometry.coordinates as [number, number];
-            const kind = props.class ?? "attraction";
-            show(
-              { name, lat: at[1], lng: at[0], kind, group: groupOf(f.layer.id, kind) },
-              at,
-              e.point.y,
-            );
+            const ours = f.layer.id === PLACES || f.layer.id === PLACES_LABEL;
+            const kind = props.class ?? props.kind ?? "attraction";
+            const group = ours ? (props.group as MapSpot["group"]) : groupOf(f.layer.id, kind);
+            show({ name, lat: at[1], lng: at[0], kind, group }, at, e.point.y);
           } else {
             const at: [number, number] = [e.lngLat.lng, e.lngLat.lat];
             show(
@@ -403,6 +431,7 @@ export function MapView({
           declutter(el);
           const c = instance.getCenter();
           pick.current.onCenter?.({ lat: c.lat, lng: c.lng });
+          pick.current.onView?.(viewOf(instance));
         });
         if (process.env.NODE_ENV !== "production") {
           // lets the browser tests find what's on the map
@@ -576,7 +605,27 @@ export function MapView({
       if (m.getLayer(id))
         m.setLayoutProperty(id, "visibility", hidden.has(group) ? "none" : "visible");
     }
+    // our places: by each place's own kind
+    const shown: ExpressionSpecification = [
+      "!",
+      ["in", ["get", "filter"], ["literal", [...hidden]]],
+    ];
+    for (const id of [PLACES, PLACES_LABEL]) if (m.getLayer(id)) m.setFilter(id, shown);
   }, [ready, hidden]);
+
+  // the page's places (e.g. what our data has in this part of the map)
+  useEffect(() => {
+    const source = map.current?.getSource(PLACES) as GeoJSONSource | undefined;
+    if (!ready || !source) return;
+    source.setData({
+      type: "FeatureCollection",
+      features: (places ?? []).map((p) => ({
+        type: "Feature",
+        properties: { name: p.name, kind: p.kind, group: p.group, filter: FILTER_OF[p.group] },
+        geometry: { type: "Point", coordinates: [p.lng, p.lat] },
+      })),
+    });
+  }, [ready, places]);
 
   // once the pins' names are on screen, hide the ones that overlap
   useEffect(() => {
@@ -698,6 +747,65 @@ function readable(m: MapLibreMap) {
 }
 
 /** The map's own icons start at street level; ours show the big sights from city level. */
+function viewOf(m: MapLibreMap): MapView {
+  const b = m.getBounds();
+  return {
+    west: b.getWest(),
+    south: b.getSouth(),
+    east: b.getEast(),
+    north: b.getNorth(),
+    zoom: m.getZoom(),
+  };
+}
+
+/** The layers for the page's own places: a dot in the kind's colour, the name under it. */
+function addPlaces(m: MapLibreMap, el: Element) {
+  const surface = token("--surface", el);
+  const colour: ExpressionSpecification = [
+    "match",
+    ["get", "group"],
+    "sight",
+    token("--cat-sightseeing", el),
+    "food",
+    token("--cat-food", el),
+    "shop",
+    token("--cat-shopping", el),
+    "stay",
+    token("--cat-stay", el),
+    "transport",
+    token("--cat-transport", el),
+    token("--cat-other", el),
+  ];
+  m.addSource(PLACES, { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  m.addLayer({
+    id: PLACES,
+    type: "circle",
+    source: PLACES,
+    minzoom: 13,
+    paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 13, 3, 16, 5],
+      "circle-color": colour,
+      "circle-stroke-color": surface,
+      "circle-stroke-width": 1.5,
+    },
+  });
+  m.addLayer({
+    id: PLACES_LABEL,
+    type: "symbol",
+    source: PLACES,
+    minzoom: 15,
+    layout: {
+      "text-field": ["get", "name"],
+      "text-size": 11,
+      "text-offset": [0, 0.7],
+      "text-anchor": "top",
+      "text-max-width": 8,
+      "text-optional": true,
+    },
+    paint: { "text-color": colour, "text-halo-color": surface, "text-halo-width": 1.5 },
+  });
+}
+
 function addSpots(m: MapLibreMap, el: Element) {
   const style = m.getStyle();
   const source = Object.entries(style.sources).find(([, s]) => s.type === "vector")?.[0];

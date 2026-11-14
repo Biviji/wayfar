@@ -40,6 +40,10 @@ class Settings(BaseSettings):
     # roads between the day's stops (an OSRM server: the public demo is fine for development,
     # use your own or a paid one in production); empty turns road routes off
     routing_url: str | None = "https://router.project-osrm.org/route/v1/driving"
+    # our own places (Foursquare's open data, see scripts/import_places.py) and the Hugging Face
+    # token the import downloads it with
+    places_db_file: Path = REPO_ROOT / "data" / "places.sqlite"
+    hf_token: str | None = None
 
 
 @lru_cache

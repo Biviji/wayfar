@@ -21,6 +21,8 @@ frontend/playwright-report/
 __pycache__/
 .venv/
 data/scripts/passport-index-data/
+# imported places (big; rebuilt with backend/scripts/import_places.py)
+data/places.sqlite*
 
 # editors / OS
 .idea/

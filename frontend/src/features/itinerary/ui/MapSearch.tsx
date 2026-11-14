@@ -137,9 +137,13 @@ const fromSearch = (p: FoundPlace): Option => ({
     lat: p.lat,
     lng: p.lng,
     kind: p.kind ?? "place",
-    group: groupOfKind(p.kind),
+    group: p.group ?? groupOfKind(p.kind),
   },
 });
+
+/** "Café" → "cafe": kinds compared without case or accents. */
+const plain = (t: string | null | undefined) =>
+  (t ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 const distanceText = (m: number) =>
   m < 950 ? `${Math.round(m / 50) * 50 || 50} m` : `${(m / 1000).toFixed(1)} km`;
@@ -194,10 +198,10 @@ export function MapSearch({
     // name matches of the same kind fill up the list (they can be further away)
     const words = kind.classes.map((c) => c.replace(/_/g, " "));
     const fromNames = (search.data ?? [])
-      .filter((p) => words.some((w) => (p.kind ?? "").toLowerCase().includes(w)))
+      .filter((p) => words.some((w) => plain(p.kind).includes(w)))
       .filter((p) => !seen.has(p.name.toLowerCase()))
       .map(fromSearch);
-    options = [...fromMap, ...fromNames].slice(0, 10);
+    options = [...fromMap, ...fromNames].slice(0, 15);
   } else if (typed.length >= 2) {
     options = (search.data ?? []).map(fromSearch);
   }
