@@ -492,8 +492,8 @@ a.stat:hover dt {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(30, 99, 233, 0.15);
 }
+/* the list runs the page's width: its edge lines up with the tabs' line and the search */
 .list {
-  max-width: 760px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -503,6 +503,37 @@ a.stat:hover dt {
   align-items: center;
   gap: 14px;
   padding: 14px 18px;
+}
+/* Follow back and Following are one width, so the buttons line up down the list */
+.row .follow,
+.row .following {
+  min-width: 110px;
+}
+/* the row's "…": a plain icon (board), a soft circle on hover */
+.rowMore {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+.rowMore:hover,
+.rowMore[aria-expanded="true"] {
+  background: var(--divider);
+  color: var(--ink);
+}
+.rowMore:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .row + .row {
   border-top: 1px solid var(--border);
@@ -672,4 +703,27 @@ a.stat:hover dt {
 
 .tabs::-webkit-scrollbar {
   display: none;
+}
+
+/* phones: the names get the room (smaller buttons, tighter rows), the search runs full width */
+@media (max-width: 560px) {
+  .row {
+    gap: 10px;
+    padding: 12px 12px 12px 14px;
+  }
+  .row .follow,
+  .row .following {
+    min-width: 0;
+    height: 32px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .rowMore {
+    width: 30px;
+    height: 30px;
+    margin-left: -4px;
+  }
+  .listBar .search {
+    width: 100%;
+  }
 }

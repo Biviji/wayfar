@@ -129,7 +129,7 @@ function PeopleList({
   if (!username || people.isPending) {
     return (
       <SkeletonGroup label={`Loading ${kind}…`}>
-        <div className={styles.card} style={{ maxWidth: 760 }}>
+        <div className={styles.card}>
           {[0, 1, 2].map((i) => (
             <div key={i} className={styles.row}>
               <Bone width={40} height={40} />
@@ -275,7 +275,7 @@ function RowMenu({ person, canRemove }: { person: Person; canRemove: boolean }) 
       <button
         ref={buttonRef}
         type="button"
-        className={styles.iconButton}
+        className={styles.rowMore}
         aria-label={`More options for ${person.name}`}
         aria-haspopup="menu"
         aria-expanded={open}
