@@ -51,11 +51,7 @@ export function MyTripsView() {
           All your trips in one place: upcoming, past and still being planned.
         </p>
       </div>
-      {trips.data?.length ? (
-        <Link href="/trips/new" className={styles.primary}>
-          <PlusIcon size={16} /> Plan a new trip
-        </Link>
-      ) : null}
+      {/* new trips start from the "Plan a new trip" card at the end of the list */}
     </div>
   );
 

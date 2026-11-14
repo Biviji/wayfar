@@ -10,7 +10,6 @@ export function TripsSkeleton() {
           <h1 className={styles.title}>My trips</h1>
           <Skeleton w="min(320px, 70vw)" h={10} />
         </div>
-        <Skeleton w={150} h={40} r={999} />
       </div>
       <div className={styles.tabs}>
         <Skeleton w={90} h={10} />
