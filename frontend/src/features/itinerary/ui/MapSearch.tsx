@@ -1,9 +1,22 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { ApiError } from "@/shared/api/client";
-import { CloseIcon, SearchIcon } from "@/shared/ui/icons";
-import type { MapSpot } from "@/shared/ui/MapView";
+import {
+  ArrowLeftIcon,
+  BagIcon,
+  BedIcon,
+  BowlIcon,
+  CloseIcon,
+  CoffeeIcon,
+  MuseumIcon,
+  PillIcon,
+  PinIcon,
+  SearchIcon,
+  TrainIcon,
+  TreeIcon,
+} from "@/shared/ui/icons";
+import type { MapApi, MapSpot } from "@/shared/ui/MapView";
 import { usePlaceSearch, type FoundPlace } from "../api/places";
 import styles from "./itinerary.module.css";
 
@@ -14,34 +27,144 @@ export function groupOfKind(kind: string | null | undefined): MapSpot["group"] {
   if (/restaurant|cafe|café|bar|pub|fast food|food|ramen|noodle|bakery|ice cream/.test(k))
     return "food";
   if (/station|railway|airport|aerodrome|bus|ferry|transit|subway|tram/.test(k)) return "transport";
-  if (/shop|store|supermarket|mall|market|convenience|grocery|boutique/.test(k)) return "shop";
+  if (/shop|store|supermarket|mall|market|convenience|grocery|boutique|pharmacy|chemist/.test(k))
+    return "shop";
   return "sight";
 }
 
-const toSpot = (p: FoundPlace): MapSpot => ({
+/**
+ * Kinds of places to suggest when the search is empty (like Google Maps' chips): the map
+ * data's classes for each, and a word for the name search.
+ */
+interface Kind {
+  id: string;
+  label: string;
+  /** "Cafés near here" */
+  plural: string;
+  icon: ReactNode;
+  classes: string[];
+  word: string;
+}
+const KINDS: Kind[] = [
+  {
+    id: "food",
+    label: "Restaurants",
+    plural: "Restaurants",
+    icon: <BowlIcon size={15} />,
+    classes: ["restaurant", "fast_food", "food_court"],
+    word: "restaurant",
+  },
+  {
+    id: "cafe",
+    label: "Cafés",
+    plural: "Cafés",
+    icon: <CoffeeIcon size={15} />,
+    classes: ["cafe", "bakery", "ice_cream"],
+    word: "cafe",
+  },
+  {
+    id: "hotel",
+    label: "Hotels",
+    plural: "Hotels",
+    icon: <BedIcon size={15} />,
+    classes: ["hotel", "hostel", "guest_house", "motel", "lodging"],
+    word: "hotel",
+  },
+  {
+    id: "sight",
+    label: "Sights",
+    plural: "Sights",
+    icon: <PinIcon size={15} />,
+    classes: ["attraction", "viewpoint", "monument", "castle", "archeological_site", "ruins"],
+    word: "attraction",
+  },
+  {
+    id: "museum",
+    label: "Museums",
+    plural: "Museums",
+    icon: <MuseumIcon size={15} />,
+    classes: ["museum", "art_gallery", "gallery"],
+    word: "museum",
+  },
+  {
+    id: "grocery",
+    label: "Groceries",
+    plural: "Supermarkets and groceries",
+    icon: <BagIcon size={15} />,
+    classes: ["supermarket", "grocery", "convenience"],
+    word: "supermarket",
+  },
+  {
+    id: "pharmacy",
+    label: "Pharmacies",
+    plural: "Pharmacies",
+    icon: <PillIcon size={15} />,
+    classes: ["pharmacy", "chemist"],
+    word: "pharmacy",
+  },
+  {
+    id: "station",
+    label: "Stations",
+    plural: "Stations",
+    icon: <TrainIcon size={15} />,
+    classes: ["railway", "bus"],
+    word: "station",
+  },
+  {
+    id: "park",
+    label: "Parks",
+    plural: "Parks",
+    icon: <TreeIcon size={15} />,
+    classes: ["park", "garden"],
+    word: "park",
+  },
+];
+
+interface Option {
+  key: string;
+  name: string;
+  detail: string;
+  spot: MapSpot;
+  distance?: number;
+}
+
+const fromSearch = (p: FoundPlace): Option => ({
+  key: p.id,
   name: p.name,
-  lat: p.lat,
-  lng: p.lng,
-  kind: p.kind ?? "place",
-  group: groupOfKind(p.kind),
+  detail: [p.kind, p.address].filter(Boolean).join(" · "),
+  spot: {
+    name: p.name,
+    lat: p.lat,
+    lng: p.lng,
+    kind: p.kind ?? "place",
+    group: groupOfKind(p.kind),
+  },
 });
 
+const distanceText = (m: number) =>
+  m < 950 ? `${Math.round(m / 50) * 50 || 50} m` : `${(m / 1000).toFixed(1)} km`;
+
 /**
- * A search box over the map: places near what is on screen (in the trip's country).
- * Choosing one flies the map there and opens its card.
+ * A search box over the map. Empty, it suggests kinds of places (Cafés, Hotels…); a kind
+ * lists those nearest the middle of the map. Typing searches places by name nearby (in the
+ * trip's country). Choosing one flies the map there and opens its card.
  */
 export function MapSearch({
   country,
   near,
+  nearby,
   onChoose,
 }: {
   country?: string;
   near: { lat: number; lng: number } | null;
+  /** The map's own places of a kind around the view (see MapApi). */
+  nearby?: MapApi["nearby"];
   onChoose: (spot: MapSpot) => void;
 }) {
   const listId = useId();
   const [text, setText] = useState("");
   const [settled, setSettled] = useState("");
+  const [kind, setKind] = useState<Kind | null>(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   useEffect(() => {
@@ -49,22 +172,69 @@ export function MapSearch({
     return () => clearTimeout(t);
   }, [text]);
 
-  const search = usePlaceSearch(settled, country, near);
-  const results = open && settled.trim().length >= 2 ? (search.data ?? []) : [];
+  // a kind: the map's own places of it nearby, then name matches from the search
+  const typed = kind ? "" : settled.trim();
+  const search = usePlaceSearch(kind ? kind.word : typed, country, near);
+  const local = useMemo(
+    () => (kind && nearby && open ? nearby(kind.classes, 10) : []),
+    // near: the view moved, so "nearest" changed
+    [kind, nearby, open, near],
+  );
+
+  let options: Option[] = [];
+  if (kind) {
+    const seen = new Set(local.map((s) => s.name.toLowerCase()));
+    const fromMap = local.map((s) => ({
+      key: `map-${s.name}-${s.lat}`,
+      name: s.name,
+      detail: `${s.kind.replace(/_/g, " ")}`,
+      spot: { ...s, group: groupOfKind(s.kind) },
+      distance: s.distance,
+    }));
+    // name matches of the same kind fill up the list (they can be further away)
+    const words = kind.classes.map((c) => c.replace(/_/g, " "));
+    const fromNames = (search.data ?? [])
+      .filter((p) => words.some((w) => (p.kind ?? "").toLowerCase().includes(w)))
+      .filter((p) => !seen.has(p.name.toLowerCase()))
+      .map(fromSearch);
+    options = [...fromMap, ...fromNames].slice(0, 10);
+  } else if (typed.length >= 2) {
+    options = (search.data ?? []).map(fromSearch);
+  }
+
+  // empty box: the kinds to choose from
+  const showKinds = open && !kind && text.trim().length === 0;
+  const loading = search.isFetching && options.length === 0;
   const problem =
     search.error instanceof ApiError
       ? search.error.message
-      : open && search.isSuccess && settled.trim().length >= 2 && results.length === 0
-        ? "Nothing found here. Try another name, or move the map."
+      : (kind || typed.length >= 2) && !loading && search.isFetched && options.length === 0
+        ? kind
+          ? `No ${kind.plural.toLowerCase()} found here. Zoom in, or move the map.`
+          : "Nothing found here. Try another name, or move the map."
         : null;
-  const showList = open && (results.length > 0 || !!problem);
+  const showList = open && (showKinds || !!kind || typed.length >= 2);
+  const count = showKinds ? KINDS.length : options.length;
 
-  const choose = (p: FoundPlace) => {
-    setText(p.name);
+  const choose = (o: Option) => {
+    setText(o.name);
+    setKind(null);
     setOpen(false);
     setActive(-1);
-    onChoose(toSpot(p));
+    onChoose(o.spot);
   };
+  const pickKind = (k: Kind) => {
+    setKind(k);
+    setText(k.plural);
+    setActive(-1);
+  };
+  const reset = () => {
+    setText("");
+    setSettled("");
+    setKind(null);
+    setActive(-1);
+  };
+  const optionId = (i: number) => `${listId}-${i}`;
 
   return (
     <div className={styles.mapSearch}>
@@ -76,29 +246,32 @@ export function MapSearch({
           aria-expanded={showList}
           aria-controls={listId}
           aria-autocomplete="list"
-          aria-activedescendant={showList && active >= 0 ? `${listId}-${active}` : undefined}
+          aria-activedescendant={showList && active >= 0 ? optionId(active) : undefined}
           placeholder="Search hotels, sights, cafés…"
           autoComplete="off"
           maxLength={120}
           value={text}
           onChange={(e) => {
             setText(e.target.value);
+            setKind(null);
             setOpen(true);
             setActive(-1);
           }}
-          onFocus={() => text.trim().length >= 2 && setOpen(true)}
+          onFocus={() => setOpen(true)}
+          onClick={() => setOpen(true)}
           onBlur={() => setOpen(false)}
           onKeyDown={(e) => {
-            if (e.key === "ArrowDown" && results.length) {
+            if (e.key === "ArrowDown" && count) {
               e.preventDefault();
               setOpen(true);
-              setActive((a) => (a + 1) % results.length);
-            } else if (e.key === "ArrowUp" && results.length) {
+              setActive((a) => (a + 1) % count);
+            } else if (e.key === "ArrowUp" && count) {
               e.preventDefault();
-              setActive((a) => (a <= 0 ? results.length - 1 : a - 1));
-            } else if (e.key === "Enter" && results.length) {
+              setActive((a) => (a <= 0 ? count - 1 : a - 1));
+            } else if (e.key === "Enter" && showList && count) {
               e.preventDefault();
-              choose(results[Math.max(0, active)]);
+              if (showKinds) pickKind(KINDS[Math.max(0, active)]);
+              else choose(options[Math.max(0, active)]);
             } else if (e.key === "Escape" && showList) {
               // close the list, not the dialog around the map
               e.preventDefault();
@@ -112,42 +285,83 @@ export function MapSearch({
             type="button"
             className={styles.mapSearchClear}
             aria-label="Clear the search"
-            onClick={() => {
-              setText("");
-              setSettled("");
-              setOpen(false);
-            }}
+            // keep focus in the box, so the suggestions show again
+            onPointerDown={(e) => e.preventDefault()}
+            onClick={reset}
           >
             <CloseIcon size={12} />
           </button>
         ) : null}
       </div>
       {showList ? (
-        problem ? (
-          <p className={styles.mapSearchNote}>{problem}</p>
-        ) : (
-          <ul id={listId} role="listbox" aria-label="Places found" className={styles.mapSearchList}>
-            {results.map((p, i) => (
-              <li
-                key={p.id}
-                id={`${listId}-${i}`}
-                role="option"
-                aria-selected={i === active}
-                className={styles.mapSearchOption}
-                // keep focus in the box until the click lands
-                onPointerDown={(e) => e.preventDefault()}
-                onClick={() => choose(p)}
-                onPointerMove={() => setActive(i)}
+        <div
+          className={styles.mapSearchList}
+          // clicks inside keep focus in the box
+          onPointerDown={(e) => e.preventDefault()}
+        >
+          {showKinds ? (
+            <>
+              <p className={styles.mapSearchHead}>Find nearby</p>
+              <ul
+                id={listId}
+                role="listbox"
+                aria-label="Kinds of places"
+                className={styles.mapSearchCats}
               >
-                <strong>{p.name}</strong>
-                <span>
-                  {p.kind ? `${p.kind} · ` : ""}
-                  {p.address}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )
+                {KINDS.map((k, i) => (
+                  <li
+                    key={k.id}
+                    id={optionId(i)}
+                    role="option"
+                    aria-selected={i === active}
+                    className={`${styles.mapSearchOption} ${styles.mapSearchCat}`}
+                    onClick={() => pickKind(k)}
+                    onPointerMove={() => setActive(i)}
+                  >
+                    {k.icon}
+                    {k.label}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <>
+              {kind ? (
+                <button type="button" className={styles.mapSearchBack} onClick={reset}>
+                  <ArrowLeftIcon size={12} /> All kinds
+                </button>
+              ) : null}
+              {kind && options.length ? (
+                <p className={styles.mapSearchHead}>{kind.plural} near the middle of the map</p>
+              ) : null}
+              {problem ? (
+                <p className={styles.mapSearchNote}>{problem}</p>
+              ) : loading ? (
+                <p className={styles.mapSearchNote}>Searching…</p>
+              ) : (
+                <ul id={listId} role="listbox" aria-label="Places found">
+                  {options.map((o, i) => (
+                    <li
+                      key={o.key}
+                      id={optionId(i)}
+                      role="option"
+                      aria-selected={i === active}
+                      className={styles.mapSearchOption}
+                      onClick={() => choose(o)}
+                      onPointerMove={() => setActive(i)}
+                    >
+                      <strong>{o.name}</strong>
+                      <span>
+                        {o.distance !== undefined ? `${distanceText(o.distance)} · ` : ""}
+                        {o.detail}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
+        </div>
       ) : null}
     </div>
   );
