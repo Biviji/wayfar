@@ -7,7 +7,7 @@ from app.core.geo import Lat, Lng
 from app.modules.auth.router import CurrentUser
 from app.modules.places import service
 from app.modules.places.local import LocalPlaces, get_local
-from app.modules.places.schemas import AreaOut, CountryCode, Group, PlaceOut, RouteOut, Via
+from app.modules.places.schemas import AreaOut, CountryCode, Group, PlaceOut
 from app.modules.places.schemas import Query as SearchText
 
 router = APIRouter(prefix="/places", tags=["places"])
@@ -70,22 +70,3 @@ def area(
 ) -> AreaOut | None:
     """Where a country is on the map (null when the map data doesn't know it)."""
     return service.area(provider, user.id, name, country)
-
-
-RouterDep = Annotated[service.Router | None, Depends(service.get_router)]
-
-
-@router.get("/route", response_model=RouteOut)
-def route(
-    user: CurrentUser,
-    roads: RouterDep,
-    via: Annotated[Via, Query(description="Stops in order: lat,lng|lat,lng|…")],
-) -> RouteOut:
-    """The roads between stops in order, one leg per pair (null: no road route)."""
-    points: list[tuple[float, float]] = []
-    for part in via.split("|"):
-        lat, lng = (float(v) for v in part.split(","))
-        if not (-90 <= lat <= 90 and -180 <= lng <= 180):
-            raise ApiError(422, "bad_point", "A stop is off the map.")
-        points.append((lat, lng))
-    return service.route(roads, user.id, points)

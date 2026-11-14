@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from app.main import create_app
 from app.modules.places import service
 from app.modules.places.local import LocalPlaces, get_local
-from app.modules.places.schemas import AreaOut, LegOut, PlaceOut
+from app.modules.places.schemas import AreaOut, PlaceOut
 from scripts import import_places
 
 from .test_itinerary import item, trip_id
@@ -233,96 +233,6 @@ def test_bookings_keep_the_picked_place(client: TestClient) -> None:
     assert res.status_code == 201, res.text
     planned = client.get(f"/trips/{tid}/items").json()
     assert [(i["title"], i["lat"]) for i in planned] == [("Skytree", 35.7101)]
-
-
-# ---- roads between stops
-
-
-class FakeRouter:
-    def __init__(self) -> None:
-        self.asked: list[list[tuple[float, float]]] = []
-
-    def route(self, points: list[tuple[float, float]]) -> list[LegOut | None]:
-        self.asked.append(points)
-        return [
-            LegOut(path=[(a[1], a[0]), (b[1], b[0])], metres=1000, seconds=120)
-            for a, b in zip(points, points[1:], strict=False)
-        ]
-
-
-def test_route_follows_roads_and_skips_flights(client: TestClient) -> None:
-    roads = FakeRouter()
-    client.app.dependency_overrides[service.get_router] = lambda: roads  # type: ignore[attr-defined]
-    ready(client, "viktoria@example.com")
-    # Tokyo → Asakusa → Osaka (a long trip) → Osaka castle
-    via = "35.68,139.76|35.7134,139.7955|34.69,135.5|34.6873,135.5262"
-    res = client.get("/places/route", params={"via": via})
-    assert res.status_code == 200, res.text
-    legs = res.json()["legs"]
-    assert [leg is not None for leg in legs] == [True, False, True]
-    assert legs[0]["path"][0] == [139.76, 35.68]
-    # two stretches of nearby stops, one request each; a repeat comes from the cache
-    assert len(roads.asked) == 2
-    client.get("/places/route", params={"via": via})
-    assert len(roads.asked) == 2
-
-
-def test_route_points_are_checked(client: TestClient) -> None:
-    client.app.dependency_overrides[service.get_router] = lambda: FakeRouter()  # type: ignore[attr-defined]
-    ready(client, "viktoria@example.com")
-    for via in ["35.68,139.76", "35,139|x,1", "95,139|35,139", "35,139;36,139"]:
-        assert client.get("/places/route", params={"via": via}).status_code == 422, via
-    client.app.dependency_overrides[service.get_router] = lambda: None  # type: ignore[attr-defined]
-    res = client.get("/places/route", params={"via": "35,139|35.1,139"})
-    assert res.status_code == 503
-
-
-def test_osrm_answers_become_legs() -> None:
-    answer = {
-        "code": "Ok",
-        "routes": [
-            {
-                "legs": [
-                    {
-                        "distance": 1500.5,
-                        "duration": 300,
-                        "steps": [
-                            {"geometry": {"coordinates": [[139.7601, 35.6801], [139.77, 35.69]]}},
-                            {"geometry": {"coordinates": [[139.77, 35.69], [139.7954, 35.7133]]}},
-                        ],
-                    }
-                ]
-            }
-        ],
-    }
-    seen: list[httpx.Request] = []
-
-    def handler(request: httpx.Request) -> httpx.Response:
-        seen.append(request)
-        return httpx.Response(200, json=answer)
-
-    osrm = service.Osrm("https://osrm.test/route/v1/driving/")
-    osrm._http = httpx.Client(transport=httpx.MockTransport(handler))
-    [leg] = osrm.route([(35.68, 139.76), (35.7134, 139.7955)])
-    assert seen[0].url.path == "/route/v1/driving/139.76,35.68;139.7955,35.7134"
-    assert leg is not None
-    # from the pin, along the roads (no repeats), to the next pin
-    assert leg.path == [
-        (139.76, 35.68),
-        (139.7601, 35.6801),
-        (139.77, 35.69),
-        (139.7954, 35.7133),
-        (139.7955, 35.7134),
-    ]
-    assert leg.metres == 1500.5
-
-    osrm._http = httpx.Client(
-        transport=httpx.MockTransport(lambda r: httpx.Response(400, json={"code": "NoRoute"}))
-    )
-    assert osrm.route([(1, 1), (2, 2)]) == [None]
-    osrm._http = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(500)))
-    with pytest.raises(service.ProviderError):
-        osrm.route([(1, 1), (2, 2)])
 
 
 # ---- our own places (Foursquare's open data)

@@ -3365,69 +3365,6 @@
         }
       }
     },
-    "/places/route": {
-      "get": {
-        "tags": [
-          "places"
-        ],
-        "summary": "Route",
-        "description": "The roads between stops in order, one leg per pair (null: no road route).",
-        "operationId": "route_places_route_get",
-        "parameters": [
-          {
-            "name": "via",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "maxLength": 1000,
-              "pattern": "^-?\\d{1,3}(\\.\\d+)?,-?\\d{1,3}(\\.\\d+)?(\\|-?\\d{1,3}(\\.\\d+)?,-?\\d{1,3}(\\.\\d+)?){1,24}$",
-              "description": "Stops in order: lat,lng|lat,lng|\u2026",
-              "title": "Via"
-            },
-            "description": "Stops in order: lat,lng|lat,lng|\u2026"
-          },
-          {
-            "name": "wayfar_session",
-            "in": "cookie",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Wayfar Session"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RouteOut"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/visa/countries": {
       "get": {
         "tags": [
@@ -4668,43 +4605,6 @@
         "title": "ItemUpdateIn",
         "description": "Only the fields sent change. Send null to clear a time, the place or the notes.\n\nChanging the place without sending lat/lng clears its pin (it was typed by hand)."
       },
-      "LegOut": {
-        "properties": {
-          "path": {
-            "items": {
-              "prefixItems": [
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "number"
-                }
-              ],
-              "type": "array",
-              "maxItems": 2,
-              "minItems": 2
-            },
-            "type": "array",
-            "title": "Path"
-          },
-          "metres": {
-            "type": "number",
-            "title": "Metres"
-          },
-          "seconds": {
-            "type": "number",
-            "title": "Seconds"
-          }
-        },
-        "type": "object",
-        "required": [
-          "path",
-          "metres",
-          "seconds"
-        ],
-        "title": "LegOut",
-        "description": "The roads from one stop to the next."
-      },
       "LoginIn": {
         "properties": {
           "email": {
@@ -5331,30 +5231,6 @@
           "password"
         ],
         "title": "ResetPasswordIn"
-      },
-      "RouteOut": {
-        "properties": {
-          "legs": {
-            "items": {
-              "anyOf": [
-                {
-                  "$ref": "#/components/schemas/LegOut"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "type": "array",
-            "title": "Legs"
-          }
-        },
-        "type": "object",
-        "required": [
-          "legs"
-        ],
-        "title": "RouteOut",
-        "description": "The roads between stops, in order: one leg per pair of stops (null when there is no road\nroute, e.g. across the sea, or too far to drive)."
       },
       "SavedDestinationOut": {
         "properties": {

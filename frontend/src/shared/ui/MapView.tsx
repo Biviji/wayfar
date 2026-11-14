@@ -78,7 +78,6 @@ const KEY = process.env.NEXT_PUBLIC_MAPTILER_KEY;
 const STYLE = (key: string) => `https://api.maptiler.com/maps/streets-v2/style.json?key=${key}`;
 const ROUTE = "wf-route";
 const ARROWS = "wf-route-arrows";
-const CASING = "wf-route-casing";
 /** The page's own places (`places`): dots from street level, names closer in. */
 const PLACES = "wf-places";
 const PLACES_LABEL = "wf-places-label";
@@ -187,21 +186,15 @@ function leg(a: MapPin, b: MapPin): [number, number][] {
   return pts;
 }
 
-/** The legs between pins in order: along `paths` where given, else gentle curves. */
-function routeLegs(pins: MapPin[], paths: ([number, number][] | null)[] | undefined) {
+/** The legs between pins in order, each a gentle curve. */
+function routeLegs(pins: MapPin[]) {
   return {
     type: "FeatureCollection" as const,
-    features: pins.slice(1).map((b, i) => {
-      const path = paths?.[i];
-      return {
-        type: "Feature" as const,
-        properties: {},
-        geometry: {
-          type: "LineString" as const,
-          coordinates: path && path.length > 1 ? path : leg(pins[i], b),
-        },
-      };
-    }),
+    features: pins.slice(1).map((b, i) => ({
+      type: "Feature" as const,
+      properties: {},
+      geometry: { type: "LineString" as const, coordinates: leg(pins[i], b) },
+    })),
   };
 }
 
@@ -233,7 +226,6 @@ export function MapView({
   pins,
   area,
   route = true,
-  paths,
   label,
   className,
   onPick,
@@ -251,11 +243,6 @@ export function MapView({
   area?: MapArea | null;
   /** Join the pins with a line, in order. */
   route?: boolean;
-  /**
-   * The way each leg goes, e.g. along the roads: [lng, lat]s from pin i to pin i + 1. A leg
-   * without one (null, or no `paths` yet) is drawn as a gentle curve.
-   */
-  paths?: ([number, number][] | null)[];
   /** Accessible name of the map. */
   label: string;
   className?: string;
@@ -463,19 +450,9 @@ export function MapView({
     .filter((p) => p.selectable)
     .map((p) => p.id)
     .join();
-  const latestPaths = useRef(paths);
   useEffect(() => {
     latestPins.current = pins;
-    latestPaths.current = paths;
   });
-
-  // the roads came (or changed): redraw the legs only
-  useEffect(() => {
-    const m = map.current;
-    const source = m?.getSource(ROUTE) as GeoJSONSource | undefined;
-    if (!ready || !source) return;
-    source.setData(routeLegs(route ? latestPins.current : [], paths));
-  }, [ready, paths, route]);
 
   // pins, the curved route between them, and the view
   useEffect(() => {
@@ -516,21 +493,13 @@ export function MapView({
     markers.current = made.map((x) => x.marker);
     setBodies(made.map(({ el, pin }) => ({ el, pin })));
 
-    const legs = routeLegs(route ? pins : [], latestPaths.current);
+    const legs = routeLegs(route ? pins : []);
     const source = m.getSource(ROUTE) as GeoJSONSource | undefined;
     if (source) source.setData(legs);
     else {
       const accent = token("--accent", box.current);
       m.addImage("wf-arrow", arrowImage(accent), { pixelRatio: 2 });
       m.addSource(ROUTE, { type: "geojson", data: legs });
-      // a white edge under the line keeps it clear over roads of the same colour
-      m.addLayer({
-        id: CASING,
-        type: "line",
-        source: ROUTE,
-        layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": token("--surface", box.current), "line-width": 6 },
-      });
       m.addLayer({
         id: ROUTE,
         type: "line",

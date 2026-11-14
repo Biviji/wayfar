@@ -10,7 +10,7 @@ import {
   type MapSpot,
 } from "@/shared/ui/MapView";
 import { metresBetween } from "../model/plan";
-import { useMapPlaces, useRoadRoute } from "../api/places";
+import { useMapPlaces } from "../api/places";
 import {
   CloseIcon,
   ExpandIcon,
@@ -149,10 +149,7 @@ export function RouteMap({
   const pinned = stops.filter(
     (s): s is RouteStop & { lat: number; lng: number } => s.lat != null && s.lng != null,
   );
-  // the legs follow the roads once they're known (curves until then, or where there are none)
-  const roads = useRoadRoute(mapsEnabled ? pinned : []);
   const ours = useMapPlaces();
-  const paths = roads?.paths;
   if (!mapsEnabled) return <RouteSketch stops={stops.filter((s) => s.place)} dayLabel={dayLabel} />;
   const pins = pinned.map((s) => ({
     id: s.key,
@@ -243,7 +240,6 @@ export function RouteMap({
           pins={pins}
           area={area}
           label={`Map of ${dayLabel}`}
-          paths={paths}
           places={ours.places}
           onView={ours.onView}
           onPick={onPick}
@@ -398,7 +394,6 @@ export function RouteMap({
                 pins={pins}
                 area={area}
                 label={`Large map of ${dayLabel}`}
-                paths={paths}
                 onPick={pickBig}
                 pickLabel={pickLabel}
                 card={bigCard}

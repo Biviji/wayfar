@@ -79,30 +79,6 @@ export const useCountryArea = (country: string, name: string) =>
     retry: false,
   });
 
-export type RoadLeg = Schemas["LegOut"];
-
-/**
- * The roads between the stops, in order: one leg per pair (null where there is no road route,
- * e.g. a flight). Undefined while loading or when routes are off: the map draws curves then.
- */
-export function useRoadRoute(stops: { lat: number; lng: number }[]) {
-  // ~10 m steps: a stop nudged by a hair is the same route
-  const via = stops.map((s) => `${s.lat.toFixed(4)},${s.lng.toFixed(4)}`).join("|");
-  const query = useQuery({
-    queryKey: ["places", "route", via],
-    queryFn: ({ signal }) =>
-      api<Schemas["RouteOut"]>(`/places/route?${new URLSearchParams({ via })}`, { signal }),
-    enabled: stops.length >= 2 && stops.length <= 25,
-    staleTime: DAY,
-    retry: false,
-  });
-  const legs = query.data?.legs;
-  const fits = !!legs && legs.length === stops.length - 1;
-  // one array per answer, so the map redraws only when the roads change
-  const paths = useMemo(() => legs?.map((l) => l?.path ?? null), [legs]);
-  return fits ? { legs, paths } : undefined;
-}
-
 /** From this zoom in, the map shows our own places for what is on screen. */
 const PLACES_ZOOM = 13;
 

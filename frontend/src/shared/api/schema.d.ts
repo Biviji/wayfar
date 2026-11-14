@@ -769,26 +769,6 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/places/route": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Route
-     * @description The roads between stops in order, one leg per pair (null: no road route).
-     */
-    get: operations["route_places_route_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
   "/visa/countries": {
     parameters: {
       query?: never;
@@ -1189,18 +1169,6 @@ export interface components {
       /** On Map */
       on_map?: boolean | null;
     };
-    /**
-     * LegOut
-     * @description The roads from one stop to the next.
-     */
-    LegOut: {
-      /** Path */
-      path: [number, number][];
-      /** Metres */
-      metres: number;
-      /** Seconds */
-      seconds: number;
-    };
     /** LoginIn */
     LoginIn: {
       /** Email */
@@ -1424,15 +1392,6 @@ export interface components {
       token: string;
       /** Password */
       password: string;
-    };
-    /**
-     * RouteOut
-     * @description The roads between stops, in order: one leg per pair of stops (null when there is no road
-     *     route, e.g. across the sea, or too far to drive).
-     */
-    RouteOut: {
-      /** Legs */
-      legs: (components["schemas"]["LegOut"] | null)[];
     };
     /** SavedDestinationOut */
     SavedDestinationOut: {
@@ -3617,40 +3576,6 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["AreaOut"] | null;
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  route_places_route_get: {
-    parameters: {
-      query: {
-        /** @description Stops in order: lat,lng|lat,lng|… */
-        via: string;
-      };
-      header?: never;
-      path?: never;
-      cookie?: {
-        wayfar_session?: string | null;
-      };
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RouteOut"];
         };
       };
       /** @description Validation Error */
