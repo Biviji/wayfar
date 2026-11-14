@@ -6,7 +6,6 @@ import type {
   ExpressionSpecification,
   GeoJSONSource,
   Map as MapLibreMap,
-  MapGeoJSONFeature,
   Marker,
   Popup,
 } from "maplibre-gl";
@@ -33,36 +32,59 @@ export interface MapArea {
   bbox?: readonly [number, number, number, number] | null;
 }
 
-/** A place shown by the map itself (a sight, a restaurant…) that the traveller clicked. */
+/**
+ * A place the traveller clicked on the map: one the map shows (a sight, a supermarket…), or
+ * any spot ("dropped": no name, the caller looks up the address).
+ */
 export interface MapSpot {
   name: string;
   lat: number;
   lng: number;
-  /** The map data's class, e.g. "museum", "restaurant". */
+  /** The map data's class, e.g. "museum", "supermarket"; "pin" for a dropped pin. */
   kind: string;
-  group: "sight" | "food" | "shop";
+  group: "sight" | "food" | "shop" | "transport" | "stay" | "other";
+  dropped?: boolean;
 }
+
+/** What the filter chips show or hide. */
+export type MapFilter = "sights" | "food" | "shops" | "transport" | "services";
+const FILTERS: { id: MapFilter; label: string }[] = [
+  { id: "sights", label: "Sights" },
+  { id: "food", label: "Food" },
+  { id: "shops", label: "Shops" },
+  { id: "transport", label: "Transport" },
+  { id: "services", label: "Services" },
+];
 
 const KEY = process.env.NEXT_PUBLIC_MAPTILER_KEY;
 const STYLE = (key: string) => `https://api.maptiler.com/maps/streets-v2/style.json?key=${key}`;
 const ROUTE = "wf-route";
 const ARROWS = "wf-route-arrows";
-// sights from city level; food and shops once zoomed into a neighbourhood
-const SPOT_LAYERS = [
-  "wf-sights",
-  "wf-sights-label",
-  "wf-minor",
-  "wf-minor-label",
-  "wf-food",
-  "wf-food-label",
-];
+/**
+ * The places the map can show, by layer: the style's own (with icons, from street level) and
+ * ours, the big sights from city level, before the style's icons appear.
+ */
+const OUR_SIGHTS = "wf-sights";
+const LAYER_GROUPS: Record<string, MapFilter> = {
+  [OUR_SIGHTS]: "sights",
+  [`${OUR_SIGHTS}-label`]: "sights",
+  Tourism: "sights",
+  Culture: "sights",
+  Park: "sights",
+  Food: "food",
+  Shopping: "shops",
+  Transport: "transport",
+  Station: "transport",
+  Public: "services",
+  Sport: "services",
+  Education: "services",
+  Healthcare: "services",
+};
 
 /** Whether a map can be shown at all (a key is configured). */
 export const mapsEnabled = !!KEY;
 
-// OpenMapTiles "poi" classes worth visiting, by group. Big sights show from city level;
-// temples, parks and galleries (there are thousands in a city) only close in.
-const SIGHTS = [
+const BIG_SIGHTS = [
   "attraction",
   "museum",
   "castle",
@@ -73,9 +95,29 @@ const SIGHTS = [
   "viewpoint",
   "archeological_site",
 ];
-const MINOR_SIGHTS = ["place_of_worship", "park", "garden", "art_gallery", "gallery", "ruins"];
-const FOOD = ["restaurant", "fast_food", "cafe", "bar", "ice_cream", "food_court", "pub"];
-const SHOPS = ["mall", "department_store", "gift", "marketplace"];
+const STAYS = [
+  "hotel",
+  "hostel",
+  "guest_house",
+  "motel",
+  "lodging",
+  "apartment",
+  "chalet",
+  "campsite",
+  "camp_site",
+  "caravan_site",
+];
+
+/** What kind of activity a place on the map makes. */
+function groupOf(layer: string, kind: string): MapSpot["group"] {
+  const filter = LAYER_GROUPS[layer];
+  if (STAYS.includes(kind)) return "stay";
+  if (filter === "food") return "food";
+  if (filter === "shops") return "shop";
+  if (filter === "transport") return "transport";
+  if (filter === "services") return "other";
+  return "sight";
+}
 
 const NAME: ExpressionSpecification = [
   "coalesce",
@@ -125,12 +167,6 @@ function arrowImage(color: string) {
   return g.getImageData(0, 0, size, size);
 }
 
-function groupOf(kind: string): MapSpot["group"] {
-  if (FOOD.includes(kind)) return "food";
-  if (SHOPS.includes(kind)) return "shop";
-  return "sight";
-}
-
 /**
  * An interactive map (MapLibre, MapTiler tiles): numbered pins with their names, joined in
  * order by curved arrows, over a map that shows sights (and restaurants when zoomed in).
@@ -145,6 +181,7 @@ export function MapView({
   className,
   onPick,
   pickLabel = "Add",
+  filters = false,
 }: {
   pins: MapPin[];
   area?: MapArea | null;
@@ -155,6 +192,8 @@ export function MapView({
   className?: string;
   onPick?: (spot: MapSpot) => void;
   pickLabel?: string;
+  /** Show chips to hide kinds of places (sights, food, shops…). */
+  filters?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
@@ -166,6 +205,7 @@ export function MapView({
   const pick = useRef({ onPick, pickLabel });
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [hidden, setHidden] = useState<ReadonlySet<MapFilter>>(new Set());
   // the pins' bodies are React, rendered into the markers' elements
   const [bodies, setBodies] = useState<{ el: HTMLElement; pin: MapPin }[]>([]);
 
@@ -206,50 +246,69 @@ export function MapView({
           if (!gone && !instance.loaded() && e.error?.message) setFailed(true);
         });
 
-        // a sight clicked: its name, and a button to add it
-        const spotClick = (f: MapGeoJSONFeature, at: [number, number]) => {
-          const props = f.properties as Record<string, string | undefined>;
-          const name = props["name:en"] ?? props["name:latin"] ?? props.name;
-          if (!name) return;
-          const kind = props.class ?? "attraction";
-          const spot: MapSpot = { name, lat: at[1], lng: at[0], kind, group: groupOf(kind) };
+        // a place clicked: its name and a button to add it. Anywhere else: a dropped pin.
+        const show = (spot: MapSpot, at: [number, number], y: number) => {
           const body = document.createElement("div");
           body.className = styles.popup;
           const title = document.createElement("strong");
-          title.textContent = name;
+          title.textContent = spot.dropped ? "Dropped pin" : spot.name;
           const what = document.createElement("span");
-          what.textContent = kind.replace(/_/g, " ");
+          what.textContent = spot.dropped
+            ? "We'll look up the address"
+            : spot.kind.replace(/_/g, " ");
           body.append(title, what);
-          if (pick.current.onPick) {
-            const add = document.createElement("button");
-            add.type = "button";
-            add.className = styles.popupButton;
-            add.textContent = pick.current.pickLabel;
-            add.addEventListener("click", () => {
-              popup.current?.remove();
-              pick.current.onPick?.(spot);
-            });
-            body.append(add);
-          }
+          const add = document.createElement("button");
+          add.type = "button";
+          add.className = styles.popupButton;
+          add.textContent = pick.current.pickLabel;
+          add.addEventListener("click", () => {
+            popup.current?.remove();
+            pick.current.onPick?.(spot);
+          });
+          body.append(add);
           popup.current?.remove();
-          popup.current = new m.Popup({ closeButton: true, offset: 10, maxWidth: "240px" })
+          popup.current = new m.Popup({
+            closeButton: true,
+            offset: 10,
+            maxWidth: "240px",
+            // near the top, open below the point (the filter chips are up there)
+            anchor: y < 140 ? "top" : undefined,
+          })
             .setLngLat(at)
             .setDOMContent(body)
             .addTo(instance);
         };
-        for (const layer of SPOT_LAYERS) {
-          instance.on("click", layer, (e) => {
-            const f = e.features?.[0];
-            if (f?.geometry.type === "Point")
-              spotClick(f, f.geometry.coordinates as [number, number]);
+        const placesAt = (point: [number, number]) =>
+          instance.queryRenderedFeatures(point, {
+            layers: Object.keys(LAYER_GROUPS).filter((id) => instance.getLayer(id)),
           });
-          instance.on("mouseenter", layer, () => {
-            instance.getCanvas().style.cursor = "pointer";
-          });
-          instance.on("mouseleave", layer, () => {
-            instance.getCanvas().style.cursor = "";
-          });
-        }
+        instance.on("click", (e) => {
+          if (!pick.current.onPick) return;
+          const f = placesAt([e.point.x, e.point.y]).find((x) => x.geometry.type === "Point");
+          const props = (f?.properties ?? {}) as Record<string, string | undefined>;
+          const name = props["name:en"] ?? props["name:latin"] ?? props.name;
+          if (f && f.geometry.type === "Point" && name) {
+            const at = f.geometry.coordinates as [number, number];
+            const kind = props.class ?? "attraction";
+            show(
+              { name, lat: at[1], lng: at[0], kind, group: groupOf(f.layer.id, kind) },
+              at,
+              e.point.y,
+            );
+          } else {
+            const at: [number, number] = [e.lngLat.lng, e.lngLat.lat];
+            show(
+              { name: "", lat: at[1], lng: at[0], kind: "pin", group: "other", dropped: true },
+              at,
+              e.point.y,
+            );
+          }
+        });
+        instance.on("mousemove", (e) => {
+          if (!pick.current.onPick) return;
+          const over = placesAt([e.point.x, e.point.y]).length > 0;
+          instance.getCanvas().style.cursor = over ? "pointer" : "";
+        });
 
         map.current = instance;
         // pin names that would cover another pin or name are hidden (the number stays)
@@ -372,6 +431,16 @@ export function MapView({
     frame.current(!reducedMotion());
   }, [ready, pinsKey, areaKey, route]);
 
+  // the filter chips: hide the layers of the kinds switched off
+  useEffect(() => {
+    const m = map.current;
+    if (!ready || !m) return;
+    for (const [id, group] of Object.entries(LAYER_GROUPS)) {
+      if (m.getLayer(id))
+        m.setLayoutProperty(id, "visibility", hidden.has(group) ? "none" : "visible");
+    }
+  }, [ready, hidden]);
+
   // once the pins' names are on screen, hide the ones that overlap
   useEffect(() => {
     if (box.current) declutter(box.current);
@@ -381,6 +450,28 @@ export function MapView({
   return (
     <div className={`${styles.wrap} ${className ?? ""}`}>
       <div ref={box} className={styles.map} role="region" aria-label={label} />
+      {filters ? (
+        <div className={styles.filters} role="group" aria-label="Show on the map">
+          {FILTERS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              className={styles.filter}
+              aria-pressed={!hidden.has(f.id)}
+              onClick={() =>
+                setHidden((h) => {
+                  const next = new Set(h);
+                  if (next.has(f.id)) next.delete(f.id);
+                  else next.add(f.id);
+                  return next;
+                })
+              }
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
       {bodies.map(({ el, pin }) =>
         createPortal(
           <div className={styles.pinRow} role="img" aria-label={pin.title} title={pin.title}>
@@ -433,70 +524,49 @@ function readable(m: MapLibreMap) {
   }
 }
 
-/** The map's own POI icons only show close in; ours show sights from city level, clickable. */
+/** The map's own icons start at street level; ours show the big sights from city level. */
 function addSpots(m: MapLibreMap, el: Element) {
   const style = m.getStyle();
   const source = Object.entries(style.sources).find(([, s]) => s.type === "vector")?.[0];
   if (!source) return;
-  // hide the style's own POIs, except transport (stations, airports): ours replace them
-  for (const layer of style.layers) {
-    if (
-      "source-layer" in layer &&
-      layer["source-layer"] === "poi" &&
-      !/station|transit|airport|rail/i.test(layer.id)
-    ) {
-      m.setLayoutProperty(layer.id, "visibility", "none");
-    }
-  }
-  const color: ExpressionSpecification = [
-    "match",
-    ["get", "class"],
-    FOOD,
-    token("--cat-food", el),
-    SHOPS,
-    token("--cat-shopping", el),
-    token("--cat-sightseeing", el),
-  ];
+  const green = token("--cat-sightseeing", el);
   const surface = token("--surface", el);
-  const layers = (id: string, classes: string[], minzoom: number) => {
-    const filter: ExpressionSpecification = [
-      "all",
-      ["has", "name"],
-      ["match", ["get", "class"], classes, true, false],
-    ];
-    m.addLayer({
-      id,
-      type: "circle",
-      source,
-      "source-layer": "poi",
-      minzoom,
-      filter,
-      paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 3, 16, 6],
-        "circle-color": color,
-        "circle-stroke-color": surface,
-        "circle-stroke-width": 1.5,
-      },
-    });
-    m.addLayer({
-      id: `${id}-label`,
-      type: "symbol",
-      source,
-      "source-layer": "poi",
-      minzoom: minzoom + 1,
-      filter,
-      layout: {
-        "text-field": NAME,
-        "text-size": 11,
-        "text-offset": [0, 0.8],
-        "text-anchor": "top",
-        "text-max-width": 8,
-        "text-optional": true,
-      },
-      paint: { "text-color": color, "text-halo-color": surface, "text-halo-width": 1.5 },
-    });
-  };
-  layers("wf-sights", SIGHTS, 12);
-  layers("wf-minor", MINOR_SIGHTS, 15);
-  layers("wf-food", [...FOOD, ...SHOPS], 16);
+  const filter: ExpressionSpecification = [
+    "all",
+    ["has", "name"],
+    ["match", ["get", "class"], BIG_SIGHTS, true, false],
+  ];
+  m.addLayer({
+    id: OUR_SIGHTS,
+    type: "circle",
+    source,
+    "source-layer": "poi",
+    minzoom: 11,
+    maxzoom: 14,
+    filter,
+    paint: {
+      "circle-radius": 4,
+      "circle-color": green,
+      "circle-stroke-color": surface,
+      "circle-stroke-width": 1.5,
+    },
+  });
+  m.addLayer({
+    id: `${OUR_SIGHTS}-label`,
+    type: "symbol",
+    source,
+    "source-layer": "poi",
+    minzoom: 12,
+    maxzoom: 14,
+    filter,
+    layout: {
+      "text-field": NAME,
+      "text-size": 11,
+      "text-offset": [0, 0.8],
+      "text-anchor": "top",
+      "text-max-width": 8,
+      "text-optional": true,
+    },
+    paint: { "text-color": green, "text-halo-color": surface, "text-halo-width": 1.5 },
+  });
 }
