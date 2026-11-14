@@ -159,10 +159,10 @@ function Planner({
   // on the map (those without a pin are listed as "not on the map")
   const stops = inPlanOrder(grouped.get(day) ?? [], (i) => hhmm(i.start_time))
     .map((i, index) => ({ i, n: index + 1 }))
-    .filter(({ i }) => i.place)
     .map(({ i, n }) => ({
       key: i.id,
       n,
+      place: i.place,
       title: i.title,
       time: hhmm(i.start_time),
       category: i.category,
@@ -170,6 +170,8 @@ function Planner({
       lng: i.lng,
     }));
   const area = useCountryArea(trip.destination, trip.destinationName);
+  // the pin number of each activity on the map, shown in the day's list too
+  const pinNumber = new Map(stops.filter((s) => s.lat != null).map((s) => [s.key, s.n]));
   const chip = dayChip(day);
 
   return (
@@ -252,7 +254,13 @@ function Planner({
                   e.kind === "booking" ? (
                     <BookingRow key={e.key} event={e.event} organizeHref={`${tripHref}/organize`} />
                   ) : (
-                    <PlanRow key={e.key} item={e.item} tripId={trip.id} onEdit={openEdit} />
+                    <PlanRow
+                      key={e.key}
+                      item={e.item}
+                      tripId={trip.id}
+                      onEdit={openEdit}
+                      pin={pinNumber.get(e.item.id)}
+                    />
                   ),
                 )}
               </ol>
@@ -574,11 +582,14 @@ function PlanRow({
   tripId,
   onEdit,
   showDay,
+  pin,
 }: {
   item: PlanItem;
   tripId: string;
   onEdit: (item: PlanItem) => void;
   showDay?: boolean;
+  /** Its number on the day's map, when it has a pin there. */
+  pin?: number;
 }) {
   const [menu, setMenu] = useState(false);
   const [confirm, setConfirm] = useState(false);
@@ -597,7 +608,15 @@ function PlanRow({
       <span className={styles.time}>
         {start || <span className={styles.anyTime}>Any time</span>}
       </span>
-      <span className={styles.dot} aria-hidden="true" />
+      {pin ? (
+        <span className={styles.dotNum} title={`Stop ${pin} on the map`}>
+          <span className="sr-only">Stop </span>
+          {pin}
+          <span className="sr-only"> on the map. </span>
+        </span>
+      ) : (
+        <span className={styles.dot} aria-hidden="true" />
+      )}
       <div className={styles.item}>
         {/* the activity itself opens Edit; the "…" menu keeps Edit and Delete */}
         <button type="button" className={styles.itemOpen} onClick={() => onEdit(item)}>

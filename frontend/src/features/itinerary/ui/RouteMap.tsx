@@ -15,6 +15,8 @@ export interface RouteStop {
   time: string;
   /** Its number in the day's plan (1 = the day's first activity), also on its pin. */
   n: number;
+  /** The place as typed or picked (null: no place yet). */
+  place?: string | null;
   category?: Category;
   /** Set when the place was picked from the search. */
   lat?: number | null;
@@ -54,6 +56,29 @@ const short = (s: string, max = 15) => (s.length > max ? `${s.slice(0, max - 1)}
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /**
+ * What the map shows of the day, so a missing number makes sense: "2 of 3 activities on the
+ * map · Not on the map: Arrive (no place yet)."
+ */
+function caption(stops: RouteStop[], pinned: number, dayLabel: string) {
+  if (stops.length === 0) return `Nothing planned on ${dayLabel} yet.`;
+  const off = stops.filter((s) => s.lat == null || s.lng == null);
+  const head =
+    pinned === 0
+      ? "None of the day's activities is on the map yet"
+      : off.length > 0
+        ? `${pinned} of ${plural(stops.length, "activity", "activities")} on the map`
+        : stops.length === 1
+          ? "The activity is on the map"
+          : stops.length === 2
+            ? "Both activities on the map"
+            : `All ${stops.length} activities on the map`;
+  if (off.length === 0) return `${head}.`;
+  const names = off.slice(0, 2).map((s) => s.title);
+  const more = off.length > 2 ? ` and ${off.length - 2} more` : "";
+  return `${head} · Not on the map: ${names.join(", ")}${more} (no pinned place).`;
+}
+
+/**
  * Board Plan's route card: the day's stops in order on a real map. Places picked from the
  * search are pins joined by a line; places typed by hand are counted but can't be shown.
  * Without a map key it falls back to the schematic.
@@ -75,11 +100,10 @@ export function RouteMap({
   country?: string;
 }) {
   const [big, setBig] = useState(false);
-  if (!mapsEnabled) return <RouteSketch stops={stops} dayLabel={dayLabel} />;
+  if (!mapsEnabled) return <RouteSketch stops={stops.filter((s) => s.place)} dayLabel={dayLabel} />;
   const pinned = stops.filter(
     (s): s is RouteStop & { lat: number; lng: number } => s.lat != null && s.lng != null,
   );
-  const unpinned = stops.length - pinned.length;
   const pins = pinned.map((s) => ({
     id: s.key,
     lat: s.lat,
@@ -121,10 +145,7 @@ export function RouteMap({
         </button>
       </div>
       <p className={styles.mapCaption}>
-        {pinned.length
-          ? `${plural(pinned.length, "stop", "stops")} on ${dayLabel}`
-          : `Nothing pinned on ${dayLabel} yet`}
-        {unpinned ? ` · ${plural(unpinned, "place", "places")} without a pin` : ""}.{" "}
+        {caption(stops, pinned.length, dayLabel)}{" "}
         {onPick
           ? "Click a place on the map, or anywhere to drop a pin, to add it."
           : "Pick a place from the search when adding an activity."}
