@@ -111,11 +111,17 @@ const COVER_PHOTOS = new Set([
   "ID",
   "IN",
   "JP",
+  "KR",
   "TH",
   "TR",
   "US",
   "VN",
 ]);
+
+/** Which part of a photo the header shows, when its middle isn't the best part. */
+export const COVER_FOCUS: Record<string, string> = {
+  KR: "center 78%", // the skyline under the sky
+};
 
 /** Cover photo for a trip's destination, or null when we don't have one. */
 export function coverPhoto(code: string): string | null {

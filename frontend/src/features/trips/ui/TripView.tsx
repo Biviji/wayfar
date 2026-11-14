@@ -37,6 +37,7 @@ import {
 import { useDeleteTrip, useTrip, type Trip } from "../api/trips";
 import {
   countdown,
+  COVER_FOCUS,
   coverPhoto,
   dayOfTrip,
   formatRange,
@@ -488,7 +489,14 @@ function Hero({ trip, travel, docs }: { trip: Trip; travel?: TravelFacts; docs?:
       <div
         className={styles.heroTop}
         data-photo={photo ? "" : undefined}
-        style={photo ? { backgroundImage: `url(${photo})` } : undefined}
+        style={
+          photo
+            ? {
+                backgroundImage: `url(${photo})`,
+                backgroundPosition: COVER_FOCUS[trip.destination.toUpperCase()],
+              }
+            : undefined
+        }
       >
         {photo ? null : <CountryFlag code={trip.destination} width={48} />}
         <div className={styles.heroText}>
