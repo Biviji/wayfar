@@ -116,6 +116,7 @@ const COVER_PHOTOS: Record<string, string> = {
   JP: "countries/japan.jpg",
   KP: "countries/north-korea.jpg",
   KR: "countries/south-korea.jpg",
+  MY: "countries/malaysia.jpg",
   NL: "countries/netherlands.jpg",
   TH: "visa/th.jpg",
   TR: "visa/tr.jpg",
@@ -127,6 +128,7 @@ const COVER_PHOTOS: Record<string, string> = {
 export const COVER_FOCUS: Record<string, string> = {
   KP: "center 12%", // the towers with their domes
   KR: "center 78%", // the skyline under the sky
+  MY: "center 22%", // the Petronas Towers with their spires
 };
 
 /** Cover photo for a trip's destination, or null when we don't have one. */
