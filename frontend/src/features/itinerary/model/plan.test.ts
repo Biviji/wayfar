@@ -5,6 +5,7 @@ import {
   byDay,
   dayTitle,
   emptyActivity,
+  itemToForm,
   formToItem,
   hhmm,
   MESSAGES,
@@ -59,6 +60,41 @@ describe("plan model", () => {
       place: null,
       notes: null,
       on_map: true,
+      lat: null,
+      lng: null,
+      place_id: null,
     });
+  });
+
+  it("sends a picked place's pin, and none once the place is cleared", () => {
+    const pin = { lat: 35.7134, lng: 139.7955, placeId: "poi.55138918" };
+    const base = { ...emptyActivity("2026-03-12"), title: "Temple", pin };
+    const picked = formToItem(activitySchema.parse({ ...base, place: "Sensō-ji" }));
+    expect(picked).toMatchObject({ place: "Sensō-ji", lat: 35.7134, lng: 139.7955 });
+    expect(picked.place_id).toBe("poi.55138918");
+    const cleared = formToItem(activitySchema.parse({ ...base, place: "  " }));
+    expect(cleared).toMatchObject({ place: null, lat: null, lng: null, place_id: null });
+  });
+
+  it("reads a saved pin back into the form", () => {
+    const item = {
+      id: "1",
+      trip_id: "t",
+      day: "2026-03-12",
+      start_time: null,
+      end_time: null,
+      title: "Temple",
+      category: "sightseeing" as const,
+      place: "Sensō-ji",
+      notes: null,
+      lat: 35.7,
+      lng: 139.8,
+      place_id: null,
+      on_map: true,
+      created_at: "",
+      updated_at: "",
+    };
+    expect(itemToForm(item).pin).toEqual({ lat: 35.7, lng: 139.8, placeId: null });
+    expect(itemToForm({ ...item, lat: null, lng: null }).pin).toBeNull();
   });
 });

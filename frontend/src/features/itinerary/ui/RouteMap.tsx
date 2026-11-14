@@ -1,3 +1,4 @@
+import { MapView, mapsEnabled, type MapArea } from "@/shared/ui/MapView";
 import { MapIcon } from "@/shared/ui/icons";
 import styles from "./itinerary.module.css";
 
@@ -5,6 +6,9 @@ export interface RouteStop {
   key: string;
   title: string;
   time: string;
+  /** Set when the place was picked from the search. */
+  lat?: number | null;
+  lng?: number | null;
 }
 
 const W = 320;
@@ -37,11 +41,55 @@ function curve(pts: { x: number; y: number }[]) {
 
 const short = (s: string, max = 15) => (s.length > max ? `${s.slice(0, max - 1)}…` : s);
 
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
 /**
- * Board Plan's route card: the day's stops in order. Places have no coordinates yet, so this
- * is a schematic (order only, not distances) and says so.
+ * Board Plan's route card: the day's stops in order on a real map. Places picked from the
+ * search are pins joined by a line; places typed by hand are counted but can't be shown.
+ * Without a map key it falls back to the schematic.
  */
-export function RouteMap({ stops, dayLabel }: { stops: RouteStop[]; dayLabel: string }) {
+export function RouteMap({
+  stops,
+  dayLabel,
+  area,
+}: {
+  stops: RouteStop[];
+  dayLabel: string;
+  /** Where to look when nothing is pinned (the trip's country). */
+  area?: MapArea | null;
+}) {
+  if (!mapsEnabled) return <RouteSketch stops={stops} dayLabel={dayLabel} />;
+  const pinned = stops.filter(
+    (s): s is RouteStop & { lat: number; lng: number } => s.lat != null && s.lng != null,
+  );
+  const unpinned = stops.length - pinned.length;
+  const pins = pinned.map((s, i) => ({
+    id: s.key,
+    lat: s.lat,
+    lng: s.lng,
+    label: String(i + 1),
+    title: `${i + 1}. ${s.title}${s.time ? `, ${s.time}` : ""}`,
+  }));
+  return (
+    <section className={`${styles.card} ${styles.mapCard}`} aria-labelledby="route-title">
+      <h2 id="route-title" className="sr-only">
+        Route for {dayLabel}
+      </h2>
+      <div className={styles.liveMap}>
+        <MapView pins={pins} area={area} label={`Map of ${dayLabel}`} />
+      </div>
+      <p className={styles.mapCaption}>
+        {pinned.length
+          ? `${plural(pinned.length, "stop", "stops")} on ${dayLabel}`
+          : `Nothing pinned on ${dayLabel} yet. Pick a place from the search when adding an activity.`}
+        {unpinned ? ` · ${plural(unpinned, "place", "places")} without a pin` : ""}
+      </p>
+    </section>
+  );
+}
+
+/** Without a map: the day's stops in order, a schematic (order only, not distances). */
+function RouteSketch({ stops, dayLabel }: { stops: RouteStop[]; dayLabel: string }) {
   const pts = stops.map((_, i) => point(i, stops.length));
   const labels = stops.length <= 5;
   return (

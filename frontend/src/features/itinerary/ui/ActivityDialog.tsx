@@ -33,6 +33,7 @@ import {
   type ActivityValues,
 } from "../model/plan";
 import { CategoryIcon } from "./CategoryIcon";
+import { PlaceSearch } from "./PlaceSearch";
 import styles from "./itinerary.module.css";
 
 interface ActivityDialogProps {
@@ -40,6 +41,8 @@ interface ActivityDialogProps {
   onClose: () => void;
   tripId: string;
   tripTitle: string;
+  /** The trip's country (ISO code): place suggestions come from there. */
+  country?: string;
   days: string[];
   /** The day a new activity goes on. */
   day: string;
@@ -57,6 +60,7 @@ export function ActivityDialog({
   onClose,
   tripId,
   tripTitle,
+  country,
   days,
   day,
   item,
@@ -93,6 +97,12 @@ export function ActivityDialog({
   const saving = add.isPending || update.isPending;
   const chosenDay = useWatch({ control, name: "day" });
   const place = useWatch({ control, name: "place" });
+  const pin = useWatch({ control, name: "pin" });
+  const placeHint = pin
+    ? "Pinned on the map."
+    : place?.trim()
+      ? "Not on the map yet: pick a suggestion to pin it."
+      : "Search a place to pin it on the day's map, or type any text.";
 
   const onSubmit = handleSubmit(async (values) => {
     setAlert(null);
@@ -240,27 +250,47 @@ export function ActivityDialog({
           label="Place"
           icon={<PinIcon size={15} />}
           error={errors.place?.message}
+          hint={placeHint}
           trailing={
             place ? (
               <button
                 type="button"
                 className={styles.clearField}
                 aria-label="Clear the place"
-                onClick={() => setValue("place", "", { shouldDirty: true })}
+                onClick={() => {
+                  setValue("place", "", { shouldDirty: true });
+                  setValue("pin", null, { shouldDirty: true });
+                }}
               >
                 <CloseIcon size={12} />
               </button>
             ) : null
           }
         >
-          <input
-            id="act-place"
-            className={inputClassName}
-            placeholder="E.g. Senso-ji, 2-3-1 Asakusa, Taito City"
-            autoComplete="off"
-            aria-invalid={!!errors.place}
-            aria-describedby={describedBy("act-place", errors.place?.message)}
-            {...register("place")}
+          <Controller
+            control={control}
+            name="place"
+            render={({ field }) => (
+              <PlaceSearch
+                id="act-place"
+                ref={field.ref}
+                value={field.value}
+                pin={pin}
+                country={country}
+                invalid={!!errors.place}
+                describedBy={describedBy("act-place", errors.place?.message, placeHint)}
+                onBlur={field.onBlur}
+                onText={(text) => {
+                  field.onChange(text);
+                  // the typed text no longer matches the picked place
+                  if (pin) setValue("pin", null, { shouldDirty: true });
+                }}
+                onPick={(p) => {
+                  field.onChange(p.name);
+                  setValue("pin", { lat: p.lat, lng: p.lng, placeId: p.id }, { shouldDirty: true });
+                }}
+              />
+            )}
           />
         </Field>
 

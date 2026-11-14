@@ -67,6 +67,8 @@ export const activitySchema = z
       .transform((v) => v.trim())
       .pipe(z.string().max(1000, MESSAGES.notesLong)),
     onMap: z.boolean(),
+    // set when the place was picked from the search: it shows as a pin on the map
+    pin: z.object({ lat: z.number(), lng: z.number(), placeId: z.string().nullable() }).nullable(),
   })
   .superRefine((v, ctx) => {
     if (v.end && !v.start)
@@ -88,6 +90,7 @@ export const emptyActivity = (day: IsoDate): ActivityForm => ({
   place: "",
   notes: "",
   onMap: true,
+  pin: null,
 });
 
 export const itemToForm = (item: PlanItem): ActivityForm => ({
@@ -99,6 +102,10 @@ export const itemToForm = (item: PlanItem): ActivityForm => ({
   place: item.place ?? "",
   notes: item.notes ?? "",
   onMap: item.on_map,
+  pin:
+    item.lat != null && item.lng != null
+      ? { lat: item.lat, lng: item.lng, placeId: item.place_id ?? null }
+      : null,
 });
 
 /** The API body: blank optional fields are sent as null (which also clears them on edit). */
@@ -111,6 +118,10 @@ export const formToItem = (v: ActivityValues): PlanItemInput => ({
   place: v.place || null,
   notes: v.notes || null,
   on_map: v.onMap,
+  // a pin only goes with a place
+  lat: v.place && v.pin ? v.pin.lat : null,
+  lng: v.place && v.pin ? v.pin.lng : null,
+  place_id: v.place && v.pin ? v.pin.placeId : null,
 });
 
 /** API field → form field, for server-side errors. */

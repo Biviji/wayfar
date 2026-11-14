@@ -30,6 +30,7 @@ import { byDay, categoryLabel, dayChip, dayTitle, hhmm, tripDays } from "../mode
 import { ActivityDialog } from "./ActivityDialog";
 import { BookingIcon } from "./BookingIcon";
 import { CategoryIcon } from "./CategoryIcon";
+import { useCountryArea } from "../api/places";
 import { RouteMap } from "./RouteMap";
 import styles from "./itinerary.module.css";
 
@@ -135,7 +136,14 @@ function Planner({
   ].sort((a, b) => (a.time || "99").localeCompare(b.time || "99"));
   const stops = (grouped.get(day) ?? [])
     .filter((i) => i.on_map && i.place)
-    .map((i) => ({ key: i.id, title: i.title, time: hhmm(i.start_time) }));
+    .map((i) => ({
+      key: i.id,
+      title: i.title,
+      time: hhmm(i.start_time),
+      lat: i.lat,
+      lng: i.lng,
+    }));
+  const area = useCountryArea(trip.destination, trip.destinationName);
   const chip = dayChip(day);
 
   return (
@@ -246,7 +254,7 @@ function Planner({
         </div>
 
         <aside className={styles.side} aria-label="Trip summary">
-          <RouteMap stops={stops} dayLabel={`${chip.weekday}, ${chip.date}`} />
+          <RouteMap stops={stops} dayLabel={`${chip.weekday}, ${chip.date}`} area={area.data} />
           <section className={`${styles.card} ${styles.tripCard}`}>
             <div className={styles.sideHead}>
               <h2 className={styles.sideTitle}>{trip.title}</h2>
@@ -304,6 +312,7 @@ function Planner({
         onClose={() => setDialog((d) => ({ ...d, open: false }))}
         tripId={trip.id}
         tripTitle={trip.title}
+        country={trip.destination}
         days={days}
         day={day}
         item={dialog.item}
