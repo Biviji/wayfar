@@ -112,9 +112,9 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
 
   const base = `/trips/${t.id}`;
   const tabs = [
-    { href: base, label: "Schedule", count: total ? plural(total, "day") : null },
-    { href: `${base}/documents`, label: "Documents", count: null },
-    { href: `${base}/journal`, label: "Journal", count: total ? `0 / ${total}` : null },
+    { href: base, label: "Schedule" },
+    { href: `${base}/documents`, label: "Documents" },
+    { href: `${base}/journal`, label: "Journal" },
   ];
 
   return (
@@ -130,7 +130,6 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
             scroll={false}
           >
             {tab.label}
-            {tab.count ? <span className={styles.count}>{tab.count}</span> : null}
           </Link>
         ))}
       </nav>

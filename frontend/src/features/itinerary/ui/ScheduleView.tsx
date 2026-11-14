@@ -173,8 +173,9 @@ export function ScheduleView({
               ))}
               {placeEvents(byDay[i]).map((e) => {
                 // before the first hour: at the top edge (its time label says when)
-                const top = Math.max(0, Math.min(px(e.start), px(to) - 36));
-                const height = Math.max(px(Math.min(e.end, to)) - top - 3, 36);
+                // fills its hours exactly: from just under the start line to the end line
+                const top = Math.max(0, Math.min(px(e.start), px(to) - 36)) + 1;
+                const height = Math.max(px(Math.min(e.end, to)) - top, 36);
                 return (
                   <Link
                     key={e.key}
@@ -184,8 +185,8 @@ export function ScheduleView({
                     style={{
                       top,
                       height,
-                      left: `calc(${(e.lane / e.lanes) * 100}% + 3px)`,
-                      width: `calc(${100 / e.lanes}% - 6px)`,
+                      left: `calc(${(e.lane / e.lanes) * 100}% + 1px)`,
+                      width: `calc(${100 / e.lanes}% - 2px)`,
                     }}
                   >
                     <span className={styles.time}>{clock(e.start)}</span>

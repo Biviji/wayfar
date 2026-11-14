@@ -36,25 +36,6 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-/* a small grey count beside the tab name, centred on its text */
-.count {
-  height: 22px;
-  box-sizing: border-box;
-  padding: 0 9px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  background: var(--divider);
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-.tab[aria-current="page"] .count {
-  background: var(--accent-soft);
-  color: var(--accent-strong);
-}
 .back {
   align-self: flex-start;
   display: inline-flex;
