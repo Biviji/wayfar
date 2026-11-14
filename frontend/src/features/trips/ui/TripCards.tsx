@@ -6,6 +6,7 @@ import { CalendarIcon, ChevronRightIcon, PinIcon, UsersIcon } from "@/shared/ui/
 import type { Trip } from "../api/trips";
 import {
   countdown,
+  coverPhoto,
   fitPill,
   formatMonth,
   formatRange,
@@ -19,6 +20,7 @@ import styles from "./trips.module.css";
 export function TripCard({ trip, href }: { trip: Trip; href: string }) {
   const visa = visaPill(trip.visa);
   const fit = fitPill(trip);
+  const photo = coverPhoto(trip.destination);
   const badge =
     trip.state === "ongoing"
       ? "Travelling now"
@@ -30,9 +32,25 @@ export function TripCard({ trip, href }: { trip: Trip; href: string }) {
 
   return (
     <article className={`${styles.card} ${styles.tripCard}`}>
-      <div className={styles.cover} aria-hidden="true">
+      <div
+        className={styles.cover}
+        aria-hidden="true"
+        data-photo={photo ? "" : undefined}
+        style={
+          photo
+            ? { backgroundImage: `url(${photo.src})`, backgroundPosition: photo.focus }
+            : undefined
+        }
+      >
         <span className={styles.badge}>{badge}</span>
-        <CountryFlag code={trip.destination} width={72} />
+        {photo ? (
+          // the destination's photo; its flag stays as a small mark in the corner
+          <span className={styles.coverFlag}>
+            <CountryFlag code={trip.destination} width={22} />
+          </span>
+        ) : (
+          <CountryFlag code={trip.destination} width={72} />
+        )}
       </div>
       <div className={styles.cardBody}>
         <div className={styles.cardTitle}>

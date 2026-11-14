@@ -268,6 +268,31 @@
   justify-content: center;
   background: var(--accent-soft);
 }
+/* the destination's photo fills the cover; a soft shade keeps the badge and flag readable */
+.cover[data-photo] {
+  background-color: var(--accent-soft);
+  background-size: cover;
+  background-position: center;
+}
+.cover[data-photo]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 14, 26, 0.18) 0%, rgba(8, 14, 26, 0) 45%);
+  pointer-events: none;
+}
+.cover > * {
+  position: relative;
+  z-index: 1;
+}
+.coverFlag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  /* just the flag on the photo, lifted by a soft shadow */
+  filter: drop-shadow(0 1px 2px rgba(8, 14, 26, 0.45));
+}
 .badge {
   position: absolute;
   top: 12px;
