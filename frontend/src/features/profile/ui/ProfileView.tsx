@@ -188,22 +188,14 @@ function ProfileHeader({ profile }: { profile: Profile }) {
         </div>
         <div className={styles.actions}>
           {mine ? (
-            <>
-              <button
-                type="button"
-                className={`${styles.following} ${styles.large}`}
-                onClick={() => setEditing(true)}
-              >
-                <PencilIcon /> Edit profile
-              </button>
-              <button
-                type="button"
-                className={`${styles.follow} ${styles.large}`}
-                onClick={() => void shareProfile(profile.username, profile.name)}
-              >
-                <ShareIcon /> Share profile
-              </button>
-            </>
+            // sharing is in the side column ("Share profile")
+            <button
+              type="button"
+              className={`${styles.following} ${styles.large}`}
+              onClick={() => setEditing(true)}
+            >
+              <PencilIcon /> Edit profile
+            </button>
           ) : (
             <FollowButton person={profile} large />
           )}
