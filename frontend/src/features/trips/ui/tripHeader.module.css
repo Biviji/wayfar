@@ -1,0 +1,339 @@
+/* wayfar trip-pages TripHeader */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text);
+  text-decoration: none;
+}
+.back:hover {
+  color: var(--ink);
+}
+
+.cover {
+  position: relative;
+  height: 230px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background: var(--accent-soft);
+  background-size: cover;
+  background-position: center;
+}
+/* a dark fade at the bottom keeps the white text readable on any photo */
+.cover[data-photo]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(8, 14, 26, 0.7) 0%,
+    rgba(8, 14, 26, 0.25) 45%,
+    rgba(8, 14, 26, 0) 70%
+  );
+}
+.coverText {
+  position: relative;
+  padding: 0 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ink);
+}
+.cover[data-photo] .coverText {
+  color: var(--on-night);
+}
+.coverChips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.flagChip {
+  display: flex;
+  padding: 3px;
+  border-radius: 5px;
+  background: var(--surface);
+}
+.statusChip,
+.ghostChip {
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.statusChip {
+  background: var(--surface);
+  color: var(--ink);
+}
+.statusChip[data-live] {
+  background: var(--accent);
+  color: var(--on-night);
+}
+.ghostChip {
+  background: rgba(255, 255, 255, 0.22);
+  color: inherit;
+  backdrop-filter: blur(4px);
+}
+.cover:not([data-photo]) .ghostChip {
+  background: var(--surface);
+}
+.title {
+  margin: 4px 0 0;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 14px;
+}
+.meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--divider);
+  color: var(--text);
+}
+.chip[data-link] {
+  text-decoration: none;
+}
+.chip[data-link]:hover {
+  text-decoration: underline;
+}
+.chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.chip[data-tone="ok"] {
+  background: var(--status-free-bg);
+  color: var(--status-free-text);
+}
+.chip[data-tone="info"] {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+.chip[data-tone="warn"] {
+  background: var(--status-required-bg);
+  color: var(--status-required-text);
+}
+.chip[data-tone="bad"] {
+  background: var(--status-denied-bg);
+  color: var(--status-denied-text);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.button {
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    600 14px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover {
+  border-color: var(--accent);
+}
+.button[data-danger] {
+  border-color: var(--status-denied-bg);
+  color: var(--status-denied-text);
+}
+.button[data-danger]:hover {
+  border-color: var(--status-denied-text);
+}
+.button:focus-visible,
+.back:focus-visible,
+.option:focus-visible,
+.copy:focus-visible,
+.deleteButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* share dialog */
+.share {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.option {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.option[aria-checked="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.option strong {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+}
+.option span span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.radio {
+  flex-shrink: 0;
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid var(--checkbox-border);
+}
+.option[aria-checked="true"] .radio {
+  border: 5px solid var(--accent);
+}
+.hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.copy {
+  align-self: flex-start;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-night);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    600 14px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+
+/* delete dialog */
+.trashBadge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--status-denied-bg);
+  color: var(--status-denied-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.goes {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--surface-sunken);
+  font-size: 13px;
+  color: var(--text);
+}
+.goes p {
+  margin: 0 0 6px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.goes ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.7;
+}
+.deleteButton {
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--status-denied-text);
+  color: var(--on-night);
+  font:
+    600 14px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.deleteButton:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+@media (max-width: 760px) {
+  .cover {
+    height: 200px;
+  }
+  .title {
+    font-size: 24px;
+  }
+  .meta {
+    font-size: 13px;
+  }
+}

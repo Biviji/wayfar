@@ -1,0 +1,195 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+import { ScheduleView, useBookings, usePlanItems } from "@/features/itinerary";
+import { useProfile } from "@/features/profile";
+import {
+  EntryRequirementsPanel,
+  TripHeader,
+  useTrip,
+  visaPill,
+  type Trip,
+  type TripChip,
+} from "@/features/trips";
+import { ApiError } from "@/shared/api/client";
+import { ArrowLeftIcon, ShieldCheckIcon } from "@/shared/ui/icons";
+import { AlertIcon, MapIcon, Skeleton, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
+import styles from "./tripPage.module.css";
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+/**
+ * wayfar trip-pages: one of your trips, with its header once and the Schedule · Documents ·
+ * Journal tabs under it (each tab is its own address). Rendered by the trip's layout, so
+ * switching tabs keeps the header.
+ */
+export function TripPageShell({ tripId, children }: { tripId: string; children: ReactNode }) {
+  const trip = useTrip(tripId);
+  const items = usePlanItems(tripId);
+  const bookings = useBookings(tripId);
+  const me = useProfile("me");
+  const pathname = usePathname();
+
+  // the tab's own content always renders (it shows its own loading), so Next.js can prepare
+  // it ahead and switching tabs is instant
+  if (trip.isPending) {
+    return (
+      <div className={styles.page}>
+        <SkeletonGroup
+          label="Loading your trip…"
+          style={{ display: "flex", flexDirection: "column", gap: 14 }}
+        >
+          <Skeleton w={80} h={12} />
+          <Skeleton h={230} r={14} />
+          <Skeleton w="min(420px, 80%)" h={22} r={999} />
+          <Skeleton w="min(360px, 70%)" h={14} />
+        </SkeletonGroup>
+        <div>{children}</div>
+      </div>
+    );
+  }
+  if (trip.isError) {
+    const missing = trip.error instanceof ApiError && trip.error.status === 404;
+    return (
+      <StatusScreen
+        framed
+        tone={missing ? "accent" : "danger"}
+        icon={missing ? <MapIcon /> : <AlertIcon />}
+        eyebrow={missing ? "Error 404" : undefined}
+        title={missing ? "We couldn't find this trip" : "We couldn't load this trip"}
+        actions={[
+          { label: "Go to my trips", href: "/trips", primary: true },
+          ...(missing ? [] : [{ label: "Try again", onClick: () => void trip.refetch() }]),
+        ]}
+      >
+        {missing ? "It may have been deleted, or the link is wrong." : trip.error.message}
+      </StatusScreen>
+    );
+  }
+
+  const t = trip.data;
+  const total = t.days ?? 0;
+  const plannedDays = new Set(items.data?.map((i) => i.day) ?? []).size;
+  const activities = items.data?.length ?? 0;
+  const booked = bookings.data?.length ?? 0;
+
+  const chips: TripChip[] = [];
+  const visa = visaPill(t.visa);
+  if (visa) {
+    chips.push({
+      label: visa.text,
+      tone:
+        visa.tone === "ok"
+          ? "ok"
+          : visa.tone === "bad"
+            ? "bad"
+            : visa.tone === "neutral"
+              ? "neutral"
+              : "info",
+      icon: visa.tone === "ok" ? <ShieldCheckIcon size={12} /> : undefined,
+      // the source, "confirm with the embassy" and "border officials decide" live there
+      href: `/trips/${t.id}/entry-requirements`,
+    });
+  }
+  if (total)
+    chips.push({
+      label: `Itinerary ${plannedDays} / ${plural(total, "day")}`,
+      tone: plannedDays >= total ? "ok" : "info",
+    });
+
+  const deleteLines = [
+    total
+      ? `The itinerary: ${plural(total, "day")}, ${activities} ${activities === 1 ? "activity" : "activities"}`
+      : "The trip and its notes",
+    ...(booked ? [`${plural(booked, "booking")} (flights, stays and tickets)`] : []),
+  ];
+  const shareUrl =
+    me.data && typeof window !== "undefined"
+      ? `${window.location.origin}/u/${me.data.username}/trips/${t.id}`
+      : null;
+
+  const base = `/trips/${t.id}`;
+  const tabs = [
+    { href: base, label: "Schedule", count: total ? plural(total, "day") : null },
+    { href: `${base}/documents`, label: "Documents", count: null },
+    { href: `${base}/journal`, label: "Journal", count: total ? `0 / ${total}` : null },
+  ];
+
+  return (
+    <div className={styles.page}>
+      <TripHeader trip={t} chips={chips} deleteLines={deleteLines} shareUrl={shareUrl} />
+      <nav className={styles.tabs} aria-label="Trip sections">
+        {tabs.map((tab) => (
+          <Link
+            key={tab.href}
+            href={tab.href}
+            className={styles.tab}
+            aria-current={pathname === tab.href ? "page" : undefined}
+            scroll={false}
+          >
+            {tab.label}
+            {tab.count ? <span className={styles.count}>{tab.count}</span> : null}
+          </Link>
+        ))}
+      </nav>
+      <div>{children}</div>
+    </div>
+  );
+}
+
+/** The Schedule tab: the week calendar, or what's missing for one. */
+export function TripScheduleTab({ tripId }: { tripId: string }) {
+  const trip = useTrip(tripId);
+  if (trip.isPending) return <Skeleton h={520} r={14} />;
+  if (!trip.data) return null; // the shell shows the error
+  return <Schedule trip={trip.data} />;
+}
+
+function Schedule({ trip }: { trip: Trip }) {
+  if (!trip.start_date || !trip.end_date) {
+    return (
+      <StatusScreen
+        framed
+        headingLevel={2}
+        icon={<MapIcon />}
+        title="Add dates to see the schedule"
+        actions={[{ label: "Add dates", href: `/trips/${trip.id}/edit`, primary: true }]}
+      >
+        The schedule shows your days week by week once the trip has dates.
+      </StatusScreen>
+    );
+  }
+  return <ScheduleView tripId={trip.id} start={trip.start_date} end={trip.end_date} />;
+}
+
+/**
+ * A trip's entry requirements: the visa rule for your passport with its source and the
+ * "confirm with the embassy" / "border officials decide" lines (the header's visa chip opens it).
+ */
+export function TripEntryPage({ tripId }: { tripId: string }) {
+  const trip = useTrip(tripId);
+  if (trip.isPending) return <Skeleton h={320} r={14} />;
+  if (trip.isError) {
+    return (
+      <StatusScreen
+        framed
+        tone="danger"
+        icon={<AlertIcon />}
+        title="We couldn't load this trip"
+        actions={[{ label: "Go to my trips", href: "/trips", primary: true }]}
+      >
+        {trip.error.message}
+      </StatusScreen>
+    );
+  }
+  return (
+    <div className={styles.page}>
+      <Link href={`/trips/${tripId}`} className={styles.back}>
+        <ArrowLeftIcon size={14} /> {trip.data.title}
+      </Link>
+      <EntryRequirementsPanel trip={trip.data} />
+    </div>
+  );
+}

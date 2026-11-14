@@ -1,0 +1,321 @@
+/* wayfar trip-pages: Schedule tab (week calendar) */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.range {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.add {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-night);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.add:hover {
+  background: var(--accent-hover);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 48px repeat(7, minmax(0, 1fr));
+}
+.corner {
+  border-bottom: 1px solid var(--border);
+}
+.dayHead {
+  height: 62px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-left: 1px solid var(--divider);
+  border-bottom: 3px solid var(--accent);
+}
+.dayHead[data-off] {
+  border-bottom-color: var(--border);
+  opacity: 0.45;
+}
+.weekday {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.date {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.date[data-today] {
+  background: var(--accent);
+  color: var(--on-night);
+}
+
+.anyLabel {
+  padding: 8px 4px 0 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: right;
+  border-bottom: 1px solid var(--divider);
+}
+.anyCell {
+  padding: 6px 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-left: 1px solid var(--divider);
+  border-bottom: 1px solid var(--divider);
+}
+.anyCell[data-off] {
+  background: var(--surface-sunken);
+}
+.chip {
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hours {
+  position: relative;
+  margin-top: 16px;
+}
+.hours span {
+  position: absolute;
+  right: 6px;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.column {
+  position: relative;
+  margin-top: 16px;
+  border-left: 1px solid var(--divider);
+}
+.column[data-off] {
+  background: var(--surface-sunken);
+}
+.line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--divider);
+}
+
+.event {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border-left: 3px solid;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: filter 120ms ease;
+}
+.event:hover,
+.chip:hover,
+.listEvent:hover {
+  filter: brightness(0.97);
+}
+.event:focus-visible,
+.chip:focus-visible,
+.listEvent:focus-visible,
+.page:focus-visible,
+.pageNav:focus-visible,
+.add:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.time {
+  font-size: 10px;
+  font-weight: 600;
+}
+.title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+  overflow: hidden;
+}
+
+/* colours by kind (tint, text and left edge) */
+.kind[data-kind="flight"] {
+  background: var(--kind-flight-bg);
+  border-color: var(--kind-flight);
+  color: var(--kind-flight);
+}
+.kind[data-kind="transport"] {
+  background: var(--kind-transport-bg);
+  border-color: var(--kind-transport);
+  color: var(--kind-transport);
+}
+.kind[data-kind="stay"] {
+  background: var(--kind-stay-bg);
+  border-color: var(--kind-stay);
+  color: var(--kind-stay);
+}
+.kind[data-kind="food"] {
+  background: var(--kind-food-bg);
+  border-color: var(--kind-food);
+  color: var(--kind-food);
+}
+.kind[data-kind="sight"] {
+  background: var(--kind-sight-bg);
+  border-color: var(--kind-sight);
+  color: var(--kind-sight);
+}
+.kind[data-kind="shop"] {
+  background: var(--kind-shop-bg);
+  border-color: var(--kind-shop);
+  color: var(--kind-shop);
+}
+
+.pager {
+  margin-top: 16px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pageNav {
+  border: 0;
+  background: none;
+  padding: 6px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font:
+    600 14px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+}
+.pageNav:disabled {
+  color: var(--text-faint);
+  cursor: default;
+}
+.pages {
+  display: flex;
+  gap: 6px;
+}
+.page {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font:
+    600 14px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+}
+.page:hover {
+  background: var(--divider);
+}
+.page[aria-current="page"] {
+  background: var(--accent);
+  color: var(--on-night);
+}
+
+/* the list layout is for phones only */
+.list {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.listDay {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--divider);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.listHead {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.todayChip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 11px;
+}
+.listEvent {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-left: 3px solid;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .wide {
+    display: none;
+  }
+  .grid {
+    display: none;
+  }
+  .list {
+    display: block;
+  }
+  .pager {
+    margin-top: 0;
+    padding: 12px 16px;
+  }
+  .pageNav {
+    font-size: 13px;
+  }
+}

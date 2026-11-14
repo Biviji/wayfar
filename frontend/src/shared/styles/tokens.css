@@ -96,6 +96,20 @@
   --night-red: #e08a7a;
   --live-green: #3fa36b;
 
+  /* Trip schedule (week calendar): event blocks by kind, tint / text and left edge */
+  --kind-flight-bg: #eaf2fe;
+  --kind-flight: #1a4fc4;
+  --kind-transport-bg: #eef0f3;
+  --kind-transport: #4a5361;
+  --kind-stay-bg: #f1eafd;
+  --kind-stay: #5b3db5;
+  --kind-food-bg: #fbebd3;
+  --kind-food: #7a4c0c;
+  --kind-sight-bg: #e2f2e7;
+  --kind-sight: #2e6b45;
+  --kind-shop-bg: #ecebfa;
+  --kind-shop: #4b3fa0;
+
   /* Loading and error states (wayfar-states: illustrations, loader ring, skeleton shimmer) */
   --illu-shadow: #dce3ec;
   --illu-storm: #c9d3e0;

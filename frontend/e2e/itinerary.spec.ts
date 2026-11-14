@@ -35,9 +35,9 @@ test("plan a trip day by day: add, check, edit, move and delete activities", asy
   expect(res.status()).toBe(201);
   const trip = (await res.json()) as { id: string };
 
-  // from the trip overview into the plan
+  // from the trip's schedule into the plan
   await page.goto(`/trips/${trip.id}`);
-  await page.getByRole("link", { name: "View itinerary" }).click();
+  await page.getByRole("link", { name: "Add plan" }).click();
   await expect(page).toHaveURL(new RegExp(`/trips/${trip.id}/plan`));
   await expect(page.getByRole("heading", { level: 1, name: "Build your itinerary" })).toBeVisible();
   await expect(page.getByText("Nothing planned for this day yet")).toBeVisible();
@@ -84,7 +84,7 @@ test("plan a trip day by day: add, check, edit, move and delete activities", asy
   await expect(page.getByText("Day 3 of 7")).toBeVisible();
   await expect(rows).toHaveCount(1);
   await expect(rows.nth(0)).toContainText("Senso-ji at sunrise");
-  await expect(page.getByText("2 / 7 days")).toBeVisible();
+  await expect(page.getByText("2 / 7 days", { exact: true })).toBeVisible();
 
   // the chosen day is in the URL, so a reload stays on it
   await expect(page).toHaveURL(new RegExp(`day=${iso(32)}`));
@@ -173,10 +173,11 @@ test("the trip flow: create → organize → plan → travel", async ({ browser 
   await page.goto(`${page.url().split("?")[0]}?day=${iso(22)}`);
   await expect(page.locator("#plan-day ol > li")).toContainText(["teamLab Planets"]);
 
-  // 4. Travel: the overview with what's next
+  // 4. Travel: the trip's page, its schedule showing the bookings by the hour
   await page.getByRole("link", { name: "Continue", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 2, name: "Next up" })).toBeVisible();
-  // the departure and the landing the next day
-  await expect(page.getByRole("link", { name: /^Flight LH 714/ })).toHaveCount(2);
+  await expect(page.getByRole("navigation", { name: "Trip sections" })).toBeVisible();
+  // the departure and the landing the next day (both in the trip's first week)
+  await expect(page.getByRole("link", { name: /Flight LH 714/ })).toHaveCount(2);
+  await expect(page.getByRole("link", { name: /teamLab Planets/ })).toBeVisible();
   await me.context.close();
 });
