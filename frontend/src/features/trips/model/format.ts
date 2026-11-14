@@ -101,24 +101,27 @@ export function visaCheckHref(trip: Trip): string {
   return `/visa-check?${q}`;
 }
 
-/** Destinations we have a cover photo for (public/images/visa/<code>.jpg). */
-const COVER_PHOTOS = new Set([
-  "AE",
-  "AF",
-  "CN",
-  "FR",
-  "GE",
-  "ID",
-  "IN",
-  "JP",
-  "KP",
-  "KR",
-  "NL",
-  "TH",
-  "TR",
-  "US",
-  "VN",
-]);
+/**
+ * Cover photos by destination: the ones chosen for Wayfar live in public/images/countries,
+ * named after the country; the older small ones are still in public/images/visa.
+ */
+const COVER_PHOTOS: Record<string, string> = {
+  AE: "visa/ae.jpg",
+  AF: "countries/afghanistan.jpg",
+  CN: "countries/china.jpg",
+  FR: "visa/fr.jpg",
+  GE: "visa/ge.jpg",
+  ID: "visa/id.jpg",
+  IN: "visa/in.jpg",
+  JP: "countries/japan.jpg",
+  KP: "countries/north-korea.jpg",
+  KR: "countries/south-korea.jpg",
+  NL: "countries/netherlands.jpg",
+  TH: "visa/th.jpg",
+  TR: "visa/tr.jpg",
+  US: "visa/us.jpg",
+  VN: "visa/vn.jpg",
+};
 
 /** Which part of a photo the header shows, when its middle isn't the best part. */
 export const COVER_FOCUS: Record<string, string> = {
@@ -128,8 +131,8 @@ export const COVER_FOCUS: Record<string, string> = {
 
 /** Cover photo for a trip's destination, or null when we don't have one. */
 export function coverPhoto(code: string): string | null {
-  const c = code.toUpperCase();
-  return COVER_PHOTOS.has(c) ? `/images/visa/${c.toLowerCase()}.jpg` : null;
+  const file = COVER_PHOTOS[code.toUpperCase()];
+  return file ? `/images/${file}` : null;
 }
 
 /** Create → Organize → Plan → Travel (the shared Stepper). Without an id nothing links yet. */
