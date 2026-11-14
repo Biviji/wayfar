@@ -113,6 +113,7 @@ const COVER_PHOTOS = new Set([
   "JP",
   "KP",
   "KR",
+  "NL",
   "TH",
   "TR",
   "US",
