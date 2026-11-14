@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 import { Dialog } from "@/shared/ui/Dialog";
-import { MapView, mapsEnabled, type MapArea, type MapSpot } from "@/shared/ui/MapView";
+import {
+  MapView,
+  mapsEnabled,
+  type MapArea,
+  type MapCard,
+  type MapSpot,
+} from "@/shared/ui/MapView";
+import { metresBetween } from "../model/plan";
 import { ExpandIcon, MapIcon } from "@/shared/ui/icons";
 import type { Category } from "../api/itinerary";
 import { CategoryIcon } from "./CategoryIcon";
@@ -89,6 +96,8 @@ export function RouteMap({
   area,
   onPick,
   country,
+  onEditStop,
+  onRemovePlace,
 }: {
   stops: RouteStop[];
   dayLabel: string;
@@ -98,6 +107,10 @@ export function RouteMap({
   onPick?: (spot: MapSpot) => void;
   /** The trip's country: the expanded map's search looks there. */
   country?: string;
+  /** A stop's card on the map: open the activity. */
+  onEditStop?: (id: string) => void;
+  /** A stop's card on the map: take its place off (the activity stays). */
+  onRemovePlace?: (id: string) => void;
 }) {
   const [big, setBig] = useState(false);
   if (!mapsEnabled) return <RouteSketch stops={stops.filter((s) => s.place)} dayLabel={dayLabel} />;
@@ -112,7 +125,34 @@ export function RouteMap({
     title: `${s.n}. ${s.title}${s.time ? `, ${s.time}` : ""}`,
     name: s.title,
     icon: s.category ? <CategoryIcon category={s.category} size={13} bare /> : undefined,
+    selectable: true,
   }));
+  // a stop of the day: its pin, or the same place clicked on the map
+  const stopAt = (spot: MapSpot & { pinId?: string }) =>
+    spot.pinId
+      ? pinned.find((s) => s.key === spot.pinId)
+      : spot.dropped
+        ? undefined
+        : pinned.find((s) => s.place === spot.name || metresBetween(s, spot) < 40);
+  const stopCard = (closeBig: boolean) => (spot: MapSpot & { pinId?: string }) => {
+    const s = stopAt(spot);
+    if (!s) return null;
+    const actions: MapCard["actions"] = [];
+    if (onEditStop)
+      actions.push({
+        label: "Edit",
+        run: () => {
+          if (closeBig) setBig(false);
+          onEditStop(s.key);
+        },
+      });
+    if (onRemovePlace)
+      actions.push({ label: "Remove from map", tone: "danger", run: () => onRemovePlace(s.key) });
+    return {
+      note: `Stop ${s.n} of the day${s.time ? ` · ${s.time}` : " · any time"}`,
+      actions,
+    };
+  };
   const pickLabel = `Add to ${dayLabel}`;
   // the expanded map is used instead of the small one, so picking from it closes it
   const pickBig = onPick
@@ -133,6 +173,7 @@ export function RouteMap({
           label={`Map of ${dayLabel}`}
           onPick={onPick}
           pickLabel={pickLabel}
+          card={stopCard(false)}
         />
         <button
           type="button"
@@ -191,6 +232,7 @@ export function RouteMap({
                 label={`Large map of ${dayLabel}`}
                 onPick={pickBig}
                 pickLabel={pickLabel}
+                card={stopCard(true)}
                 filters
               />
             </div>

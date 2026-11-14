@@ -49,6 +49,53 @@ export function inPlanOrder<T>(list: T[], time: (t: T) => string): T[] {
     .map((e) => e.x);
 }
 
+const minutes = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+const clock = (m: number) =>
+  `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}:00`;
+
+/** The end that keeps an activity's length at a new start (none past midnight). */
+export function shiftEnd(
+  start: string | null,
+  oldStart: string | null,
+  oldEnd: string | null,
+): string | null {
+  if (!start || !oldStart || !oldEnd) return null;
+  const end = minutes(start) + (minutes(oldEnd) - minutes(oldStart));
+  return end > minutes(start) && end < 24 * 60 ? clock(end) : null;
+}
+
+/**
+ * A day's activities (in plan order) put in a new order, as the server does it: the day's
+ * time slots stay, the activities move through them, each keeping its length. One moved
+ * into an untimed slot loses its time.
+ */
+export function reorderDay(day: PlanItem[], ids: string[]): PlanItem[] {
+  const slots = day.map((i) => i.start_time);
+  const byId = new Map(day.map((i) => [i.id, i]));
+  return ids.map((id, k) => {
+    const item = byId.get(id)!;
+    return {
+      ...item,
+      start_time: slots[k],
+      end_time: shiftEnd(slots[k], item.start_time, item.end_time),
+    };
+  });
+}
+
+/** `ids` with `id` moved before or after `target`. */
+export function moveId(ids: string[], id: string, target: string, where: "before" | "after") {
+  if (id === target) return ids;
+  const rest = ids.filter((x) => x !== id);
+  const at = rest.indexOf(target) + (where === "after" ? 1 : 0);
+  return [...rest.slice(0, at), id, ...rest.slice(at)];
+}
+
+/** Roughly how far apart two points are, in metres (fine at city scale). */
+export function metresBetween(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+  const k = Math.cos((((a.lat + b.lat) / 2) * Math.PI) / 180);
+  return Math.hypot((a.lat - b.lat) * 111_000, (a.lng - b.lng) * 111_000 * k);
+}
+
 /** Items grouped by day, keeping the server's plan order inside each day. */
 export function byDay(items: PlanItem[]): Map<IsoDate, PlanItem[]> {
   const map = new Map<IsoDate, PlanItem[]>();

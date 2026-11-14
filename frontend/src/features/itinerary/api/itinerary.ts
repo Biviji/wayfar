@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, type Schemas } from "@/shared/api/client";
+import { reorderDay } from "../model/plan";
 
 export type PlanItem = Schemas["ItemOut"];
 export type PlanItemInput = Schemas["ItemIn"];
@@ -38,6 +39,40 @@ export function useUpdatePlanItem(tripId: string) {
     mutationFn: ({ id, ...body }: PlanItemUpdate & { id: string }) =>
       api<PlanItem>(`${itemsUrl(tripId)}/${encodeURIComponent(id)}`, { method: "PATCH", body }),
     onSuccess: refresh,
+  });
+}
+
+/**
+ * Put a day's activities in a new order (they move through the day's time slots). The list,
+ * the map and the numbers change at once; if saving fails, they go back.
+ */
+export function useReorderPlanItems(tripId: string) {
+  const qc = useQueryClient();
+  const key = itineraryKeys.trip(tripId);
+  return useMutation({
+    mutationFn: (body: { day: string; ids: string[] }) =>
+      api<PlanItem[]>(`${itemsUrl(tripId)}/reorder`, { method: "POST", body }),
+    onMutate: async ({ day, ids }) => {
+      await qc.cancelQueries({ queryKey: key });
+      const before = qc.getQueryData<PlanItem[]>(key);
+      if (before) {
+        const moved = reorderDay(
+          before.filter((i) => i.day === day),
+          ids,
+        );
+        let k = 0;
+        // the day's items keep their place in the list, in the new order
+        qc.setQueryData<PlanItem[]>(
+          key,
+          before.map((i) => (i.day === day ? moved[k++] : i)),
+        );
+      }
+      return { before };
+    },
+    onError: (_error, _vars, context) => {
+      if (context?.before) qc.setQueryData(key, context.before);
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: key }),
   });
 }
 

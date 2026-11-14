@@ -9,11 +9,14 @@ import { Dialog } from "@/shared/ui/Dialog";
 import { Dropdown } from "@/shared/ui/Dropdown";
 import { SecondaryButton } from "@/shared/ui/form";
 import {
+  ArrowDownIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
+  ArrowUpIcon,
   CalendarIcon,
   ChevronRightIcon,
   DocIcon,
+  GripIcon,
   MoreIcon,
   PencilIcon,
   PlusIcon,
@@ -24,7 +27,13 @@ import {
 import { AlertIcon, Bone, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 import { Stepper } from "@/shared/ui/Stepper";
 import { useBookings } from "../api/bookings";
-import { useDeletePlanItem, usePlanItems, type PlanItem } from "../api/itinerary";
+import {
+  useDeletePlanItem,
+  usePlanItems,
+  useReorderPlanItems,
+  useUpdatePlanItem,
+  type PlanItem,
+} from "../api/itinerary";
 import { eventsOn, tripSteps, type DayEvent } from "../model/bookings";
 import {
   byDay,
@@ -33,6 +42,7 @@ import {
   dayTitle,
   hhmm,
   inPlanOrder,
+  moveId,
   spotToActivity,
   tripDays,
   type ActivityForm,
@@ -172,6 +182,49 @@ function Planner({
   const area = useCountryArea(trip.destination, trip.destinationName);
   // the pin number of each activity on the map, shown in the day's list too
   const pinNumber = new Map(stops.filter((s) => s.lat != null).map((s) => [s.key, s.n]));
+
+  // reordering the day: drag a row, or Move earlier / later in its menu
+  const reorder = useReorderPlanItems(trip.id);
+  const update = useUpdatePlanItem(trip.id);
+  const dayIds = (grouped.get(day) ?? []).map((i) => i.id);
+  const [drag, setDrag] = useState<{
+    id: string;
+    over?: { id: string; where: "before" | "after" };
+  } | null>(null);
+  function applyOrder(ids: string[]) {
+    if (ids.join() === dayIds.join()) return;
+    reorder.mutate(
+      { day, ids },
+      {
+        onError: (e) => toast(e instanceof Error ? e.message : "We couldn't reorder the day"),
+      },
+    );
+  }
+  const rowOrder = (id: string) => {
+    const index = dayIds.indexOf(id);
+    return {
+      index,
+      count: dayIds.length,
+      move: (step: -1 | 1) => {
+        const target = dayIds[index + step];
+        if (target) applyOrder(moveId(dayIds, id, target, step < 0 ? "before" : "after"));
+      },
+      dragging: drag?.id === id,
+      drop: drag && drag.id !== id && drag.over?.id === id ? drag.over.where : undefined,
+      onDragStart: () => setDrag({ id }),
+      onDragOver: (where: "before" | "after") =>
+        setDrag((d) =>
+          d && (d.over?.id !== id || d.over.where !== where) ? { ...d, over: { id, where } } : d,
+        ),
+      onDrop: () => {
+        if (drag && drag.id !== id && drag.over) {
+          applyOrder(moveId(dayIds, drag.id, id, drag.over.where));
+        }
+        setDrag(null);
+      },
+      onDragEnd: () => setDrag(null),
+    };
+  };
   const chip = dayChip(day);
 
   return (
@@ -260,6 +313,7 @@ function Planner({
                       tripId={trip.id}
                       onEdit={openEdit}
                       pin={pinNumber.get(e.item.id)}
+                      order={rowOrder(e.item.id)}
                     />
                   ),
                 )}
@@ -300,6 +354,21 @@ function Planner({
             area={area.data}
             country={trip.destination}
             onPick={(spot) => void addFromMap(spot)}
+            onEditStop={(id) => {
+              const found = (items.data ?? []).find((i) => i.id === id);
+              if (found) openEdit(found);
+            }}
+            onRemovePlace={(id) => {
+              const found = (items.data ?? []).find((i) => i.id === id);
+              update.mutate(
+                { id, place: null, lat: null, lng: null, place_id: null },
+                {
+                  onSuccess: () => toast(`Place removed from ${found?.title ?? "the activity"}`),
+                  onError: (e) =>
+                    toast(e instanceof Error ? e.message : "We couldn't remove the place"),
+                },
+              );
+            }}
           />
           <section className={`${styles.card} ${styles.tripCard}`}>
             <div className={styles.sideHead}>
@@ -577,12 +646,26 @@ function DayList({
   );
 }
 
+interface RowOrder {
+  index: number;
+  count: number;
+  move: (step: -1 | 1) => void;
+  dragging: boolean;
+  /** A dragged row would land before or after this one. */
+  drop?: "before" | "after";
+  onDragStart: () => void;
+  onDragOver: (where: "before" | "after") => void;
+  onDrop: () => void;
+  onDragEnd: () => void;
+}
+
 function PlanRow({
   item,
   tripId,
   onEdit,
   showDay,
   pin,
+  order,
 }: {
   item: PlanItem;
   tripId: string;
@@ -590,6 +673,8 @@ function PlanRow({
   showDay?: boolean;
   /** Its number on the day's map, when it has a pin there. */
   pin?: number;
+  /** Moving it in the day: drag and drop, or Move earlier / later. */
+  order?: RowOrder;
 }) {
   const [menu, setMenu] = useState(false);
   const [confirm, setConfirm] = useState(false);
@@ -604,7 +689,24 @@ function PlanRow({
   ].filter(Boolean);
 
   return (
-    <li className={styles.row}>
+    <li
+      className={styles.row}
+      data-reorder={order && order.count > 1 ? "" : undefined}
+      data-dragging={order?.dragging || undefined}
+      data-drop={order?.drop}
+      onDragOver={(e) => {
+        if (!order) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+        const r = e.currentTarget.getBoundingClientRect();
+        order.onDragOver(e.clientY < r.top + r.height / 2 ? "before" : "after");
+      }}
+      onDrop={(e) => {
+        if (!order) return;
+        e.preventDefault();
+        order.onDrop();
+      }}
+    >
       <span className={styles.time}>
         {start || <span className={styles.anyTime}>Any time</span>}
       </span>
@@ -618,6 +720,28 @@ function PlanRow({
         <span className={styles.dot} aria-hidden="true" />
       )}
       <div className={styles.item}>
+        {order && order.count > 1 ? (
+          // the handle to drag the row by (the rest of the row is a button, which can't be
+          // dragged); keyboard and touch use Move earlier / later in the menu
+          <span
+            className={styles.grip}
+            aria-hidden="true"
+            title="Drag to reorder"
+            draggable
+            onDragStart={(e) => {
+              const li = e.currentTarget.closest("li");
+              e.dataTransfer.effectAllowed = "move";
+              e.dataTransfer.setData("text/plain", item.id);
+              if (li) e.dataTransfer.setDragImage(li, 24, li.offsetHeight / 2);
+              // restyle the row after the browser has taken its picture (a change during
+              // dragstart can cancel the drag)
+              setTimeout(order.onDragStart, 0);
+            }}
+            onDragEnd={() => order.onDragEnd()}
+          >
+            <GripIcon size={14} />
+          </span>
+        ) : null}
         {/* the activity itself opens Edit; the "…" menu keeps Edit and Delete */}
         <button type="button" className={styles.itemOpen} onClick={() => onEdit(item)}>
           <CategoryIcon category={item.category} />
@@ -665,6 +789,34 @@ function PlanRow({
             >
               <PencilIcon size={15} /> Edit
             </button>
+            {order && order.count > 1 ? (
+              <>
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={styles.menuItem}
+                  disabled={order.index === 0}
+                  onClick={() => {
+                    setMenu(false);
+                    order.move(-1);
+                  }}
+                >
+                  <ArrowUpIcon size={15} /> Move earlier
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={styles.menuItem}
+                  disabled={order.index === order.count - 1}
+                  onClick={() => {
+                    setMenu(false);
+                    order.move(1);
+                  }}
+                >
+                  <ArrowDownIcon size={15} /> Move later
+                </button>
+              </>
+            ) : null}
             <button
               type="button"
               role="menuitem"

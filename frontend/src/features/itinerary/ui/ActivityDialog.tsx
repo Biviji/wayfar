@@ -158,6 +158,22 @@ export function ActivityDialog({
     const { place: text, pin: picked } = await spotPlace(spot);
     setValue("place", text, { shouldDirty: true, shouldValidate: true });
     setValue("pin", picked, { shouldDirty: true });
+    // a saved activity: the map shows the new place straight away
+    if (item) {
+      update.mutate(
+        {
+          id: item.id,
+          place: text,
+          lat: picked.lat,
+          lng: picked.lng,
+          place_id: picked.placeId,
+        },
+        {
+          onSuccess: () => toast(`Place changed to ${text}`),
+          onError: (e) => toast(e instanceof Error ? e.message : "We couldn't change the place"),
+        },
+      );
+    }
     if (!title?.trim() && spot.name) {
       const suggested = spotToActivity(spot);
       setValue("title", suggested.title ?? "", { shouldDirty: true });
@@ -399,6 +415,17 @@ export function ActivityDialog({
         onRemove={() => {
           setValue("place", "", { shouldDirty: true });
           setValue("pin", null, { shouldDirty: true });
+          // a saved activity: it leaves the map straight away
+          if (item) {
+            update.mutate(
+              { id: item.id, place: null, lat: null, lng: null, place_id: null },
+              {
+                onSuccess: () => toast(`Place removed from ${item.title}`),
+                onError: (e) =>
+                  toast(e instanceof Error ? e.message : "We couldn't remove the place"),
+              },
+            );
+          }
         }}
       />
     </Dialog>

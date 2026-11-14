@@ -10,6 +10,9 @@ import {
   hhmm,
   inPlanOrder,
   MESSAGES,
+  moveId,
+  reorderDay,
+  shiftEnd,
   spotToActivity,
   tripDays,
 } from "./plan";
@@ -140,5 +143,45 @@ describe("plan model", () => {
       "Lunch at cafe",
       "Walk",
     ]);
+  });
+
+  it("moves activities through the day's time slots, keeping their length", () => {
+    const base = {
+      trip_id: "t",
+      day: "2026-11-12",
+      category: "other" as const,
+      place: null,
+      notes: null,
+      lat: null,
+      lng: null,
+      place_id: null,
+      on_map: true,
+      created_at: "",
+      updated_at: "",
+    };
+    const day = [
+      { ...base, id: "arrive", title: "Arrive", start_time: "08:00:00", end_time: "08:30:00" },
+      { ...base, id: "hotel", title: "Hotel", start_time: "09:00:00", end_time: null },
+      { ...base, id: "lunch", title: "Lunch", start_time: null, end_time: null },
+    ];
+    const ids = moveId(["arrive", "hotel", "lunch"], "hotel", "arrive", "before");
+    expect(ids).toEqual(["hotel", "arrive", "lunch"]);
+    expect(reorderDay(day, ids).map((i) => [i.id, i.start_time, i.end_time])).toEqual([
+      ["hotel", "08:00:00", null],
+      ["arrive", "09:00:00", "09:30:00"],
+      ["lunch", null, null],
+    ]);
+    // into the untimed slot: no time
+    expect(reorderDay(day, ["hotel", "lunch", "arrive"])[2]).toMatchObject({
+      start_time: null,
+      end_time: null,
+    });
+    expect(moveId(["a", "b", "c"], "a", "c", "after")).toEqual(["b", "c", "a"]);
+  });
+
+  it("drops an end that would pass midnight", () => {
+    expect(shiftEnd("09:00:00", "08:00:00", "10:00:00")).toBe("11:00:00");
+    expect(shiftEnd("22:00:00", "08:00:00", "11:00:00")).toBeNull();
+    expect(shiftEnd(null, "08:00:00", "09:00:00")).toBeNull();
   });
 });

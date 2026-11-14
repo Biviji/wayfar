@@ -1459,3 +1459,52 @@ label.legend {
   font-variant-numeric: tabular-nums;
   box-shadow: 0 0 0 3px var(--surface);
 }
+
+/* reordering the day: a grip to drag by, the dragged row faded, a line where it lands */
+.row[data-reorder] {
+  position: relative;
+}
+.row[data-reorder] .item {
+  padding-left: 22px;
+}
+.grip {
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  padding: 6px 1px;
+  border-radius: 4px;
+  color: var(--text-faint);
+  cursor: grab;
+  transition: color 120ms ease;
+}
+.grip:active {
+  cursor: grabbing;
+}
+.row[data-reorder]:hover .grip {
+  color: var(--text);
+}
+.row[data-dragging] {
+  opacity: 0.45;
+}
+.row[data-drop]::after {
+  content: "";
+  position: absolute;
+  left: 76px;
+  right: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+  pointer-events: none;
+}
+.row[data-drop="before"]::after {
+  top: -6px;
+}
+.row[data-drop="after"]::after {
+  bottom: -6px;
+}
+.menuItem:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
