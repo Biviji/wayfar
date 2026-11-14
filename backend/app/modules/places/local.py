@@ -29,9 +29,11 @@ CREATE TABLE IF NOT EXISTS place (
   score INTEGER NOT NULL        -- how complete and fresh the record is (shown first when crowded)
 );
 CREATE INDEX IF NOT EXISTS place_country ON place (country);
+-- the country is indexed too, so a search in one country never wades through the world's
+-- matches; prefixes of 2 and 3 letters are indexed so "ca", "caf" are quick
 CREATE VIRTUAL TABLE IF NOT EXISTS place_text USING fts5(
-  name, category, address, content='place', content_rowid='rowid',
-  tokenize="unicode61 remove_diacritics 2"
+  name, category, address, country, content='place', content_rowid='rowid',
+  prefix='2 3', tokenize="unicode61 remove_diacritics 2"
 );
 CREATE VIRTUAL TABLE IF NOT EXISTS place_where USING rtree(id, min_lat, max_lat, min_lng, max_lng);
 CREATE TABLE IF NOT EXISTS imported (country TEXT PRIMARY KEY, release TEXT, places INTEGER);
@@ -76,16 +78,15 @@ class LocalPlaces:
         if not words:
             return []
         # every word, each as the start of a word: "kolola pu" finds "Kolola Pushta"
-        match = " ".join(f'"{w}"*' for w in words)
+        match = " ".join(f'{{name category address}} : "{w}"*' for w in words)
+        if country:
+            match = f'country : "{country.lower()}" AND {match}'
         sql = (
-            "SELECT p.*, bm25(place_text, 10.0, 3.0, 1.0) AS rank FROM place_text"
+            "SELECT p.*, bm25(place_text, 10.0, 3.0, 1.0, 0.0) AS rank FROM place_text"
             " JOIN place p ON p.rowid = place_text.rowid WHERE place_text MATCH ?"
+            " ORDER BY rank LIMIT 300"
         )
         args: list[object] = [match]
-        if country:
-            sql += " AND p.country = ?"
-            args.append(country.upper())
-        sql += " ORDER BY rank LIMIT 300"
         with self._lock:
             rows = self._db.execute(sql, args).fetchall()
 

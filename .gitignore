@@ -23,6 +23,7 @@ __pycache__/
 data/scripts/passport-index-data/
 # imported places (big; rebuilt with backend/scripts/import_places.py)
 data/places.sqlite*
+data/fsq-os-places/
 
 # editors / OS
 .idea/
