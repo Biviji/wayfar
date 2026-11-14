@@ -14,9 +14,6 @@
   box-shadow: none;
   border: 1px solid var(--border);
 }
-.map :global(.maplibregl-cooperative-gesture-screen) {
-  font-size: 13px;
-}
 
 /* a stop: its number in the day's order, and its name beside it */
 .marker {

@@ -230,7 +230,8 @@ export function MapView({
           center: [0, 20],
           zoom: 1,
           attributionControl: { compact: true },
-          cooperativeGestures: true, // page scroll stays page scroll; ctrl/two fingers to zoom
+          // the mouse wheel zooms the map (the page scrolls when the pointer is off the map)
+          cooperativeGestures: false,
           fadeDuration: reducedMotion() ? 0 : 300,
         });
         instance.addControl(new m.NavigationControl({ showCompass: false }), "bottom-right");
