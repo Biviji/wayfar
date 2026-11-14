@@ -422,6 +422,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/trips/{trip_id}/items/reorder": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Reorder Items
+     * @description Put a day's activities in a new order: they move through the day's time slots.
+     */
+    post: operations["reorder_items_trips__trip_id__items_reorder_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/trips/{trip_id}/items/{item_id}": {
     parameters: {
       query?: never;
@@ -1262,6 +1282,19 @@ export interface components {
       following: boolean;
       /** Follows You */
       follows_you: boolean;
+    };
+    /**
+     * ReorderIn
+     * @description A day's activities in their new order (all of them, each once).
+     */
+    ReorderIn: {
+      /**
+       * Day
+       * Format: date
+       */
+      day: string;
+      /** Ids */
+      ids: string[];
     };
     /**
      * ResendOut
@@ -2721,6 +2754,43 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["ItemOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  reorder_items_trips__trip_id__items_reorder_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ReorderIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ItemOut"][];
         };
       };
       /** @description Validation Error */

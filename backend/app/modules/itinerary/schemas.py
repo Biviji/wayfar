@@ -2,7 +2,14 @@ import re
 from datetime import date, time
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, BeforeValidator, ValidationInfo, field_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    BeforeValidator,
+    Field,
+    ValidationInfo,
+    field_validator,
+)
 
 from app.core.geo import Lat, Lng, Located, PlaceId
 from app.core.types import UtcDatetime
@@ -79,6 +86,13 @@ class ItemUpdateIn(Located):
     place: Place = None
     notes: Notes = None
     on_map: bool | None = None
+
+
+class ReorderIn(BaseModel):
+    """A day's activities in their new order (all of them, each once)."""
+
+    day: date
+    ids: Annotated[list[str], Field(min_length=1, max_length=50)]
 
 
 class ItemOut(BaseModel):

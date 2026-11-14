@@ -144,3 +144,68 @@ def test_other_travellers_cannot_see_or_change_items(client: TestClient) -> None
         assert other.delete(f"/trips/{tid}/items/{iid}").status_code == 404
 
     assert len(client.get(f"/trips/{tid}/items").json()) == 1
+
+
+def test_reorder_moves_activities_through_the_days_time_slots(client: TestClient) -> None:
+    ready(client, "viktoria@example.com")
+    tid = trip_id(client)
+
+    def add(**extra: object) -> str:
+        res = client.post(f"/trips/{tid}/items", json=item(**extra))
+        assert res.status_code == 201, res.text
+        return str(res.json()["id"])
+
+    arrive = add(title="Arrive", start_time="08:00", end_time="08:30")
+    hotel = add(title="Travel to hotel", start_time="09:00", end_time="10:30")
+    lunch = add(title="Lunch at cafe", start_time=None, end_time=None)
+    walk = add(title="Walk", start_time=None, end_time=None)
+
+    # the hotel first, then lunch, then the arrival, then the walk
+    res = client.post(
+        f"/trips/{tid}/items/reorder", json={"day": day(11), "ids": [hotel, lunch, arrive, walk]}
+    )
+    assert res.status_code == 200, res.text
+    got = [(i["title"], i["start_time"], i["end_time"]) for i in res.json()]
+    assert got == [
+        # each keeps its length at its new start
+        ("Travel to hotel", "08:00:00", "09:30:00"),
+        ("Lunch at cafe", "09:00:00", None),
+        # into an untimed slot: no time, and untimed ones keep the new order
+        ("Arrive", None, None),
+        ("Walk", None, None),
+    ]
+    assert [i["title"] for i in client.get(f"/trips/{tid}/items").json()] == [
+        "Travel to hotel",
+        "Lunch at cafe",
+        "Arrive",
+        "Walk",
+    ]
+
+    # untimed ones can swap too
+    res = client.post(
+        f"/trips/{tid}/items/reorder", json={"day": day(11), "ids": [hotel, lunch, walk, arrive]}
+    )
+    assert [i["title"] for i in res.json()][2:] == ["Walk", "Arrive"]
+
+
+def test_reorder_needs_the_whole_day(client: TestClient) -> None:
+    ready(client, "viktoria@example.com")
+    tid = trip_id(client)
+    a = client.post(f"/trips/{tid}/items", json=item(title="A")).json()["id"]
+    client.post(f"/trips/{tid}/items", json=item(title="B"))
+    for ids in ([a], [a, a], [a, "not-an-item"]):
+        res = client.post(f"/trips/{tid}/items/reorder", json={"day": day(11), "ids": ids})
+        assert res.status_code == 409, ids
+        assert "Reload the page" in res.json()["detail"]
+
+
+def test_a_long_activity_moved_late_loses_its_end() -> None:
+    from datetime import time
+
+    from app.modules.itinerary.service import _shift_end
+
+    assert _shift_end(time(9), time(8), time(10)) == time(11)
+    # 22:00 + 3 h would pass midnight
+    assert _shift_end(time(22), time(8), time(11)) is None
+    assert _shift_end(None, time(8), time(9)) is None
+    assert _shift_end(time(9), None, None) is None

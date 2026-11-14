@@ -1,6 +1,6 @@
 from datetime import date, datetime, time
 
-from sqlalchemy import Boolean, Date, Float, ForeignKey, String, Text, Time
+from sqlalchemy import Boolean, Date, Float, ForeignKey, Integer, String, Text, Time
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base, IdMixin, utcnow
@@ -26,5 +26,8 @@ class ItineraryItem(Base, IdMixin):
     lng: Mapped[float | None] = mapped_column(Float, default=None)
     place_id: Mapped[str | None] = mapped_column(String(100), default=None)
     on_map: Mapped[bool] = mapped_column(Boolean, default=True)
+    # its place in the day when times don't decide it (same time, or no time), set by a
+    # reorder; null: after the reordered ones, oldest first
+    sort_order: Mapped[int | None] = mapped_column(Integer, default=None)
     created_at: Mapped[datetime] = mapped_column(default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(default=utcnow, onupdate=utcnow)

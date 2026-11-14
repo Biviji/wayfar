@@ -1828,6 +1828,79 @@
         }
       }
     },
+    "/trips/{trip_id}/items/reorder": {
+      "post": {
+        "tags": [
+          "itinerary"
+        ],
+        "summary": "Reorder Items",
+        "description": "Put a day's activities in a new order: they move through the day's time slots.",
+        "operationId": "reorder_items_trips__trip_id__items_reorder_post",
+        "parameters": [
+          {
+            "name": "trip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trip Id"
+            }
+          },
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReorderIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ItemOut"
+                  },
+                  "title": "Response Reorder Items Trips  Trip Id  Items Reorder Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/trips/{trip_id}/items/{item_id}": {
       "patch": {
         "tags": [
@@ -4811,6 +4884,31 @@
         ],
         "title": "Relation",
         "description": "How the viewer relates to this person."
+      },
+      "ReorderIn": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "ids"
+        ],
+        "title": "ReorderIn",
+        "description": "A day's activities in their new order (all of them, each once)."
       },
       "ResendOut": {
         "properties": {
