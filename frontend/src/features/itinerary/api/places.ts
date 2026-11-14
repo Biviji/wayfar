@@ -30,6 +30,31 @@ export const placeAt = (lat: number, lng: number) =>
     `/places/reverse?${new URLSearchParams({ lat: String(lat), lng: String(lng) })}`,
   );
 
+/**
+ * The place text and pin for a spot clicked on the map. A dropped pin gets the address there
+ * ("31 Taito, Taito, Tokyo…"), or its coordinates when nothing is known.
+ */
+export async function spotPlace(spot: {
+  name: string;
+  lat: number;
+  lng: number;
+  dropped?: boolean;
+}): Promise<{ place: string; pin: { lat: number; lng: number; placeId: string | null } }> {
+  const pin = { lat: spot.lat, lng: spot.lng, placeId: null as string | null };
+  if (!spot.dropped) return { place: spot.name.slice(0, 200), pin };
+  const found = await placeAt(spot.lat, spot.lng).catch(() => null);
+  // "31 Taito, Taito, Tokyo…" already names the street; else "Name, address"
+  const text = !found
+    ? ""
+    : found.address.includes(found.name)
+      ? found.address
+      : [found.name, found.address].filter(Boolean).join(", ");
+  return {
+    place: text.slice(0, 200) || `${spot.lat.toFixed(5)}, ${spot.lng.toFixed(5)}`,
+    pin: { ...pin, placeId: found?.id ?? null },
+  };
+}
+
 /** Where the trip's country is, to show it before any place is pinned. */
 export const useCountryArea = (country: string, name: string) =>
   useQuery({

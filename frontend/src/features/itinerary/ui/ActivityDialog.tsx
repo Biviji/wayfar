@@ -17,9 +17,11 @@ import {
   describedBy,
   inputClassName,
 } from "@/shared/ui/form";
-import { CalendarIcon, CloseIcon, PinIcon } from "@/shared/ui/icons";
+import { CalendarIcon, CloseIcon, MapIcon } from "@/shared/ui/icons";
+import type { MapArea, MapPin, MapSpot } from "@/shared/ui/MapView";
 import { Switch } from "@/shared/ui/Switch";
 import { useAddPlanItem, useUpdatePlanItem, type PlanItem } from "../api/itinerary";
+import { spotPlace } from "../api/places";
 import {
   activitySchema,
   CATEGORIES,
@@ -29,10 +31,12 @@ import {
   formToItem,
   itemToForm,
   SERVER_FIELDS,
+  spotToActivity,
   type ActivityForm,
   type ActivityValues,
 } from "../model/plan";
 import { CategoryIcon } from "./CategoryIcon";
+import { PlaceMapPicker } from "./PlaceMapPicker";
 import { PlaceSearch } from "./PlaceSearch";
 import styles from "./itinerary.module.css";
 
@@ -50,6 +54,10 @@ interface ActivityDialogProps {
   item?: PlanItem | null;
   /** Starting values for a new activity (e.g. a sight picked on the map). */
   prefill?: Partial<ActivityForm>;
+  /** The trip's plan, so the map picker shows the chosen day's other stops. */
+  planItems?: PlanItem[];
+  /** Where the trip's country is, for the map picker when the day has no pins. */
+  area?: MapArea | null;
   /** The day the saved activity is on, so the page can show it. */
   onSaved?: (day: string) => void;
 }
@@ -67,8 +75,11 @@ export function ActivityDialog({
   day,
   item,
   prefill,
+  planItems = [],
+  area,
   onSaved,
 }: ActivityDialogProps) {
+  const [picking, setPicking] = useState(false);
   const add = useAddPlanItem(tripId);
   const update = useUpdatePlanItem(tripId);
   const [alert, setAlert] = useState<string | null>(null);
@@ -101,6 +112,41 @@ export function ActivityDialog({
   const chosenDay = useWatch({ control, name: "day" });
   const place = useWatch({ control, name: "place" });
   const pin = useWatch({ control, name: "pin" });
+  const title = useWatch({ control, name: "title" });
+
+  // the chosen day's other stops (and this one's pin), so the picker shows where things are
+  const pickerPins: MapPin[] = planItems
+    .filter((i) => i.day === chosenDay && i.lat != null && i.lng != null && i.id !== item?.id)
+    .map((i, n) => ({
+      id: i.id,
+      lat: i.lat!,
+      lng: i.lng!,
+      label: String(n + 1),
+      title: `${n + 1}. ${i.title}`,
+      name: i.title,
+    }));
+  if (pin) {
+    pickerPins.push({
+      id: "this",
+      lat: pin.lat,
+      lng: pin.lng,
+      label: "•",
+      title: `This activity: ${place || "chosen place"}`,
+      name: place || "This activity",
+    });
+  }
+
+  /** A place chosen on the map: it fills the Place field (and the title, if still empty). */
+  async function applySpot(spot: MapSpot) {
+    const { place: text, pin: picked } = await spotPlace(spot);
+    setValue("place", text, { shouldDirty: true, shouldValidate: true });
+    setValue("pin", picked, { shouldDirty: true });
+    if (!title?.trim() && spot.name) {
+      const suggested = spotToActivity(spot);
+      setValue("title", suggested.title ?? "", { shouldDirty: true });
+      if (suggested.category) setValue("category", suggested.category, { shouldDirty: true });
+    }
+  }
   const placeHint = pin
     ? "Pinned on the map."
     : place?.trim()
@@ -251,7 +297,17 @@ export function ActivityDialog({
         <Field
           id="act-place"
           label="Place"
-          icon={<PinIcon size={15} />}
+          icon={
+            <button
+              type="button"
+              className={styles.placeMapButton}
+              aria-label="Choose on the map"
+              title="Choose on the map"
+              onClick={() => setPicking(true)}
+            >
+              <MapIcon size={16} />
+            </button>
+          }
           error={errors.place?.message}
           hint={placeHint}
           trailing={
@@ -324,6 +380,14 @@ export function ActivityDialog({
           )}
         />
       </form>
+      <PlaceMapPicker
+        open={picking}
+        onClose={() => setPicking(false)}
+        onPick={(spot) => void applySpot(spot)}
+        pins={pickerPins}
+        area={area}
+        dayLabel={chosenDay ? dayTitle(chosenDay) : tripTitle}
+      />
     </Dialog>
   );
 }

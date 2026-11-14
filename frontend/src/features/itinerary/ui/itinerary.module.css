@@ -1227,3 +1227,31 @@ label.legend {
   font-size: 13px;
   color: var(--text);
 }
+
+/* the Place field's map button, and the map it opens */
+.placeMapButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-left: -6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+.placeMapButton:hover {
+  background: var(--accent-soft);
+}
+.placeMapButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.pickMap {
+  height: min(68vh, 600px);
+  border-radius: 10px;
+  overflow: hidden;
+}
