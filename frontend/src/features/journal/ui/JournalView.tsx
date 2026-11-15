@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { todayIso, type IsoDate } from "@/shared/lib/dates";
 import { CameraIcon, ChevronRightIcon, LockIcon, PencilIcon } from "@/shared/ui/icons";
@@ -29,8 +30,13 @@ export function JournalView({
   start,
   end,
   plan,
+  recapHref,
+  published,
 }: {
   tripId: string;
+  /** Where the trip's recap is (others see the journal there once it's published). */
+  recapHref: string | null;
+  published: boolean;
   tripTitle: string;
   start: IsoDate;
   end: IsoDate;
@@ -75,9 +81,19 @@ export function JournalView({
 
   return (
     <div className={styles.wrap}>
-      <p className={styles.privacy}>
-        <LockIcon size={14} /> Only you can see the journal.
-      </p>
+      <div className={styles.topLine}>
+        <p className={styles.privacy}>
+          <LockIcon size={14} />{" "}
+          {published
+            ? "The journal is published on the trip's page."
+            : "Only you can see the journal until you publish it."}
+        </p>
+        {recapHref ? (
+          <Link href={recapHref} className={styles.edit}>
+            {published ? "View recap" : "Preview recap"} <ChevronRightIcon size={13} />
+          </Link>
+        ) : null}
+      </div>
 
       <ol className={styles.card}>
         {shown.map((d) => {

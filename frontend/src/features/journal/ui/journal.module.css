@@ -4,6 +4,12 @@
   flex-direction: column;
   gap: 14px;
 }
+.topLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
 .privacy {
   margin: 0;
   display: inline-flex;

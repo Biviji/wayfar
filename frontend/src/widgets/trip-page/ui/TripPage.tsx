@@ -194,6 +194,7 @@ function Schedule({ trip }: { trip: Trip }) {
 export function TripJournalTab({ tripId }: { tripId: string }) {
   const trip = useTrip(tripId);
   const items = usePlanItems(tripId);
+  const me = useProfile("me");
   if (trip.isPending || items.isPending) return <Skeleton h={520} r={14} />;
   if (!trip.data) return null; // the shell shows the error
   const t = trip.data;
@@ -226,6 +227,8 @@ export function TripJournalTab({ tripId }: { tripId: string }) {
       start={t.start_date}
       end={t.end_date}
       plan={plan}
+      recapHref={me.data ? `/u/${me.data.username}/trips/${t.id}` : null}
+      published={!!t.published_at}
     />
   );
 }

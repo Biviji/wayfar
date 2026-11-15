@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { TripView } from "@/features/trips";
+import { PublicTripPage } from "@/widgets/public-trip";
 
 export const metadata: Metadata = { title: "Trip" };
 
-/** A trip on another traveller's profile (only if you may see it). */
+/** Someone's trip from their profile: the recap (only if you may see the trip). */
 export default function Page({ params }: PageProps<"/u/[username]/trips/[tripId]">) {
   return (
     <Suspense>
@@ -15,5 +15,5 @@ export default function Page({ params }: PageProps<"/u/[username]/trips/[tripId]
 
 async function Trip({ params }: Pick<PageProps<"/u/[username]/trips/[tripId]">, "params">) {
   const { username, tripId } = await params;
-  return <TripView id={tripId} username={decodeURIComponent(username)} />;
+  return <PublicTripPage username={decodeURIComponent(username)} tripId={tripId} />;
 }

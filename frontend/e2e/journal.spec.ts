@@ -23,7 +23,7 @@ test("keep a journal: write yesterday, see today open and the days ahead locked"
   });
 
   await page.goto(`/trips/${trip.id}/journal`);
-  await expect(page.getByText("Only you can see the journal.")).toBeVisible();
+  await expect(page.getByText("Only you can see the journal until you publish it.")).toBeVisible();
   const days = page.locator("ol > li");
   await expect(days.filter({ hasText: "Today" })).toHaveCount(1);
   await expect(page.getByText(`Opens on`).first()).toBeVisible();
