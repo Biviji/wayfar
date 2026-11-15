@@ -8,9 +8,10 @@ from fastapi.testclient import TestClient
 from app.core.storage import LocalStorage, get_storage
 from app.main import create_app
 
+from . import files
 from .conftest import register_verified
 
-PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 64
+PNG = files.png()
 
 
 def iso(offset: int) -> str:

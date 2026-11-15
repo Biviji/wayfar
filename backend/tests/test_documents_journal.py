@@ -8,11 +8,12 @@ from fastapi.testclient import TestClient
 from app.core.storage import LocalStorage, get_storage
 from app.main import create_app
 
+from . import files
 from .test_trips import ready
 
-PDF = b"%PDF-1.4\n%fake but starts like a pdf\n"
-JPG = b"\xff\xd8\xff\xe0" + b"0" * 64
-PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 64
+PDF = files.pdf()
+JPG = files.jpg()
+PNG = files.png()
 
 
 def iso(offset: int) -> str:
@@ -87,7 +88,8 @@ def test_documents_upload_list_rename_download_delete(
 
     assert client.delete(f"/trips/{trip}/documents/{doc['id']}").status_code == 204
     assert client.get(f"/trips/{trip}/documents").json() == []
-    assert not any(p.is_file() for p in storage.root.rglob("*"))  # the file went too
+    # the file went too (the folder keeps only its encryption key)
+    assert not any(p.is_file() and p.name != ".key" for p in storage.root.rglob("*"))
 
 
 def test_documents_check_the_file_itself(client: TestClient) -> None:
@@ -144,7 +146,9 @@ def test_a_day_with_note_places_and_photos(client: TestClient) -> None:
     )
     assert photo.status_code == 201, photo.text
     url = photo.json()["url"]
-    assert client.get(url).content == PNG
+    served = client.get(url)
+    # the same picture, saved again by the server (nothing but the pixels)
+    assert served.content.startswith(b"\x89PNG") and served.content != b""
     days = client.get(f"/trips/{trip}/journal").json()
     assert [(d["day"], len(d["photos"])) for d in days] == [(iso(-1), 1)]
 

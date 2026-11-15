@@ -1,11 +1,12 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, status
-from fastapi.responses import FileResponse
+from fastapi.responses import Response
 
+from app.core.audit import audit
 from app.core.db import DbSession
 from app.core.errors import ApiError
-from app.core.storage import CONTENT_TYPES, LocalStorage, get_storage
+from app.core.storage import LocalStorage, file_response, get_storage
 from app.modules.auth.router import CurrentUser
 from app.modules.recap import service
 from app.modules.recap.schemas import CommentIn, CommentOut, CommentsPage, LikesOut, RecapOut
@@ -23,7 +24,7 @@ def recap(username: str, trip_id: str, user: CurrentUser, db: DbSession) -> Reca
     return service.recap(db, user, username, trip_id)
 
 
-@router.get("/people/{username}/trips/{trip_id}/photos/{photo_id}", response_class=FileResponse)
+@router.get("/people/{username}/trips/{trip_id}/photos/{photo_id}", response_class=Response)
 def photo(
     username: str,
     trip_id: str,
@@ -31,15 +32,12 @@ def photo(
     user: CurrentUser,
     db: DbSession,
     storage: StorageDep,
-) -> FileResponse:
-    path, kind = service.photo_file(db, storage, user, username, trip_id, photo_id)
-    if not path.is_file():
+) -> Response:
+    data, kind = service.photo_file(db, storage, user, username, trip_id, photo_id)
+    if data is None:
         raise ApiError(404, "file_missing", "This photo isn't available any more.")
-    return FileResponse(
-        path,
-        media_type=CONTENT_TYPES[kind],
-        headers={"Cache-Control": "private, max-age=86400", "X-Content-Type-Options": "nosniff"},
-    )
+    audit("photo.view", user.id, trip=trip_id, photo=photo_id)
+    return file_response(data, kind)
 
 
 @router.put("/trips/{trip_id}/recap", response_model=TripOut)

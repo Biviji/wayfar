@@ -48,6 +48,12 @@ class Settings(BaseSettings):
     places_db_file: Path = REPO_ROOT / "data" / "places.sqlite"
     # uploaded trip documents and journal photos (see app/core/storage.py)
     upload_dir: Path = REPO_ROOT / "backend" / "uploads"
+    # AES-256 key for files at rest (base64, 32 bytes): required in production; on a dev machine
+    # a key is made once and kept in UPLOAD_DIR/.key
+    upload_key: str | None = None
+    # ClamAV (clamd) that scans every upload: required in production (uploads fail closed)
+    clamav_host: str | None = None
+    clamav_port: int = 3310
     hf_token: str | None = None
 
 

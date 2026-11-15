@@ -1,6 +1,9 @@
-from fastapi import APIRouter, status
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, status
 
 from app.core.db import DbSession
+from app.core.storage import LocalStorage, get_storage
 from app.modules.auth.router import CurrentUser
 from app.modules.trips import service
 from app.modules.trips.schemas import TripIn, TripOut, TripUpdateIn
@@ -29,5 +32,10 @@ def update_trip(trip_id: str, data: TripUpdateIn, user: CurrentUser, db: DbSessi
 
 
 @router.delete("/{trip_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_trip(trip_id: str, user: CurrentUser, db: DbSession) -> None:
-    service.delete(db, user.id, trip_id)
+def delete_trip(
+    trip_id: str,
+    user: CurrentUser,
+    db: DbSession,
+    storage: Annotated[LocalStorage, Depends(get_storage)],
+) -> None:
+    service.delete(db, user.id, trip_id, storage)

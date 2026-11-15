@@ -1,10 +1,13 @@
 from collections.abc import Awaitable, Callable
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Request, Response
+from starlette.types import Scope
 
+from app.core.body_limit import BodyLimit
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers, problem_response
-from app.core.storage import MAX_BYTES
+from app.core.uploads import MAX_BYTES
 from app.modules.auth.router import router as auth_router
 from app.modules.bookings.router import router as bookings_router
 from app.modules.documents.router import router as documents_router
@@ -24,9 +27,17 @@ MAX_BODY_BYTES = 1_000_000
 MAX_UPLOAD_BODY_BYTES = MAX_BYTES + 256 * 1024
 
 
-def _is_upload(request: Request) -> bool:
-    path = request.url.path
-    return request.method == "POST" and (path.endswith("/documents") or path.endswith("/photos"))
+def _is_upload(scope: Scope) -> bool:
+    path: str = scope["path"]
+    return scope["method"] == "POST" and (path.endswith("/documents") or path.endswith("/photos"))
+
+
+UNSAFE = {"POST", "PUT", "PATCH", "DELETE"}
+
+
+def _origin(url: str) -> str:
+    parts = urlsplit(url)
+    return f"{parts.scheme}://{parts.netloc}"
 
 
 def create_app() -> FastAPI:
@@ -35,20 +46,18 @@ def create_app() -> FastAPI:
     install_error_handlers(app)
 
     @app.middleware("http")
-    async def limit_body_size(
+    async def same_site_only(
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
-        # Every other request is small (the longest field is 1,000 characters): refuse huge
-        # bodies before reading them. The proxy in front of the app limits streamed ones too.
-        size = request.headers.get("content-length")
-        upload = _is_upload(request)
-        limit = MAX_UPLOAD_BODY_BYTES if upload else MAX_BODY_BYTES
-        if size and (not size.isdigit() or int(size) > limit):
-            if upload:
-                return problem_response(
-                    413, "file_too_big", "That file is over 20 MB. Choose a smaller one."
-                )
-            return problem_response(413, "too_large", "This request is too large.")
+        # Requests that change something (uploads included) must come from Wayfar itself: the
+        # session cookie is SameSite=Lax already; this also refuses them by Origin / Fetch
+        # Metadata, so another site can't make a logged-in browser act (CSRF).
+        if request.method in UNSAFE:
+            site = request.headers.get("sec-fetch-site")
+            origin = request.headers.get("origin")
+            allowed = {_origin(settings.frontend_url), _origin(str(request.base_url))}
+            if site == "cross-site" or (origin is not None and origin not in allowed):
+                return problem_response(403, "cross_site", "This request came from another site.")
         return await call_next(request)
 
     @app.middleware("http")
@@ -82,6 +91,16 @@ def create_app() -> FastAPI:
     def health() -> dict[str, str]:
         return {"status": "ok"}
 
+    # outermost: request bodies are capped while they arrive (uploads up to their limit)
+    app.add_middleware(
+        BodyLimit,
+        small=MAX_BODY_BYTES,
+        large=MAX_UPLOAD_BODY_BYTES,
+        allows_large=_is_upload,
+    )
+    if settings.env == "prod" and not (settings.upload_key and settings.clamav_host):
+        # uploads hold passports: production never runs without encryption and a virus scanner
+        raise RuntimeError("Production needs UPLOAD_KEY and CLAMAV_HOST (see .env.example)")
     return app
 
 

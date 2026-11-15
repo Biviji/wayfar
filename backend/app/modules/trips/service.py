@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError, field_error
+from app.core.storage import LocalStorage, trip_folders
 from app.modules.profile import service as profile
 from app.modules.trips.models import Trip
 from app.modules.trips.schemas import (
@@ -126,9 +127,12 @@ def update(db: Session, owner_id: str, trip_id: str, data: TripUpdateIn) -> Trip
     return trip
 
 
-def delete(db: Session, owner_id: str, trip_id: str) -> None:
+def delete(db: Session, owner_id: str, trip_id: str, storage: LocalStorage) -> None:
+    """The trip, everything in it (ON DELETE CASCADE) and its uploaded files."""
     db.delete(get_own(db, owner_id, trip_id))
     db.commit()
+    for where in trip_folders(owner_id, trip_id):
+        storage.delete_folder(where)
 
 
 # ---------------- for other modules ----------------

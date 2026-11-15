@@ -8,7 +8,6 @@ someone slept isn't for everyone.
 
 import math
 from datetime import date
-from pathlib import Path
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
@@ -178,7 +177,7 @@ def recap(db: Session, viewer: User, username: str, trip_id: str) -> RecapOut:
 
 def photo_file(
     db: Session, storage: LocalStorage, viewer: User, username: str, trip_id: str, photo_id: str
-) -> tuple[Path, str]:
+) -> tuple[bytes | None, str]:
     """A journal photo, for viewers who may see the trip once its journal is shared."""
     trip, _ = people.seen_trip(db, viewer, username, trip_id)
     if trip.published_at is None and trip.owner_id != viewer.id:

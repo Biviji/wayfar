@@ -6,13 +6,12 @@ public recap comes with the recap page.)
 
 from collections import defaultdict
 from datetime import date, timedelta
-from pathlib import Path
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.core.storage import LocalStorage
+from app.core.storage import LocalStorage, folder
 from app.modules.journal.models import JournalDay, JournalPhoto
 from app.modules.journal.schemas import JournalDayIn, JournalDayOut, PhotoOut
 from app.modules.trips import service as trips
@@ -82,15 +81,8 @@ def save_day(
     return next(d for d in for_trip(db, owner_id, trip_id) if d.day == day)
 
 
-def add_photo(
-    db: Session,
-    storage: LocalStorage,
-    owner_id: str,
-    trip_id: str,
-    day: date,
-    data: bytes,
-    kind: str,
-) -> PhotoOut:
+def check_can_add(db: Session, owner_id: str, trip_id: str, day: date) -> None:
+    """Your own trip, a day that's open, and room for another photo that day."""
     trip = trips.get_own(db, owner_id, trip_id)
     _open_day(trip, day)
     count = db.scalar(
@@ -100,7 +92,19 @@ def add_photo(
     )
     if (count or 0) >= PHOTOS_PER_DAY:
         raise ApiError(409, "too_many_photos", "A day can have up to 20 photos.")
-    key = storage.save(f"journal/{trip_id}", data, kind)
+
+
+def add_photo(
+    db: Session,
+    storage: LocalStorage,
+    owner_id: str,
+    trip_id: str,
+    day: date,
+    data: bytes,
+    kind: str,
+) -> PhotoOut:
+    check_can_add(db, owner_id, trip_id, day)
+    key = storage.save(folder(owner_id, trip_id, "journal"), data, kind)
     photo = JournalPhoto(trip_id=trip_id, day=day, file_type=kind, storage_key=key)
     db.add(photo)
     db.commit()
@@ -127,9 +131,9 @@ def delete_photo(
 
 def photo_file(
     db: Session, storage: LocalStorage, owner_id: str, trip_id: str, photo_id: str
-) -> tuple[Path, str]:
+) -> tuple[bytes | None, str]:
     photo = _photo(db, owner_id, trip_id, photo_id)
-    return storage.path(photo.storage_key), photo.file_type
+    return storage.read(photo.storage_key), photo.file_type
 
 
 # ---------------- for other modules (who may see it is checked there) ----------------
@@ -152,8 +156,8 @@ def days_of(db: Session, trip_id: str) -> list[tuple[JournalDay | None, date, li
 
 def any_photo_file(
     db: Session, storage: LocalStorage, trip_id: str, photo_id: str
-) -> tuple[Path, str]:
+) -> tuple[bytes | None, str]:
     photo = db.get(JournalPhoto, photo_id)
     if photo is None or photo.trip_id != trip_id:
         raise ApiError(404, "photo_not_found", "This photo doesn't exist any more.")
-    return storage.path(photo.storage_key), photo.file_type
+    return storage.read(photo.storage_key), photo.file_type

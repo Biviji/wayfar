@@ -1,11 +1,13 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Form, Query, UploadFile, status
-from fastapi.responses import FileResponse
+from fastapi.responses import Response
 
+from app.core.audit import audit
 from app.core.db import DbSession
 from app.core.errors import ApiError
-from app.core.storage import CONTENT_TYPES, LocalStorage, get_storage, read_upload
+from app.core.storage import LocalStorage, file_response, get_storage
+from app.core.uploads import check_rate, read_upload
 from app.modules.auth.router import CurrentUser
 from app.modules.documents import service
 from app.modules.documents.schemas import Category, DocumentOut, DocumentUpdateIn
@@ -31,10 +33,13 @@ async def upload_document(
     category: Annotated[Category | None, Form()] = None,
 ) -> DocumentOut:
     """Adds a file to the trip (its type is read from the file itself, never its name)."""
+    service.check_can_add(db, user.id, trip_id)  # before reading the file
+    check_rate(user.id)
     data, kind = await read_upload(file, service.ALLOWED)
     doc = service.add(
         db, storage, user.id, trip_id, data, kind, file.filename or "", title, category
     )
+    audit("document.upload", user.id, trip=trip_id, document=doc.id)
     return service.to_out(doc)
 
 
@@ -50,9 +55,10 @@ def delete_document(
     trip_id: str, doc_id: str, user: CurrentUser, db: DbSession, storage: StorageDep
 ) -> None:
     service.delete(db, storage, user.id, trip_id, doc_id)
+    audit("document.delete", user.id, trip=trip_id, document=doc_id)
 
 
-@router.get("/{doc_id}/file", response_class=FileResponse)
+@router.get("/{doc_id}/file", response_class=Response)
 def document_file(
     trip_id: str,
     doc_id: str,
@@ -60,15 +66,12 @@ def document_file(
     db: DbSession,
     storage: StorageDep,
     download: Annotated[bool, Query()] = False,
-) -> FileResponse:
+) -> Response:
     """The file: shown in the browser, or saved with its own name (`?download=true`)."""
-    path, kind, name = service.file_of(db, storage, user.id, trip_id, doc_id)
-    if not path.is_file():
+    data, kind, name = service.file_of(db, storage, user.id, trip_id, doc_id)
+    if data is None:
         raise ApiError(404, "file_missing", "This file isn't available any more.")
-    return FileResponse(
-        path,
-        media_type=CONTENT_TYPES[kind],
-        filename=name,
-        content_disposition_type="attachment" if download else "inline",
-        headers={"Cache-Control": "private, max-age=3600", "X-Content-Type-Options": "nosniff"},
+    audit(
+        "document.download" if download else "document.view", user.id, trip=trip_id, document=doc_id
     )
+    return file_response(data, kind, filename=name, download=download)

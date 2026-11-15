@@ -2,17 +2,19 @@
 
 from pathlib import Path
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.core.storage import LocalStorage
+from app.core.storage import LocalStorage, folder
 from app.modules.documents.models import TripDocument
 from app.modules.documents.schemas import DocumentOut, DocumentUpdateIn
 from app.modules.trips import service as trips
 
 ALLOWED = {"pdf", "jpg", "png"}
 MAX_PER_TRIP = 200
+# all of one traveller's documents together
+QUOTA_BYTES = 1024 * 1024 * 1024
 
 
 def to_out(d: TripDocument) -> DocumentOut:
@@ -48,6 +50,26 @@ def _own(db: Session, owner_id: str, trip_id: str, doc_id: str) -> TripDocument:
     return doc
 
 
+def check_can_add(db: Session, owner_id: str, trip_id: str) -> None:
+    """Your own trip, with room for another file (by count and by your storage quota)."""
+    trips.get_own(db, owner_id, trip_id)
+    count = db.scalar(
+        select(func.count()).select_from(TripDocument).where(TripDocument.trip_id == trip_id)
+    )
+    if (count or 0) >= MAX_PER_TRIP:
+        raise ApiError(
+            409, "too_many_documents", f"This trip already has {MAX_PER_TRIP} documents."
+        )
+    mine = [t.id for t in trips.mine(db, owner_id)]
+    used = db.scalar(
+        select(func.coalesce(func.sum(TripDocument.size), 0)).where(TripDocument.trip_id.in_(mine))
+    )
+    if (used or 0) >= QUOTA_BYTES:
+        raise ApiError(
+            409, "storage_full", "Your documents use all 1 GB of space. Delete some to add more."
+        )
+
+
 def _title_from(filename: str) -> str:
     stem = Path(filename).stem.replace("_", " ").strip()
     return (" ".join(stem.split()) or "Document")[:120]
@@ -65,11 +87,8 @@ def add(
     category: str | None,
 ) -> TripDocument:
     """Keeps the file and lists it; the title starts as the file name (the dialog edits it)."""
-    trips.get_own(db, owner_id, trip_id)
-    count = len(for_trip(db, owner_id, trip_id))
-    if count >= MAX_PER_TRIP:
-        raise ApiError(409, "too_many_documents", "This trip already has 200 documents.")
-    key = storage.save(f"documents/{trip_id}", data, kind)
+    check_can_add(db, owner_id, trip_id)
+    key = storage.save(folder(owner_id, trip_id, "documents"), data, kind)
     name = Path(filename).name[:200] or f"document.{kind}"
     doc = TripDocument(
         trip_id=trip_id,
@@ -110,7 +129,7 @@ def delete(db: Session, storage: LocalStorage, owner_id: str, trip_id: str, doc_
 
 def file_of(
     db: Session, storage: LocalStorage, owner_id: str, trip_id: str, doc_id: str
-) -> tuple[Path, str, str]:
-    """The stored file's path, its type and the name to download it as."""
+) -> tuple[bytes | None, str, str]:
+    """The stored file (None if it's gone), its type and the name to download it as."""
     doc = _own(db, owner_id, trip_id, doc_id)
-    return storage.path(doc.storage_key), doc.file_type, doc.filename
+    return storage.read(doc.storage_key), doc.file_type, doc.filename
