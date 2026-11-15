@@ -4,7 +4,7 @@ import Link from "next/link";
 import { LockIcon, MapIcon, PlusIcon } from "@/shared/ui/icons";
 import { Bone, SkeletonGroup } from "@/shared/ui/states";
 import { useProfileTrips } from "../api/trips";
-import { TripCard, TripRow } from "./TripCards";
+import { TripCard } from "./TripCards";
 import styles from "./trips.module.css";
 
 /**
@@ -47,8 +47,11 @@ export function ProfileTrips({
   // the list matches the profile's trip count
   const items = trips.data.items;
   const href = (id: string) => (isMine ? `/trips/${id}` : `/u/${username}/trips/${id}`);
-  const current = items.filter((t) => t.state !== "past");
-  const past = items.filter((t) => t.state === "past");
+  // one grid of cards: the trips ahead first, then the finished ones (marked "Completed")
+  const ordered = [
+    ...items.filter((t) => t.state !== "past"),
+    ...items.filter((t) => t.state === "past"),
+  ];
 
   if (items.length === 0 && hidden === 0) {
     return (
@@ -75,25 +78,12 @@ export function ProfileTrips({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      {current.length ? (
+      {ordered.length ? (
         <div className={styles.grid}>
-          {current.map((t) => (
+          {ordered.map((t) => (
             <TripCard key={t.id} trip={t} href={href(t.id)} />
           ))}
         </div>
-      ) : null}
-      {past.length ? (
-        <section
-          aria-label="Past trips"
-          style={{ display: "flex", flexDirection: "column", gap: 10 }}
-        >
-          <h3 className={styles.h2}>Past trips</h3>
-          <ul className={`${styles.card} ${styles.rows}`}>
-            {past.map((t) => (
-              <TripRow key={t.id} trip={t} href={href(t.id)} />
-            ))}
-          </ul>
-        </section>
       ) : null}
       {hidden > 0 ? (
         <p className={styles.locked}>
