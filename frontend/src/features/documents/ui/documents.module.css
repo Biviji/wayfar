@@ -79,7 +79,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
-  overflow: hidden;
+  /* no overflow: hidden: the "⋯" menu has to open over the card's edge */
 }
 .groupHead {
   margin: 0;
