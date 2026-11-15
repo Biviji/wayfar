@@ -172,3 +172,19 @@ def test_days_ahead_and_outside_the_trip_are_closed(client: TestClient) -> None:
         f"/trips/{trip}/journal/{iso(0)}/photos", files={"file": ("a.pdf", PDF, "application/pdf")}
     )
     assert res.status_code == 415
+    # JPEG and PNG only
+    webp = b"RIFF\x24\x00\x00\x00WEBPVP8 " + b"0" * 32
+    res = client.post(
+        f"/trips/{trip}/journal/{iso(0)}/photos", files={"file": ("a.webp", webp, "image/webp")}
+    )
+    assert res.status_code == 415
+
+
+def test_a_day_saves_without_a_title(client: TestClient) -> None:
+    trip = a_trip(client)
+    for title in (None, "", "   "):
+        res = client.put(f"/trips/{trip}/journal/{iso(0)}", json={"title": title, "note": "ok"})
+        assert res.status_code == 200, res.text
+        assert res.json()["title"] is None
+    res = client.put(f"/trips/{trip}/journal/{iso(0)}", json={"title": "x" * 121})
+    assert res.status_code == 422

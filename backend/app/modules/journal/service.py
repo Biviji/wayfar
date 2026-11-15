@@ -18,7 +18,7 @@ from app.modules.journal.schemas import JournalDayIn, JournalDayOut, PhotoOut
 from app.modules.trips import service as trips
 from app.modules.trips.models import Trip
 
-PHOTO_TYPES = {"jpg", "png", "webp"}
+PHOTO_TYPES = {"jpg", "png"}
 PHOTOS_PER_DAY = 20
 
 

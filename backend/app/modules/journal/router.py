@@ -37,7 +37,7 @@ async def add_photo(
     user: CurrentUser,
     db: DbSession,
     storage: StorageDep,
-    file: Annotated[UploadFile, File(description="JPG, PNG or WebP, up to 20 MB")],
+    file: Annotated[UploadFile, File(description="JPEG or PNG, up to 20 MB")],
 ) -> PhotoOut:
     data, kind = await read_upload(file, service.PHOTO_TYPES)
     return service.add_photo(db, storage, user.id, trip_id, day, data, kind)

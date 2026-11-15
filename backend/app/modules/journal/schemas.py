@@ -5,7 +5,7 @@ from pydantic import AfterValidator, BaseModel, BeforeValidator, Field
 
 
 def _clean(v: object) -> object:
-    return " ".join(v.split()) if isinstance(v, str) else v
+    return (" ".join(v.split()) or None) if isinstance(v, str) else v
 
 
 def _places(v: list[str]) -> list[str]:
@@ -19,6 +19,7 @@ def _places(v: list[str]) -> list[str]:
 
 
 Place = Annotated[str, Field(max_length=200)]
+Title = Annotated[str, Field(max_length=120)]
 
 
 class PhotoOut(BaseModel):
@@ -37,6 +38,7 @@ class JournalDayOut(BaseModel):
 class JournalDayIn(BaseModel):
     """Save a day: its title, the note and the places (all optional)."""
 
-    title: Annotated[str | None, BeforeValidator(_clean), Field(max_length=120)] = None
+    # the length limit applies to text only (a pydantic constraint on `str | None` breaks on None)
+    title: Annotated[Title | None, BeforeValidator(_clean)] = None
     note: Annotated[str, Field(max_length=2000)] = ""
     places: Annotated[list[Place], Field(max_length=30), AfterValidator(_places)] = []

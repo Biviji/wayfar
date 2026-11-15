@@ -28,6 +28,6 @@ class JournalPhoto(Base, IdMixin):
 
     trip_id: Mapped[str] = mapped_column(ForeignKey("trips.id", ondelete="CASCADE"), index=True)
     day: Mapped[date] = mapped_column(Date)
-    file_type: Mapped[str] = mapped_column(String(10))  # jpg | png | webp
+    file_type: Mapped[str] = mapped_column(String(10))  # jpg | png
     storage_key: Mapped[str] = mapped_column(String(200))
     created_at: Mapped[datetime] = mapped_column(default=utcnow)
