@@ -63,7 +63,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 .titleRow {
   display: flex;
@@ -159,9 +159,18 @@
   gap: 8px;
 }
 .actions {
+  margin-top: 2px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+/* a day's actions: light, in scale with the 16px title and 13px line above them */
+.actions .primary,
+.actions .secondary {
+  height: 34px;
+  padding: 0 14px;
+  gap: 7px;
+  font-size: 13px;
 }
 .primary,
 .secondary {
@@ -411,10 +420,7 @@
   }
   .actions .primary,
   .actions .secondary {
-    height: 38px;
     padding: 0 12px;
-    gap: 6px;
-    font-size: 13px;
   }
   .thumb {
     width: calc(33% - 6px);

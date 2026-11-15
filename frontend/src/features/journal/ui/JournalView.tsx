@@ -131,10 +131,10 @@ export function JournalView({
                     </p>
                     <div className={styles.actions}>
                       <button type="button" className={styles.primary} onClick={() => open(true)}>
-                        <CameraIcon size={16} /> Add photos
+                        <CameraIcon size={14} /> Add photos
                       </button>
                       <button type="button" className={styles.secondary} onClick={() => open()}>
-                        <PencilIcon size={15} /> Write a note
+                        <PencilIcon size={13} /> Write a note
                       </button>
                     </div>
                     {plan[d]?.places.length ? (
