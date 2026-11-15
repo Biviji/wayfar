@@ -11,6 +11,7 @@ import styles from "./journal.module.css";
 
 const MAX_PHOTOS = 20;
 const NOTE_MAX = 2000;
+const MAX_BYTES = 20 * 1024 * 1024;
 export const PHOTO_ACCEPT = "image/jpeg,image/png,.jpg,.jpeg,.png";
 const isPhoto = (f: File) =>
   ["image/jpeg", "image/png"].includes(f.type) || /.(jpe?g|png)$/i.test(f.name);
@@ -68,8 +69,10 @@ export function EditDayDialog({
   const count = photos.length + uploading.filter((u) => !u.error).length;
 
   const addFiles = (picked: File[]) => {
-    const files = picked.filter(isPhoto);
-    if (files.length < picked.length) toast("Only JPEG and PNG photos can be added.");
+    const photos = picked.filter(isPhoto);
+    if (photos.length < picked.length) toast("Only JPEG and PNG photos can be added.");
+    const files = photos.filter((f) => f.size <= MAX_BYTES);
+    if (files.length < photos.length) toast("That photo is over 20 MB. Choose a smaller one.");
     if (!files.length) return;
     const room = MAX_PHOTOS - count;
     if (room <= 0) {
