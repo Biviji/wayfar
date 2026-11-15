@@ -50,6 +50,22 @@ export interface MapArea {
 }
 
 /**
+ * Whether a point is in or near an area: its box with ~2° to spare (a trip to the next
+ * country over still counts), or within ~1500 km of its centre when it has no box.
+ */
+export function nearArea(p: { lat: number; lng: number }, area: MapArea): boolean {
+  if (area.bbox) {
+    const [w, s, e, n] = area.bbox;
+    return p.lat >= s - 2 && p.lat <= n + 2 && p.lng >= w - 2 && p.lng <= e + 2;
+  }
+  const km = Math.hypot(
+    (p.lat - area.lat) * 111,
+    (p.lng - area.lng) * 111 * Math.cos((area.lat * Math.PI) / 180),
+  );
+  return km < 1500;
+}
+
+/**
  * A place the traveller clicked on the map: one the map shows (a sight, a supermarket…), or
  * any spot ("dropped": no name, the caller looks up the address).
  */
@@ -462,14 +478,14 @@ export function MapView({
   useEffect(() => {
     void pinsKey;
     void selectableKey;
-    const pins = latestPins.current;
+    const allPins = latestPins.current;
     const area = JSON.parse(areaKey) as MapArea | null;
     const m = map.current;
     const L = lib.current;
     if (!ready || !m || !L || !box.current) return;
 
     for (const mk of markers.current) mk.remove();
-    const made = pins.map((pin) => {
+    const made = allPins.map((pin) => {
       const el = document.createElement("div");
       el.className = styles.marker;
       if (pin.selectable) {
@@ -497,7 +513,7 @@ export function MapView({
     markers.current = made.map((x) => x.marker);
     setBodies(made.map(({ el, pin }) => ({ el, pin })));
 
-    const legs = routeLegs(route ? pins : []);
+    const legs = routeLegs(route ? allPins : []);
     const source = m.getSource(ROUTE) as GeoJSONSource | undefined;
     if (source) source.setData(legs);
     else {
@@ -526,6 +542,9 @@ export function MapView({
     }
 
     frame.current = (animate: boolean) => {
+      // pins far from the area (e.g. left from before the trip's country changed) stay on
+      // the map but don't pull the view away from it
+      const pins = area ? allPins.filter((p) => nearArea(p, area)) : allPins;
       if (pins.length === 1) {
         m.easeTo({ center: [pins[0].lng, pins[0].lat], zoom: 14, animate });
       } else if (pins.length > 1) {
