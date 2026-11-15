@@ -1,48 +1,9 @@
 "use client";
 
 import { toast } from "@/shared/lib/toast";
+export { Avatar } from "@/shared/ui/Avatar";
 import { useFollow, type Profile, type Person } from "../api/people";
 import styles from "./people.module.css";
-
-const AVATAR_BACKGROUNDS = [
-  "var(--accent-soft)",
-  "var(--status-free-bg)",
-  "var(--status-evisa-bg)",
-  "var(--status-arrival-bg)",
-  "var(--status-required-bg)",
-];
-
-/** A stable colour per username, so the same person always looks the same. */
-function backgroundFor(username: string) {
-  let h = 0;
-  for (const ch of username) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return AVATAR_BACKGROUNDS[h % AVATAR_BACKGROUNDS.length];
-}
-
-export function Avatar({
-  name,
-  username,
-  size = 40,
-}: {
-  name: string;
-  username: string;
-  size?: number;
-}) {
-  return (
-    <span
-      aria-hidden="true"
-      className={styles.avatar}
-      style={{
-        width: size,
-        height: size,
-        fontSize: Math.round(size * 0.4),
-        background: backgroundFor(username),
-      }}
-    >
-      {name.trim().charAt(0).toUpperCase() || "?"}
-    </span>
-  );
-}
 
 /**
  * Follow / Follow back / Following. Pressing "Following" unfollows.

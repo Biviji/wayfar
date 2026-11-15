@@ -1,0 +1,11 @@
+.avatar {
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--heading-2);
+  border: 2px solid var(--surface);
+  box-sizing: border-box;
+}

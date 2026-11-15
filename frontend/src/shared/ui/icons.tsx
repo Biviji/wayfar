@@ -273,3 +273,29 @@ export const TicketIcon = make(
   <path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2zM9 6v12" />,
   "TicketIcon",
 );
+export const CopyIcon = make(
+  <>
+    <rect x="9" y="9" width="11" height="11" rx="2" />
+    <path d="M5 15V6a2 2 0 0 1 2-2h8" />
+  </>,
+  "CopyIcon",
+);
+export const ImageIcon = make(
+  <>
+    <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+    <circle cx="9" cy="10" r="1.6" />
+    <path d="m20.5 16-5-5-9 8.5" />
+  </>,
+  "ImageIcon",
+);
+export const CommentIcon = make(
+  <path d="M20 12.5a7.5 7.5 0 0 1-10.9 6.7L4 20.5l1.4-4.4A7.5 7.5 0 1 1 20 12.5z" />,
+  "CommentIcon",
+);
+export const UserPlusIcon = make(
+  <>
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M3 20a6 6 0 0 1 12 0M19 8v6M16 11h6" />
+  </>,
+  "UserPlusIcon",
+);
