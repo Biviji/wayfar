@@ -4,6 +4,7 @@ from fastapi import FastAPI, Request, Response
 
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers, problem_response
+from app.core.storage import MAX_BYTES
 from app.modules.auth.router import router as auth_router
 from app.modules.bookings.router import router as bookings_router
 from app.modules.documents.router import router as documents_router
@@ -19,6 +20,13 @@ from app.modules.trips.router import router as trips_router
 from app.modules.visa.router import router as visa_router
 
 MAX_BODY_BYTES = 1_000_000
+# file uploads (documents, journal photos): the file's own limit plus room for the form around it
+MAX_UPLOAD_BODY_BYTES = MAX_BYTES + 256 * 1024
+
+
+def _is_upload(request: Request) -> bool:
+    path = request.url.path
+    return request.method == "POST" and (path.endswith("/documents") or path.endswith("/photos"))
 
 
 def create_app() -> FastAPI:
@@ -30,10 +38,16 @@ def create_app() -> FastAPI:
     async def limit_body_size(
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
-        # Every real request is small (the longest field is 1,000 characters): refuse huge
+        # Every other request is small (the longest field is 1,000 characters): refuse huge
         # bodies before reading them. The proxy in front of the app limits streamed ones too.
         size = request.headers.get("content-length")
-        if size and (not size.isdigit() or int(size) > MAX_BODY_BYTES):
+        upload = _is_upload(request)
+        limit = MAX_UPLOAD_BODY_BYTES if upload else MAX_BODY_BYTES
+        if size and (not size.isdigit() or int(size) > limit):
+            if upload:
+                return problem_response(
+                    413, "file_too_big", "That file is over 20 MB. Choose a smaller one."
+                )
             return problem_response(413, "too_large", "This request is too large.")
         return await call_next(request)
 

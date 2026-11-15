@@ -188,3 +188,22 @@ def test_a_day_saves_without_a_title(client: TestClient) -> None:
         assert res.json()["title"] is None
     res = client.put(f"/trips/{trip}/journal/{iso(0)}", json={"title": "x" * 121})
     assert res.status_code == 422
+
+
+def test_real_sized_files_upload(client: TestClient) -> None:
+    """Phone photos and scans are a few MB: well over the 1 MB other requests get."""
+    trip = a_trip(client)
+    big = JPG + b"0" * (3 * 1024 * 1024)
+    res = client.post(f"/trips/{trip}/documents", files={"file": ("scan.jpg", big, "image/jpeg")})
+    assert res.status_code == 201, res.text
+    res = client.post(
+        f"/trips/{trip}/journal/{iso(0)}/photos", files={"file": ("a.jpg", big, "image/jpeg")}
+    )
+    assert res.status_code == 201, res.text
+    huge = JPG + b"0" * (21 * 1024 * 1024)
+    res = client.post(f"/trips/{trip}/documents", files={"file": ("x.jpg", huge, "image/jpeg")})
+    assert res.status_code == 413
+    assert res.json()["type"] == "file_too_big"
+    # everything else keeps the small limit
+    res = client.put(f"/trips/{trip}/journal/{iso(0)}", json={"note": "x" * 1_100_000})
+    assert res.status_code == 413
