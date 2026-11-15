@@ -43,9 +43,9 @@ export function ProfileTrips({
   }
 
   const { hidden } = trips.data;
-  // someone else's profile shows the trips ahead, not the finished ones (those count in the
-  // Countries tab); your own shows both
-  const items = isMine ? trips.data.items : trips.data.items.filter((t) => t.state !== "past");
+  // every trip this viewer may see, ahead and finished (a finished one opens its recap), so
+  // the list matches the profile's trip count
+  const items = trips.data.items;
   const href = (id: string) => (isMine ? `/trips/${id}` : `/u/${username}/trips/${id}`);
   const current = items.filter((t) => t.state !== "past");
   const past = items.filter((t) => t.state === "past");
