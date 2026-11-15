@@ -108,9 +108,7 @@ export function TripHeader({
             <span className={styles.flagChip}>
               <CountryFlag code={trip.destination} width={24} />
             </span>
-            <span className={styles.statusChip} data-live={trip.state === "ongoing" || undefined}>
-              {status}
-            </span>
+            <span className={styles.statusChip}>{status}</span>
             <span className={styles.ghostChip}>
               {trip.visibility === "private" ? <LockIcon size={11} /> : null}
               {VISIBILITY[trip.visibility].label}
