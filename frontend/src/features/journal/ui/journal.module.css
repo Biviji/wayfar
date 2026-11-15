@@ -201,6 +201,10 @@
 .primary:hover {
   background: var(--accent-hover);
 }
+.primary:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .primary:disabled {
   opacity: 0.55;
   cursor: default;
@@ -339,7 +343,8 @@
   color: var(--accent);
   cursor: pointer;
 }
-.addTile:hover {
+.addTile:hover,
+.addTile:focus-within {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
@@ -410,7 +415,7 @@
 .primary:focus-visible,
 .secondary:focus-visible,
 .more button:focus-visible,
-.addTile:focus-visible,
+.addTile:has(:focus-visible),
 .tileRemove:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

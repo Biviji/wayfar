@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "@/shared/lib/toast";
 import { Dialog } from "@/shared/ui/Dialog";
 import { Field, inputClassName, SecondaryButton } from "@/shared/ui/form";
@@ -11,7 +11,9 @@ import styles from "./journal.module.css";
 
 const MAX_PHOTOS = 20;
 const NOTE_MAX = 2000;
-const PHOTO_ACCEPT = "image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp";
+export const PHOTO_ACCEPT = "image/jpeg,image/png,.jpg,.jpeg,.png";
+const isPhoto = (f: File) =>
+  ["image/jpeg", "image/png"].includes(f.type) || /.(jpe?g|png)$/i.test(f.name);
 
 interface Uploading {
   key: string;
@@ -34,7 +36,7 @@ export function EditDayDialog({
   defaultTitle,
   open,
   onClose,
-  pickPhotos = false,
+  initialFiles,
 }: {
   tripId: string;
   day: string;
@@ -48,8 +50,8 @@ export function EditDayDialog({
   defaultTitle: string;
   open: boolean;
   onClose: () => void;
-  /** Opened with "Add photos": open the file picker straight away. */
-  pickPhotos?: boolean;
+  /** Photos picked with the day's "Add photos": they start uploading as the dialog opens. */
+  initialFiles?: File[];
 }) {
   const save = useSaveDay(tripId);
   const addPhoto = useAddPhoto(tripId);
@@ -60,13 +62,15 @@ export function EditDayDialog({
   const [typed, setTyped] = useState("");
   const [uploading, setUploading] = useState<Uploading[]>([]);
   const [dragging, setDragging] = useState(false);
-  const picker = useRef<HTMLInputElement>(null);
-  const opened = useRef(false);
+  const started = useRef(false);
 
   const photos = entry?.photos ?? [];
   const count = photos.length + uploading.filter((u) => !u.error).length;
 
-  const addFiles = (files: File[]) => {
+  const addFiles = (picked: File[]) => {
+    const files = picked.filter(isPhoto);
+    if (files.length < picked.length) toast("Only JPEG and PNG photos can be added.");
+    if (!files.length) return;
     const room = MAX_PHOTOS - count;
     if (room <= 0) {
       toast("A day can have up to 20 photos.");
@@ -76,27 +80,34 @@ export function EditDayDialog({
       const key = `${file.name}-${file.size}-${Math.random()}`;
       const preview = URL.createObjectURL(file);
       setUploading((u) => [...u, { key, preview, progress: 0 }]);
-      addPhoto.mutate(
-        {
+      // a promise per photo: mutate()'s own callbacks only fire for the last of several calls
+      addPhoto
+        .mutateAsync({
           day,
           file,
           onProgress: (p) =>
             setUploading((u) => u.map((x) => (x.key === key ? { ...x, progress: p } : x))),
-        },
-        {
+        })
+        .then(() => {
           // the saved photo shows from the journal; this placeholder goes
-          onSuccess: () => {
-            setUploading((u) => u.filter((x) => x.key !== key));
-            URL.revokeObjectURL(preview);
-          },
-          onError: (e) =>
-            setUploading((u) => u.map((x) => (x.key === key ? { ...x, error: e.message } : x))),
-        },
-      );
+          setUploading((u) => u.filter((x) => x.key !== key));
+          URL.revokeObjectURL(preview);
+        })
+        .catch((e: Error) =>
+          setUploading((u) => u.map((x) => (x.key === key ? { ...x, error: e.message } : x))),
+        );
     }
     if (files.length > room)
       toast(`Only ${room} more ${room === 1 ? "photo fits" : "photos fit"} on this day.`);
   };
+
+  // photos picked with the day's "Add photos" start uploading straight away (once)
+  useEffect(() => {
+    if (started.current || !initialFiles?.length) return;
+    started.current = true;
+    addFiles(initialFiles);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, as the dialog opens
+  }, []);
 
   const addPlace = (name: string) => {
     const clean = name.trim().replace(/\s+/g, " ");
@@ -149,7 +160,7 @@ export function EditDayDialog({
             maxLength={120}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            data-autofocus={pickPhotos ? undefined : ""}
+            data-autofocus={initialFiles?.length ? undefined : ""}
           />
         </Field>
 
@@ -171,7 +182,7 @@ export function EditDayDialog({
             onDrop={(e) => {
               e.preventDefault();
               setDragging(false);
-              addFiles([...e.dataTransfer.files].filter((f) => f.type.startsWith("image/")));
+              addFiles([...e.dataTransfer.files]);
             }}
           >
             {photos.map((p) => (
@@ -214,35 +225,25 @@ export function EditDayDialog({
               </div>
             ))}
             {count < MAX_PHOTOS ? (
-              <button
-                type="button"
-                className={styles.addTile}
-                onClick={() => picker.current?.click()}
-                ref={(el) => {
-                  // "Add photos": open the picker once the dialog is showing
-                  if (el && open && pickPhotos && !opened.current) {
-                    opened.current = true;
-                    window.setTimeout(() => el.click(), 50);
-                  }
-                }}
-              >
+              // a real file input under the tile: the click opens the picker itself (browsers ignore
+              // a picker opened from code)
+              <label className={styles.addTile}>
+                <input
+                  type="file"
+                  accept={PHOTO_ACCEPT}
+                  multiple
+                  className="sr-only"
+                  aria-label="Add photos"
+                  onChange={(e) => {
+                    addFiles([...(e.target.files ?? [])]);
+                    e.target.value = "";
+                  }}
+                />
                 <CameraIcon size={20} />
                 Add
-              </button>
+              </label>
             ) : null}
           </div>
-          <input
-            ref={picker}
-            type="file"
-            accept={PHOTO_ACCEPT}
-            multiple
-            hidden
-            onChange={(e) => {
-              addFiles([...(e.target.files ?? [])]);
-              e.target.value = "";
-            }}
-          />
-          <p className={styles.muted}>JPG, PNG or WebP · up to 20 MB each</p>
         </div>
 
         <div className={styles.section}>

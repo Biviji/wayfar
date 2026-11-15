@@ -8,7 +8,7 @@ import { PlaceTag } from "@/shared/ui/PlaceTag";
 import { AlertIcon, Skeleton, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 import { photoSrc, useJournal, type JournalDay } from "../api/journal";
 import { dayState, shownDays, tripDays } from "../model/journal";
-import { EditDayDialog } from "./EditDayDialog";
+import { EditDayDialog, PHOTO_ACCEPT } from "./EditDayDialog";
 import styles from "./journal.module.css";
 
 const fmt = (d: IsoDate, o: Intl.DateTimeFormatOptions) =>
@@ -44,7 +44,7 @@ export function JournalView({
 }) {
   const journal = useJournal(tripId);
   const [all, setAll] = useState(false);
-  const [editing, setEditing] = useState<{ day: IsoDate; photos: boolean } | null>(null);
+  const [editing, setEditing] = useState<{ day: IsoDate; files?: File[]; n: number } | null>(null);
   const today = todayIso();
 
   if (journal.isPending) {
@@ -100,7 +100,7 @@ export function JournalView({
           const n = days.indexOf(d) + 1;
           const entry = entries.get(d);
           const state = dayState(d, today, entry);
-          const open = (photos = false) => setEditing({ day: d, photos });
+          const open = (files?: File[]) => setEditing({ day: d, files, n: Date.now() });
           return (
             <li
               key={d}
@@ -146,9 +146,21 @@ export function JournalView({
                         : "Nothing added for this day yet. You can still fill it in."}
                     </p>
                     <div className={styles.actions}>
-                      <button type="button" className={styles.primary} onClick={() => open(true)}>
+                      {/* a real file input: the click opens the picker itself */}
+                      <label className={styles.primary}>
+                        <input
+                          type="file"
+                          accept={PHOTO_ACCEPT}
+                          multiple
+                          className="sr-only"
+                          onChange={(e) => {
+                            const files = [...(e.target.files ?? [])];
+                            e.target.value = "";
+                            if (files.length) open(files);
+                          }}
+                        />
                         <CameraIcon size={14} /> Add photos
-                      </button>
+                      </label>
                       <button type="button" className={styles.secondary} onClick={() => open()}>
                         <PencilIcon size={13} /> Write a note
                       </button>
@@ -180,7 +192,7 @@ export function JournalView({
 
       {editing ? (
         <EditDayDialog
-          key={`${editing.day}-${editing.photos}`}
+          key={`${editing.day}-${editing.n}`}
           tripId={tripId}
           day={editing.day}
           heading={`Day ${editingN} · ${fmt(editing.day, { weekday: "short", day: "numeric", month: "long" })}`}
@@ -189,7 +201,7 @@ export function JournalView({
           suggestions={plan[editing.day]?.places ?? []}
           defaultTitle={plan[editing.day]?.title ?? ""}
           open
-          pickPhotos={editing.photos}
+          initialFiles={editing.files}
           onClose={() => setEditing(null)}
         />
       ) : null}
