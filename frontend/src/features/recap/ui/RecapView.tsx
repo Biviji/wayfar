@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { ApiError } from "@/shared/api/client";
 import { toast } from "@/shared/lib/toast";
@@ -13,7 +12,6 @@ import {
   CheckIcon,
   ChevronRightIcon,
   CommentIcon,
-  CopyIcon,
   HeartIcon,
   ImageIcon,
   LockIcon,
@@ -26,7 +24,6 @@ import { PlaceTag } from "@/shared/ui/PlaceTag";
 import { AlertIcon, MapIcon, Skeleton, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 import {
   photoSrc,
-  useCopyTrip,
   useLike,
   usePublishRecap,
   useRecap,
@@ -427,9 +424,7 @@ function DayRow({ day }: { day: RecapDay }) {
 }
 
 function Reactions({ recap, username }: { recap: Recap; username: string }) {
-  const router = useRouter();
   const like = useLike(username, recap.trip.id);
-  const copy = useCopyTrip(recap.trip.id);
   const { likes } = recap;
   const mine = recap.trip.is_mine;
 
@@ -483,25 +478,6 @@ function Reactions({ recap, username }: { recap: Recap; username: string }) {
         >
           <ShareIcon size={16} />
         </button>
-        {!mine ? (
-          <button
-            type="button"
-            className={styles.primary}
-            disabled={copy.isPending}
-            onClick={() =>
-              copy.mutate(undefined, {
-                onSuccess: (trip) => {
-                  toast("Trip copied. Choose your dates");
-                  router.push(`/trips/${trip.id}/edit`);
-                },
-                onError: (e) => toast(e.message),
-              })
-            }
-          >
-            <CopyIcon size={16} />
-            {copy.isPending ? "Copying…" : "Copy this trip"}
-          </button>
-        ) : null}
       </div>
     </div>
   );

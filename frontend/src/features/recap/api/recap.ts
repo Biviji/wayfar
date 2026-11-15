@@ -89,15 +89,6 @@ export function useDeleteComment(username: string, tripId: string) {
   });
 }
 
-/** A draft of yours with this trip's places (then you choose dates in the trip flow). */
-export function useCopyTrip(tripId: string) {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: () => api<TripOut>(`/trips/${enc(tripId)}/copy`, { method: "POST" }),
-    onSuccess: () => void qc.invalidateQueries({ queryKey: ["trips"] }),
-  });
-}
-
 /** Shares the journal as the trip's recap, or takes it back (the owner's own trip). */
 export function usePublishRecap(tripId: string) {
   const qc = useQueryClient();

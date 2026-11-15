@@ -7,7 +7,7 @@ const iso = (offset: number) => {
   return d.toISOString().slice(0, 10);
 };
 
-test("someone's trip: the route, the published journal, likes, comments and a copy", async ({
+test("someone's trip: the route, the published journal, likes and comments", async ({
   browser,
 }) => {
   const lena = await traveller(browser, "Lena Weber", "lenarecap");
@@ -57,11 +57,4 @@ test("someone's trip: the route, the published journal, likes, comments and a co
   await mei.page.getByLabel("Add a comment").fill("Was the car rental easy?");
   await mei.page.getByRole("button", { name: "Post" }).click();
   await expect(mei.page.locator("#comments").getByText("Was the car rental easy?")).toBeVisible();
-
-  // copy: a draft of Mei's own, opened in the trip flow to choose dates
-  await mei.page.getByRole("button", { name: "Copy this trip" }).click();
-  await expect(mei.page).toHaveURL(/\/trips\/[0-9a-f-]{36}\/edit$/);
-  await expect(mei.page.getByLabel("Trip name").filter({ visible: true })).toHaveValue(
-    "Georgia wine route (copy)",
-  );
 });
