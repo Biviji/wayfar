@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ScheduleView, useBookings, usePlanItems } from "@/features/itinerary";
 import { JournalView, type PlanDay } from "@/features/journal";
 import { useProfile } from "@/features/profile";
@@ -16,6 +16,7 @@ import {
 } from "@/features/trips";
 import { ApiError } from "@/shared/api/client";
 import { ArrowLeftIcon, ShieldCheckIcon } from "@/shared/ui/icons";
+import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import { AlertIcon, MapIcon, Skeleton, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 import styles from "./tripPage.module.css";
 
@@ -32,6 +33,26 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
   const bookings = useBookings(tripId);
   const me = useProfile("me");
   const pathname = usePathname();
+  const panel = useRef<HTMLDivElement>(null);
+  const shownPath = useRef(pathname);
+  // the tab you just clicked shows as active straight away, before the address changes
+  const [clicked, setClicked] = useState<{ href: string; from: string } | null>(null);
+  const active = clicked && clicked.from === pathname ? clicked.href : pathname;
+
+  // switching tabs: the new tab eases in, like the My trips tabs (no remount, so a tab you
+  // visited before stays ready)
+  useEffect(() => {
+    if (shownPath.current === pathname) return;
+    shownPath.current = pathname;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    panel.current?.animate(
+      [
+        { opacity: 0, transform: "translate3d(0, 8px, 0)" },
+        { opacity: 1, transform: "none" },
+      ],
+      { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+  }, [pathname]);
 
   // the tab's own content always renders (it shows its own loading), so Next.js can prepare
   // it ahead and switching tabs is instant
@@ -122,19 +143,24 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
     <div className={styles.page}>
       <TripHeader trip={t} chips={chips} deleteLines={deleteLines} shareUrl={shareUrl} />
       <nav className={styles.tabs} aria-label="Trip sections">
+        <SlidingIndicator variant="underline" />
         {tabs.map((tab) => (
           <Link
             key={tab.href}
             href={tab.href}
             className={styles.tab}
-            aria-current={pathname === tab.href ? "page" : undefined}
+            aria-current={active === tab.href ? "page" : undefined}
             scroll={false}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // new tab
+              setClicked({ href: tab.href, from: pathname });
+            }}
           >
             {tab.label}
           </Link>
         ))}
       </nav>
-      <div>{children}</div>
+      <div ref={panel}>{children}</div>
     </div>
   );
 }
