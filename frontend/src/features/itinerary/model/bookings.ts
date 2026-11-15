@@ -162,6 +162,19 @@ const count = (max: number, message: string) =>
   z.string().refine((v) => v === "" || (/^\d+$/.test(v) && +v >= 1 && +v <= max), message);
 const orNull = (v: string) => v || null;
 
+/** A spot chosen on the map for an address (a stay, a ticket, a place). */
+const pinSchema = z
+  .object({ lat: z.number(), lng: z.number(), placeId: z.string().nullable() })
+  .nullable();
+export type BookingPin = z.infer<typeof pinSchema>;
+const pinBody = (p: BookingPin) => ({
+  lat: p?.lat ?? null,
+  lng: p?.lng ?? null,
+  place_id: p?.placeId ?? null,
+});
+const pinOf = (b?: Booking): BookingPin =>
+  b?.lat != null && b.lng != null ? { lat: b.lat, lng: b.lng, placeId: b.place_id ?? null } : null;
+
 export const flightSchema = z.object({
   title: z
     .string()
@@ -180,6 +193,7 @@ export const staySchema = z
   .object({
     title: required(MESSAGES.stayName),
     address: text(200),
+    pin: pinSchema.default(null),
     checkIn: z.string().min(1, MESSAGES.date),
     checkInTime: z.string(),
     checkOut: z.string().min(1, MESSAGES.date),
@@ -200,6 +214,7 @@ export const ticketSchema = z.object({
   time: z.string(),
   tickets: count(50, MESSAGES.tickets),
   location: text(200),
+  pin: pinSchema.default(null),
   reference: text(60),
   addToPlan: z.boolean(),
 });
@@ -208,6 +223,7 @@ export type TicketForm = z.input<typeof ticketSchema>;
 export const placeSchema = z.object({
   title: required(MESSAGES.placeName),
   address: text(200),
+  pin: pinSchema.default(null),
   notes: text(500),
 });
 export type PlaceForm = z.input<typeof placeSchema>;
@@ -236,6 +252,7 @@ export const flightForm = (b?: Booking, day = ""): FlightForm => ({
 export const stayBody = (v: z.output<typeof staySchema>) => ({
   title: v.title,
   address: orNull(v.address),
+  ...pinBody(v.address ? v.pin : null),
   start_date: v.checkIn,
   start_time: orNull(v.checkInTime),
   end_date: v.checkOut,
@@ -246,6 +263,7 @@ export const stayBody = (v: z.output<typeof staySchema>) => ({
 export const stayForm = (b?: Booking, start = "", end = ""): StayForm => ({
   title: b?.title ?? "",
   address: b?.address ?? "",
+  pin: pinOf(b),
   checkIn: b?.start_date ?? start,
   checkInTime: hhmm(b?.start_time),
   checkOut: b?.end_date ?? end,
@@ -261,6 +279,7 @@ export const ticketBody = (v: z.output<typeof ticketSchema>, editing: boolean) =
   start_time: orNull(v.time),
   quantity: v.tickets ? Number(v.tickets) : null,
   address: orNull(v.location),
+  ...pinBody(v.location ? v.pin : null),
   reference: orNull(v.reference),
   // only when adding: editing a ticket never adds a second copy to the plan
   add_to_plan: !editing && v.addToPlan,
@@ -272,6 +291,7 @@ export const ticketForm = (b?: Booking, day = ""): TicketForm => ({
   time: hhmm(b?.start_time),
   tickets: b?.quantity ? String(b.quantity) : "",
   location: b?.address ?? "",
+  pin: pinOf(b),
   reference: b?.reference ?? "",
   addToPlan: !b,
 });
@@ -279,11 +299,13 @@ export const ticketForm = (b?: Booking, day = ""): TicketForm => ({
 export const placeBody = (v: z.output<typeof placeSchema>) => ({
   title: v.title,
   address: orNull(v.address),
+  ...pinBody(v.address ? v.pin : null),
   notes: orNull(v.notes),
 });
 export const placeForm = (b?: Booking): PlaceForm => ({
   title: b?.title ?? "",
   address: b?.address ?? "",
+  pin: pinOf(b),
   notes: b?.notes ?? "",
 });
 

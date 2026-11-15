@@ -25,9 +25,10 @@ import {
   describedBy,
   inputClassName,
 } from "@/shared/ui/form";
-import { BedIcon, CalendarIcon, PinIcon, PlaneIcon, UsersIcon } from "@/shared/ui/icons";
+import { BedIcon, CalendarIcon, MapIcon, PinIcon, PlaneIcon, UsersIcon } from "@/shared/ui/icons";
 import { TimeSelect } from "@/shared/ui/TimeSelect";
 import { useSaveBooking, type Booking, type BookingKind } from "../api/bookings";
+import { spotPlace, useCountryArea } from "../api/places";
 import {
   TICKET_TYPES,
   flightBody,
@@ -43,6 +44,7 @@ import {
   ticketBody,
   ticketForm,
   ticketSchema,
+  type BookingPin,
   type FlightForm,
   type PlaceForm,
   type StayForm,
@@ -50,11 +52,14 @@ import {
 } from "../model/bookings";
 import { dayChip } from "../model/plan";
 import { BookingIcon } from "./BookingIcon";
+import { PlaceMapPicker } from "./PlaceMapPicker";
 import styles from "./itinerary.module.css";
 
 export interface BookingTrip {
   id: string;
   title: string;
+  /** The trip's country (ISO code), for the map picker. */
+  destination?: string;
   destinationName: string;
   startDate: string | null;
   endDate: string | null;
@@ -124,6 +129,92 @@ function TextInput({
         {...registration}
       />
     </Field>
+  );
+}
+
+/**
+ * An address you can type, or choose on the map (the map button, as in an activity's Place
+ * field). A spot from the map also pins the booking; typing over it drops the pin.
+ */
+function AddressInput({
+  id,
+  label,
+  placeholder,
+  error,
+  registration,
+  trip,
+  text,
+  pin,
+  setText,
+  setPin,
+}: {
+  id: string;
+  label: ReactNode;
+  placeholder: string;
+  error?: string;
+  registration: UseFormRegisterReturn;
+  trip: BookingTrip;
+  text: string;
+  pin: BookingPin;
+  setText: (text: string) => void;
+  setPin: (pin: BookingPin) => void;
+}) {
+  const [picking, setPicking] = useState(false);
+  const area = useCountryArea(trip.destination ?? "", trip.destinationName);
+  const hint = pin ? "Pinned on the map." : undefined;
+  return (
+    <>
+      <Field
+        id={id}
+        label={label}
+        error={error}
+        hint={hint}
+        icon={
+          <button
+            type="button"
+            className={styles.placeMapButton}
+            aria-label="Choose on the map"
+            title="Choose on the map"
+            onClick={() => setPicking(true)}
+          >
+            <MapIcon size={16} />
+          </button>
+        }
+      >
+        <input
+          id={id}
+          className={inputClassName}
+          autoComplete="off"
+          placeholder={placeholder}
+          aria-invalid={!!error}
+          aria-describedby={describedBy(id, error, hint)}
+          {...registration}
+          onChange={(e) => {
+            if (pin) setPin(null);
+            void registration.onChange(e);
+          }}
+        />
+      </Field>
+      <PlaceMapPicker
+        open={picking}
+        onClose={() => {
+          setPicking(false);
+          requestAnimationFrame(() => document.getElementById(id)?.focus());
+        }}
+        onPick={(spot) =>
+          void spotPlace(spot).then(({ place, pin: picked }) => {
+            setText(place);
+            setPin(picked);
+          })
+        }
+        pins={[]}
+        area={area.data}
+        dayLabel={trip.title}
+        country={trip.destination}
+        chosen={pin ? { lat: pin.lat, lng: pin.lng, name: text || "Chosen place" } : null}
+        onRemove={() => setPin(null)}
+      />
+    </>
   );
 }
 
@@ -391,6 +482,8 @@ export function StayDialog({ open, onClose, trip, booking }: DialogProps) {
     defaultValues: stayForm(),
   });
   const { register, handleSubmit, reset, setError, control, formState } = form;
+  const address = useWatch({ control, name: "address" });
+  const pin = useWatch({ control, name: "pin" });
   const errors = formState.errors;
   const save = useSave<StayForm>(trip, "stay", booking, setError, STAY_FIELDS, onClose);
   const close = () => {
@@ -429,13 +522,17 @@ export function StayDialog({ open, onClose, trip, booking }: DialogProps) {
           error={errors.title?.message}
           registration={register("title")}
         />
-        <TextInput
+        <AddressInput
           id="st-address"
           label="Address"
-          icon={<PinIcon size={15} />}
           placeholder="2-14-5 Kabukicho, Shinjuku City, Tokyo"
           error={errors.address?.message}
           registration={register("address")}
+          trip={trip}
+          text={address}
+          pin={pin ?? null}
+          setText={(t) => form.setValue("address", t, { shouldDirty: true, shouldValidate: true })}
+          setPin={(p) => form.setValue("pin", p, { shouldDirty: true })}
         />
         <div className={styles.pair}>
           <DateInput
@@ -507,6 +604,8 @@ export function TicketDialog({ open, onClose, trip, booking }: DialogProps) {
     defaultValues: ticketForm(),
   });
   const { register, handleSubmit, reset, setError, control, formState } = form;
+  const location = useWatch({ control, name: "location" });
+  const pin = useWatch({ control, name: "pin" });
   const errors = formState.errors;
   const save = useSave<TicketForm>(trip, "ticket", booking, setError, TICKET_FIELDS, onClose);
   const close = () => {
@@ -588,13 +687,17 @@ export function TicketDialog({ open, onClose, trip, booking }: DialogProps) {
             registration={register("tickets")}
           />
         </div>
-        <TextInput
+        <AddressInput
           id="tk-location"
           label="Location"
-          icon={<PinIcon size={15} />}
           placeholder="Toyosu, Koto City, Tokyo"
           error={errors.location?.message}
           registration={register("location")}
+          trip={trip}
+          text={location}
+          pin={pin ?? null}
+          setText={(t) => form.setValue("location", t, { shouldDirty: true, shouldValidate: true })}
+          setPin={(p) => form.setValue("pin", p, { shouldDirty: true })}
         />
         <TextInput
           id="tk-ref"
@@ -628,6 +731,8 @@ export function PlaceDialog({ open, onClose, trip, booking }: DialogProps) {
     defaultValues: placeForm(),
   });
   const { register, handleSubmit, reset, setError, formState } = form;
+  const address = useWatch({ control: form.control, name: "address" });
+  const pin = useWatch({ control: form.control, name: "pin" });
   const errors = formState.errors;
   const save = useSave<PlaceForm>(trip, "place", booking, setError, PLACE_FIELDS, onClose);
   const close = () => {
@@ -665,12 +770,17 @@ export function PlaceDialog({ open, onClose, trip, booking }: DialogProps) {
           error={errors.title?.message}
           registration={register("title")}
         />
-        <TextInput
+        <AddressInput
           id="pl-address"
           label="Area or address"
           placeholder="Shibuya City, Tokyo"
           error={errors.address?.message}
           registration={register("address")}
+          trip={trip}
+          text={address}
+          pin={pin ?? null}
+          setText={(t) => form.setValue("address", t, { shouldDirty: true, shouldValidate: true })}
+          setPin={(p) => form.setValue("pin", p, { shouldDirty: true })}
         />
         <div className={styles.fieldset}>
           <label htmlFor="pl-notes" className={styles.legend}>
