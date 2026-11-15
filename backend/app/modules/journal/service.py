@@ -130,3 +130,30 @@ def photo_file(
 ) -> tuple[Path, str]:
     photo = _photo(db, owner_id, trip_id, photo_id)
     return storage.path(photo.storage_key), photo.file_type
+
+
+# ---------------- for other modules (who may see it is checked there) ----------------
+
+
+def days_of(db: Session, trip_id: str) -> list[tuple[JournalDay | None, date, list[JournalPhoto]]]:
+    """Each day with a note, places or photos, in date order: (entry, day, photos)."""
+    entries = {
+        d.day: d for d in db.scalars(select(JournalDay).where(JournalDay.trip_id == trip_id))
+    }
+    photos: dict[date, list[JournalPhoto]] = defaultdict(list)
+    for p in db.scalars(
+        select(JournalPhoto)
+        .where(JournalPhoto.trip_id == trip_id)
+        .order_by(JournalPhoto.created_at)
+    ):
+        photos[p.day].append(p)
+    return [(entries.get(d), d, photos.get(d, [])) for d in sorted(set(entries) | set(photos))]
+
+
+def any_photo_file(
+    db: Session, storage: LocalStorage, trip_id: str, photo_id: str
+) -> tuple[Path, str]:
+    photo = db.get(JournalPhoto, photo_id)
+    if photo is None or photo.trip_id != trip_id:
+        raise ApiError(404, "photo_not_found", "This photo doesn't exist any more.")
+    return storage.path(photo.storage_key), photo.file_type

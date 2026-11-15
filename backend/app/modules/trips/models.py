@@ -19,5 +19,7 @@ class Trip(Base, IdMixin):
     notes: Mapped[str | None] = mapped_column(Text, default=None)
     # private: only the owner · followers: people who follow the owner · public: everyone
     visibility: Mapped[str] = mapped_column(String(10), default="private")
+    # when the journal was published as the trip's public recap (null: only the owner sees it)
+    published_at: Mapped[datetime | None] = mapped_column(default=None)
     created_at: Mapped[datetime] = mapped_column(default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(default=utcnow, onupdate=utcnow)

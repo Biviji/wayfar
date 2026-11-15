@@ -385,3 +385,43 @@ def profile_countries(db: Session, viewer: User, username: str) -> ProfileCountr
         of=len(names),
         days=sum(trips.days(t) or 0 for g in past.values() for t in g),
     )
+
+
+# ---------------- for other modules ----------------
+
+
+def seen_trip(db: Session, viewer: User, username: str, trip_id: str) -> tuple[Trip, PublicProfile]:
+    """Someone's trip and their profile, if this viewer may see it (else it looks missing)."""
+    owner = by_username(db, username)
+    is_owner, is_follower = _can_see(db, viewer, owner.user_id)
+    shown = trips.visible(db, owner.user_id, is_owner=is_owner, is_follower=is_follower)
+    trip = next((t for t in shown if t.id == trip_id), None)
+    if trip is None:
+        raise ApiError(404, "trip_not_found", trips.NOT_FOUND)
+    return trip, owner
+
+
+def trip_by_id(db: Session, viewer: User, trip_id: str) -> tuple[Trip, PublicProfile]:
+    """A trip by its id, if this viewer may see it (likes, comments and copies use this)."""
+    trip = db.get(Trip, trip_id)
+    if trip is None:
+        raise ApiError(404, "trip_not_found", trips.NOT_FOUND)
+    owner = ensure(db, auth.users_by_id(db, [trip.owner_id])[trip.owner_id])
+    return seen_trip(db, viewer, owner.username, trip_id)
+
+
+def people_out(db: Session, viewer: User, user_ids: list[str]) -> dict[str, PersonOut]:
+    """Person cards (name, @username, place, how they relate to the viewer) by user id."""
+    ids = list(dict.fromkeys(user_ids))
+    users = auth.users_by_id(db, ids)
+    profiles = {u.id: ensure(db, u) for u in users.values()}
+    relations = _relations(db, viewer.id, list(profiles))
+    return {
+        i: PersonOut(
+            username=profiles[i].username,
+            name=users[i].name,
+            location=profiles[i].location,
+            relation=relations[i],
+        )
+        for i in profiles
+    }

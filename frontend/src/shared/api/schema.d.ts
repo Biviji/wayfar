@@ -787,6 +787,137 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/people/{username}/trips/{trip_id}/recap": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Recap
+     * @description Someone's trip: the route, places, the published journal, likes and comment count.
+     */
+    get: operations["recap_people__username__trips__trip_id__recap_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/people/{username}/trips/{trip_id}/photos/{photo_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Photo */
+    get: operations["photo_people__username__trips__trip_id__photos__photo_id__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/recap": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Publish
+     * @description Shares the journal as the trip's recap (with whoever may see the trip).
+     */
+    put: operations["publish_trips__trip_id__recap_put"];
+    post?: never;
+    /** Unpublish */
+    delete: operations["unpublish_trips__trip_id__recap_delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/like": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Like */
+    put: operations["like_trips__trip_id__like_put"];
+    post?: never;
+    /** Unlike */
+    delete: operations["unlike_trips__trip_id__like_delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/comments": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Comments */
+    get: operations["comments_trips__trip_id__comments_get"];
+    put?: never;
+    /** Add Comment */
+    post: operations["add_comment_trips__trip_id__comments_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/comments/{comment_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete Comment */
+    delete: operations["delete_comment_trips__trip_id__comments__comment_id__delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/copy": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Copy
+     * @description A draft of yours with this trip's places; choose dates in the trip flow.
+     */
+    post: operations["copy_trips__trip_id__copy_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/saved/destinations": {
     parameters: {
       query?: never;
@@ -1113,6 +1244,35 @@ export interface components {
       /** New Password */
       new_password: string;
     };
+    /** CommentIn */
+    CommentIn: {
+      /** Text */
+      text: string;
+    };
+    /** CommentOut */
+    CommentOut: {
+      /** Id */
+      id: string;
+      author: components["schemas"]["PersonOut"];
+      /** Text */
+      text: string;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Can Delete */
+      can_delete: boolean;
+    };
+    /** CommentsPage */
+    CommentsPage: {
+      /** Items */
+      items: components["schemas"]["CommentOut"][];
+      /** Total */
+      total: number;
+      /** Next Offset */
+      next_offset: number | null;
+    };
     /** CountryOut */
     CountryOut: {
       /** Code */
@@ -1405,6 +1565,15 @@ export interface components {
       /** Photos */
       photos: components["schemas"]["PhotoOut"][];
     };
+    /** LikesOut */
+    LikesOut: {
+      /** Count */
+      count: number;
+      /** Liked By Me */
+      liked_by_me: boolean;
+      /** Names */
+      names: string[];
+    };
     /** LoginIn */
     LoginIn: {
       /** Email */
@@ -1575,6 +1744,56 @@ export interface components {
       /** Location */
       location?: string | null;
     };
+    /** RecapDayOut */
+    RecapDayOut: {
+      /**
+       * Day
+       * Format: date
+       */
+      day: string;
+      /** Number */
+      number: number;
+      /** Title */
+      title: string | null;
+      /** Note */
+      note: string;
+      /** Places */
+      places: string[];
+      /** Photos */
+      photos: string[];
+    };
+    /** RecapOut */
+    RecapOut: {
+      trip: components["schemas"]["TripOut"];
+      owner: components["schemas"]["PersonOut"];
+      /** Published */
+      published: boolean;
+      stats: components["schemas"]["RecapStats"];
+      /** Stops */
+      stops: components["schemas"]["StopOut"][];
+      /** Route */
+      route: number[];
+      /** Days */
+      days: components["schemas"]["RecapDayOut"][];
+      /** Photos */
+      photos: string[];
+      likes: components["schemas"]["LikesOut"];
+      /** Comments */
+      comments: number;
+    };
+    /** RecapStats */
+    RecapStats: {
+      /** Places */
+      places: number;
+      /** Stops */
+      stops: number;
+      /** Distance Km */
+      distance_km: number;
+      /** Days */
+      days: number | null;
+      /** Photos */
+      photos: number;
+    };
     /** RegisterIn */
     RegisterIn: {
       /** Name */
@@ -1713,6 +1932,26 @@ export interface components {
       /** Reference */
       reference?: string | null;
     };
+    /**
+     * StopOut
+     * @description A place on the route (from the plan), numbered in the order it was first visited.
+     */
+    StopOut: {
+      /** Order */
+      order: number;
+      /** Name */
+      name: string;
+      /** Note */
+      note: string | null;
+      /** Lat */
+      lat: number;
+      /** Lng */
+      lng: number;
+      /** Days */
+      days: number[];
+      /** Photo Url */
+      photo_url: string | null;
+    };
     /** TicketIn */
     TicketIn: {
       /** Lat */
@@ -1844,6 +2083,8 @@ export interface components {
       /** Is Mine */
       is_mine: boolean;
       visa: components["schemas"]["TripVisaOut"] | null;
+      /** Published At */
+      published_at?: string | null;
     };
     /**
      * TripUpdateIn
@@ -3931,6 +4172,343 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  recap_people__username__trips__trip_id__recap_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        username: string;
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RecapOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  photo_people__username__trips__trip_id__photos__photo_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        username: string;
+        trip_id: string;
+        photo_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  publish_trips__trip_id__recap_put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  unpublish_trips__trip_id__recap_delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  like_trips__trip_id__like_put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LikesOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  unlike_trips__trip_id__like_delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LikesOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  comments_trips__trip_id__comments_get: {
+    parameters: {
+      query?: {
+        offset?: number;
+        limit?: number;
+      };
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CommentsPage"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  add_comment_trips__trip_id__comments_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CommentIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CommentOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  delete_comment_trips__trip_id__comments__comment_id__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        comment_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  copy_trips__trip_id__copy_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripOut"];
+        };
       };
       /** @description Validation Error */
       422: {

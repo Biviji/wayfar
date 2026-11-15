@@ -9,6 +9,7 @@ from app.modules.journal.models import JournalDay, JournalPhoto
 from app.modules.mail.models import OutboxMessage
 from app.modules.people.models import Follow, PublicProfile
 from app.modules.profile.models import TravelProfile
+from app.modules.recap.models import TripComment, TripLike
 from app.modules.saved.models import SavedDestination
 from app.modules.trips.models import Trip
 from app.modules.visa.models import DestinationPolicy, VisaRule
@@ -27,7 +28,9 @@ __all__ = [
     "SavedDestination",
     "TravelProfile",
     "Trip",
+    "TripComment",
     "TripDocument",
+    "TripLike",
     "User",
     "UserSession",
     "VisaRule",

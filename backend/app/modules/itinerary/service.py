@@ -151,3 +151,9 @@ def reorder(db: Session, owner_id: str, trip_id: str, data: ReorderIn) -> list[I
         item.sort_order = k
     db.commit()
     return sorted(day_items, key=_sort_key)
+
+
+def items_of(db: Session, trip_id: str) -> list[ItineraryItem]:
+    """A trip's items in plan order, for another module that already checked who may see it."""
+    items = list(db.scalars(select(ItineraryItem).where(ItineraryItem.trip_id == trip_id)))
+    return sorted(items, key=_sort_key)

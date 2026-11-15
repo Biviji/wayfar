@@ -1,6 +1,6 @@
 """Trips: create, list, edit, delete; plus what other travellers may see of them."""
 
-from datetime import date
+from datetime import UTC, date, datetime
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -73,6 +73,7 @@ def to_out(db: Session, trip: Trip, viewer_id: str) -> TripOut:
         updated_at=trip.updated_at,
         is_mine=mine,
         visa=_visa(db, trip) if mine else None,
+        published_at=trip.published_at,
     )
 
 
@@ -131,6 +132,17 @@ def delete(db: Session, owner_id: str, trip_id: str) -> None:
 
 
 # ---------------- for other modules ----------------
+
+
+def set_published(db: Session, owner_id: str, trip_id: str, published: bool) -> Trip:
+    """Publishes the trip's journal as its recap, or takes it back."""
+    trip = get_own(db, owner_id, trip_id)
+    if published and trip.published_at is None:
+        trip.published_at = datetime.now(UTC)
+    elif not published:
+        trip.published_at = None
+    db.commit()
+    return trip
 
 
 def visible(db: Session, owner_id: str, *, is_owner: bool, is_follower: bool) -> list[Trip]:

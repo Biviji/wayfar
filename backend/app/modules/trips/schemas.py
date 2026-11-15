@@ -124,3 +124,5 @@ class TripOut(BaseModel):
     updated_at: UtcDatetime
     is_mine: bool
     visa: TripVisaOut | None  # only on your own trips (it reveals your passport)
+    # when the journal became the public recap; null while only the owner sees it
+    published_at: UtcDatetime | None = None
