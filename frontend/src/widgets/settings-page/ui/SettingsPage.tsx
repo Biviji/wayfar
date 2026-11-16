@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LogoutButton, PrivacySettings, SecuritySettings, useMe } from "@/features/auth";
-import { TravelProfileForm, useTravelProfile } from "@/features/profile";
+import { TravelProfileForm, useProfile, useTravelProfile } from "@/features/profile";
 import { useIsClient } from "@/shared/lib/hooks";
 import { useScrollSpy } from "@/shared/lib/scrollSpy";
 import { toast } from "@/shared/lib/toast";
@@ -49,6 +49,7 @@ export function SettingsPage() {
   // the header may load the account before this part hydrates: wait, so both renders match
   const hydrated = useIsClient();
   const meQuery = useMe();
+  const photo = useProfile("me").data?.avatar_url;
   const me = { data: hydrated ? meQuery.data : undefined };
   const travel = useTravelProfile(!!me.data);
   const spy = useScrollSpy(SECTION_IDS);
@@ -86,7 +87,12 @@ export function SettingsPage() {
             {me.data ? (
               <div className={styles.profileRow}>
                 <span className={styles.avatar} aria-hidden="true">
-                  {me.data.name.charAt(0).toUpperCase()}
+                  {photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- a small photo from our API
+                    <img src={`/api${photo}`} alt="" />
+                  ) : (
+                    me.data.name.charAt(0).toUpperCase()
+                  )}
                 </span>
                 <dl className={styles.facts}>
                   <div>

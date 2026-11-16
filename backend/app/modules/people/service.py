@@ -9,7 +9,9 @@ from sqlalchemy import and_, delete, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.core.db import utcnow
 from app.core.errors import ApiError, field_error
+from app.core.storage import LocalStorage, user_folder
 from app.modules.auth import service as auth
 from app.modules.auth.models import User
 from app.modules.people.models import Follow, PublicProfile
@@ -165,6 +167,7 @@ def profile_out(db: Session, viewer: User, profile: PublicProfile) -> ProfileOut
         name=owner.name,
         bio=profile.bio,
         location=profile.location,
+        avatar_url=avatar_url(profile),
         joined=owner.created_at,
         stats=ProfileStats(
             countries=country_count,
@@ -255,6 +258,7 @@ def people(
             username=profiles[i].username,
             name=users[i].name,
             location=profiles[i].location,
+            avatar_url=avatar_url(profiles[i]),
             relation=relations[i],
             since=since[i],
         )
@@ -317,6 +321,7 @@ def search(db: Session, viewer: User, q: str, limit: int = 20) -> list[PersonOut
             username=profiles[i].username,
             name=users[i].name,
             location=profiles[i].location,
+            avatar_url=avatar_url(profiles[i]),
             relation=relations[i],
         )
         for i in ids
@@ -339,6 +344,7 @@ def feed(db: Session, viewer: User, limit: int = 30) -> list[FeedItemOut]:
             username=profiles[owner_id].username,
             name=users[owner_id].name,
             location=profiles[owner_id].location,
+            avatar_url=avatar_url(profiles[owner_id]),
             relation=Relation(is_me=False, following=True, follows_you=False),
         )
         for t in trips.visible(db, owner_id, is_owner=False, is_follower=True):
@@ -421,7 +427,49 @@ def people_out(db: Session, viewer: User, user_ids: list[str]) -> dict[str, Pers
             username=profiles[i].username,
             name=users[i].name,
             location=profiles[i].location,
+            avatar_url=avatar_url(profiles[i]),
             relation=relations[i],
         )
         for i in profiles
     }
+
+
+# ---------------- profile photo ----------------
+
+
+def avatar_url(profile: PublicProfile) -> str | None:
+    """The photo's address, versioned so a new photo is never served from a browser's cache."""
+    if not profile.avatar_key:
+        return None
+    # the stored file's random name: new for every photo
+    version = profile.avatar_key.rsplit("/", 1)[-1].split(".")[0][:12]
+    return f"/people/{profile.username}/avatar?v={version}"
+
+
+def set_avatar(db: Session, storage: LocalStorage, user: User, image: bytes) -> PublicProfile:
+    """Keeps the new photo (already checked and squared) and removes the old one."""
+    profile = ensure(db, user)
+    old = profile.avatar_key
+    profile.avatar_key = storage.save(f"{user_folder(user.id)}/avatar", image, "jpg")
+    profile.avatar_at = utcnow()
+    db.commit()
+    if old:
+        storage.delete(old)
+    return profile
+
+
+def remove_avatar(db: Session, storage: LocalStorage, user: User) -> PublicProfile:
+    profile = ensure(db, user)
+    old = profile.avatar_key
+    profile.avatar_key = None
+    profile.avatar_at = None
+    db.commit()
+    if old:
+        storage.delete(old)
+    return profile
+
+
+def avatar_of(db: Session, storage: LocalStorage, username: str) -> bytes | None:
+    """Anyone logged in may see a profile photo, like the rest of a profile."""
+    profile = by_username(db, username)
+    return storage.read(profile.avatar_key) if profile.avatar_key else None

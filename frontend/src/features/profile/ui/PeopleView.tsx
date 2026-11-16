@@ -212,7 +212,7 @@ function PeopleList({
 function PersonRow({ person, canRemove }: { person: Person; canRemove: boolean }) {
   return (
     <li className={styles.row}>
-      <Avatar name={person.name} username={person.username} size={40} />
+      <Avatar name={person.name} username={person.username} size={40} photo={person.avatar_url} />
       <div className={styles.rowText}>
         <Link
           href={person.relation.is_me ? "/u/me" : `/u/${person.username}`}

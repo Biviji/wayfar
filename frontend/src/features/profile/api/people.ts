@@ -5,7 +5,7 @@ import {
   useQueryClient,
   type QueryClient,
 } from "@tanstack/react-query";
-import { api, type Schemas } from "@/shared/api/client";
+import { api, upload, type Schemas } from "@/shared/api/client";
 
 export type Profile = Schemas["ProfileOut"];
 export type Person = Schemas["PersonOut"];
@@ -109,3 +109,35 @@ export const useProfileCountries = (username: string) =>
     queryKey: ["people", "countries", username],
     queryFn: () => api<ProfileCountries>(`/people/${encodeURIComponent(username)}/countries`),
   });
+
+/** Your profile photo: everywhere your avatar shows, it changes once saved. */
+function useAvatarDone() {
+  const qc = useQueryClient();
+  return (profile: Profile) => {
+    storeProfile(qc, profile);
+    // lists, comments and trip pages that show you
+    void qc.invalidateQueries({ queryKey: peopleKeys.all });
+    void qc.invalidateQueries({ queryKey: ["public-trip"] });
+    void qc.invalidateQueries({ queryKey: ["trip"] });
+  };
+}
+
+export function useSetAvatar() {
+  const done = useAvatarDone();
+  return useMutation({
+    mutationFn: ({ file, onProgress }: { file: File; onProgress?: (p: number) => void }) => {
+      const form = new FormData();
+      form.append("file", file);
+      return upload<Profile>("/people/me/avatar", form, onProgress, undefined, "PUT");
+    },
+    onSuccess: done,
+  });
+}
+
+export function useRemoveAvatar() {
+  const done = useAvatarDone();
+  return useMutation({
+    mutationFn: () => api<Profile>("/people/me/avatar", { method: "DELETE" }),
+    onSuccess: done,
+  });
+}

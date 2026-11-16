@@ -1021,6 +1021,165 @@
         }
       }
     },
+    "/people/me/avatar": {
+      "put": {
+        "tags": [
+          "people"
+        ],
+        "summary": "Set Avatar",
+        "description": "A new profile photo: checked like every upload, then cropped square (400 px).",
+        "operationId": "set_avatar_people_me_avatar_put",
+        "parameters": [
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_set_avatar_people_me_avatar_put"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "people"
+        ],
+        "summary": "Remove Avatar",
+        "operationId": "remove_avatar_people_me_avatar_delete",
+        "parameters": [
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/people/{username}/avatar": {
+      "get": {
+        "tags": [
+          "people"
+        ],
+        "summary": "Avatar",
+        "description": "Someone's profile photo (its URL carries a version, so it can be cached).",
+        "operationId": "avatar_people__username__avatar_get",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Username"
+            }
+          },
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/people/{username}": {
       "get": {
         "tags": [
@@ -4988,7 +5147,7 @@
             "type": "string",
             "contentMediaType": "application/octet-stream",
             "title": "File",
-            "description": "JPG, PNG or WebP, up to 20 MB"
+            "description": "JPEG or PNG, up to 20 MB"
           }
         },
         "type": "object",
@@ -4996,6 +5155,21 @@
           "file"
         ],
         "title": "Body_add_photo_trips__trip_id__journal__day__photos_post"
+      },
+      "Body_set_avatar_people_me_avatar_put": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "description": "JPEG or PNG, up to 5 MB"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_set_avatar_people_me_avatar_put"
       },
       "Body_upload_document_trips__trip_id__documents_post": {
         "properties": {
@@ -6177,13 +6351,13 @@
           "title": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "maxLength": 120
               },
               {
                 "type": "null"
               }
             ],
-            "maxLength": 120,
             "title": "Title"
           },
           "note": {
@@ -6412,6 +6586,17 @@
               }
             ],
             "title": "Location"
+          },
+          "avatar_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avatar Url"
           },
           "relation": {
             "$ref": "#/components/schemas/Relation"
@@ -6681,6 +6866,17 @@
           },
           "mutuals": {
             "$ref": "#/components/schemas/MutualsOut"
+          },
+          "avatar_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avatar Url"
           }
         },
         "type": "object",

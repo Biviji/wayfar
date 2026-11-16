@@ -18,7 +18,11 @@ export function PublicTripPage({ username, tripId }: { username: string; tripId:
       tripId={tripId}
       coverFor={coverPhoto}
       follow={(owner) => <FollowButton person={author.data ?? owner} />}
-      me={me.data ? { name: me.data.name, username: me.data.username } : null}
+      me={
+        me.data
+          ? { name: me.data.name, username: me.data.username, photo: me.data.avatar_url }
+          : null
+      }
     />
   );
 }

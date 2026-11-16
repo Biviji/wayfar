@@ -14,6 +14,7 @@ import {
   SubmitButton,
 } from "@/shared/ui/form";
 import { useUpdateProfile, type Profile } from "../api/people";
+import { AvatarPicker } from "./AvatarPicker";
 import {
   BIO_MAX,
   editProfileSchema,
@@ -53,7 +54,12 @@ export function EditProfileDialog({
       }
     >
       {/* remounts on every open, so it starts from the saved profile */}
-      {open ? <EditForm profile={profile} onDone={onClose} /> : null}
+      {open ? (
+        <>
+          <AvatarPicker profile={profile} />
+          <EditForm profile={profile} onDone={onClose} />
+        </>
+      ) : null}
     </Dialog>
   );
 }

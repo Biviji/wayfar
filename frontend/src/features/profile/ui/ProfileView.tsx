@@ -170,7 +170,12 @@ function ProfileHeader({ profile }: { profile: Profile }) {
   return (
     <section className={`${styles.card} ${styles.header}`} aria-labelledby="profile-name">
       <div className={styles.identity}>
-        <Avatar name={profile.name} username={profile.username} size={80} />
+        <Avatar
+          name={profile.name}
+          username={profile.username}
+          size={80}
+          photo={profile.avatar_url}
+        />
         <div className={styles.who}>
           <h1 id="profile-name" className={styles.name}>
             {profile.name}
@@ -320,7 +325,7 @@ function NewFollowers({ username }: { username: string }) {
       ) : (
         items.map((p) => (
           <div key={p.username} className={styles.miniRow}>
-            <Avatar name={p.name} username={p.username} size={32} />
+            <Avatar name={p.name} username={p.username} size={32} photo={p.avatar_url} />
             <div className={styles.miniText}>
               <Link href={`/u/${p.username}`} className={styles.miniName}>
                 {p.name}

@@ -15,15 +15,20 @@ function backgroundFor(key: string) {
   return BACKGROUNDS[h % BACKGROUNDS.length];
 }
 
-/** A person's initial in a tinted circle (decorative: their name is always next to it). */
+/**
+ * A person's profile photo, or their initial in a tinted circle (decorative: their name is
+ * always next to it). `photo` is the API path of the photo, e.g. "/people/lena/avatar?v=…".
+ */
 export function Avatar({
   name,
   username,
   size = 40,
+  photo,
 }: {
   name: string;
   username: string;
   size?: number;
+  photo?: string | null;
 }) {
   return (
     <span
@@ -36,7 +41,12 @@ export function Avatar({
         background: backgroundFor(username),
       }}
     >
-      {name.trim().charAt(0).toUpperCase() || "?"}
+      {photo ? (
+        // eslint-disable-next-line @next/next/no-img-element -- a small photo from our API
+        <img src={`/api${photo}`} alt="" loading="lazy" />
+      ) : (
+        name.trim().charAt(0).toUpperCase() || "?"
+      )}
     </span>
   );
 }

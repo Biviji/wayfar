@@ -79,7 +79,7 @@ export function SearchView() {
               <ul className={`${styles.card} ${styles.list}`}>
                 {people.data.map((p) => (
                   <li key={p.username} className={styles.row}>
-                    <Avatar name={p.name} username={p.username} size={40} />
+                    <Avatar name={p.name} username={p.username} size={40} photo={p.avatar_url} />
                     <div className={styles.rowText}>
                       <Link
                         href={p.relation.is_me ? "/u/me" : `/u/${p.username}`}

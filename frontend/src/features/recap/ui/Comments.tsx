@@ -19,7 +19,7 @@ export function Comments({
   tripId: string;
   total: number;
   /** You, for the avatar next to the comment box. */
-  me: { name: string; username: string } | null;
+  me: { name: string; username: string; photo?: string | null } | null;
 }) {
   const [all, setAll] = useState(false);
   const [text, setText] = useState("");
@@ -58,7 +58,12 @@ export function Comments({
         <ul className={styles.comments}>
           {items.map((c) => (
             <li key={c.id}>
-              <Avatar name={c.author.name} username={c.author.username} size={32} />
+              <Avatar
+                name={c.author.name}
+                username={c.author.username}
+                size={32}
+                photo={c.author.avatar_url}
+              />
               <div className={styles.commentBody}>
                 <p className={styles.commentHead}>
                   <a href={`/u/${c.author.username}`}>{c.author.name}</a>
@@ -90,7 +95,7 @@ export function Comments({
           submit();
         }}
       >
-        {me ? <Avatar name={me.name} username={me.username} size={32} /> : null}
+        {me ? <Avatar name={me.name} username={me.username} size={32} photo={me.photo} /> : null}
         <label className="sr-only" htmlFor="new-comment">
           Add a comment
         </label>

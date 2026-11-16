@@ -161,7 +161,7 @@ export function NotificationsBell({ account }: { account: string }) {
                   const isNew = !!p.since && Date.parse(p.since) > newSince;
                   return (
                     <li key={p.username} className={styles.row} data-new={isNew || undefined}>
-                      <Avatar name={p.name} username={p.username} size={36} />
+                      <Avatar name={p.name} username={p.username} size={36} photo={p.avatar_url} />
                       <div className={styles.rowText}>
                         <span className={styles.rowLine}>
                           <Link href={`/u/${p.username}`} className={styles.name}>

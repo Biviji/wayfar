@@ -172,7 +172,7 @@ export function HeaderSearch() {
                       className={styles.row}
                       onClick={() => close()}
                     >
-                      <Avatar name={p.name} username={p.username} size={32} />
+                      <Avatar name={p.name} username={p.username} size={32} photo={p.avatar_url} />
                       <span className={styles.text}>
                         <span className={styles.name}>{p.name}</span>
                         <span className={styles.meta}>

@@ -20,6 +20,9 @@ class PublicProfile(Base):
     username: Mapped[str] = mapped_column(String(30), unique=True, index=True)
     bio: Mapped[str | None] = mapped_column(String(300), default=None)
     location: Mapped[str | None] = mapped_column(String(60), default=None)
+    # the profile photo (square JPEG, encrypted in storage) and when it changed (its URL's version)
+    avatar_key: Mapped[str | None] = mapped_column(String(200), default=None)
+    avatar_at: Mapped[datetime | None] = mapped_column(default=None)
     created_at: Mapped[datetime] = mapped_column(default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(default=utcnow, onupdate=utcnow)
 

@@ -281,6 +281,47 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/people/me/avatar": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Set Avatar
+     * @description A new profile photo: checked like every upload, then cropped square (400 px).
+     */
+    put: operations["set_avatar_people_me_avatar_put"];
+    post?: never;
+    /** Remove Avatar */
+    delete: operations["remove_avatar_people_me_avatar_delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/people/{username}/avatar": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Avatar
+     * @description Someone's profile photo (its URL carries a version, so it can be cached).
+     */
+    get: operations["avatar_people__username__avatar_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/people/{username}": {
     parameters: {
       query?: never;
@@ -1166,7 +1207,15 @@ export interface components {
     Body_add_photo_trips__trip_id__journal__day__photos_post: {
       /**
        * File
-       * @description JPG, PNG or WebP, up to 20 MB
+       * @description JPEG or PNG, up to 20 MB
+       */
+      file: string;
+    };
+    /** Body_set_avatar_people_me_avatar_put */
+    Body_set_avatar_people_me_avatar_put: {
+      /**
+       * File
+       * @description JPEG or PNG, up to 5 MB
        */
       file: string;
     };
@@ -1632,6 +1681,8 @@ export interface components {
       name: string;
       /** Location */
       location: string | null;
+      /** Avatar Url */
+      avatar_url?: string | null;
       relation: components["schemas"]["Relation"];
       /** Since */
       since?: string | null;
@@ -1711,6 +1762,8 @@ export interface components {
       stats: components["schemas"]["ProfileStats"];
       relation: components["schemas"]["Relation"];
       mutuals: components["schemas"]["MutualsOut"];
+      /** Avatar Url */
+      avatar_url?: string | null;
     };
     /** ProfileStats */
     ProfileStats: {
@@ -2876,6 +2929,103 @@ export interface operations {
     responses: {
       /** @description Successful Response */
       204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  set_avatar_people_me_avatar_put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "multipart/form-data": components["schemas"]["Body_set_avatar_people_me_avatar_put"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProfileOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  remove_avatar_people_me_avatar_delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProfileOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  avatar_people__username__avatar_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        username: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
         headers: {
           [name: string]: unknown;
         };

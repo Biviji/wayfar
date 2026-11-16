@@ -229,11 +229,14 @@ def _inspect(data: bytes, kind: str) -> bytes:
     return cleaned
 
 
-async def read_upload(file: UploadFile, allowed: set[str]) -> tuple[bytes, str]:
+async def read_upload(
+    file: UploadFile, allowed: set[str], max_bytes: int = MAX_BYTES
+) -> tuple[bytes, str]:
     """The uploaded file, checked and cleaned, and its type; or an error the form can show."""
-    data = await file.read(MAX_BYTES + 1)
-    if len(data) > MAX_BYTES:
-        raise ApiError(413, "file_too_big", "That file is over 20 MB. Choose a smaller one.")
+    data = await file.read(max_bytes + 1)
+    if len(data) > max_bytes:
+        mb = max_bytes // (1024 * 1024)
+        raise ApiError(413, "file_too_big", f"That file is over {mb} MB. Choose a smaller one.")
     kind = sniff(data)
     if kind is None or kind not in allowed:
         names = ", ".join(sorted("JPEG" if k == "jpg" else k.upper() for k in allowed))
@@ -264,3 +267,30 @@ def check_rate(user_id: str) -> None:
                 "That's a lot of files at once. Wait a minute and try again.",
             )
     times.append(now)
+
+
+# ---------------- profile photos ----------------
+
+AVATAR_SIDE = 400
+AVATAR_MAX_BYTES = 5 * 1024 * 1024
+
+
+def square_avatar(data: bytes) -> bytes:
+    """A checked image cropped to its centred square and saved as a 400 px JPEG."""
+    with Image.open(io.BytesIO(data)) as im:
+        im.load()
+        side = min(im.size)
+        left, top = (im.width - side) // 2, (im.height - side) // 2
+        square = im.crop((left, top, left + side, top + side))
+        if square.mode in ("RGBA", "LA", "P"):
+            # transparent parts on white, not black
+            square = square.convert("RGBA")
+            back = Image.new("RGB", square.size, (255, 255, 255))
+            back.paste(square, mask=square.getchannel("A"))
+            square = back
+        elif square.mode != "RGB":
+            square = square.convert("RGB")
+        square = square.resize((AVATAR_SIDE, AVATAR_SIDE), Image.Resampling.LANCZOS)
+        out = io.BytesIO()
+        square.save(out, "JPEG", quality=88, optimize=True)
+        return out.getvalue()

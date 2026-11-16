@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMe } from "@/features/auth";
+import { useProfile } from "@/features/profile";
 
 /**
  * Avatar in the top bar. Clicking it opens the account menu (PrototypeRuntime listens for
@@ -9,6 +10,7 @@ import { useMe } from "@/features/auth";
  */
 export function UserAvatarLink() {
   const user = useMe().data;
+  const photo = useProfile("me").data?.avatar_url;
   const initial = user?.name.trim().charAt(0).toUpperCase() ?? "";
   return (
     <Link
@@ -31,9 +33,19 @@ export function UserAvatarLink() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          overflow: "hidden",
         }}
       >
-        {initial}
+        {photo ? (
+          // eslint-disable-next-line @next/next/no-img-element -- a small photo from our API
+          <img
+            src={`/api${photo}`}
+            alt=""
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
+        ) : (
+          initial
+        )}
       </span>
       <svg
         aria-hidden="true"

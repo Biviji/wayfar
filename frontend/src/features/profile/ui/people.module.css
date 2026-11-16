@@ -898,3 +898,80 @@ a.stat:hover dt {
   font-size: 12px;
   color: var(--text-muted);
 }
+
+/* ---------- profile photo (Edit profile) ---------- */
+.photoRow {
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--divider);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.photoText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.photoLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.photoHint {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.photoActions {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.photoButton,
+.photoRemove {
+  height: 32px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  font:
+    600 13px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.photoButton {
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  color: var(--ink);
+}
+.photoButton:hover {
+  border-color: var(--accent);
+}
+.photoButton[data-busy] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.photoButton:has(:focus-visible),
+.photoRemove:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.photoRemove {
+  border: 0;
+  background: none;
+  color: var(--status-denied-text);
+}
+.photoRemove:hover {
+  background: var(--status-denied-bg);
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

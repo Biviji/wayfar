@@ -73,7 +73,7 @@ export function RecapView({
   /** The Follow button for the trip's author. */
   follow: (owner: Person) => ReactNode;
   /** You (for your avatar by the comment box). */
-  me: { name: string; username: string } | null;
+  me: { name: string; username: string; photo?: string | null } | null;
 }) {
   const recap = useRecap(username, tripId);
 
@@ -123,7 +123,12 @@ export function RecapView({
       {t.is_mine ? <OwnerBar recap={r} /> : null}
       <Hero recap={r} cover={coverFor(t.destination)} />
       <div className={styles.author}>
-        <Avatar name={r.owner.name} username={r.owner.username} size={40} />
+        <Avatar
+          name={r.owner.name}
+          username={r.owner.username}
+          size={40}
+          photo={r.owner.avatar_url}
+        />
         <div className={styles.authorText}>
           <Link href={`/u/${r.owner.username}`} className={styles.authorName}>
             {r.owner.name}

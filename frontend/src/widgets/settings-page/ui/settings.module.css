@@ -138,6 +138,7 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
+  overflow: hidden;
   background: var(--accent-soft);
   color: var(--heading-2);
   font-size: 22px;
@@ -145,6 +146,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .facts {
   flex: 1;

@@ -72,10 +72,11 @@ export function upload<T>(
   form: FormData,
   onProgress?: (done: number) => void,
   signal?: AbortSignal,
+  method: "POST" | "PUT" = "POST",
 ): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", `/api${path}`);
+    xhr.open(method, `/api${path}`);
     xhr.withCredentials = true;
     xhr.responseType = "json";
     xhr.upload.onprogress = (e) => {

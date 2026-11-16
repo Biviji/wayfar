@@ -29,6 +29,8 @@ MAX_UPLOAD_BODY_BYTES = MAX_BYTES + 256 * 1024
 
 def _is_upload(scope: Scope) -> bool:
     path: str = scope["path"]
+    if scope["method"] == "PUT" and path == "/people/me/avatar":
+        return True
     return scope["method"] == "POST" and (path.endswith("/documents") or path.endswith("/photos"))
 
 

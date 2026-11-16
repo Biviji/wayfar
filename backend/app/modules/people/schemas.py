@@ -101,6 +101,7 @@ class ProfileOut(BaseModel):
     stats: ProfileStats
     relation: Relation
     mutuals: MutualsOut
+    avatar_url: str | None = None  # the profile photo, if there is one
 
 
 class PersonOut(BaseModel):
@@ -109,6 +110,7 @@ class PersonOut(BaseModel):
     username: str
     name: str
     location: str | None
+    avatar_url: str | None = None
     relation: Relation
     since: UtcDatetime | None = None  # when they followed (followers) / were followed (following)
 
