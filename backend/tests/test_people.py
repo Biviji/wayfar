@@ -118,7 +118,11 @@ def test_remove_a_follower_and_mutuals() -> None:
     # Viktoria follows Ann; Ann follows Mei → on Mei's profile Viktoria sees "Followed by Ann"
     viktoria.put("/people/ann.travels/follow")
     ann.put("/people/meiling.eats/follow")
-    assert viktoria.get("/people/meiling.eats").json()["mutuals"] == {"names": ["Ann"], "others": 0}
+    assert viktoria.get("/people/meiling.eats").json()["mutuals"] == {
+        "names": ["Ann"],
+        "avatars": [None],
+        "others": 0,
+    }
 
     mei.put(f"/people/{v_handle}/follow")
     assert viktoria.delete("/people/me/followers/meiling.eats").status_code == 204
