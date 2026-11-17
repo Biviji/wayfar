@@ -244,8 +244,8 @@ function ProfileHeader({ profile }: { profile: Profile }) {
       {mutuals.names.length ? (
         <p className={styles.mutuals} style={{ margin: 0 }}>
           <span className={styles.mutualFaces}>
-            {mutuals.names.map((n) => (
-              <Avatar key={n} name={n} username={n} size={24} />
+            {mutuals.names.map((n, i) => (
+              <Avatar key={n} name={n} username={n} size={24} photo={mutuals.avatars[i]} />
             ))}
           </span>
           Followed by {mutuals.names.join(", ")}

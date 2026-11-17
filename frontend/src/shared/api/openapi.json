@@ -6520,6 +6520,21 @@
             "type": "array",
             "title": "Names"
           },
+          "avatars": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Avatars",
+            "default": []
+          },
           "others": {
             "type": "integer",
             "title": "Others"

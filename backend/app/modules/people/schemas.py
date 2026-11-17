@@ -89,6 +89,7 @@ class MutualsOut(BaseModel):
     """'Followed by Ann, Dima K. and 3 others you know'."""
 
     names: list[str]
+    avatars: list[str | None] = []  # each name's profile photo, if any (same order)
     others: int
 
 

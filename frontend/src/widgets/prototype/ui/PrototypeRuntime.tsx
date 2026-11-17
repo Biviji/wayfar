@@ -598,8 +598,19 @@ export function PrototypeRuntime() {
       const user = meRef.current;
       const head = acctMenu.querySelector("a");
       if (user && head && head.children.length >= 2) {
-        const [avatar, info] = Array.from(head.children);
-        avatar.textContent = user.name.trim().charAt(0).toUpperCase();
+        const [avatar, info] = Array.from(head.children) as HTMLElement[];
+        // the profile photo the avatar button already shows, else the initial
+        const photo = a.querySelector("img")?.getAttribute("src");
+        if (photo) {
+          const img = document.createElement("img");
+          img.src = photo;
+          img.alt = "";
+          img.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
+          avatar.style.overflow = "hidden";
+          avatar.replaceChildren(img);
+        } else {
+          avatar.textContent = user.name.trim().charAt(0).toUpperCase();
+        }
         if (info.children[0]) info.children[0].textContent = user.name;
         if (info.children[1]) info.children[1].textContent = user.email;
       }

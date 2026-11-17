@@ -4,7 +4,6 @@ import { useState } from "react";
 import { toast } from "@/shared/lib/toast";
 import { Avatar } from "@/shared/ui/Avatar";
 import { useRemoveAvatar, useSetAvatar, type Profile } from "../api/people";
-import { CameraIcon } from "./peopleIcons";
 import styles from "./people.module.css";
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -12,7 +11,7 @@ const ACCEPT = "image/jpeg,image/png,.jpg,.jpeg,.png";
 
 /**
  * Your profile photo: pick one (it uploads straight away and is cropped square) or remove it.
- * The photo itself is a picker too. The server checks the file again and strips everything
+ * The server checks the file again and strips everything
  * but the picture.
  */
 export function AvatarPicker({ profile }: { profile: Profile }) {
@@ -43,12 +42,10 @@ export function AvatarPicker({ profile }: { profile: Profile }) {
     );
   };
 
-  // a real file input inside each label: the click opens the picker itself
-  // the photo is a mouse shortcut for the button, so it stays out of the tab order
-  const input = (shortcut?: boolean) => (
+  // a real file input inside the button's label: the click opens the picker itself
+  const input = (
     <input
       type="file"
-      tabIndex={shortcut ? -1 : undefined}
       accept={ACCEPT}
       className="sr-only"
       disabled={busy}
@@ -62,8 +59,7 @@ export function AvatarPicker({ profile }: { profile: Profile }) {
 
   return (
     <div className={styles.photoRow}>
-      <label className={styles.photoPick} data-busy={busy || undefined} aria-hidden="true">
-        {input(true)}
+      <div className={styles.photoPick}>
         <Avatar
           name={profile.name}
           username={profile.username}
@@ -75,10 +71,7 @@ export function AvatarPicker({ profile }: { profile: Profile }) {
             {percent}%
           </span>
         ) : null}
-        <span className={styles.photoBadge} aria-hidden="true">
-          <CameraIcon size={14} />
-        </span>
-      </label>
+      </div>
       <div className={styles.photoText}>
         <span className={styles.photoLabel}>Profile photo</span>
         <span className={styles.photoHint} aria-live="polite">
@@ -90,7 +83,7 @@ export function AvatarPicker({ profile }: { profile: Profile }) {
         </span>
         <div className={styles.photoActions}>
           <label className={styles.photoButton} data-busy={busy || undefined}>
-            {input()}
+            {input}
             {has ? "Change photo" : "Upload photo"}
           </label>
           {has ? (

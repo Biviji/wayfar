@@ -1658,6 +1658,11 @@ export interface components {
     MutualsOut: {
       /** Names */
       names: string[];
+      /**
+       * Avatars
+       * @default []
+       */
+      avatars: (string | null)[];
       /** Others */
       others: number;
     };
