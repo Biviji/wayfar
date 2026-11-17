@@ -1,0 +1,1382 @@
+{
+ "passport": "RU",
+ "last_checked": "2026-11-18",
+ "next_check_due": "2027-02-18",
+ "rules": {
+  "AM": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 180,
+   "stay_rule": "Up to 180 days a year",
+   "conditions": [
+    "You can also enter with the Russian internal passport"
+   ]
+  },
+  "AZ": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days",
+   "conditions": [
+    "Register with the migration service if staying over 15 days"
+   ],
+   "notes": "Land border crossings have been closed since 2020; arrive by air"
+  },
+  "BY": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": null,
+   "stay_rule": "No fixed limit for Russian citizens",
+   "conditions": [
+    "You can also enter with the Russian internal passport"
+   ]
+  },
+  "KZ": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "You can also enter with the Russian internal passport"
+   ]
+  },
+  "KG": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": null,
+   "stay_rule": null,
+   "conditions": [
+    "You can also enter with the Russian internal passport"
+   ]
+  },
+  "TJ": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": null,
+   "stay_rule": null
+  },
+  "UZ": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": null,
+   "stay_rule": null,
+   "conditions": [
+    "Register within 3 days (hotels do it for you)"
+   ]
+  },
+  "MD": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "GE": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 365,
+   "stay_rule": "Up to 1 year (unilateral for Russian citizens)"
+  },
+  "UA": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required",
+   "notes": "Visa required unilaterally for Russian citizens"
+  },
+  "TM": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "MN": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "30 days per visit, no more than 90 days in any 180-day period"
+  },
+  "CN": {
+   "verified": 1,
+   "source_name": "Chinese MFA spokesperson, 20 May 2026 (gov.cn); arrival card — National Immigration Administration",
+   "source_url": "https://english.www.gov.cn/news/202605/20/content_WS6a0d70aac6d00ca5f9a0b1fe.html",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Up to 30 days per visit; visa-free policy for Russians valid until 31 Dec 2027",
+   "conditions": [
+    "Purpose: business, tourism, visiting relatives/friends, exchange or transit",
+    "Arrival card: fill in online in advance (s.nia.gov.cn/ArrivalCardFillingPC) or on arrival — free"
+   ]
+  },
+  "HK": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 14,
+   "stay_rule": "Up to 14 days"
+  },
+  "MO": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Up to 30 days"
+  },
+  "TW": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required",
+   "conditions": [
+    "Taiwan Arrival Card: online before arrival — free, niaspeedy.immigration.gov.tw/webacard"
+   ]
+  },
+  "KR": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "eta",
+   "max_stay_days": 60,
+   "stay_rule": "Visa-free up to 60 days; a K-ETA is needed before the trip",
+   "conditions": [
+    "The e-Arrival card is not needed once you hold a K-ETA"
+   ],
+   "authorization": {
+    "name": "K-ETA (Korea Electronic Travel Authorization)",
+    "url": "https://www.k-eta.go.kr/",
+    "fee": "KRW 10,000"
+   }
+  },
+  "KP": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "MY": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Up to 30 days (unilateral for Russian citizens)",
+   "conditions": [
+    "Malaysia Digital Arrival Card (MDAC): submit online within 3 days before arrival — free, imigresen-online.imi.gov.my/mdac"
+   ]
+  },
+  "SG": {
+   "verified": 1,
+   "source_name": "ICA Singapore — visa requirements; SG Arrival Card",
+   "source_url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
+   "status": "visa_required",
+   "conditions": [
+    "SG Arrival Card: submit within 3 days before arrival — free, via the ICA website or MyICA app"
+   ],
+   "authorization": {
+    "name": "Singapore visa (through an authorised visa agent or a local contact)",
+    "url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements"
+   }
+  },
+  "BN": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 14,
+   "stay_rule": "Up to 14 days"
+  },
+  "PH": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Up to 30 days (unilateral for Russian citizens)",
+   "conditions": [
+    "Philippines eTravel registration: within 72 hours before arrival — free, etravel.gov.ph"
+   ]
+  },
+  "ID": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_on_arrival",
+   "max_stay_days": 30,
+   "notes": "The Russian MFA lists 30 days visa-free (unilateral), but Indonesian sources still list Russians for the e-VOA (30 days, extendable once). Check with the embassy before you travel.",
+   "conditions": [
+    "All Indonesia arrival card (immigration, customs and health): within 3 days before arrival or on arrival — free, allindonesia.imigrasi.go.id",
+    "Bali only: tourist levy IDR 150,000 per person (lovebali.baliprov.go.id)"
+   ],
+   "authorization": {
+    "name": "Indonesia e-VOA",
+    "url": "https://evisa.imigrasi.go.id/"
+   }
+  },
+  "TL": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_on_arrival",
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "LA": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Up to 30 days",
+   "conditions": [
+    "Lao digital arrival form: within 3 days before arrival (required at the main airports and the Friendship Bridge) — free, immigration.gov.la"
+   ]
+  },
+  "KH": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_on_arrival",
+   "max_stay_days": 30,
+   "notes": "The Russian MFA lists a visa as required; Cambodia issues e-visas and visas on arrival",
+   "conditions": [
+    "Cambodia e-Arrival card: within 7 days before arrival — free, arrival.gov.kh"
+   ],
+   "authorization": {
+    "name": "Cambodia e-Visa",
+    "url": "https://www.evisa.gov.kh/"
+   }
+  },
+  "MM": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "30 days per visit, no more than 90 days per calendar year (agreement in force since 27 Jan 2026)"
+  },
+  "IN": {
+   "verified": 1,
+   "source_name": "Government of India — e-Visa eligible countries; e-Arrival card",
+   "source_url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+   "status": "evisa",
+   "conditions": [
+    "India e-Arrival card: online up to 72 hours before arrival — free, indianvisaonline.gov.in"
+   ],
+   "authorization": {
+    "name": "Indian e-Visa",
+    "url": "https://indianvisaonline.gov.in/evisa/"
+   }
+  },
+  "LK": {
+   "verified": 1,
+   "source_name": "Department of Immigration and Emigration, Sri Lanka — free tourist visas for 40 countries (25 May 2026)",
+   "source_url": "https://www.immigration.gov.lk/content/files/visa/Free%20Tourist%20Visas%20for%20Nationals%20of%2040%20Selected%20Countries.pdf",
+   "status": "eta",
+   "max_stay_days": 30,
+   "stay_rule": "30 days, double entry; the tourist ETA is free for Russian citizens since 25 May 2026",
+   "authorization": {
+    "name": "Sri Lanka ETA",
+    "url": "https://eta.gov.lk/",
+    "fee": "Free (tourist ETA)"
+   }
+  },
+  "MV": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days",
+   "conditions": [
+    "IMUGA traveller declaration: within 96 hours before arrival — free, imuga.immigration.gov.mv"
+   ]
+  },
+  "NP": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_on_arrival",
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required; Nepal issues tourist visas on arrival"
+  },
+  "BD": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_on_arrival",
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "BT": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required",
+   "notes": "Visa arranged in advance, with the Sustainable Development Fee"
+  },
+  "PK": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "evisa",
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required; Pakistan issues e-visas"
+  },
+  "AF": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "AE": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "QA": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "OM": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "30 days per visit, no more than 90 days per calendar year"
+  },
+  "SA": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days per calendar year (agreement in force since 11 May 2026)",
+   "notes": "Does not cover Hajj, or Umrah during the Hajj season"
+  },
+  "BH": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_on_arrival",
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required; Bahrain issues e-visas"
+  },
+  "KW": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "JO": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "30 days per visit, no more than 90 days per calendar year"
+  },
+  "IL": {
+   "verified": 1,
+   "source_name": "Embassy of Israel in Russia — ETA-IL; Russian MFA list (13 Nov 2026)",
+   "source_url": "https://new.embassies.gov.il/russia/en/node/7409",
+   "status": "eta",
+   "max_stay_days": 90,
+   "stay_rule": "Visa-free up to 90 days in any 180-day period; ETA-IL needed before the flight",
+   "authorization": {
+    "name": "ETA-IL",
+    "url": "https://israel-entry.piba.gov.il/",
+    "fee": "ILS 25"
+   }
+  },
+  "PS": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "notes": "Entry only through Israel or Jordan via Israeli checkpoints, so Israel's rules (and ETA-IL) apply"
+  },
+  "LB": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_on_arrival",
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "IR": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_on_arrival",
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required, except organised tour groups (visa-free up to 15 days, no more than 90 days in 180)"
+  },
+  "IQ": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "evisa",
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "SY": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "evisa",
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "YE": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "TR": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 60,
+   "stay_rule": "Up to 60 days per visit, no more than 90 days in any 180-day period"
+  },
+  "IE": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "RS": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Up to 30 days"
+  },
+  "BA": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Up to 30 days in any 60-day period"
+  },
+  "ME": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required",
+   "notes": "Visa required from 1 Nov 2026 (Montenegro aligned its visa policy with the EU)",
+   "exceptions": [
+    "Holders of a valid EU/Schengen, US, UK, Canadian, Japanese, Australian or New Zealand visa or residence permit may be exempt — confirm with the embassy"
+   ]
+  },
+  "AL": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "evisa",
+   "notes": "Albania requires a visa from Russian citizens (unilateral)",
+   "authorization": {
+    "name": "Albania e-Visa",
+    "url": "https://e-albania.al/"
+   }
+  },
+  "MK": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "AD": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 365-day period",
+   "conditions": [
+    "Reached only through the Schengen area: you need a Schengen visa to get there"
+   ]
+  },
+  "MC": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required",
+   "notes": "Entry with a Schengen visa"
+  },
+  "SM": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required",
+   "notes": "Entry with a Schengen visa"
+  },
+  "VA": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required",
+   "notes": "Entry with a Schengen visa"
+  },
+  "CY": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "EG": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_on_arrival",
+   "max_stay_days": 30,
+   "notes": "The Russian MFA lists a visa as required; Egypt issues visas on arrival and e-visas",
+   "authorization": {
+    "name": "Egypt e-Visa",
+    "url": "https://www.visa2egypt.gov.eg/"
+   }
+  },
+  "MA": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days (unilateral)"
+  },
+  "TN": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days (unilateral)"
+  },
+  "DZ": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "LY": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "evisa",
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "ZA": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days"
+  },
+  "NA": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "BW": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Up to 30 days per visit, no more than 90 days in any 180-day period"
+  },
+  "MU": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 60,
+   "stay_rule": "Up to 60 days per visit, no more than 90 days in any 180-day period",
+   "conditions": [
+    "Mauritius All-in-One Travel Digital Form: before departure — free, the official government portal"
+   ]
+  },
+  "SC": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Up to 30 days",
+   "conditions": [
+    "Seychelles Travel Authorisation: apply online before departure (fee) — seychelles.govtas.com"
+   ]
+  },
+  "CV": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 60,
+   "stay_rule": "Up to 60 days",
+   "conditions": [
+    "EASE pre-registration at least 5 days before arrival and the airport security fee (TSA) — ease.gov.cv"
+   ]
+  },
+  "ST": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 15,
+   "stay_rule": "Up to 15 days (unilateral)"
+  },
+  "AO": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Tourism only: up to 30 days per visit, no more than 90 days a year"
+  },
+  "KE": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "eta",
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required; Kenya uses an online eTA",
+   "authorization": {
+    "name": "Kenya eTA",
+    "url": "https://www.etakenya.go.ke/"
+   }
+  },
+  "TZ": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_on_arrival",
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required; Tanzania issues e-visas",
+   "conditions": [
+    "Zanzibar only: mandatory inbound travel insurance (visitzanzibar.go.tz)"
+   ]
+  },
+  "MZ": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "notes": "Sources disagree: the Russian MFA lists a visa as required"
+  },
+  "SZ": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "notes": "Sources disagree: the Russian MFA lists a visa as required"
+  },
+  "MW": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "notes": "Sources disagree: the Russian MFA lists a visa as required"
+  },
+  "TD": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "evisa",
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required for ordinary passports"
+  },
+  "GH": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "GM": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "ER": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "LS": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "ML": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "NE": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "CF": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "CG": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "SD": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "KI": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "MX": {
+   "verified": 1,
+   "source_name": "Embassy of Mexico (SRE) — Electronic Travel Authorisation (SAE); Russian MFA list (13 Nov 2026)",
+   "source_url": "https://embamex.sre.gob.mx/irlanda/index.php/destacados/2-uncategorised/261-sae",
+   "status": "eta",
+   "max_stay_days": 180,
+   "stay_rule": "Up to 180 days with the SAE electronic authorisation",
+   "conditions": [
+    "Air travel only, on an airline that takes part in the SAE programme"
+   ],
+   "authorization": {
+    "name": "Mexico SAE (electronic authorisation)",
+    "url": "https://embamex.sre.gob.mx/irlanda/index.php/destacados/2-uncategorised/261-sae",
+    "fee": "Free"
+   }
+  },
+  "CU": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "D'Viajeros form before the flight — free, dviajeros.mitrans.gob.cu",
+    "Travel medical insurance valid in Cuba"
+   ]
+  },
+  "DO": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 60,
+   "stay_rule": "Up to 60 days in any 180-day period",
+   "conditions": [
+    "Dominican Republic e-Ticket (arrival form): online before the flight — free, eticket.migracion.gob.do"
+   ]
+  },
+  "CO": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Check-MIG form (Migración Colombia): online 72 h to 1 h before the flight — airlines may ask for it"
+   ]
+  },
+  "CR": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "In practice up to 30 days (extendable to 90 by immigration)"
+  },
+  "AR": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "BR": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "CL": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "PE": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "EC": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "BO": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "UY": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "PY": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "VE": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "GY": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "SR": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days"
+  },
+  "GT": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "HN": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "SV": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "NI": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "PA": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "BZ": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "JM": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days a year"
+  },
+  "BS": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days (unilateral)"
+  },
+  "BB": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": null,
+   "stay_rule": "Stay set by immigration on arrival (unilateral)"
+  },
+  "TT": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days (unilateral)"
+  },
+  "AG": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "DM": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "GD": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "VC": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "KN": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period"
+  },
+  "LC": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": null,
+   "stay_rule": "Stay set by immigration on arrival (unilateral)"
+  },
+  "CA": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "AU": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "evisa",
+   "authorization": {
+    "name": "Australian Visitor visa (subclass 600), apply online",
+    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600"
+   }
+  },
+  "NZ": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "FJ": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days"
+  },
+  "VU": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days"
+  },
+  "WS": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 60,
+   "stay_rule": "Up to 60 days"
+  },
+  "PW": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Up to 30 days"
+  },
+  "NR": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 14,
+   "stay_rule": "Up to 14 days"
+  },
+  "TO": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Up to 30 days (unilateral)"
+  },
+  "FM": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Up to 30 days (unilateral)"
+  },
+  "MH": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Up to 30 days (unilateral)"
+  },
+  "SB": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_required"
+  },
+  "PG": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "evisa",
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "TV": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": "visa_on_arrival",
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "BJ": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "BF": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "CM": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "CD": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "GQ": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "GA": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "GN": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "LR": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "MR": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "NG": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "SO": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "SS": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "TG": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "UG": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "BI": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "KM": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "DJ": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "ET": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "GW": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "MG": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "RW": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "SN": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "SL": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "ZM": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "ZW": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  },
+  "CI": {
+   "verified": 0,
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
+   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "status": null,
+   "max_stay_days": null,
+   "notes": "The Russian MFA lists a visa as required"
+  }
+ }
+}

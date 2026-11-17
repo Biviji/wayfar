@@ -90,3 +90,8 @@ with open(os.path.join(OUT, "wayfar-visa-rules.csv"), "w", newline="") as f:
     w = csv.writer(f); w.writerow(cols); w.writerows(row(x) for x in rules.values())
 v = sum(x["verified"] for x in rules.values()); c = sum(x["changed_from_dataset"] for x in rules.values())
 print(f"{len(rules)} rules, {v} verified, {c} corrected vs dataset, {len(policies)} policy files")
+
+# ---- verified passport rules (verified/passport-*.json) on top, e.g. Russian passport -> everywhere
+import apply_passport  # noqa: E402
+apply_passport.apply_sqlite(db)
+apply_passport.apply_json(os.path.join(OUT, "wayfar-visa.json"), db)

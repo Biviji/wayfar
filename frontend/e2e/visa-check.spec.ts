@@ -25,7 +25,7 @@ test("guests can check visa rules without an account", async ({ page }) => {
 });
 
 test("unconfirmed rules are never shown as certain", async ({ page }) => {
-  await page.goto("/visa-check?from=RU&to=TR&days=15");
+  await page.goto("/visa-check?from=RU&to=MZ&days=15");
   await expect(page.getByText("Not confirmed · Visa-free")).toBeVisible();
   await expect(page.getByText("Unconfirmed · Confirm with the embassy")).toBeVisible();
   await expect(page.getByText("Your 15-day trip:")).toBeVisible();
