@@ -7,3 +7,4 @@ export { SearchView } from "./ui/SearchView";
 export { HeaderSearch } from "./ui/HeaderSearch";
 export { useProfile } from "./api/people";
 export { FollowButton } from "./ui/PeopleParts";
+export { EditProfileDialog } from "./ui/EditProfileDialog";
