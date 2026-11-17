@@ -22,7 +22,6 @@ import {
   type EditProfileData,
   type EditProfileValues,
 } from "../model/editProfile";
-import { PencilIcon } from "./peopleIcons";
 import styles from "./people.module.css";
 
 const FORM_ID = "edit-profile";
@@ -116,7 +115,6 @@ export function EditProfileDialog({
       onClose={onClose}
       title="Edit profile"
       subtitle="Other travellers see this on your profile"
-      icon={<PencilIcon size={18} />}
       width={560}
       footer={
         <>

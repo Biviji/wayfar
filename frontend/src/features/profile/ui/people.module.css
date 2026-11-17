@@ -901,9 +901,6 @@ a.stat:hover dt {
 
 /* ---------- Edit profile ---------- */
 .photoRow {
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: var(--bg);
   display: flex;
   align-items: center;
   gap: 16px;
@@ -925,7 +922,7 @@ a.stat:hover dt {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 2px solid var(--bg);
+  border: 2px solid var(--surface);
   background: var(--accent);
   color: var(--surface);
   display: flex;
@@ -1088,7 +1085,6 @@ a.stat:hover dt {
     grid-template-columns: minmax(0, 1fr);
   }
   .photoRow {
-    padding: 12px;
     gap: 12px;
   }
 }
