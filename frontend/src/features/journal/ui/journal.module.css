@@ -372,7 +372,6 @@
   outline: none;
   border-color: var(--accent);
   background: var(--surface);
-  box-shadow: 0 0 0 3px rgba(30, 99, 233, 0.15);
 }
 .tagInput {
   min-height: 44px;
@@ -389,7 +388,6 @@
 .tagInput:focus-within {
   border-color: var(--accent);
   background: var(--surface);
-  box-shadow: 0 0 0 3px rgba(30, 99, 233, 0.15);
 }
 .tagInput input {
   flex: 1;

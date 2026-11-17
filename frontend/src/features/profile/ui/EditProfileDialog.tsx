@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { ApiError } from "@/shared/api/client";
 import { toast } from "@/shared/lib/toast";
@@ -70,12 +70,6 @@ export function EditProfileDialog({
   }, [open]);
 
   const bio = useWatch({ control, name: "bio" }) ?? "";
-  const handle = (useWatch({ control, name: "username" }) ?? "").trim().replace(/^@/, "");
-  const link = `${typeof window === "undefined" ? "" : window.location.host}/u/${
-    handle.toLowerCase() || "username"
-  }`;
-  const [copied, setCopied] = useState(false);
-
   const onSubmit = (values: EditProfileData) => {
     if (!isDirty) return onClose(); // nothing changed: no request, no "saved" toast
     save.mutate(values, {
@@ -98,16 +92,6 @@ export function EditProfileDialog({
     save.error instanceof ApiError && Object.keys(save.error.fieldErrors).length === 0
       ? save.error.message
       : null;
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(`${window.location.protocol}//${link}`);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch {
-      toast("Couldn't copy the link");
-    }
-  };
 
   return (
     <Dialog
@@ -159,22 +143,10 @@ export function EditProfileDialog({
                   autoCapitalize="none"
                   spellCheck={false}
                   aria-invalid={!!errors.username}
-                  aria-describedby={
-                    errors.username
-                      ? describedBy("ep-username", errors.username.message)
-                      : "ep-link"
-                  }
+                  aria-describedby={describedBy("ep-username", errors.username?.message)}
                   {...register("username")}
                 />
               </Field>
-            </div>
-            <div className={styles.linkRow}>
-              <span id="ep-link" className={styles.linkText}>
-                Your profile link: <b>{link}</b>
-              </span>
-              <button type="button" className={styles.linkCopy} onClick={copy} aria-live="polite">
-                {copied ? "Copied" : "Copy"}
-              </button>
             </div>
             <Field
               id="ep-location"

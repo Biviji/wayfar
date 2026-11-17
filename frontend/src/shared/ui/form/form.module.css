@@ -36,14 +36,10 @@
 .box:focus-within {
   border-color: var(--accent);
   background: var(--surface);
-  box-shadow: 0 0 0 3px rgba(30, 99, 233, 0.15);
 }
 .box[data-invalid="true"] {
   background: var(--field-error-bg);
   border-color: var(--field-error-border);
-}
-.box[data-invalid="true"]:focus-within {
-  box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.15);
 }
 .icon {
   flex-shrink: 0;

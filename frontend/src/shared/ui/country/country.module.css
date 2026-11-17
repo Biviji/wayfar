@@ -10,7 +10,6 @@
   border: 1px solid var(--accent);
   border-radius: 8px;
   background: var(--surface);
-  box-shadow: 0 0 0 3px rgba(30, 99, 233, 0.15);
 }
 .searchInput {
   flex-grow: 1;

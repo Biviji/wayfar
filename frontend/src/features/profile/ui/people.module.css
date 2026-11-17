@@ -490,7 +490,6 @@ a.stat:hover dt {
 .search input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(30, 99, 233, 0.15);
 }
 /* the list runs the page's width: its edge lines up with the tabs' line and the search */
 .list {
@@ -665,7 +664,6 @@ a.stat:hover dt {
   outline: none;
   border-color: var(--accent);
   background: var(--surface);
-  box-shadow: 0 0 0 3px rgba(30, 99, 233, 0.15);
 }
 .textarea[aria-invalid="true"] {
   background: var(--field-error-bg);
@@ -994,8 +992,7 @@ a.stat:hover dt {
   cursor: progress;
 }
 .photoButton:has(:focus-visible),
-.photoRemove:focus-visible,
-.linkCopy:focus-visible {
+.photoRemove:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -1017,40 +1014,6 @@ a.stat:hover dt {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
   align-items: start;
-}
-.linkRow {
-  margin-top: -6px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-.linkText {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-.linkText b {
-  font-weight: 500;
-  color: var(--ink);
-}
-.linkCopy {
-  flex-shrink: 0;
-  height: 26px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font:
-    600 12px var(--font-inter),
-    Inter,
-    system-ui,
-    sans-serif;
-  cursor: pointer;
 }
 .optional {
   margin-left: 4px;

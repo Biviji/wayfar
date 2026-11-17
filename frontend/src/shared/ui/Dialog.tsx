@@ -52,6 +52,9 @@ export function Dialog({
       style={{ width: `min(${width}px, calc(100vw - 32px))` }}
       aria-labelledby={titleId}
       onCancel={(e) => {
+        // a file input inside fires its own (bubbling) "cancel" when its picker closes;
+        // only the dialog's own cancel (Esc) closes it
+        if (e.target !== e.currentTarget) return;
         e.preventDefault(); // we decide when to close (keeps React state in charge)
         // a dialog opened from another one: Esc closes only this one (React would pass the
         // event on to the dialog it was opened from)
