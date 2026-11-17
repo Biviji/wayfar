@@ -124,17 +124,21 @@ export function TripHeader({
             </span>
           </p>
         </div>
-      </div>
-
-      <div className={styles.row}>
-        {nav}
+        {/* actions on the whole trip sit on the trip itself, apart from each tab's own */}
         {trip.is_mine ? (
           <div className={styles.actions}>
-            <button type="button" className={styles.button} onClick={() => open("share")}>
-              <ShareIcon size={15} /> Share
+            <button
+              type="button"
+              className={styles.button}
+              aria-label="Share"
+              onClick={() => open("share")}
+            >
+              <ShareIcon size={15} />
+              <span className={styles.label}>Share</span>
             </button>
-            <Link href={`/trips/${trip.id}/edit`} className={styles.button}>
-              <PencilIcon size={15} /> Edit trip
+            <Link href={`/trips/${trip.id}/edit`} className={styles.button} aria-label="Edit trip">
+              <PencilIcon size={15} />
+              <span className={styles.label}>Edit trip</span>
             </Link>
             <button
               type="button"
@@ -149,6 +153,8 @@ export function TripHeader({
           </div>
         ) : null}
       </div>
+
+      <div className={styles.row}>{nav}</div>
 
       {trip.is_mine ? (
         <>

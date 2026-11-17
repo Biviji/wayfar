@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { DocumentsView } from "@/features/documents";
 import { ScheduleView, useBookings, usePlanItems } from "@/features/itinerary";
 import { JournalView, type PlanDay } from "@/features/journal";
 import { useProfile } from "@/features/profile";
@@ -27,16 +28,28 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
   const me = useProfile("me");
   const pathname = usePathname();
   const panel = useRef<HTMLDivElement>(null);
-  const shownPath = useRef(pathname);
+  const shownTab = useRef<TabKey | null>(null);
   // the tab you just clicked shows as active straight away, before the address changes
   const [clicked, setClicked] = useState<{ href: string; from: string } | null>(null);
+  // any address change (the click landing, Back, a link) ends the optimistic state
+  const [seenPath, setSeenPath] = useState(pathname);
+  if (seenPath !== pathname) {
+    setSeenPath(pathname);
+    setClicked(null);
+  }
   const active = clicked && clicked.from === pathname ? clicked.href : pathname;
 
-  // switching tabs: the new tab eases in, like the My trips tabs (no remount, so a tab you
-  // visited before stays ready)
+  // The three tabs render here, not from their routes: the clicked tab shows at once (no
+  // empty frame while its route loads), and a tab you opened before stays mounted, hidden.
+  // The address still changes, so links, Back and reloads land on the right tab.
+  const current = tabOf(tripId, active);
+  const [opened, setOpened] = useState<TabKey[]>([]);
+  if (current && !opened.includes(current)) setOpened([...opened, current]);
+
+  // switching tabs: the new tab eases in, like the My trips tabs
   useEffect(() => {
-    if (shownPath.current === pathname) return;
-    shownPath.current = pathname;
+    if (shownTab.current === current) return;
+    shownTab.current = current;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     panel.current?.animate(
       [
@@ -45,7 +58,7 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
       ],
       { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
     );
-  }, [pathname]);
+  }, [current]);
 
   // the tab's own content always renders (it shows its own loading), so Next.js can prepare
   // it ahead and switching tabs is instant
@@ -134,9 +147,35 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
           </nav>
         }
       />
-      <div ref={panel}>{children}</div>
+      <div ref={panel}>
+        {current
+          ? TABS.filter((k) => opened.includes(k) || k === current).map((k) => (
+              <div key={k} hidden={k !== current}>
+                {k === "schedule" ? (
+                  <TripScheduleTab tripId={tripId} />
+                ) : k === "documents" ? (
+                  <DocumentsView tripId={tripId} />
+                ) : (
+                  <TripJournalTab tripId={tripId} />
+                )}
+              </div>
+            ))
+          : children}
+      </div>
     </div>
   );
+}
+
+const TABS = ["schedule", "documents", "journal"] as const;
+type TabKey = (typeof TABS)[number];
+
+/** Which tab an address shows (null for anything else under the trip). */
+function tabOf(tripId: string, path: string): TabKey | null {
+  const base = `/trips/${tripId}`;
+  if (path === base) return "schedule";
+  if (path === `${base}/documents`) return "documents";
+  if (path === `${base}/journal`) return "journal";
+  return null;
 }
 
 /** The Schedule tab: the week calendar, or what's missing for one. */
