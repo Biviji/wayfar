@@ -89,3 +89,9 @@ export const RouteIcon = (p: P) => (
     <path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5" />
   </Icon>
 );
+export const CameraIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+    <circle cx="12" cy="13" r="3.5" />
+  </Icon>
+);

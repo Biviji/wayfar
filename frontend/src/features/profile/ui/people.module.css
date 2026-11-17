@@ -393,7 +393,7 @@ a.stat:hover dt {
 .follow {
   border: 0;
   background: var(--accent);
-  color: #fff;
+  color: var(--surface);
 }
 .follow:hover {
   background: var(--accent-hover);
@@ -777,7 +777,7 @@ a.stat:hover dt {
 .countryChip[aria-pressed="true"] {
   border-color: var(--accent);
   background: var(--accent);
-  color: #fff;
+  color: var(--surface);
 }
 .countryChip:focus-visible {
   outline: 2px solid var(--accent);
@@ -899,23 +899,62 @@ a.stat:hover dt {
   color: var(--text-muted);
 }
 
-/* ---------- profile photo (Edit profile) ---------- */
+/* ---------- Edit profile ---------- */
 .photoRow {
-  margin-bottom: 18px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--divider);
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg);
   display: flex;
   align-items: center;
   gap: 16px;
 }
+/* the photo is a picker too, with a camera badge */
+.photoPick {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.photoPick[data-busy] {
+  cursor: progress;
+}
+.photoBadge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  background: var(--accent);
+  color: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photoPick:hover .photoBadge {
+  background: var(--accent-hover, var(--accent));
+}
+.photoProgress {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(20, 24, 32, 0.55);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .photoText {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   min-width: 0;
 }
 .photoLabel {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -924,10 +963,11 @@ a.stat:hover dt {
   color: var(--text-muted);
 }
 .photoActions {
-  margin-top: 6px;
+  margin-top: 8px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .photoButton,
 .photoRemove {
@@ -957,7 +997,8 @@ a.stat:hover dt {
   cursor: progress;
 }
 .photoButton:has(:focus-visible),
-.photoRemove:focus-visible {
+.photoRemove:focus-visible,
+.linkCopy:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -968,6 +1009,88 @@ a.stat:hover dt {
 }
 .photoRemove:hover {
   background: var(--status-denied-bg);
+}
+.photoRemove:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+/* name and username side by side, stacked on phones */
+.formPair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.linkRow {
+  margin-top: -6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.linkText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.linkText b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.linkCopy {
+  flex-shrink: 0;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font:
+    600 12px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.optional {
+  margin-left: 4px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.bioField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bioLabelRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bioLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.counter[data-over] {
+  color: var(--status-denied-text);
+}
+.bioError {
+  font-size: 12px;
+  color: var(--status-denied-text);
+}
+@media (max-width: 520px) {
+  .formPair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .photoRow {
+    padding: 12px;
+    gap: 12px;
+  }
 }
 .avatar img {
   width: 100%;

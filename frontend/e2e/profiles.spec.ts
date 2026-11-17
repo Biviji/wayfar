@@ -13,8 +13,8 @@ test("travellers edit their profile, follow each other and manage followers", as
   await expect(v.getByRole("heading", { level: 1, name: "Viktoria Ivanova" })).toBeVisible();
   await expect(v.getByText(/never shown/)).toBeVisible();
   await v.getByRole("button", { name: "Edit profile" }).click();
-  await v.getByLabel("Home town (optional)").fill("Kuala Lumpur, Malaysia");
-  await v.getByLabel("Bio (optional)").fill("Plans every trip in a spreadsheet.");
+  await v.getByLabel("Home town").fill("Kuala Lumpur, Malaysia");
+  await v.getByLabel("Bio").fill("Plans every trip in a spreadsheet.");
   await v.getByRole("button", { name: "Save" }).click();
   await expect(v.getByText("Plans every trip in a spreadsheet.")).toBeVisible();
   await expect(v.getByText(`@${viktoria.handle} · Kuala Lumpur, Malaysia`)).toBeVisible();
