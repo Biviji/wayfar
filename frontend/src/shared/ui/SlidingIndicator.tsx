@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import { inViewTransition, useViewTransitionName } from "@/shared/lib/viewTransition";
 import styles from "./slidingIndicator.module.css";
 
 const ACTIVE =
@@ -22,6 +23,7 @@ export function SlidingIndicator({
   variant?: "pill" | "solid" | "underline";
 }) {
   const ref = useRef<HTMLSpanElement>(null);
+  const vt = useViewTransitionName("indicator");
 
   useLayoutEffect(() => {
     const el = ref.current;
@@ -46,7 +48,8 @@ export function SlidingIndicator({
         el.style.transform = `translate3d(${active.offsetLeft}px, ${top}px, 0)`;
         el.style.opacity = "1";
       };
-      if (placed) return apply();
+      // in a smooth swap the page transition does the glide: jump to the end state
+      if (placed && !inViewTransition()) return apply();
       // first placement: jump there, no glide from the corner
       el.style.transition = "none";
       apply();
@@ -72,5 +75,12 @@ export function SlidingIndicator({
     };
   }, [variant]);
 
-  return <span ref={ref} aria-hidden="true" className={styles[variant]} />;
+  return (
+    <span
+      ref={ref}
+      aria-hidden="true"
+      className={`${styles[variant]} ${vt.className}`}
+      style={vt.style}
+    />
+  );
 }

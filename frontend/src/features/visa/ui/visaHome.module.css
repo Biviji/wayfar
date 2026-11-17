@@ -197,18 +197,11 @@
   outline-offset: 2px;
 }
 
-/* the results fade in when the filter or view changes */
+/* the results cross-fade when the filter changes (shared/lib/viewTransition) */
 .results {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  animation: panel-in 380ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-@keyframes panel-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 6px, 0);
-  }
 }
 
 .passportPrompt {

@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ApiError } from "@/shared/api/client";
 import { useIsClient } from "@/shared/lib/hooks";
+import { smoothly, useViewTransitionName } from "@/shared/lib/viewTransition";
 import { toast } from "@/shared/lib/toast";
 import { AlertIcon, Bone, MapIcon, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 import {
@@ -27,8 +28,18 @@ export function PeopleView({ profileRef }: { profileRef: ProfileRef }) {
   // the top bar may load the same profile before this part hydrates: wait, so both renders match
   const hydrated = useIsClient();
   const params = useSearchParams();
-  const kind: PeopleKind = params.get("tab") === "following" ? "following" : "followers";
-  const q = params.get("q")?.trim() ?? "";
+  const fromUrl: PeopleKind = params.get("tab") === "following" ? "following" : "followers";
+  // the list switches at once (smoothly); the address follows. Back/forward update it too.
+  const [kind, setKind] = useState<PeopleKind>(fromUrl);
+  const [seenUrl, setSeenUrl] = useState(fromUrl);
+  if (seenUrl !== fromUrl) {
+    setSeenUrl(fromUrl);
+    setKind(fromUrl);
+  }
+  const router = useRouter();
+  const panelVt = useViewTransitionName("panel");
+  // a search belongs to one list: switching lists starts without it
+  const q = kind === fromUrl ? (params.get("q")?.trim() ?? "") : "";
   const base = profileRef === "me" ? "/u/me" : `/u/${profileRef}`;
 
   if (owner.isError) {
@@ -66,6 +77,18 @@ export function PeopleView({ profileRef }: { profileRef: ProfileRef }) {
               className={styles.tab}
               aria-current={kind === k ? "page" : undefined}
               scroll={false}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // new tab
+                e.preventDefault();
+                if (k === kind) return;
+                smoothly(() => setKind(k));
+                router.push(
+                  k === "followers" ? `${base}/followers` : `${base}/followers?tab=following`,
+                  {
+                    scroll: false,
+                  },
+                );
+              }}
             >
               {k === "followers" ? "Followers" : "Following"}
               {profile ? ` ${formatCount(profile.stats[k])}` : ""}
@@ -75,7 +98,9 @@ export function PeopleView({ profileRef }: { profileRef: ProfileRef }) {
         <SearchBox key={kind} kind={kind} initial={q} />
       </div>
 
-      <PeopleList username={profile?.username} kind={kind} q={q} mine={mine} />
+      <div {...panelVt}>
+        <PeopleList username={profile?.username} kind={kind} q={q} mine={mine} />
+      </div>
     </div>
   );
 }

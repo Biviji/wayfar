@@ -3,16 +3,11 @@
   flex-direction: column;
   gap: 20px;
   flex-grow: 1;
-  transition:
-    opacity 220ms ease,
-    transform 220ms ease,
-    filter 220ms ease;
+  transition: opacity 240ms ease;
 }
-/* the old page eases back while the next one loads */
+/* the old page softly steps back while the next one loads (never blank, never blurred) */
 .page[data-leaving] {
-  opacity: 0.35;
-  transform: translate3d(0, -4px, 0) scale(0.995);
-  filter: blur(2px);
+  opacity: 0.72;
   pointer-events: none;
 }
 

@@ -87,3 +87,56 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Smooth swaps (shared/lib/viewTransition): the old view fades out while the new one fades
+   in, panels ease to their new height and sliding highlights glide. Never blank. */
+::view-transition-group(*) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* a panel keeps its proportions while its box eases to the new height */
+::view-transition-old(*.vt-panel),
+::view-transition-new(*.vt-panel) {
+  height: auto;
+  object-fit: none;
+  object-position: top;
+  overflow: clip;
+}
+::view-transition-new(*.vt-panel) {
+  animation-name: vt-panel-in;
+}
+::view-transition-old(*.vt-panel) {
+  animation-name: vt-panel-out;
+}
+::view-transition-group(*.vt-panel) {
+  overflow: clip;
+}
+@keyframes vt-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+}
+@keyframes vt-panel-out {
+  to {
+    opacity: 0;
+  }
+}
+.vt-panel {
+  view-transition-class: vt-panel;
+}
+.vt-indicator {
+  view-transition-class: vt-indicator;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

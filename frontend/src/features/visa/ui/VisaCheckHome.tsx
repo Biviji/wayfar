@@ -6,6 +6,7 @@ import { useWatch } from "react-hook-form";
 import { useCountries } from "@/shared/api/countries";
 import { CountryFlag } from "@/shared/ui/CountryFlag";
 import { Dialog } from "@/shared/ui/Dialog";
+import { smoothly, useViewTransitionName } from "@/shared/lib/viewTransition";
 import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import { useDestinations, type DestinationStatus } from "../api/visa";
 import { formatDatasetDate, visaDataset } from "../model/dataset";
@@ -83,7 +84,7 @@ export function VisaCheckHome({ passport, onSubmit, onPassportChange }: VisaChec
       <Explore
         passport={currentPassport}
         filter={filter}
-        onFilter={setFilter}
+        onFilter={(f) => smoothly(() => setFilter(f))}
         onPick={pick}
         onChoosePassport={() => setFocus("passport")}
       />
@@ -128,6 +129,7 @@ function Explore({
   const [officialOnly, setOfficialOnly] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
+  const panelVt = useViewTransitionName("panel");
 
   const byCode = new Map(statuses.data?.map((d) => [d.code, d]));
   const all: Row[] = (countries.data ?? [])
@@ -211,7 +213,7 @@ function Explore({
             aria-checked={officialOnly}
             className={styles.switch}
             title="Show only rules checked against an official government source"
-            onClick={() => setOfficialOnly((v) => !v)}
+            onClick={() => smoothly(() => setOfficialOnly((v) => !v))}
           >
             <span className={styles.switchTrack} aria-hidden="true">
               <span className={styles.switchKnob} />
@@ -237,8 +239,8 @@ function Explore({
         id="vc-destinations"
         role="region"
         aria-label={filterLabel}
-        key={active}
-        className={styles.results}
+        className={`${styles.results} ${panelVt.className}`}
+        style={panelVt.style}
       >
         {error ? (
           <p role="alert" className={styles.empty}>

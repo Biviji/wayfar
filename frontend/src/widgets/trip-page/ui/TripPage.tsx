@@ -9,6 +9,7 @@ import { JournalView, type PlanDay } from "@/features/journal";
 import { useProfile } from "@/features/profile";
 import { EntryRequirementsPanel, TripHeader, useTrip, type Trip } from "@/features/trips";
 import { ApiError } from "@/shared/api/client";
+import { smoothly, useViewTransitionName } from "@/shared/lib/viewTransition";
 import { ArrowLeftIcon } from "@/shared/ui/icons";
 import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import { AlertIcon, MapIcon, Skeleton, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
@@ -42,6 +43,7 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
   // The address still changes, so links, Back and reloads land on the right tab.
   const current = tabOf(tripId, active);
   const [opened, setOpened] = useState<TabKey[]>([]);
+  const panelVt = useViewTransitionName("panel");
   if (current && !opened.includes(current)) setOpened([...opened, current]);
 
   // the tab's own content always renders (it shows its own loading), so Next.js can prepare
@@ -122,7 +124,7 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
                 scroll={false}
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // new tab
-                  setClicked({ href: tab.href, from: pathname });
+                  smoothly(() => setClicked({ href: tab.href, from: pathname }));
                 }}
               >
                 {tab.label}
@@ -131,7 +133,7 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
           </nav>
         }
       />
-      <div>
+      <div {...panelVt}>
         {current
           ? TABS.filter((k) => opened.includes(k) || k === current).map((k) => (
               <div key={k} hidden={k !== current}>

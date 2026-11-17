@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { ApiError } from "@/shared/api/client";
 import { useIsClient } from "@/shared/lib/hooks";
+import { smoothly, useViewTransitionName } from "@/shared/lib/viewTransition";
 import {
   AlertIcon,
   Bone,
@@ -56,9 +57,18 @@ export function ProfileView({
 }) {
   const query = useProfile(profileRef);
   const params = useSearchParams();
-  const tab: TabId = TABS.some((t) => t.id === params.get("tab"))
+  const fromUrl: TabId = TABS.some((t) => t.id === params.get("tab"))
     ? (params.get("tab") as TabId)
     : "trips";
+  // the tab switches at once (smoothly); the address follows. Back/forward update it too.
+  const [tab, setTab] = useState<TabId>(fromUrl);
+  const [seenUrl, setSeenUrl] = useState(fromUrl);
+  if (seenUrl !== fromUrl) {
+    setSeenUrl(fromUrl);
+    setTab(fromUrl);
+  }
+  const router = useRouter();
+  const panelVt = useViewTransitionName("panel");
 
   // the top bar may load the same profile before this part hydrates: show the skeleton the
   // server rendered until hydration, so both renders match
@@ -113,6 +123,13 @@ export function ProfileView({
             className={styles.tab}
             aria-current={tab === t.id ? "page" : undefined}
             scroll={false}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // new tab
+              e.preventDefault();
+              if (t.id === tab) return;
+              smoothly(() => setTab(t.id));
+              router.push(t.id === "trips" ? base : `${base}?tab=${t.id}`, { scroll: false });
+            }}
           >
             {t.label}
           </Link>
@@ -127,23 +144,25 @@ export function ProfileView({
         </p>
       ) : null}
       <div className={styles.body}>
-        {tab === "trips" && renderTrips ? (
-          <div>
-            {renderTrips({
-              username: profile.username,
-              isMine: mine,
-              firstName: profile.name.split(" ")[0],
-            })}
-          </div>
-        ) : tab === "countries" ? (
-          <CountriesTab
-            username={profile.username}
-            firstName={profile.name.split(" ")[0]}
-            isMine={mine}
-          />
-        ) : (
-          <TabContent tab={tab} profile={profile} />
-        )}
+        <div {...panelVt}>
+          {tab === "trips" && renderTrips ? (
+            <div>
+              {renderTrips({
+                username: profile.username,
+                isMine: mine,
+                firstName: profile.name.split(" ")[0],
+              })}
+            </div>
+          ) : tab === "countries" ? (
+            <CountriesTab
+              username={profile.username}
+              firstName={profile.name.split(" ")[0]}
+              isMine={mine}
+            />
+          ) : (
+            <TabContent tab={tab} profile={profile} />
+          )}
+        </div>
         <aside className={styles.side} aria-label="More about this traveller">
           {mine ? <NewFollowers username={profile.username} /> : null}
           <section className={`${styles.card} ${styles.sideCard}`}>

@@ -76,24 +76,21 @@ export function PageTransition({ children }: { children: ReactNode }) {
       parts.forEach((part, i) =>
         part.animate(
           [
-            { opacity: 0, transform: "translate3d(0, 8px, 0)" },
+            { opacity: 0.55, transform: "translate3d(0, 6px, 0)" },
             { opacity: 1, transform: "none" },
           ],
-          { duration: 420, delay: i * 40, easing: EASE_OUT, fill: "backwards" },
+          { duration: 380, delay: i * 30, easing: EASE_OUT, fill: "backwards" },
         ),
       );
       return;
     }
     el.animate(
+      // from where the old page left off: a soft settle, not a flash from nothing
       [
-        {
-          opacity: wasLeaving ? 0.2 : 0,
-          transform: "translate3d(0, 14px, 0)",
-          filter: "blur(6px)",
-        },
-        { opacity: 1, transform: "none", filter: "blur(0)" },
+        { opacity: wasLeaving ? 0.72 : 0.6, transform: "translate3d(0, 6px, 0)" },
+        { opacity: 1, transform: "none" },
       ],
-      { duration: 520, easing: EASE_OUT },
+      { duration: 380, easing: EASE_OUT },
     );
   }, [pathname]);
 

@@ -15,6 +15,7 @@ import {
 import { AlertIcon as StateAlertIcon, Bone, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 import { useTrips, type Trip } from "../api/trips";
 import { TripCard, TripRow } from "./TripCards";
+import { smoothly, useViewTransitionName } from "@/shared/lib/viewTransition";
 import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import styles from "./trips.module.css";
 
@@ -38,9 +39,17 @@ export function MyTripsView() {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const tab: Tab = TABS.some((t) => t.id === params.get("tab"))
+  const fromUrl: Tab = TABS.some((t) => t.id === params.get("tab"))
     ? (params.get("tab") as Tab)
     : "upcoming";
+  // the tab switches at once (smoothly); the address follows. Back/forward update it too.
+  const [tab, setTab] = useState<Tab>(fromUrl);
+  const [seenUrl, setSeenUrl] = useState(fromUrl);
+  if (seenUrl !== fromUrl) {
+    setSeenUrl(fromUrl);
+    setTab(fromUrl);
+  }
+  const panelVt = useViewTransitionName("panel");
   const [query, setQuery] = useState("");
 
   const head = (
@@ -116,6 +125,8 @@ export function MyTripsView() {
   const pastPreview = tab === "upcoming" ? all.filter((t) => t.state === "past" && matches(t)) : [];
 
   const select = (next: Tab) => {
+    if (next === tab) return;
+    smoothly(() => setTab(next));
     const p = new URLSearchParams(params);
     if (next === "upcoming") p.delete("tab");
     else p.set("tab", next);
@@ -155,13 +166,7 @@ export function MyTripsView() {
         </label>
       </div>
 
-      <div
-        key={tab}
-        id="trips-panel"
-        role="tabpanel"
-        aria-labelledby={`tab-${tab}`}
-        className={styles.panelIn}
-      >
+      <div id="trips-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} {...panelVt}>
         {tab === "past" ? (
           shown.length ? (
             <ul className={`${styles.card} ${styles.rows}`}>
