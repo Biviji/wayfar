@@ -109,25 +109,31 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
 
   return (
     <div className={styles.page}>
-      <TripHeader trip={t} deleteLines={deleteLines} shareUrl={shareUrl} />
-      <nav className={styles.tabs} aria-label="Trip sections">
-        <SlidingIndicator variant="underline" />
-        {tabs.map((tab) => (
-          <Link
-            key={tab.href}
-            href={tab.href}
-            className={styles.tab}
-            aria-current={active === tab.href ? "page" : undefined}
-            scroll={false}
-            onClick={(e) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // new tab
-              setClicked({ href: tab.href, from: pathname });
-            }}
-          >
-            {tab.label}
-          </Link>
-        ))}
-      </nav>
+      <TripHeader
+        trip={t}
+        deleteLines={deleteLines}
+        shareUrl={shareUrl}
+        nav={
+          <nav className={styles.tabs} aria-label="Trip sections">
+            <SlidingIndicator variant="underline" />
+            {tabs.map((tab) => (
+              <Link
+                key={tab.href}
+                href={tab.href}
+                className={styles.tab}
+                aria-current={active === tab.href ? "page" : undefined}
+                scroll={false}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // new tab
+                  setClicked({ href: tab.href, from: pathname });
+                }}
+              >
+                {tab.label}
+              </Link>
+            ))}
+          </nav>
+        }
+      />
       <div ref={panel}>{children}</div>
     </div>
   );

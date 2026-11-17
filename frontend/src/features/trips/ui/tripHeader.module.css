@@ -112,21 +112,29 @@
   gap: 6px;
 }
 
+/* the trip's tabs and its actions on one line, over one grey rule */
 .row {
+  margin-top: 4px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: inset 0 -1px 0 var(--border);
+}
+.row > nav {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 .actions {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-bottom: 4px;
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
 }
 .button {
-  height: 38px;
-  padding: 0 16px;
+  height: 36px;
+  padding: 0 14px;
   border: 1px solid var(--control-border);
   border-radius: 999px;
   background: var(--surface);
@@ -135,12 +143,18 @@
   align-items: center;
   gap: 8px;
   font:
-    600 14px var(--font-inter),
+    600 13px var(--font-inter),
     Inter,
     system-ui,
     sans-serif;
   text-decoration: none;
   cursor: pointer;
+}
+/* Delete is an icon: there, but not competing with Share and Edit */
+.button[data-danger] {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
 }
 .button:hover {
   border-color: var(--accent);
@@ -151,6 +165,13 @@
 }
 .button[data-danger]:hover {
   border-color: var(--status-denied-text);
+}
+@media (max-width: 640px) {
+  .row {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 8px;
+  }
 }
 .button:focus-visible,
 .back:focus-visible,

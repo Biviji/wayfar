@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { daysInclusive, todayIso } from "@/shared/lib/dates";
 import { toast } from "@/shared/lib/toast";
 import { CountryFlag } from "@/shared/ui/CountryFlag";
@@ -35,12 +35,15 @@ export function TripHeader({
   trip,
   deleteLines,
   shareUrl,
+  nav,
 }: {
   trip: Trip;
   /** What deleting removes ("Itinerary: 15 days, 42 activities"). */
   deleteLines: string[];
   /** The trip's address for others (on your profile), once you're known. */
   shareUrl: string | null;
+  /** The trip's tabs, on the same line as the actions. */
+  nav?: ReactNode;
 }) {
   const photo = coverPhoto(trip.destination);
   const params = useSearchParams();
@@ -124,21 +127,24 @@ export function TripHeader({
       </div>
 
       <div className={styles.row}>
+        {nav}
         {trip.is_mine ? (
           <div className={styles.actions}>
             <button type="button" className={styles.button} onClick={() => open("share")}>
-              <ShareIcon size={16} /> Share
+              <ShareIcon size={15} /> Share
             </button>
             <Link href={`/trips/${trip.id}/edit`} className={styles.button}>
-              <PencilIcon size={16} /> Edit trip
+              <PencilIcon size={15} /> Edit trip
             </Link>
             <button
               type="button"
               className={styles.button}
               data-danger=""
               onClick={() => open("delete")}
+              aria-label="Delete trip"
+              title="Delete trip"
             >
-              <TrashIcon size={16} /> Delete
+              <TrashIcon size={16} />
             </button>
           </div>
         ) : null}

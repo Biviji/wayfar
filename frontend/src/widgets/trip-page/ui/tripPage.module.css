@@ -6,10 +6,9 @@
 }
 .tabs {
   position: relative;
-  margin-top: -4px;
   display: flex;
   gap: 28px;
-  box-shadow: inset 0 -1px 0 var(--border); /* the grey line, under the gliding underline */
+  /* the grey line is the header row's, under the tabs and the actions */
   overflow-x: auto;
   overflow-y: hidden; /* the underline must never add a vertical scrollbar */
   scrollbar-width: none;
