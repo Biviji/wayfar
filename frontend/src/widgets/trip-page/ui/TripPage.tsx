@@ -6,16 +6,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ScheduleView, useBookings, usePlanItems } from "@/features/itinerary";
 import { JournalView, type PlanDay } from "@/features/journal";
 import { useProfile } from "@/features/profile";
-import {
-  EntryRequirementsPanel,
-  TripHeader,
-  useTrip,
-  visaPill,
-  type Trip,
-  type TripChip,
-} from "@/features/trips";
+import { EntryRequirementsPanel, TripHeader, useTrip, type Trip } from "@/features/trips";
 import { ApiError } from "@/shared/api/client";
-import { ArrowLeftIcon, ShieldCheckIcon } from "@/shared/ui/icons";
+import { ArrowLeftIcon } from "@/shared/ui/icons";
 import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import { AlertIcon, MapIcon, Skeleton, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 import styles from "./tripPage.module.css";
@@ -93,33 +86,8 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
 
   const t = trip.data;
   const total = t.days ?? 0;
-  const plannedDays = new Set(items.data?.map((i) => i.day) ?? []).size;
   const activities = items.data?.length ?? 0;
   const booked = bookings.data?.length ?? 0;
-
-  const chips: TripChip[] = [];
-  const visa = visaPill(t.visa);
-  if (visa) {
-    chips.push({
-      label: visa.text,
-      tone:
-        visa.tone === "ok"
-          ? "ok"
-          : visa.tone === "bad"
-            ? "bad"
-            : visa.tone === "neutral"
-              ? "neutral"
-              : "info",
-      icon: visa.tone === "ok" ? <ShieldCheckIcon size={12} /> : undefined,
-      // the source, "confirm with the embassy" and "border officials decide" live there
-      href: `/trips/${t.id}/entry-requirements`,
-    });
-  }
-  if (total)
-    chips.push({
-      label: `Itinerary ${plannedDays} / ${plural(total, "day")}`,
-      tone: plannedDays >= total ? "ok" : "info",
-    });
 
   const deleteLines = [
     total
@@ -141,7 +109,7 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
 
   return (
     <div className={styles.page}>
-      <TripHeader trip={t} chips={chips} deleteLines={deleteLines} shareUrl={shareUrl} />
+      <TripHeader trip={t} deleteLines={deleteLines} shareUrl={shareUrl} />
       <nav className={styles.tabs} aria-label="Trip sections">
         <SlidingIndicator variant="underline" />
         {tabs.map((tab) => (

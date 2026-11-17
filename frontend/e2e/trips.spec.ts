@@ -23,9 +23,9 @@ test("plan a trip, see it in My trips, edit it and delete it", async ({ browser 
   await page.getByRole("button", { name: "Save as draft" }).click();
   await expect(page).toHaveURL(/\/trips\/[0-9a-f-]{36}$/);
   await expect(page.getByRole("heading", { name: "Georgia trip" })).toBeVisible();
-  // the visa chip opens the full rule: for this traveller's own passport, never shown as
-  // certain if unverified, and always with the border-officials line
-  await page.getByRole("list", { name: "Trip status" }).getByRole("link").first().click();
+  // the full entry rule: for this traveller's own passport, never shown as certain if
+  // unverified, and always with the border-officials line
+  await page.goto(`${page.url()}/entry-requirements`);
   await expect(page.getByText(/Final entry decisions are made by border officials/)).toBeVisible();
   await expect(page.getByText(/For your passport \(RU\) entering Georgia/)).toBeVisible();
   await page.getByRole("link", { name: "Georgia trip" }).click();

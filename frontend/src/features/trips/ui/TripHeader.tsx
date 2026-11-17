@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState } from "react";
 import { daysInclusive, todayIso } from "@/shared/lib/dates";
 import { toast } from "@/shared/lib/toast";
 import { CountryFlag } from "@/shared/ui/CountryFlag";
@@ -24,30 +24,19 @@ import { useDeleteTrip, useUpdateTrip, type Trip, type Visibility } from "../api
 import { countdown, coverPhoto, formatRange, plural, VISIBILITY } from "../model/format";
 import styles from "./tripHeader.module.css";
 
-/** A small status pill under the cover ("Documents 6 / 6"). */
-export interface TripChip {
-  label: string;
-  tone: "ok" | "info" | "warn" | "bad" | "neutral";
-  icon?: ReactNode;
-  /** Opens more about it (the visa chip opens the entry requirements). */
-  href?: string;
-}
-
 /** The ?dialog= the header opens (deep-linkable, closes with Back). */
 type HeaderDialog = "share" | "delete";
 
 /**
  * wayfar trip-pages TripHeader: back link, cover photo with the trip's status, title and meta,
- * then status chips and Share / Edit trip / Delete. Shown once above the trip's tabs.
+ * then Share / Edit trip / Delete. Shown once above the trip's tabs.
  */
 export function TripHeader({
   trip,
-  chips,
   deleteLines,
   shareUrl,
 }: {
   trip: Trip;
-  chips: TripChip[];
   /** What deleting removes ("Itinerary: 15 days, 42 activities"). */
   deleteLines: string[];
   /** The trip's address for others (on your profile), once you're known. */
@@ -135,23 +124,6 @@ export function TripHeader({
       </div>
 
       <div className={styles.row}>
-        <ul className={styles.chips} aria-label="Trip status">
-          {chips.map((c) => (
-            <li key={c.label}>
-              {c.href ? (
-                <Link href={c.href} className={styles.chip} data-tone={c.tone} data-link="">
-                  {c.icon}
-                  {c.label}
-                </Link>
-              ) : (
-                <span className={styles.chip} data-tone={c.tone}>
-                  {c.icon}
-                  {c.label}
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
         {trip.is_mine ? (
           <div className={styles.actions}>
             <button type="button" className={styles.button} onClick={() => open("share")}>
