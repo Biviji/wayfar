@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { DocumentsView } from "@/features/documents";
 import { ScheduleView, useBookings, usePlanItems } from "@/features/itinerary";
 import { JournalView, type PlanDay } from "@/features/journal";
@@ -27,8 +27,6 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
   const bookings = useBookings(tripId);
   const me = useProfile("me");
   const pathname = usePathname();
-  const panel = useRef<HTMLDivElement>(null);
-  const shownTab = useRef<TabKey | null>(null);
   // the tab you just clicked shows as active straight away, before the address changes
   const [clicked, setClicked] = useState<{ href: string; from: string } | null>(null);
   // any address change (the click landing, Back, a link) ends the optimistic state
@@ -45,20 +43,6 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
   const current = tabOf(tripId, active);
   const [opened, setOpened] = useState<TabKey[]>([]);
   if (current && !opened.includes(current)) setOpened([...opened, current]);
-
-  // switching tabs: the new tab eases in, like the My trips tabs
-  useEffect(() => {
-    if (shownTab.current === current) return;
-    shownTab.current = current;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    panel.current?.animate(
-      [
-        { opacity: 0, transform: "translate3d(0, 8px, 0)" },
-        { opacity: 1, transform: "none" },
-      ],
-      { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-    );
-  }, [current]);
 
   // the tab's own content always renders (it shows its own loading), so Next.js can prepare
   // it ahead and switching tabs is instant
@@ -147,7 +131,7 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
           </nav>
         }
       />
-      <div ref={panel}>
+      <div>
         {current
           ? TABS.filter((k) => opened.includes(k) || k === current).map((k) => (
               <div key={k} hidden={k !== current}>
