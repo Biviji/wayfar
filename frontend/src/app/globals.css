@@ -99,6 +99,14 @@ body {
   animation-duration: 260ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* the page around the panels (header, cover, tab labels) doesn't fade at all: it shows its
+   new state at once, so nothing outside the panel can wash out or flicker */
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
 /* a panel keeps its proportions while its box eases to the new height */
 ::view-transition-old(*.vt-panel),
 ::view-transition-new(*.vt-panel) {

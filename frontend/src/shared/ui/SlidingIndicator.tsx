@@ -48,7 +48,8 @@ export function SlidingIndicator({
         el.style.transform = `translate3d(${active.offsetLeft}px, ${top}px, 0)`;
         el.style.opacity = "1";
       };
-      // in a smooth swap the page transition does the glide: jump to the end state
+      // in a smooth swap jump to the end state: an underline is lifted out and glided by the
+      // transition; a pill (under its label) moves with the new view instead of lagging behind
       if (placed && !inViewTransition()) return apply();
       // first placement: jump there, no glide from the corner
       el.style.transition = "none";
@@ -79,8 +80,9 @@ export function SlidingIndicator({
     <span
       ref={ref}
       aria-hidden="true"
-      className={`${styles[variant]} ${vt.className}`}
-      style={vt.style}
+      // only underlines are lifted: they never sit under text, a lifted pill would hide its label
+      className={variant === "underline" ? `${styles[variant]} ${vt.className}` : styles[variant]}
+      style={variant === "underline" ? vt.style : undefined}
     />
   );
 }

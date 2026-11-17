@@ -26,6 +26,12 @@ function isStepChange(from: string, to: string) {
   const b = flowOf(to);
   return !!a && !!b && (a === b || a === "new");
 }
+/** A trip's own tabs (Schedule, Documents, Journal): one page, the tabs swap themselves. */
+const TRIP_TAB = /^\/trips\/([^/]+)(?:\/(?:documents|journal))?$/;
+function isTabChange(from: string, to: string) {
+  const a = TRIP_TAB.exec(from)?.[1];
+  return !!a && a !== "new" && a === TRIP_TAB.exec(to)?.[1];
+}
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
@@ -70,7 +76,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       first.current = false;
       return;
     }
-    if (reduced()) return;
+    if (reduced() || isTabChange(from, pathname)) return;
     if (isStepChange(from, pathname)) {
       const parts = el.querySelectorAll<HTMLElement>("[data-step-content]");
       parts.forEach((part, i) =>
