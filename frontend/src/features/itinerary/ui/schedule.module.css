@@ -113,9 +113,12 @@
   white-space: nowrap;
 }
 
+/* the room above the first hour is a transparent border, not a margin: the column lines
+   and the shading of days outside the trip run through it with no gap (positions inside
+   still start below it) */
 .hours {
   position: relative;
-  margin-top: 16px;
+  border-top: 16px solid transparent;
 }
 .hours span {
   position: absolute;
@@ -126,7 +129,7 @@
 }
 .column {
   position: relative;
-  margin-top: 16px;
+  border-top: 16px solid transparent;
   border-left: 1px solid var(--divider);
 }
 .column[data-off] {
