@@ -27,6 +27,19 @@ class AuthorizationOut(BaseModel):
     url: str | None = None
     fee: str | None = None
     processing: str | None = None
+    # where to apply (embassy, visa centre, online portal) and what it takes
+    where: str | None = None
+    documents: list[str] = []
+    steps: list[str] = []
+
+
+class FormOut(BaseModel):
+    """A form to fill in before arriving: arrival card, customs or health declaration."""
+
+    name: str
+    url: str | None = None
+    when: str | None = None  # "within 3 days before arrival"
+    fee: str | None = None  # None = free
 
 
 class SourceOut(BaseModel):
@@ -44,6 +57,7 @@ class VisaRuleOut(BaseModel):
     conditions: list[str]
     exceptions: list[str]
     authorization: AuthorizationOut | None
+    forms: list[FormOut] = []
     notes: str | None
     source: SourceOut
     last_checked: date

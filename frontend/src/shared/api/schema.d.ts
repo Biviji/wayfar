@@ -1202,6 +1202,18 @@ export interface components {
       fee?: string | null;
       /** Processing */
       processing?: string | null;
+      /** Where */
+      where?: string | null;
+      /**
+       * Documents
+       * @default []
+       */
+      documents: string[];
+      /**
+       * Steps
+       * @default []
+       */
+      steps: string[];
     };
     /** Body_add_photo_trips__trip_id__journal__day__photos_post */
     Body_add_photo_trips__trip_id__journal__day__photos_post: {
@@ -1464,6 +1476,20 @@ export interface components {
     ForgotPasswordIn: {
       /** Email */
       email: string;
+    };
+    /**
+     * FormOut
+     * @description A form to fill in before arriving: arrival card, customs or health declaration.
+     */
+    FormOut: {
+      /** Name */
+      name: string;
+      /** Url */
+      url?: string | null;
+      /** When */
+      when?: string | null;
+      /** Fee */
+      fee?: string | null;
     };
     /** HTTPValidationError */
     HTTPValidationError: {
@@ -2262,6 +2288,11 @@ export interface components {
       /** Exceptions */
       exceptions: string[];
       authorization: components["schemas"]["AuthorizationOut"] | null;
+      /**
+       * Forms
+       * @default []
+       */
+      forms: components["schemas"]["FormOut"][];
       /** Notes */
       notes: string | null;
       source: components["schemas"]["SourceOut"];

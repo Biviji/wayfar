@@ -6,7 +6,7 @@ import glob, json, os, sqlite3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.dirname(HERE)
-LISTS = ("conditions", "exceptions")
+LISTS = ("conditions", "exceptions", "forms")
 
 
 def merge(base: dict, rule: dict, pol: dict) -> dict:
@@ -20,6 +20,7 @@ def merge(base: dict, rule: dict, pol: dict) -> dict:
         stay_rule=base["stay_rule"] if keep else rule.get("stay_rule"),
         conditions=rule.get("conditions", []),
         exceptions=rule.get("exceptions", []),
+        forms=rule.get("forms", []),
         authorization=rule["authorization"] if "authorization" in rule else (base["authorization"] if keep else None),
         notes=rule.get("notes"),
         verified=rule.get("verified", 1),
@@ -41,6 +42,9 @@ def policies():
 def apply_sqlite(path: str) -> int:
     con = sqlite3.connect(path)
     con.row_factory = sqlite3.Row
+    # files built before the forms column existed get it here
+    if "forms" not in [c[1] for c in con.execute("PRAGMA table_info(visa_rules)")]:
+        con.execute("ALTER TABLE visa_rules ADD COLUMN forms TEXT")
     n = 0
     for pol in policies():
         p = pol["passport"]
@@ -57,11 +61,12 @@ def apply_sqlite(path: str) -> int:
             same_status = (new["status"] == "visa_free") == dv.isdigit() if dv else True
             new["changed_from_dataset"] = int(not same_status or (ds_days is not None and new["max_stay_days"] != ds_days))
             con.execute(
-                """UPDATE visa_rules SET status=?, max_stay_days=?, stay_rule=?, conditions=?, exceptions=?,
+                """UPDATE visa_rules SET status=?, max_stay_days=?, stay_rule=?, conditions=?, exceptions=?, forms=?,
                    authorization=?, notes=?, verified=?, source_name=?, source_url=?, last_checked=?,
                    next_check_due=?, changed_from_dataset=? WHERE passport=? AND destination=?""",
                 (new["status"], new["max_stay_days"], new["stay_rule"],
                  json.dumps(new["conditions"], ensure_ascii=False), json.dumps(new["exceptions"], ensure_ascii=False),
+                 json.dumps(new["forms"], ensure_ascii=False),
                  json.dumps(new["authorization"], ensure_ascii=False) if new["authorization"] else None,
                  new["notes"], new["verified"], new["source_name"], new["source_url"], new["last_checked"],
                  new["next_check_due"], new["changed_from_dataset"], p, d))
@@ -82,8 +87,12 @@ def apply_json(path: str, db: str) -> None:
             row = dict(con.execute("SELECT * FROM visa_rules WHERE passport=? AND destination=?", (pol["passport"], d)).fetchone())
             for k in (*LISTS, "authorization"):
                 row[k] = json.loads(row[k]) if row[k] else ([] if k in LISTS else None)
-            rules[d] = {k: row[k] for k in rules[d]}
+            rules[d] = {k: row[k] for k in rules[d]} | {"forms": row["forms"]}
     con.close()
+    # every rule carries the forms list, like the SQLite file
+    for by_dest in data["rules"].values():
+        for rule in by_dest.values():
+            rule.setdefault("forms", [])
     json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 

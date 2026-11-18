@@ -10,6 +10,7 @@ const rule = (over: Partial<Schemas["VisaRuleOut"]> = {}): Schemas["VisaRuleOut"
   conditions: [],
   exceptions: [],
   authorization: null,
+  forms: [],
   notes: null,
   source: { name: "Official", url: "https://example.org" },
   last_checked: "2026-11-07",
@@ -37,7 +38,12 @@ describe("result wording", () => {
       "90 days in any 180-day period",
     ]);
     expect(
-      resultChips(rule({ status: "evisa", authorization: { name: "e-Visa", fee: "$25" } })),
+      resultChips(
+        rule({
+          status: "evisa",
+          authorization: { name: "e-Visa", fee: "$25", documents: [], steps: [] },
+        }),
+      ),
     ).toEqual(["Up to 60 days", "Fee: $25"]);
     expect(resultChips(rule({ status: "visa_required", max_stay_days: 90 }))).toEqual([]);
   });

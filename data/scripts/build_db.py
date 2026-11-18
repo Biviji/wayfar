@@ -28,7 +28,7 @@ with open(os.path.join(SRC, "passport-index-tidy-iso2.csv")) as f:
     for p, d, v in r:
         st, days = parse(v)
         rules[(p, d)] = dict(passport=p, destination=d, status=st, max_stay_days=days, stay_rule=None,
-                             conditions=[], exceptions=[], authorization=None, notes=None,
+                             conditions=[], exceptions=[], authorization=None, forms=[], notes=None,
                              verified=0, source_name="Passport Index dataset", source_url="https://github.com/imorte/passport-index-data",
                              last_checked=DATASET_DATE, next_check_due=None, dataset_value=v, changed_from_dataset=0)
 
@@ -55,7 +55,7 @@ for fn in sorted(glob.glob(os.path.join(HERE, "verified", "*.json"))):
             new = dict(base)
             new.update(status=rule["status"], max_stay_days=rule.get("max_stay_days"), stay_rule=rule.get("stay_rule"),
                        conditions=rule.get("conditions", pol.get("conditions", [])), exceptions=rule.get("exceptions", pol.get("exceptions", [])),
-                       authorization=rule.get("authorization"), notes=rule.get("notes"),
+                       authorization=rule.get("authorization"), forms=rule.get("forms", pol.get("forms", [])), notes=rule.get("notes"),
                        verified=1, source_name=pol["source_name"], source_url=rule.get("source_url", pol["source_url"]),
                        last_checked=pol["last_checked"], next_check_due=pol["next_check_due"])
             same_status = new["status"] == base["status"] or (new["status"] == "free_movement" and base["status"] == "visa_free")
@@ -69,10 +69,10 @@ if os.path.exists(db): os.remove(db)
 con = sqlite3.connect(db)
 con.executescript(open(os.path.join(HERE, "schema.sql")).read())
 con.executemany("INSERT INTO countries VALUES (?,?,?)", [(k, v[0], v[1]) for k, v in sorted(names.items())])
-cols = ["passport", "destination", "status", "max_stay_days", "stay_rule", "conditions", "exceptions", "authorization", "notes",
+cols = ["passport", "destination", "status", "max_stay_days", "stay_rule", "conditions", "exceptions", "authorization", "forms", "notes",
         "verified", "source_name", "source_url", "last_checked", "next_check_due", "dataset_value", "changed_from_dataset"]
 def row(x):
-    return [json.dumps(x[c], ensure_ascii=False) if c in ("conditions", "exceptions", "authorization") and x[c] is not None else x[c] for c in cols]
+    return [json.dumps(x[c], ensure_ascii=False) if c in ("conditions", "exceptions", "authorization", "forms") and x[c] is not None else x[c] for c in cols]
 con.executemany(f"INSERT INTO visa_rules ({','.join(cols)}) VALUES ({','.join('?'*len(cols))})", [row(x) for x in rules.values()])
 con.executemany("INSERT INTO destination_policies VALUES (?,?,?,?,?,?)",
                 [(d, p["source_name"], p["source_url"], p["last_checked"], p["next_check_due"], p["summary"])

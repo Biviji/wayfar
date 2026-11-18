@@ -53,6 +53,8 @@ export function resultSummary(rule: Rule, passport: string, destination: string)
   }
 }
 
+const CHIP_MAX = 32;
+
 /** Small facts shown as chips on the result card. */
 export function resultChips(rule: Rule): string[] {
   const chips: string[] = [];
@@ -60,8 +62,10 @@ export function resultChips(rule: Rule): string[] {
     if (rule.stay_rule) chips.push(rule.stay_rule);
     else if (rule.max_stay_days) chips.push(`Up to ${formatStay(rule.max_stay_days)}`);
   }
-  if (rule.authorization?.fee) chips.push(`Fee: ${rule.authorization.fee}`);
-  if (rule.authorization?.processing) chips.push(`Processing: ${rule.authorization.processing}`);
+  // short facts only: longer fee or timing notes are read in "What you'll need"
+  const { fee, processing } = rule.authorization ?? {};
+  if (fee && fee.length <= CHIP_MAX) chips.push(`Fee: ${fee}`);
+  if (processing && processing.length <= CHIP_MAX) chips.push(`Processing: ${processing}`);
   return chips;
 }
 

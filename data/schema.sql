@@ -14,7 +14,8 @@ CREATE TABLE visa_rules (
   stay_rule           TEXT,               -- e.g. '90 days in any 180-day period'
   conditions          TEXT,               -- JSON array of strings (passport validity, onward ticket, funds...)
   exceptions          TEXT,               -- JSON array of strings (residence permits, other visas held...)
-  authorization       TEXT,               -- JSON {name, url, fee, processing} for ETA / eVisa
+  authorization       TEXT,               -- JSON {name, url, fee, processing, where, documents[], steps[]}: the visa or permit to get first
+  forms               TEXT,               -- JSON array of {name, url, when, fee}: arrival cards / declarations filled in before arriving
   notes               TEXT,
   verified            INTEGER NOT NULL DEFAULT 0,   -- 1 = checked against the destination's official source
   source_name         TEXT NOT NULL,

@@ -133,3 +133,15 @@ def test_public_country_data_can_be_cached_but_accounts_cannot(client: TestClien
     assert res.headers["cache-control"] == "public, max-age=300"
     # anything tied to the session stays out of shared caches
     assert client.get("/auth/me").headers["cache-control"] == "private, no-store"
+
+
+def test_how_to_apply_and_forms(client: TestClient) -> None:
+    # a visa: where to apply, the documents and the steps
+    auth = check(client, "passport=RU&destination=JP")["rule"]["authorization"]
+    assert auth["where"]
+    assert auth["documents"] and auth["steps"]
+    # a form filled in before arriving, with its official link
+    forms = check(client, "passport=RU&destination=MY")["rule"]["forms"]
+    assert forms[0]["name"].startswith("Malaysia Digital Arrival Card")
+    assert forms[0]["url"].startswith("https://")
+    assert forms[0]["fee"] is None

@@ -49,6 +49,7 @@ def import_visa_data(
                 "conditions": _json(r["conditions"], []),
                 "exceptions": _json(r["exceptions"], []),
                 "authorization": _json(r["authorization"], None),
+                "forms": _json(r["forms"], []),
                 "notes": r["notes"],
                 "verified": bool(r["verified"]),
                 "source_name": r["source_name"],

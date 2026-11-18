@@ -464,6 +464,42 @@
   font-weight: 600;
   color: var(--ink);
 }
+.needIcon {
+  display: flex;
+  margin-top: 1px;
+  color: var(--status-free-icon);
+}
+.label {
+  font-weight: 600;
+  color: var(--ink);
+}
+.needGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+.needGroupTitle {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.docList,
+.stepList {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.docList li::marker,
+.stepList li::marker {
+  color: var(--text-muted);
+}
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);

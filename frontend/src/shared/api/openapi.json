@@ -5132,6 +5132,33 @@
               }
             ],
             "title": "Processing"
+          },
+          "where": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Where"
+          },
+          "documents": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Documents",
+            "default": []
+          },
+          "steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Steps",
+            "default": []
           }
         },
         "type": "object",
@@ -5914,6 +5941,53 @@
           "email"
         ],
         "title": "ForgotPasswordIn"
+      },
+      "FormOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "when": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "When"
+          },
+          "fee": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fee"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "FormOut",
+        "description": "A form to fill in before arriving: arrival card, customs or health declaration."
       },
       "HTTPValidationError": {
         "properties": {
@@ -8471,6 +8545,14 @@
                 "type": "null"
               }
             ]
+          },
+          "forms": {
+            "items": {
+              "$ref": "#/components/schemas/FormOut"
+            },
+            "type": "array",
+            "title": "Forms",
+            "default": []
           },
           "notes": {
             "anyOf": [

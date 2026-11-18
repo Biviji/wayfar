@@ -155,20 +155,6 @@ function Result({
   const destination = data.destination.name;
   const pill = statusPill(rule.status, rule.max_stay_days);
 
-  const needs: { title: string; text?: string; href?: string | null; icon: "check" | "doc" }[] = [];
-  if (rule.authorization) {
-    const a = rule.authorization;
-    needs.push({
-      title: a.name,
-      text: [a.fee && `Fee: ${a.fee}`, a.processing && `Processing: ${a.processing}`]
-        .filter(Boolean)
-        .join(" · "),
-      href: a.url,
-      icon: "doc",
-    });
-  }
-  for (const c of rule.conditions) needs.push({ title: c, icon: "check" });
-
   const goodToKnow = [
     ...(rule.stay_rule && !chips.includes(rule.stay_rule) ? [rule.stay_rule] : []),
     ...(rule.notes ? [rule.notes] : []),
@@ -269,30 +255,7 @@ function Result({
 
         <TripLengthCard data={data} rule={rule} />
 
-        {needs.length ? (
-          <section className={styles.needs} aria-labelledby="vc-needs">
-            <h2 id="vc-needs" className={styles.needsTitle}>
-              What you&apos;ll need
-            </h2>
-            {needs.map((n) => (
-              <div key={n.title} className={styles.needRow}>
-                <span style={{ marginTop: 1, color: "var(--status-free-icon)", display: "flex" }}>
-                  {n.icon === "doc" ? <DocIcon /> : <CheckIcon />}
-                </span>
-                <div className={styles.needText}>
-                  <span className={styles.needTitle}>{n.title}</span>
-                  {n.text ? <span className={styles.muted}>{n.text}</span> : null}
-                  {n.href ? (
-                    <a href={n.href} target="_blank" rel="noreferrer" className={styles.sourceLink}>
-                      <ExternalIcon />
-                      <span>Apply on the official site</span>
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            ))}
-          </section>
-        ) : null}
+        <NeedsSection rule={rule} />
 
         {goodToKnow.length ? (
           <section className={styles.panel} aria-labelledby="vc-know">
@@ -314,6 +277,97 @@ function Result({
         <SourcePanel rule={rule} />
       </aside>
     </div>
+  );
+}
+
+/**
+ * Everything to sort out for the trip: the visa or permit (where to apply, the documents and
+ * the steps), the forms to fill in before arriving, and what the border may ask for.
+ */
+function NeedsSection({ rule }: { rule: Rule }) {
+  const a = rule.authorization;
+  const forms = rule.forms ?? [];
+  if (!a && !forms.length && !rule.conditions.length) return null;
+  const meta = a
+    ? [a.fee && `Fee: ${a.fee}`, a.processing && `Processing: ${a.processing}`].filter(Boolean)
+    : [];
+  return (
+    <section className={styles.needs} aria-labelledby="vc-needs">
+      <h2 id="vc-needs" className={styles.needsTitle}>
+        What you&apos;ll need
+      </h2>
+      {a ? (
+        <div className={styles.needRow}>
+          <span className={styles.needIcon}>
+            <DocIcon />
+          </span>
+          <div className={styles.needText}>
+            <span className={styles.needTitle}>{a.name}</span>
+            {meta.length ? <span className={styles.muted}>{meta.join(" · ")}</span> : null}
+            {a.where ? (
+              <span className={styles.muted}>
+                <strong className={styles.label}>Where to apply:</strong> {a.where}
+              </span>
+            ) : null}
+            {a.url ? (
+              <a href={a.url} target="_blank" rel="noreferrer" className={styles.sourceLink}>
+                <ExternalIcon />
+                <span>Apply on the official site</span>
+              </a>
+            ) : null}
+            {a.documents?.length ? (
+              <div className={styles.needGroup}>
+                <h3 className={styles.needGroupTitle}>Documents</h3>
+                <ul className={styles.docList}>
+                  {a.documents.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            {a.steps?.length ? (
+              <div className={styles.needGroup}>
+                <h3 className={styles.needGroupTitle}>How to apply</h3>
+                <ol className={styles.stepList}>
+                  {a.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+      {forms.map((f) => (
+        <div key={f.name} className={styles.needRow}>
+          <span className={styles.needIcon}>
+            <DocIcon />
+          </span>
+          <div className={styles.needText}>
+            <span className={styles.needTitle}>{f.name}</span>
+            <span className={styles.muted}>
+              {[f.when, f.fee ? `Fee: ${f.fee}` : "Free"].filter(Boolean).join(" · ")}
+            </span>
+            {f.url ? (
+              <a href={f.url} target="_blank" rel="noreferrer" className={styles.sourceLink}>
+                <ExternalIcon />
+                <span>Fill in on the official site</span>
+              </a>
+            ) : null}
+          </div>
+        </div>
+      ))}
+      {rule.conditions.map((c) => (
+        <div key={c} className={styles.needRow}>
+          <span className={styles.needIcon}>
+            <CheckIcon />
+          </span>
+          <div className={styles.needText}>
+            <span className={styles.needTitle}>{c}</span>
+          </div>
+        </div>
+      ))}
+    </section>
   );
 }
 

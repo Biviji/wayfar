@@ -30,8 +30,10 @@ class VisaRule(Base):
     stay_rule: Mapped[str | None] = mapped_column(Text)
     conditions: Mapped[list[str]] = mapped_column(JSON, default=list)
     exceptions: Mapped[list[str]] = mapped_column(JSON, default=list)
-    # {name, url, fee?, processing?} for e-Visa / ETA / embassy visa portals
+    # {name, url, fee?, processing?, where?, documents?, steps?}: the visa or permit to get first
     authorization: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+    # forms to fill in before arriving: [{name, url, when?, fee?}] (arrival cards, declarations)
+    forms: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
     notes: Mapped[str | None] = mapped_column(Text)
     # True only when checked against the destination's official source
     verified: Mapped[bool] = mapped_column(Boolean, default=False)
