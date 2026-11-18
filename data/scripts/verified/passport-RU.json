@@ -423,14 +423,14 @@
    ]
   },
   "ID": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "verified": 1,
+   "source_name": "Directorate General of Immigration, Indonesia — e-VOA countries (Russia listed); Embassy of Indonesia in Moscow",
+   "source_url": "https://www.imigrasi.go.id/faq/visa?lang=en-US",
    "status": "visa_on_arrival",
    "max_stay_days": 30,
-   "notes": "The Russian MFA lists 30 days visa-free (unilateral), but Indonesian sources still list Russians for the visa on arrival / e-VOA (30 days, extendable once for 30 more). Check with the embassy before you travel.",
+   "stay_rule": "30 days, extendable once for 30 more",
    "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
+    "Russian international passport valid at least 6 months from arrival, with a blank page",
     "Return or onward ticket and where you'll stay: airlines and border officers may ask"
    ],
    "forms": [
@@ -459,7 +459,7 @@
      "Apply on the official portal only (look-alike sites charge extra)",
      "Upload a scan of your passport photo page and a photo, and pay online",
      "Print the approval or keep it on your phone, and show it at check-in and at the border",
-     "Or buy the visa on arrival at the airport counter"
+     "Or buy the visa on arrival at the airport"
     ]
    }
   },
@@ -468,14 +468,8 @@
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_on_arrival",
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required; Timor-Leste issues visas on arrival at Dili airport",
-   "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket",
-    "Hotel booking",
-    "The visa fee in cash (US dollars)"
-   ]
+   "max_stay_days": 30,
+   "notes": "Timor-Leste issues visas on arrival at Dili airport (reported USD 30, 30 days); no official rule for Russian citizens could be read"
   },
   "LA": {
    "verified": 1,
@@ -496,15 +490,15 @@
    ]
   },
   "KH": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Cambodia: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/cambodia/information-about-the-country/",
    "status": "visa_on_arrival",
    "max_stay_days": 30,
-   "notes": "The Russian MFA lists a visa as required; Cambodia issues e-visas and visas on arrival",
+   "stay_rule": "Tourist visa for 1 month, extendable once",
    "conditions": [
     "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+    "A border officer may ask for your hotel booking and tickets"
    ],
    "forms": [
     {
@@ -514,19 +508,12 @@
     }
    ],
    "authorization": {
-    "name": "Cambodia e-Visa (tourist, 30 days)",
+    "name": "Cambodia visa (on arrival or e-visa)",
     "url": "https://www.evisa.gov.kh/",
-    "processing": "About 3 working days",
-    "documents": [
-     "Russian international passport valid at least 6 months from arrival",
-     "Passport photo page scan and a recent photo",
-     "Return ticket and hotel booking"
-    ],
+    "fee": "USD 30 (tourist visa on arrival)",
     "steps": [
-     "Apply on the official portal only (look-alike sites charge extra)",
-     "Upload a scan of your passport photo page and a photo, and pay online",
-     "Print the approval or keep it on your phone, and show it at check-in and at the border",
-     "Or get the visa on arrival at the main airports (cash, a photo)"
+     "Get the visa on arrival at most airports and land borders",
+     "Or apply for the e-visa (entry only via Phnom Penh, Siem Reap, Poipet, Cham Yeam or Bavet)"
     ]
    }
   },
@@ -623,17 +610,14 @@
    ]
   },
   "NP": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Nepal: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/nepal/information-about-the-country/",
    "status": "visa_on_arrival",
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required; Nepal issues tourist visas on arrival (15, 30 or 90 days)",
+   "stay_rule": "Tourist visa for 15, 30 or 90 days; no more than 150 days a calendar year",
    "conditions": [
     "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket",
-    "Hotel booking",
-    "The visa fee in cash (US dollars)"
+    "A photo and the fee in cash"
    ],
    "forms": [
     {
@@ -641,21 +625,43 @@
      "url": "https://nepaliport.immigration.gov.np/",
      "when": "Within 15 days before arrival (or at the airport kiosks)"
     }
-   ]
+   ],
+   "authorization": {
+    "name": "Nepal tourist visa on arrival",
+    "url": "https://nepaliport.immigration.gov.np/",
+    "where": "On arrival at Kathmandu airport or the main land borders, or at a Nepali embassy",
+    "fee": "Depends on the length (15, 30 or 90 days), paid on arrival"
+   }
   },
   "BD": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_on_arrival",
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required; get a visa at the embassy in Moscow to be safe",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Bangladesh: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/bangladesh/information-about-the-country/",
+   "status": "visa_required",
    "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket",
-    "Hotel booking",
-    "The visa fee in cash (US dollars)"
-   ]
+    "Russian international passport valid at least 6 months from arrival"
+   ],
+   "exceptions": [
+    "Visa on arrival at Dhaka airport: USD 50 in cash, up to 30 days, with a return ticket, USD 500 and papers showing the purpose — but Bangladesh's Special Branch lists Russians for it only when they come from a country without a Bangladesh mission, so get the embassy visa to be safe"
+   ],
+   "authorization": {
+    "name": "Bangladesh visa",
+    "where": "Embassy of Bangladesh in Moscow",
+    "fee": "USD 50",
+    "processing": "Up to 15 days",
+    "documents": [
+     "Passport",
+     "3 application forms in English",
+     "Original invitation",
+     "3 photos"
+    ],
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   }
   },
   "BT": {
    "verified": 1,
@@ -680,24 +686,24 @@
    }
   },
   "PK": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "evisa",
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required; Pakistan issues e-visas",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Pakistan: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/pakistan/information-about-the-country/",
+   "status": "visa_required",
    "authorization": {
-    "name": "Pakistan e-Visa",
-    "url": "https://visa.nadra.gov.pk/",
+    "name": "Pakistan visa",
+    "where": "Embassy of Pakistan in Moscow (Pakistan also takes applications on its official online visa system, visa.nadra.gov.pk)",
+    "processing": "About 7 working days",
     "documents": [
-     "Russian international passport valid at least 6 months from arrival",
-     "Passport photo page scan and a recent photo",
-     "Return ticket and hotel booking"
+     "An invitation issued by Pakistan's Ministry of Interior, or a tourist voucher",
+     "Application form",
+     "Fee in US dollars, in cash"
     ],
     "steps": [
-     "Apply on the official portal only (look-alike sites charge extra)",
-     "Upload a scan of your passport photo page and a photo, and pay online",
-     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
     ]
    }
   },
@@ -758,24 +764,20 @@
    "notes": "Does not cover Hajj, or Umrah during the Hajj season"
   },
   "BH": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "verified": 1,
+   "source_name": "Bahrain eVisa (Nationality, Passports & Residence Affairs) — on-arrival and online visa country lists",
+   "source_url": "https://www.evisa.gov.bh/list-of-onarrival-visa-country.html",
    "status": "visa_on_arrival",
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required; Bahrain issues e-visas",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
    "authorization": {
-    "name": "Bahrain eVisa",
+    "name": "Bahrain visa (on arrival or eVisa)",
     "url": "https://www.evisa.gov.bh/",
-    "documents": [
-     "Russian international passport valid at least 6 months from arrival",
-     "Passport photo page scan and a recent photo",
-     "Return ticket and hotel booking"
-    ],
     "steps": [
-     "Apply on the official portal only (look-alike sites charge extra)",
-     "Upload a scan of your passport photo page and a photo, and pay online",
-     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+     "Russia is on both of Bahrain's lists: buy the visa on arrival",
+     "Or apply for the eVisa on evisa.gov.bh before the trip"
     ]
    }
   },
@@ -843,52 +845,59 @@
    }
   },
   "PS": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Palestinian territories: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/palestine/information-about-the-country/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "notes": "Entry only through Israel or Jordan via Israeli checkpoints, so Israel's rules (and ETA-IL) apply"
+   "stay_rule": "No Palestinian visa: Israel's rules apply (ETA-IL, up to 90 days)",
+   "notes": "Entry only from Israel or Jordan through Israeli checkpoints; Gaza is closed to visitors"
   },
   "LB": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "verified": 1,
+   "source_name": "General Directorate of General Security, Lebanon — visas for Article Two countries (Russia listed); Russian MFA country page",
+   "source_url": "https://general-security.gov.lb/en/posts/38",
    "status": "visa_on_arrival",
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "max_stay_days": 30,
+   "stay_rule": "1 month, extendable to 3 months",
    "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket",
-    "Hotel booking",
-    "The visa fee in cash (US dollars)"
-   ]
+    "Russian international passport valid at least 3 months after you leave",
+    "Arrival card"
+   ],
+   "exceptions": [
+    "Women aged 17–45: a round-trip ticket and a hotel booking are also needed"
+   ],
+   "notes": "The visa is free at Beirut airport (USD 20 at land and sea borders). Entry can be refused with Israeli stamps in the passport. The Russian MFA advises against travel to Lebanon.",
+   "authorization": {
+    "name": "Lebanon visa on arrival",
+    "fee": "Free at Beirut airport"
+   }
   },
   "IR": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_on_arrival",
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required, except organised tour groups (visa-free up to 15 days, no more than 90 days in 180)",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Iran: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/iran/information-about-the-country/",
+   "status": "evisa",
    "conditions": [
     "Russian international passport valid at least 6 months from arrival",
-    "Travel medical insurance valid in Iran (sold at the airport)",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+    "Medical insurance for the whole stay (mandatory)"
+   ],
+   "exceptions": [
+    "Kish Island: no visa needed"
    ],
    "authorization": {
-    "name": "Iran e-Visa",
-    "url": "https://evisatraveller.mfa.ir/",
+    "name": "Iran visa (e-visa permit)",
+    "url": "https://evisatraveller.mfa.ir/en/request/",
     "documents": [
      "Russian international passport valid at least 6 months from arrival",
-     "Passport photo page scan and a recent photo",
-     "Return ticket and hotel booking"
+     "Copy of the passport photo page",
+     "The printed application and the e-visa permit",
+     "Proof of the fee",
+     "Medical insurance"
     ],
     "steps": [
-     "Apply on the official portal only (look-alike sites charge extra)",
-     "Upload a scan of your passport photo page and a photo, and pay online",
-     "Print the approval or keep it on your phone, and show it at check-in and at the border",
-     "Collect the visa at the airport or the embassy you chose"
+     "Fill in the online form and get the e-visa permit",
+     "Collect the visa at an Iranian consulate (Moscow, Kazan, Astrakhan) or on arrival at Tehran, Shiraz, Mashhad, Tabriz, Isfahan, Ahvaz or Kish airports"
     ]
    }
   },
@@ -898,7 +907,7 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "evisa",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "notes": "Reported: since 1 Mar 2025 Russians need an e-visa before travel (evisa.iq); the Kurdistan Region has its own rules. The Russian MFA advises against travel.",
    "authorization": {
     "name": "Iraq e-Visa",
     "url": "https://evisa.iq/",
@@ -918,9 +927,9 @@
    "verified": 0,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "evisa",
+   "status": "visa_required",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA's information dates from 2024, before the change of government: an embassy visa, or a border visa (USD 50) with an invitation. It advises against travel."
   },
   "YE": {
    "verified": 1,
@@ -1098,6 +1107,17 @@
     ]
    }
   },
+  "XK": {
+   "verified": 1,
+   "source_name": "Government of Kosovo decision, 30 Sep 2022 (RTK / N1)",
+   "source_url": "https://n1info.ba/english/news/kosovo-introduces-visa-regime-for-russian-citizens/",
+   "status": "visa_required",
+   "notes": "Kosovo requires a visa from Russian citizens since 2022, including those with a Schengen residence permit. Russia doesn't recognise Kosovo, so there's no Kosovo mission in Russia.",
+   "authorization": {
+    "name": "Kosovo visa",
+    "where": "Online, or at a Kosovo embassy outside Russia"
+   }
+  },
   "AD": {
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
@@ -1159,31 +1179,27 @@
    "notes": "Cyprus has not issued its quick online pro-visa to Russian citizens since 2022"
   },
   "EG": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Egypt: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/egypt/information-about-the-country/",
    "status": "visa_on_arrival",
    "max_stay_days": 30,
-   "notes": "The Russian MFA lists a visa as required; Egypt issues visas on arrival and e-visas",
+   "stay_rule": "1 month, extendable free for up to 2 more months",
    "conditions": [
     "Russian international passport valid at least 6 months from arrival",
     "Return or onward ticket and where you'll stay: airlines and border officers may ask"
    ],
    "exceptions": [
-    "Sinai stamp: arriving at Sharm el-Sheikh, St Catherine or Taba and staying only in the South Sinai resorts — free, up to 15 days (the Russian MFA says 14)"
+    "Sinai stamp: arriving at Sharm el-Sheikh and staying only in the South Sinai resorts — no visa, up to 15 days"
    ],
    "authorization": {
-    "name": "Egypt e-Visa or visa on arrival",
-    "url": "https://www.visa2egypt.gov.eg/",
-    "fee": "USD 30 (single entry); e-Visa multiple entry USD 65",
-    "processing": "e-Visa: apply at least 7 days before the trip",
-    "documents": [
-     "Russian international passport valid at least 6 months from arrival",
-     "For the e-Visa: passport scan and photo"
-    ],
+    "name": "Egypt visa (online, on arrival or at the embassy)",
+    "url": "https://visaonarrival.gov.eg/home/landing",
+    "fee": "USD 36",
     "steps": [
-     "Either apply for the e-Visa on visa2egypt.gov.eg",
-     "Or buy the visa at the bank counter in the airport before passport control (US dollars)"
+     "Apply online before the flight",
+     "Or buy it at the airport on arrival (cash accepted)",
+     "Or at the Egyptian Embassy in Moscow"
     ]
    }
   },
@@ -1239,9 +1255,9 @@
    "verified": 0,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "evisa",
+   "status": "visa_required",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required; most countries advise against travel"
+   "notes": "The Russian MFA says Libya's visa rules haven't been updated because of the political crisis, and advises against travel. Register within 7 days of arrival; carry USD 1,000."
   },
   "ZA": {
    "verified": 1,
@@ -1364,20 +1380,113 @@
    ]
   },
   "KE": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Kenya: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/kenya/information-about-the-country/",
    "status": "eta",
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required; Kenya uses an online eTA for visitors",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days; an eTA is needed before the trip (no visa)",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Kenyan medical insurance (from 5 Oct 2026): bought in the eTA application, about USD 45 for USD 50,000 cover — foreign policies aren't accepted"
+   ],
+   "authorization": {
+    "name": "Kenya eTA (Electronic Travel Authorisation)",
+    "url": "https://www.etakenya.go.ke/",
+    "fee": "USD 35 (Oct 2026)",
+    "processing": "Apply at least 72 hours before arrival; approval by email within 72 hours",
+    "documents": [
+     "Photo of the passport's main page",
+     "A selfie",
+     "Hotel booking or a letter from your host",
+     "Flight tickets",
+     "Bank card for the fee"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
+  },
+  "TZ": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Tanzania: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/tanzania/information-about-the-country/",
+   "status": "visa_on_arrival",
+   "max_stay_days": 90,
+   "stay_rule": "Single-entry visa for up to 90 days",
+   "conditions": [
+    "Russian international passport valid at least 6 months after you leave",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Travel health insurance",
+    "Zanzibar only: mandatory Zanzibar inbound travel insurance (visitzanzibar.go.tz)"
+   ],
+   "authorization": {
+    "name": "Tanzania visa (e-visa or on arrival)",
+    "url": "https://eservices.immigration.go.tz/",
+    "fee": "USD 50 (single entry)",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the Immigration Service portal before the trip",
+     "Or buy the visa on arrival at the airport or border (US dollars)"
+    ]
+   }
+  },
+  "MZ": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Mozambique: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/mozambique/information-about-the-country/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Up to 30 days visa-free for tourism or business (Decree 10/2023)",
    "conditions": [
     "Russian international passport valid at least 6 months from arrival",
     "Return or onward ticket and where you'll stay: airlines and border officers may ask"
    ],
+   "forms": [
+    {
+     "name": "Mozambique pre-registration (National Migration Service)",
+     "url": "https://evisa.gov.mz/",
+     "when": "At least 48 hours before entry",
+     "fee": "About USD 10"
+    }
+   ]
+  },
+  "SZ": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Eswatini: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/eswatini/information-about-the-country/",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Visa-free (visas abolished for Russian citizens in 2007)",
+   "conditions": [
+    "Russian international passport valid at least 6 months after you leave"
+   ]
+  },
+  "MW": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Malawi: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/malawi/information-about-the-country/",
+   "status": "evisa",
+   "max_stay_days": 30,
+   "stay_rule": "30 days, extendable to 90",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever certificate if you arrive from an endemic area"
+   ],
+   "notes": "Get the e-visa before the trip",
    "authorization": {
-    "name": "Kenya eTA",
-    "url": "https://www.etakenya.go.ke/",
-    "processing": "Apply at least 3 working days before the trip",
+    "name": "Malawi e-Visa",
+    "url": "https://www.evisa.gov.mw/",
+    "fee": "Single entry USD 50; multiple entry USD 150 (6 months) or USD 250 (12 months)",
+    "processing": "10 to 14 days",
     "documents": [
      "Russian international passport valid at least 6 months from arrival",
      "Passport photo page scan and a recent photo",
@@ -1390,65 +1499,24 @@
     ]
    }
   },
-  "TZ": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_on_arrival",
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required; Tanzania issues e-visas and visas on arrival",
+  "TD": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Chad: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/chad/information-about-the-country/",
+   "status": "visa_required",
    "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Zanzibar only: mandatory inbound travel insurance (visitzanzibar.go.tz)"
+    "Yellow fever vaccination certificate (checked on arrival)"
    ],
    "authorization": {
-    "name": "Tanzania e-Visa",
-    "url": "https://visa.immigration.go.tz/",
-    "documents": [
-     "Russian international passport valid at least 6 months from arrival",
-     "Passport photo page scan and a recent photo",
-     "Return ticket and hotel booking"
-    ],
+    "name": "Chad visa",
+    "where": "Embassy of Chad in Moscow",
     "steps": [
-     "Apply on the official portal only (look-alike sites charge extra)",
-     "Upload a scan of your passport photo page and a photo, and pay online",
-     "Print the approval or keep it on your phone, and show it at check-in and at the border",
-     "Or buy the visa on arrival (US dollars)"
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
     ]
    }
-  },
-  "MZ": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_free",
-   "max_stay_days": 30,
-   "notes": "Sources disagree: the Russian MFA lists a visa as required"
-  },
-  "SZ": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_free",
-   "max_stay_days": 30,
-   "notes": "Sources disagree: the Russian MFA lists a visa as required"
-  },
-  "MW": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_free",
-   "max_stay_days": 90,
-   "notes": "Sources disagree: the Russian MFA lists a visa as required"
-  },
-  "TD": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "evisa",
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required for ordinary passports"
   },
   "GH": {
    "verified": 1,
@@ -1952,6 +2020,17 @@
     "Return or onward ticket and where you'll stay: airlines and border officers may ask"
    ]
   },
+  "HT": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Haiti: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/haiti/information-about-the-country/",
+   "status": "visa_on_arrival",
+   "authorization": {
+    "name": "Haiti visa on arrival",
+    "fee": "USD 10"
+   },
+   "notes": "The Russian MFA warns that staying in Haiti is unsafe"
+  },
   "CA": {
    "verified": 1,
    "source_name": "Government of Canada — Visit Canada; VFS Global Canada visa centres in Russia (Jan 2026)",
@@ -2157,15 +2236,18 @@
    "status": "visa_required"
   },
   "PG": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Papua New Guinea: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/papua-new-guinea/information-about-the-country/",
    "status": "evisa",
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 12 months from arrival",
+    "Yellow fever vaccination certificate (checked on arrival)"
+   ],
    "authorization": {
     "name": "Papua New Guinea e-Visa",
     "url": "https://evisa.ica.gov.pg/",
+    "where": "Online with the Immigration and Citizenship Authority (no PNG mission in Russia)",
     "documents": [
      "Russian international passport valid at least 6 months from arrival",
      "Passport photo page scan and a recent photo",
@@ -2183,14 +2265,8 @@
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_on_arrival",
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
-   "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket",
-    "Hotel booking",
-    "The visa fee in cash (US dollars)"
-   ]
+   "max_stay_days": 30,
+   "notes": "Tuvalu issues a visitor permit on arrival for up to 1 month (reported fee AUD 100); no official rule for Russian citizens could be read"
   },
   "IT": {
    "verified": 1,
@@ -3011,24 +3087,23 @@
    "notes": "Doesn't issue tourist visas to Russian citizens: only for visits to close relatives, and some humanitarian or business trips"
   },
   "BJ": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Benin: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/benin/information-about-the-country/",
+   "status": "evisa",
    "conditions": [
     "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
+    "Yellow fever vaccination certificate (checked on arrival) — required at Cotonou airport"
    ],
    "authorization": {
     "name": "Benin e-Visa",
-    "url": "https://evisa.bj/",
+    "url": "https://evisa.gouv.bj/",
+    "fee": "EUR 50 (30 days, single), EUR 75 (30 days, multiple), EUR 100 (90 days, multiple)",
+    "processing": "Emailed within 48 hours",
     "documents": [
      "Russian international passport valid at least 6 months from arrival",
-     "Passport photo page scan and a recent photo",
-     "Return ticket and hotel booking"
+     "Passport scan and a photo",
+     "Yellow fever vaccination certificate (checked on arrival)"
     ],
     "steps": [
      "Apply on the official portal only (look-alike sites charge extra)",
@@ -3038,17 +3113,17 @@
    }
   },
   "BF": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Burkina Faso: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/burkina-faso/information-about-the-country/",
+   "status": "evisa",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days",
    "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
+    "Russian international passport valid at least 3 months",
+    "Yellow fever vaccination certificate (checked on arrival)"
    ],
+   "notes": "The Russian MFA describes the terrorist threat as critical; the north and east are closed",
    "authorization": {
     "name": "Burkina Faso e-Visa",
     "url": "https://www.visaburkina.bf/",
@@ -3065,73 +3140,97 @@
    }
   },
   "CM": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Cameroon: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/cameroon/information-about-the-country/",
+   "status": "evisa",
    "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
+    "Russian international passport valid at least 6 months from arrival, with 2 blank pages",
+    "Yellow fever vaccination certificate (checked on arrival)"
    ],
+   "notes": "Russian bank cards aren't accepted for the e-visa fee",
    "authorization": {
     "name": "Cameroon e-Visa",
     "url": "https://www.evisacam.cm/",
+    "where": "Online (the visa is put in your passport at the airport), or the Embassy of Cameroon in Moscow",
     "documents": [
      "Russian international passport valid at least 6 months from arrival",
      "Passport photo page scan and a recent photo",
      "Return ticket and hotel booking"
     ],
     "steps": [
-     "Apply on the official portal only (look-alike sites charge extra)",
-     "Upload a scan of your passport photo page and a photo, and pay online",
-     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+     "Apply online and pay with a non-Russian card",
+     "Print the QR code",
+     "The visa is put in your passport on arrival"
     ]
    }
   },
   "CD": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — DR Congo: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/democratic-republic-congo/information-about-the-country/",
+   "status": "visa_required",
    "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
-   ]
+    "Russian international passport with at least about 1 year of validity",
+    "Yellow fever vaccination certificate (checked on arrival) — checked on entry and exit"
+   ],
+   "notes": "A visa on arrival at Kinshasa airport needs an invitation from the Directorate General of Migration, usually only for official visits",
+   "authorization": {
+    "name": "DR Congo visa",
+    "where": "Embassy of the DR Congo in Moscow (for residents of Russia); processing can be slow",
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   }
   },
   "GQ": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Equatorial Guinea: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/equatorial-guinea/information-about-the-country/",
+   "status": "visa_required",
+   "max_stay_days": 30,
+   "stay_rule": "Visa usually valid for 30 days",
    "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
-   ]
+    "Russian international passport valid at least 6 months from arrival, with 2 blank pages",
+    "Yellow fever vaccination certificate (checked on arrival)"
+   ],
+   "authorization": {
+    "name": "Equatorial Guinea visa",
+    "where": "An embassy of Equatorial Guinea",
+    "fee": "About USD 150–250",
+    "processing": "At least 3 working days",
+    "documents": [
+     "Application form in French, 2 copies",
+     "2 photos",
+     "Passport",
+     "Invitation (if any)",
+     "Hotel booking",
+     "Return ticket"
+    ],
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   }
   },
   "GA": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Gabon: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/gabon/information-about-the-country/",
+   "status": "evisa",
    "conditions": [
     "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
+    "Yellow fever vaccination certificate (checked on arrival)"
    ],
    "authorization": {
     "name": "Gabon e-Visa",
     "url": "https://evisa.dgdi.ga/",
+    "where": "Online, or the Embassy of Gabon in Moscow",
     "documents": [
      "Russian international passport valid at least 6 months from arrival",
      "Passport photo page scan and a recent photo",
@@ -3145,58 +3244,20 @@
    }
   },
   "GN": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Guinea: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/guinea/information-about-the-country/",
+   "status": "evisa",
+   "max_stay_days": 90,
+   "stay_rule": "Single-entry visa for 90 days",
    "conditions": [
     "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
-   ]
-  },
-  "LR": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
-   "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
-   ]
-  },
-  "MR": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
-   "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
-   ]
-  },
-  "NG": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
-   "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
+    "Yellow fever vaccination certificate (checked on arrival)"
    ],
+   "notes": "Russian bank cards aren't accepted for the fee",
    "authorization": {
-    "name": "Nigeria e-Visa",
-    "url": "https://evisa.immigration.gov.ng/",
+    "name": "Guinea e-Visa",
+    "url": "https://paf.gov.gn/",
     "documents": [
      "Russian international passport valid at least 6 months from arrival",
      "Passport photo page scan and a recent photo",
@@ -3205,50 +3266,141 @@
     "steps": [
      "Apply on the official portal only (look-alike sites charge extra)",
      "Upload a scan of your passport photo page and a photo, and pay online",
-     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+     "Print the visa with its QR code on A4 and show it at the border"
+    ]
+   }
+  },
+  "LR": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Liberia: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/liberia/information-about-the-country/",
+   "status": "visa_required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Yellow fever vaccination certificate (checked on arrival)"
+   ],
+   "authorization": {
+    "name": "Liberia visa",
+    "where": "Liberian embassies in Germany, France or Italy (none in Russia)",
+    "fee": "EUR 75 single entry (EUR 125 express); multiple entry EUR 150 (1 year), EUR 300 (2 years)",
+    "processing": "5–7 working days (2–3 express)",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Application form and a photo",
+     "Invitation from your host",
+     "Bank statement or sponsorship letter",
+     "Yellow fever vaccination certificate (checked on arrival)",
+     "Health insurance for the whole stay"
+    ],
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   }
+  },
+  "MR": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Mauritania: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/mauritania/information-about-the-country/",
+   "status": "evisa",
+   "conditions": [
+    "Russian international passport valid at least 8 months from the application date"
+   ],
+   "authorization": {
+    "name": "Mauritania e-Visa",
+    "url": "https://www.anrpts.gov.mr/fr/visa/requestvisa",
+    "fee": "Paid on arrival: 30 days USD 60, 90 days USD 100, 1 year USD 200",
+    "documents": [
+     "Passport scan",
+     "Colour photo (480×640 px, up to 400 KB)",
+     "Arrival date and contact details"
+    ],
+    "steps": [
+     "Fill in the online form (French, English or Arabic)",
+     "Print the e-visa you receive by email",
+     "Pay the fee at the border"
+    ]
+   }
+  },
+  "NG": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Nigeria: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/nigeria/information-about-the-country/",
+   "status": "visa_required",
+   "conditions": [
+    "Russian international passport valid at least 6 months after the visa expires",
+    "Yellow fever vaccination certificate (checked on arrival)"
+   ],
+   "authorization": {
+    "name": "Nigeria visa",
+    "where": "Embassy of Nigeria in Moscow (Nigeria also runs an official e-visa portal)",
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
     ]
    }
   },
   "SO": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
-   "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
-   ]
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Somalia: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/somalia/information-about-the-country/",
+   "status": "visa_required",
+   "notes": "The Russian MFA advises against travel to Somalia",
+   "authorization": {
+    "name": "Somalia visa",
+    "where": "Embassy of Somalia in Moscow",
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   }
   },
   "SS": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — South Sudan: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/south-sudan/information-about-the-country/",
+   "status": "visa_required",
    "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
-   ]
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Yellow fever vaccination certificate (checked on arrival)"
+   ],
+   "notes": "No visas on arrival. The Russian MFA advises staying in Juba only",
+   "authorization": {
+    "name": "South Sudan visa",
+    "where": "An embassy of South Sudan, before the trip",
+    "fee": "USD 100",
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   }
   },
   "TG": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Togo: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/togo/information-about-the-country/",
+   "status": "evisa",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days (multiple-entry visa for 31–90 days)",
    "conditions": [
     "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
+    "Yellow fever vaccination certificate (checked on arrival)",
+    "Medical insurance",
+    "Return ticket"
    ],
    "authorization": {
     "name": "Togo e-Visa",
     "url": "https://voyage.gouv.tg/",
+    "fee": "XOF 25,000 (up to 15 days) to XOF 65,000 (31–90 days)",
+    "processing": "Apply at least 7 days before arrival",
     "documents": [
      "Russian international passport valid at least 6 months from arrival",
      "Passport photo page scan and a recent photo",
@@ -3262,75 +3414,92 @@
    }
   },
   "UG": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Uganda: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/uganda/information-about-the-country/",
+   "status": "evisa",
+   "max_stay_days": 90,
+   "stay_rule": "Single-entry tourist visa for up to 90 days",
    "conditions": [
     "Russian international passport valid at least 6 months from arrival",
     "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
+    "Yellow fever vaccination certificate (checked on arrival) — required at Entebbe",
+    "Enough money for the stay"
    ],
    "authorization": {
     "name": "Uganda e-Visa",
     "url": "https://visas.immigration.go.ug/",
+    "fee": "USD 50; East Africa Tourist Visa (Kenya, Rwanda, Uganda) USD 100",
     "documents": [
      "Russian international passport valid at least 6 months from arrival",
      "Passport photo page scan and a recent photo",
      "Return ticket and hotel booking"
     ],
     "steps": [
-     "Apply on the official portal only (look-alike sites charge extra)",
-     "Upload a scan of your passport photo page and a photo, and pay online",
-     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+     "Apply only on the Immigration Department's portal",
+     "Save and print the PDF approval",
+     "Show it with your passport on arrival"
     ]
    }
   },
   "BI": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Burundi: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/burundi/information-about-the-country/",
+   "status": "visa_required",
+   "max_stay_days": 30,
+   "stay_rule": "1 month after entry; extensions up to 3 months (USD 90 a month)",
    "conditions": [
     "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
-   ]
+    "Yellow fever vaccination certificate (checked on arrival)"
+   ],
+   "authorization": {
+    "name": "Burundi visa",
+    "where": "Embassy of Burundi in Moscow (a border visa may be possible, but apply in advance)",
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   }
   },
   "KM": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Comoros: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/comoros/information-about-the-country/",
+   "status": "visa_on_arrival",
+   "max_stay_days": 45,
+   "stay_rule": "Single-entry visa on arrival for up to 45 days",
    "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
-   ]
+    "Russian international passport valid at least 6 months after the visa expires",
+    "Return ticket",
+    "Hotel booking"
+   ],
+   "authorization": {
+    "name": "Comoros visa on arrival",
+    "where": "At Moroni airport (Comoros has no mission in Russia)",
+    "fee": "EUR 60"
+   }
   },
   "DJ": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Djibouti: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/djibouti/information-about-the-country/",
+   "status": "evisa",
    "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+    "Russian international passport valid at least 6 months from arrival"
    ],
+   "notes": "No visas on arrival at Djibouti airport for Russian citizens: get the e-visa or an embassy visa before the trip",
    "authorization": {
     "name": "Djibouti e-Visa",
     "url": "https://www.evisa.gouv.dj/",
+    "fee": "USD 23",
     "documents": [
      "Russian international passport valid at least 6 months from arrival",
-     "Passport photo page scan and a recent photo",
-     "Return ticket and hotel booking"
+     "Invitation letter from your host (with their contacts)",
+     "Flight booking",
+     "Bank card"
     ],
     "steps": [
      "Apply on the official portal only (look-alike sites charge extra)",
@@ -3340,19 +3509,19 @@
    }
   },
   "ET": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Ethiopia: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/ethiopia/information-about-the-country/",
+   "status": "evisa",
    "conditions": [
     "Russian international passport valid at least 6 months from arrival",
     "Return or onward ticket and where you'll stay: airlines and border officers may ask"
    ],
+   "notes": "Ethiopia's embassy in Russia no longer issues tourist visas; the e-visa is the recommended way (a visa on arrival at Addis Ababa Bole airport is also possible)",
    "authorization": {
     "name": "Ethiopia e-Visa",
-    "url": "https://www.evisa.gov.et/",
+    "url": "https://www.evisa.gov.et/visa/apply",
+    "processing": "About 3 days",
     "documents": [
      "Russian international passport valid at least 6 months from arrival",
      "Passport photo page scan and a recent photo",
@@ -3361,172 +3530,181 @@
     "steps": [
      "Apply on the official portal only (look-alike sites charge extra)",
      "Upload a scan of your passport photo page and a photo, and pay online",
-     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+     "Print the approval or keep it on your phone, and show it at check-in and at the border",
+     "Or get the visa on arrival at Addis Ababa Bole airport"
     ]
    }
   },
   "GW": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Guinea-Bissau: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/guinea-bissau/information-about-the-country/",
+   "status": "visa_required",
    "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
-   ]
-  },
-  "MG": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
-   "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Yellow fever vaccination certificate (checked on arrival)"
    ],
    "authorization": {
-    "name": "Madagascar e-Visa",
-    "url": "https://evisamada.gov.mg/",
-    "documents": [
-     "Russian international passport valid at least 6 months from arrival",
-     "Passport photo page scan and a recent photo",
-     "Return ticket and hotel booking"
-    ],
+    "name": "Guinea-Bissau visa",
+    "where": "Embassy of Guinea-Bissau in Moscow, in advance (usually 1–3 months)",
     "steps": [
-     "Apply on the official portal only (look-alike sites charge extra)",
-     "Upload a scan of your passport photo page and a photo, and pay online",
-     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   }
+  },
+  "MG": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Madagascar: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/madagascar/information-about-the-country/",
+   "status": "visa_on_arrival",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days",
+   "conditions": [
+    "Russian international passport valid at least 6 months after the visa expires",
+    "Return air ticket (checked at the border)"
+   ],
+   "authorization": {
+    "name": "Madagascar visa",
+    "url": "https://evisamada.gov.mg/",
+    "where": "On arrival at the international airports (cash), at an embassy, or online",
+    "steps": [
+     "Buy the visa on arrival in cash, or apply online before the trip"
     ]
    }
   },
   "RW": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Rwanda: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/rwanda/information-about-the-country/",
+   "status": "visa_on_arrival",
+   "max_stay_days": 30,
+   "stay_rule": "30 days, extendable at the migration office",
    "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
+    "Russian international passport valid at least 6 months after you leave",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
    ],
    "authorization": {
-    "name": "Rwanda visa (Irembo)",
+    "name": "Rwanda visa on arrival",
     "url": "https://irembo.gov.rw/",
-    "documents": [
-     "Russian international passport valid at least 6 months from arrival",
-     "Passport photo page scan and a recent photo",
-     "Return ticket and hotel booking"
-    ],
+    "fee": "USD 50; East Africa Tourist Visa (Kenya, Rwanda, Uganda) USD 100",
     "steps": [
-     "Apply on the official portal only (look-alike sites charge extra)",
-     "Upload a scan of your passport photo page and a photo, and pay online",
-     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+     "Get the visa at the airport or land border on arrival",
+     "For the East Africa Tourist Visa, apply online before the trip"
     ]
    }
   },
   "SN": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Senegal: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/senegal/information-about-the-country/",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Visa for up to 90 days",
    "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
-   ]
+    "Russian international passport valid at least 3 months after the visa expires",
+    "Yellow fever vaccination certificate (checked on arrival) (needed for the application)"
+   ],
+   "authorization": {
+    "name": "Senegal visa",
+    "where": "Embassy of Senegal in Moscow (ambasen-russie.ru), in advance",
+    "documents": [
+     "The original yellow fever certificate (vaccination at least 15 days before arrival)"
+    ],
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   }
   },
   "SL": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Sierra Leone: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/sierra-leone/information-about-the-country/",
+   "status": "visa_required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Yellow fever vaccination certificate (checked on arrival)"
+   ],
+   "authorization": {
+    "name": "Sierra Leone visa",
+    "where": "Embassy of Sierra Leone in Moscow",
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   }
+  },
+  "ZM": {
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Zambia: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/zambia/information-about-the-country/",
+   "status": "visa_on_arrival",
    "conditions": [
     "Russian international passport valid at least 6 months from arrival",
     "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
-   ]
-  },
-  "ZM": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
-   "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+    "Yellow fever certificate only if you arrive from an infected area"
    ],
    "authorization": {
-    "name": "Zambia e-Visa",
-    "url": "https://evisa.zambiaimmigration.gov.zm/",
-    "documents": [
-     "Russian international passport valid at least 6 months from arrival",
-     "Passport photo page scan and a recent photo",
-     "Return ticket and hotel booking"
-    ],
+    "name": "Zambia visa (online, on arrival or at the embassy)",
+    "url": "https://eservices.zambiaimmigration.gov.zm/",
+    "where": "Online, on arrival at airports and borders, or at the Embassy of Zambia in Moscow (at least 3 working days)",
+    "fee": "Single entry USD 25, double USD 40, multiple USD 75 (approximate)",
     "steps": [
-     "Apply on the official portal only (look-alike sites charge extra)",
-     "Upload a scan of your passport photo page and a photo, and pay online",
-     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+     "Apply online before the trip, or buy the visa on arrival",
+     "The visa is valid for 3 months from issue"
     ]
    }
   },
   "ZW": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Zimbabwe: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/zimbabwe/information-about-the-country/",
+   "status": "visa_on_arrival",
+   "max_stay_days": 30,
+   "stay_rule": "30 days, extendable to 90 at the Department of Immigration",
    "conditions": [
     "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Papers showing the purpose of the trip (tour booking or employer's letter)"
    ],
    "authorization": {
-    "name": "Zimbabwe e-Visa",
-    "url": "https://www.evisa.gov.zw/",
-    "documents": [
-     "Russian international passport valid at least 6 months from arrival",
-     "Passport photo page scan and a recent photo",
-     "Return ticket and hotel booking"
-    ],
+    "name": "Zimbabwe visa on arrival",
+    "fee": "USD 30 (single entry)",
     "steps": [
-     "Apply on the official portal only (look-alike sites charge extra)",
-     "Upload a scan of your passport photo page and a photo, and pay online",
-     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+     "Get the visa at the border or airport on arrival",
+     "Fill in the immigration declaration with the purpose of the trip"
     ]
    }
   },
   "CI": {
-   "verified": 0,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": null,
-   "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required",
+   "verified": 1,
+   "source_name": "MFA of Russia, Consular Department — Côte d'Ivoire: entry rules for Russian citizens",
+   "source_url": "https://www.kdmid.ru/docs/cote-d-ivoire/information-about-the-country/",
+   "status": "evisa",
    "conditions": [
-    "Russian international passport valid at least 6 months from arrival",
-    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
-    "Yellow fever vaccination certificate"
+    "Yellow fever vaccination certificate (checked on arrival)"
    ],
    "authorization": {
-    "name": "Côte d'Ivoire e-Visa",
+    "name": "Côte d'Ivoire visa (e-visa or embassy)",
     "url": "https://www.snedai.com/e-visa/",
+    "where": "Online, or the Embassy of Côte d'Ivoire in Moscow",
+    "processing": "Valid 90 days",
     "documents": [
+     "Application form",
      "Russian international passport valid at least 6 months from arrival",
-     "Passport photo page scan and a recent photo",
-     "Return ticket and hotel booking"
+     "Copy of the passport photo page",
+     "2 photos",
+     "Yellow fever vaccination certificate (checked on arrival)",
+     "Hotel booking or invitation",
+     "Flight booking",
+     "Bank statements for the last 3 months"
     ],
     "steps": [
      "Apply on the official portal only (look-alike sites charge extra)",

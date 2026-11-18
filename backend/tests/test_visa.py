@@ -38,9 +38,10 @@ def test_verified_rule_with_official_source(client: TestClient) -> None:
 
 
 def test_unverified_rule_is_marked_as_such(client: TestClient) -> None:
-    rule = check(client, "passport=RU&destination=HT")["rule"]
+    # no official rule could be read for Tuvalu: kept, but shown as unconfirmed
+    rule = check(client, "passport=RU&destination=TV")["rule"]
     assert rule["verified"] is False
-    assert rule["source"]["name"] == "Passport Index dataset"
+    assert rule["notes"]
 
 
 def test_authorization_details(client: TestClient) -> None:
@@ -114,7 +115,7 @@ def test_destinations_for_passport(client: TestClient) -> None:
         "max_stay_days": 30,
         "verified": True,
     }
-    assert rows["HT"]["verified"] is False
+    assert rows["TV"]["verified"] is False
     assert rows["RU"]["status"] == "own_country"
 
 
