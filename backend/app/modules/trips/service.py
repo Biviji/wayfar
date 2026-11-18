@@ -76,7 +76,39 @@ def to_out(db: Session, trip: Trip, viewer_id: str) -> TripOut:
         is_mine=mine,
         visa=_visa(db, trip) if mine else None,
         published_at=trip.published_at,
+        cover_url=cover_url(trip),
     )
+
+
+def cover_url(trip: Trip) -> str | None:
+    """The cover's address, versioned by the stored file's random name (never a stale cache)."""
+    if not trip.cover_key:
+        return None
+    version = trip.cover_key.rsplit("/", 1)[-1].split(".")[0][:12]
+    return f"/trips/{trip.id}/cover?v={version}"
+
+
+def set_cover(
+    db: Session, storage: LocalStorage, owner_id: str, trip_id: str, image: bytes
+) -> Trip:
+    """Keeps the new cover (already checked and resized) and removes the old one."""
+    trip = get_own(db, owner_id, trip_id)
+    old = trip.cover_key
+    trip.cover_key = storage.save(f"{trip_folders(owner_id, trip_id)[0]}/cover", image, "jpg")
+    db.commit()
+    if old:
+        storage.delete(old)
+    return trip
+
+
+def remove_cover(db: Session, storage: LocalStorage, owner_id: str, trip_id: str) -> Trip:
+    trip = get_own(db, owner_id, trip_id)
+    old = trip.cover_key
+    trip.cover_key = None
+    db.commit()
+    if old:
+        storage.delete(old)
+    return trip
 
 
 def mine(db: Session, owner_id: str) -> list[Trip]:

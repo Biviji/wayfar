@@ -1,5 +1,5 @@
 export { tripsQuery, useTrip, useTrips, useUpdateTrip, type Trip } from "./api/trips";
-export { coverPhoto, formatRange as formatTripDates, visaPill } from "./model/format";
+export { coverPhoto, formatRange as formatTripDates, tripCover, visaPill } from "./model/format";
 export { TripHeader } from "./ui/TripHeader";
 export { EditTripView } from "./ui/EditTripView";
 export { FeedView } from "./ui/FeedView";

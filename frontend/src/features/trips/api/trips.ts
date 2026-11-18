@@ -1,5 +1,5 @@
 import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api, type Schemas } from "@/shared/api/client";
+import { api, upload, type Schemas } from "@/shared/api/client";
 
 export type Trip = Schemas["TripOut"];
 export type TripInput = Schemas["TripIn"];
@@ -53,6 +53,42 @@ function useTripsChanged() {
     void qc.invalidateQueries({ queryKey: ["trips", "profile"] });
     void qc.invalidateQueries({ queryKey: ["people"] }); // trip and country counts
   };
+}
+
+/** Your own cover photo for a trip (it uploads straight away and replaces the old one). */
+export function useSetTripCover(id: string) {
+  const changed = useTripsChanged();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ file, onProgress }: { file: File; onProgress?: (p: number) => void }) => {
+      const form = new FormData();
+      form.append("file", file);
+      return upload<Trip>(
+        `/trips/${encodeURIComponent(id)}/cover`,
+        form,
+        onProgress,
+        undefined,
+        "PUT",
+      );
+    },
+    onSuccess: (trip) => {
+      changed(trip);
+      void qc.invalidateQueries({ queryKey: ["public-trip"] });
+    },
+  });
+}
+
+/** Back to the destination's default cover photo. */
+export function useRemoveTripCover(id: string) {
+  const changed = useTripsChanged();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<Trip>(`/trips/${encodeURIComponent(id)}/cover`, { method: "DELETE" }),
+    onSuccess: (trip) => {
+      changed(trip);
+      void qc.invalidateQueries({ queryKey: ["public-trip"] });
+    },
+  });
 }
 
 export function useCreateTrip() {

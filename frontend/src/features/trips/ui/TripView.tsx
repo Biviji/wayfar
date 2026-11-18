@@ -37,7 +37,7 @@ import {
 import { useDeleteTrip, useTrip, type Trip } from "../api/trips";
 import {
   countdown,
-  coverPhoto,
+  tripCover,
   dayOfTrip,
   formatRange,
   plural,
@@ -479,7 +479,7 @@ function Hero({ trip, travel, docs }: { trip: Trip; travel?: TravelFacts; docs?:
           ? "Completed"
           : "Draft";
 
-  const photo = coverPhoto(trip.destination);
+  const photo = tripCover(trip);
   // on the Travel board the page title is "Everything when you need it"
   const Title = docs ? "h2" : "h1";
 

@@ -130,3 +130,5 @@ class TripOut(BaseModel):
     visa: TripVisaOut | None  # only on your own trips (it reveals your passport)
     # when the journal became the public recap; null while only the owner sees it
     published_at: UtcDatetime | None = None
+    # the traveller's own cover photo; null: show the destination's default photo
+    cover_url: str | None = None

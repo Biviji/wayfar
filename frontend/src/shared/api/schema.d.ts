@@ -465,6 +465,35 @@ export interface paths {
     patch: operations["update_trip_trips__trip_id__patch"];
     trace?: never;
   };
+  "/trips/{trip_id}/cover": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Cover
+     * @description A trip's cover photo, for anyone who may see the trip (its URL carries a version).
+     */
+    get: operations["cover_trips__trip_id__cover_get"];
+    /**
+     * Set Cover
+     * @description The traveller's own cover photo instead of the destination's: checked like every
+     *     upload, then resized (1920 px wide at most).
+     */
+    put: operations["set_cover_trips__trip_id__cover_put"];
+    post?: never;
+    /**
+     * Remove Cover
+     * @description Back to the destination's default photo.
+     */
+    delete: operations["remove_cover_trips__trip_id__cover_delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/trips/{trip_id}/items": {
     parameters: {
       query?: never;
@@ -1228,6 +1257,14 @@ export interface components {
       /**
        * File
        * @description JPEG or PNG, up to 5 MB
+       */
+      file: string;
+    };
+    /** Body_set_cover_trips__trip_id__cover_put */
+    Body_set_cover_trips__trip_id__cover_put: {
+      /**
+       * File
+       * @description JPEG or PNG, up to 10 MB
        */
       file: string;
     };
@@ -2176,6 +2213,8 @@ export interface components {
       visa: components["schemas"]["TripVisaOut"] | null;
       /** Published At */
       published_at?: string | null;
+      /** Cover Url */
+      cover_url?: string | null;
     };
     /**
      * TripUpdateIn
@@ -3469,6 +3508,107 @@ export interface operations {
         "application/json": components["schemas"]["TripUpdateIn"];
       };
     };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  cover_trips__trip_id__cover_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  set_cover_trips__trip_id__cover_put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "multipart/form-data": components["schemas"]["Body_set_cover_trips__trip_id__cover_put"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  remove_cover_trips__trip_id__cover_delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
     responses: {
       /** @description Successful Response */
       200: {

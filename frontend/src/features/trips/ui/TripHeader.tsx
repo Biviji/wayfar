@@ -12,6 +12,7 @@ import {
   ArrowLeftIcon,
   CalendarIcon,
   CheckIcon,
+  ImageIcon,
   LinkIcon,
   LockIcon,
   PencilIcon,
@@ -20,12 +21,19 @@ import {
   TrashIcon,
   UsersIcon,
 } from "@/shared/ui/icons";
-import { useDeleteTrip, useUpdateTrip, type Trip, type Visibility } from "../api/trips";
-import { countdown, coverPhoto, formatRange, plural, VISIBILITY } from "../model/format";
+import {
+  useDeleteTrip,
+  useRemoveTripCover,
+  useSetTripCover,
+  useUpdateTrip,
+  type Trip,
+  type Visibility,
+} from "../api/trips";
+import { countdown, formatRange, plural, tripCover, VISIBILITY } from "../model/format";
 import styles from "./tripHeader.module.css";
 
 /** The ?dialog= the header opens (deep-linkable, closes with Back). */
-type HeaderDialog = "share" | "delete";
+type HeaderDialog = "share" | "delete" | "cover";
 
 /**
  * wayfar trip-pages TripHeader: back link, cover photo with the trip's status, title and meta,
@@ -45,7 +53,7 @@ export function TripHeader({
   /** The trip's tabs, on the same line as the actions. */
   nav?: ReactNode;
 }) {
-  const photo = coverPhoto(trip.destination);
+  const photo = tripCover(trip);
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -130,6 +138,16 @@ export function TripHeader({
             <button
               type="button"
               className={styles.button}
+              aria-label="Change cover"
+              title="Change cover"
+              onClick={() => open("cover")}
+            >
+              <ImageIcon size={15} />
+              <span className={styles.label}>Cover</span>
+            </button>
+            <button
+              type="button"
+              className={styles.button}
               aria-label="Share"
               onClick={() => open("share")}
             >
@@ -164,6 +182,7 @@ export function TripHeader({
             trip={trip}
             shareUrl={shareUrl}
           />
+          <CoverDialog open={dialog === "cover"} onClose={close} trip={trip} />
           <DeleteTripDialog
             open={dialog === "delete"}
             onClose={close}
@@ -252,6 +271,107 @@ function ShareTripDialog({
           </button>
         )}
       </div>
+    </Dialog>
+  );
+}
+
+const COVER_MAX_BYTES = 10 * 1024 * 1024;
+const COVER_ACCEPT = "image/jpeg,image/png,.jpg,.jpeg,.png";
+
+/** The trip's cover: your own photo (uploads straight away) or the destination's default. */
+function CoverDialog({ open, onClose, trip }: { open: boolean; onClose: () => void; trip: Trip }) {
+  const set = useSetTripCover(trip.id);
+  const remove = useRemoveTripCover(trip.id);
+  const [progress, setProgress] = useState<number | null>(null);
+  const busy = set.isPending || remove.isPending;
+  const own = !!trip.cover_url;
+  const photo = tripCover(trip);
+  const percent = progress === null ? null : Math.round(progress * 100);
+
+  const pick = (file: File | undefined) => {
+    if (!file) return;
+    if (!["image/jpeg", "image/png"].includes(file.type) && !/\.(jpe?g|png)$/i.test(file.name)) {
+      toast("Choose a JPEG or PNG photo.");
+      return;
+    }
+    if (file.size > COVER_MAX_BYTES) {
+      toast("That photo is over 10 MB. Choose a smaller one.");
+      return;
+    }
+    setProgress(0);
+    set.mutate(
+      { file, onProgress: setProgress },
+      {
+        onSuccess: () => toast("Cover photo saved"),
+        onError: (e) => toast(e.message),
+        onSettled: () => setProgress(null),
+      },
+    );
+  };
+
+  return (
+    <Dialog
+      open={open}
+      onClose={onClose}
+      title="Cover photo"
+      subtitle={
+        own
+          ? "Your own photo is on this trip."
+          : `Showing a photo of ${trip.destination_name}. Use one of your own instead.`
+      }
+      icon={<ImageIcon size={18} />}
+      width={520}
+      footer={
+        <>
+          {own ? (
+            <SecondaryButton
+              onClick={() =>
+                remove.mutate(undefined, {
+                  onSuccess: () => toast("Back to the default cover"),
+                  onError: (e) => toast(e.message),
+                })
+              }
+              disabled={busy}
+            >
+              {remove.isPending ? "Removing…" : "Use the default photo"}
+            </SecondaryButton>
+          ) : null}
+          {/* a real file input inside the label: the click opens the picker itself */}
+          <label className={styles.coverUpload} data-busy={busy || undefined}>
+            <input
+              type="file"
+              accept={COVER_ACCEPT}
+              className="sr-only"
+              disabled={busy}
+              onChange={(e) => {
+                pick(e.target.files?.[0]);
+                e.target.value = "";
+              }}
+            />
+            {percent !== null ? `Uploading… ${percent}%` : own ? "Change photo" : "Upload photo"}
+          </label>
+        </>
+      }
+    >
+      <div
+        className={styles.coverPreview}
+        style={
+          photo
+            ? { backgroundImage: `url(${photo.src})`, backgroundPosition: photo.focus }
+            : undefined
+        }
+        role="img"
+        aria-label={own ? "Your cover photo" : `Default photo of ${trip.destination_name}`}
+      >
+        {percent !== null ? (
+          <span className={styles.coverProgress} aria-live="polite">
+            {percent}%
+          </span>
+        ) : null}
+      </div>
+      <p className={styles.hint}>
+        A wide landscape photo looks best. Others see it wherever they can see this trip.
+      </p>
     </Dialog>
   );
 }

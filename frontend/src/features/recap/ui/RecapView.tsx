@@ -69,7 +69,11 @@ export function RecapView({
   username: string;
   tripId: string;
   /** The destination's cover photo. */
-  coverFor: (code: string) => { src: string; focus?: string } | null;
+  /** The trip's cover: the traveller's own photo, else the destination's. */
+  coverFor: (trip: { destination: string; cover_url?: string | null }) => {
+    src: string;
+    focus?: string;
+  } | null;
   /** The Follow button for the trip's author. */
   follow: (owner: Person) => ReactNode;
   /** You (for your avatar by the comment box). */
@@ -121,7 +125,7 @@ export function RecapView({
         <ArrowLeftIcon size={14} /> @{r.owner.username}
       </Link>
       {t.is_mine ? <OwnerBar recap={r} /> : null}
-      <Hero recap={r} cover={coverFor(t.destination)} />
+      <Hero recap={r} cover={coverFor(t)} />
       <div className={styles.author}>
         <Avatar
           name={r.owner.name}

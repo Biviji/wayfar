@@ -122,6 +122,14 @@ export function coverPhoto(code: string): { src: string; focus?: string } | null
   return cover ? { src: `/images/${cover.file}`, focus: cover.focus } : null;
 }
 
+/** A trip's cover: the traveller's own photo, else the destination's. */
+export function tripCover(trip: {
+  destination: string;
+  cover_url?: string | null;
+}): { src: string; focus?: string } | null {
+  return trip.cover_url ? { src: `/api${trip.cover_url}` } : coverPhoto(trip.destination);
+}
+
 /** Create → Organize → Plan → Travel (the shared Stepper). Without an id nothing links yet. */
 export function tripSteps(tripId?: string) {
   const t = tripId ? `/trips/${encodeURIComponent(tripId)}` : null;

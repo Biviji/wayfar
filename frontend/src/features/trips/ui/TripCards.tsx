@@ -6,7 +6,7 @@ import { CalendarIcon, ChevronRightIcon, PinIcon, UsersIcon } from "@/shared/ui/
 import type { Trip } from "../api/trips";
 import {
   countdown,
-  coverPhoto,
+  tripCover,
   fitPill,
   formatMonth,
   formatRange,
@@ -20,7 +20,7 @@ import styles from "./trips.module.css";
 export function TripCard({ trip, href }: { trip: Trip; href: string }) {
   const visa = visaPill(trip.visa);
   const fit = fitPill(trip);
-  const photo = coverPhoto(trip.destination);
+  const photo = tripCover(trip);
   const badge =
     trip.state === "ongoing"
       ? "Travelling now"

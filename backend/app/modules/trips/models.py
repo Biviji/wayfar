@@ -19,6 +19,8 @@ class Trip(Base, IdMixin):
     notes: Mapped[str | None] = mapped_column(Text, default=None)
     # False while the trip is still in the create → organize → plan steps (it stays a draft)
     planning_done: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
+    # the traveller's own cover photo (stored file); None: the destination's default photo
+    cover_key: Mapped[str | None] = mapped_column(String(200), default=None)
     # private: only the owner · followers: people who follow the owner · public: everyone
     visibility: Mapped[str] = mapped_column(String(10), default="private")
     # when the journal was published as the trip's public recap (null: only the owner sees it)

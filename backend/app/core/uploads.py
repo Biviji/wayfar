@@ -273,6 +273,28 @@ def check_rate(user_id: str) -> None:
 
 AVATAR_SIDE = 400
 AVATAR_MAX_BYTES = 5 * 1024 * 1024
+COVER_WIDTH = 1920
+COVER_MAX_BYTES = 10 * 1024 * 1024
+
+
+def cover_image(data: bytes) -> bytes:
+    """A checked image as a trip cover: at most 1920 px wide, saved as JPEG (its own shape;
+    the page crops it to the banner)."""
+    with Image.open(io.BytesIO(data)) as im:
+        im.load()
+        if im.mode in ("RGBA", "LA", "P"):
+            rgba = im.convert("RGBA")
+            back = Image.new("RGB", rgba.size, (255, 255, 255))
+            back.paste(rgba, mask=rgba.getchannel("A"))
+            image = back
+        else:
+            image = im.convert("RGB")
+        if image.width > COVER_WIDTH:
+            height = round(image.height * COVER_WIDTH / image.width)
+            image = image.resize((COVER_WIDTH, height), Image.Resampling.LANCZOS)
+        out = io.BytesIO()
+        image.save(out, "JPEG", quality=85, optimize=True)
+        return out.getvalue()
 
 
 def square_avatar(data: bytes) -> bytes:
