@@ -1,7 +1,7 @@
 {
  "passport": "RU",
- "last_checked": "2026-11-18",
- "next_check_due": "2027-02-18",
+ "last_checked": "2026-11-19",
+ "next_check_due": "2027-02-19",
  "rules": {
   "AM": {
    "verified": 1,
@@ -22,9 +22,10 @@
    "max_stay_days": 90,
    "stay_rule": "Up to 90 days",
    "conditions": [
-    "Register with the migration service if staying over 15 days"
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Register with the State Migration Service (migration.gov.az) if you stay over 15 days"
    ],
-   "notes": "Land border crossings have been closed since 2020; arrive by air"
+   "notes": "Land borders stay closed to travellers until at least 2 Jan 2027 (extended every 3 months): arrive by air in Baku, Ganja or Nakhchivan. The Georgia–Azerbaijan passenger train runs again since May 2026."
   },
   "BY": {
    "verified": 1,
@@ -65,7 +66,10 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": null,
-   "stay_rule": null
+   "stay_rule": null,
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay"
+   ]
   },
   "UZ": {
    "verified": 1,
@@ -75,7 +79,8 @@
    "max_stay_days": null,
    "stay_rule": null,
    "conditions": [
-    "Register within 3 days (hotels do it for you)"
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Register within 3 days (hotels do it for you; otherwise at emehmon.uz)"
    ]
   },
   "MD": {
@@ -84,28 +89,49 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay"
+   ]
   },
   "GE": {
    "verified": 1,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
+   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026); Government of Georgia Resolution No. 602 (mandatory insurance)",
+   "source_url": "https://geoconsul.gov.ge/",
    "status": "visa_free",
    "max_stay_days": 365,
-   "stay_rule": "Up to 1 year (unilateral for Russian citizens)"
+   "stay_rule": "Up to 1 year (unilateral for Russian citizens)",
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay (the internal passport isn't accepted)",
+    "Health and accident insurance for the whole stay (since 1 Jan 2026; in English or Georgian, paper or electronic) — you can be refused entry without it"
+   ]
   },
   "UA": {
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_required",
-   "notes": "Visa required unilaterally for Russian citizens"
+   "notes": "Visa required unilaterally for Russian citizens; in practice entry is closed to Russian citizens"
   },
   "TM": {
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_required"
+   "status": "visa_required",
+   "authorization": {
+    "name": "Turkmenistan visa (with a letter of invitation)",
+    "where": "A Turkmen travel agency gets the letter of invitation from the State Migration Service; then the visa is issued at the embassy in Moscow or on arrival in Ashgabat",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Letter of invitation (LOI) arranged by a Turkmen travel agency",
+     "Application form and photo"
+    ],
+    "steps": [
+     "Book a tour or guide with a licensed Turkmen agency, which applies for the LOI (allow 2–3 weeks)",
+     "Get the visa at the embassy, or on arrival at Ashgabat airport with the LOI",
+     "Pay the visa fee"
+    ]
+   }
   },
   "MN": {
    "verified": 1,
@@ -113,7 +139,10 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 30,
-   "stay_rule": "30 days per visit, no more than 90 days in any 180-day period"
+   "stay_rule": "30 days per visit, no more than 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival"
+   ]
   },
   "CN": {
    "verified": 1,
@@ -123,9 +152,18 @@
    "max_stay_days": 30,
    "stay_rule": "Up to 30 days per visit; visa-free policy for Russians valid until 31 Dec 2027",
    "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
     "Purpose: business, tourism, visiting relatives/friends, exchange or transit",
-    "Arrival card: fill in online in advance (s.nia.gov.cn/ArrivalCardFillingPC) or on arrival — free"
-   ]
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "forms": [
+    {
+     "name": "China arrival card",
+     "url": "https://s.nia.gov.cn/ArrivalCardFillingPC/",
+     "when": "Online before the trip, or on paper on arrival"
+    }
+   ],
+   "notes": "Longer stays, work or study still need a Chinese visa from the embassy or the Chinese Visa Application Service Centre"
   },
   "HK": {
    "verified": 1,
@@ -133,7 +171,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 14,
-   "stay_rule": "Up to 14 days"
+   "stay_rule": "Up to 14 days",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "MO": {
    "verified": 1,
@@ -141,16 +183,39 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 30,
-   "stay_rule": "Up to 30 days"
+   "stay_rule": "Up to 30 days",
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay"
+   ]
   },
   "TW": {
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_required",
-   "conditions": [
-    "Taiwan Arrival Card: online before arrival — free, niaspeedy.immigration.gov.tw/webacard"
-   ]
+   "forms": [
+    {
+     "name": "Taiwan online arrival card",
+     "url": "https://niaspeedy.immigration.gov.tw/webacard/",
+     "when": "Before arrival"
+    }
+   ],
+   "authorization": {
+    "name": "Taiwan visitor visa",
+    "url": "https://visawebapp.boca.gov.tw/",
+    "where": "Taipei–Moscow Economic and Cultural Coordination Commission (Taiwan's representative office in Moscow)",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Online application form (printed) and photo",
+     "Bank statement and employer's letter",
+     "Flight and hotel bookings"
+    ],
+    "steps": [
+     "Fill in the online application",
+     "Hand it in with the documents at the Taipei office in Moscow",
+     "Pay the fee and collect the visa"
+    ]
+   }
   },
   "KR": {
    "verified": 1,
@@ -158,21 +223,124 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "eta",
    "max_stay_days": 60,
-   "stay_rule": "Visa-free up to 60 days; a K-ETA is needed before the trip",
+   "stay_rule": "Visa-free up to 60 days (no more than 90 days in any 180); a K-ETA is needed before the trip",
    "conditions": [
-    "The e-Arrival card is not needed once you hold a K-ETA"
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "With a K-ETA you don't fill in the e-Arrival card"
    ],
    "authorization": {
     "name": "K-ETA (Korea Electronic Travel Authorization)",
     "url": "https://www.k-eta.go.kr/",
-    "fee": "KRW 10,000"
+    "fee": "KRW 10,000",
+    "processing": "Usually within 72 hours — apply at least 72 hours before boarding",
+    "documents": [
+     "Russian international passport (zagranpasport) valid for the whole stay",
+     "A photo and an email address",
+     "Where you'll stay in Korea"
+    ],
+    "steps": [
+     "Apply on k-eta.go.kr or the official K-ETA app",
+     "Pay by card",
+     "Check the result before you fly: valid 3 years or until the passport expires"
+    ]
    }
   },
   "KP": {
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_required"
+   "status": "visa_required",
+   "notes": "Only on organised tours arranged with a North Korean state tour operator"
+  },
+  "JP": {
+   "verified": 1,
+   "source_name": "Embassy of Japan in Russia / Japan Visa Application Centre (VFS Global); MOFA of Japan",
+   "source_url": "https://www.vfsglobal.com/one-pager/japan/russia/english/",
+   "status": "visa_required",
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay"
+   ],
+   "forms": [
+    {
+     "name": "Visit Japan Web (immigration and customs QR code)",
+     "url": "https://services.digital.go.jp/en/visit-japan-web/",
+     "when": "Before the flight; one code per traveller (optional — paper forms on board otherwise)"
+    }
+   ],
+   "authorization": {
+    "name": "Japan short-term visa (tourism, single or multiple entry)",
+    "url": "https://www.vfsglobal.com/one-pager/japan/russia/english/",
+    "where": "Japan Visa Application Centres in Russia (VFS Global; the Irkutsk and Khabarovsk centres take only Russian citizens), or through an accredited travel agency",
+    "fee": "No visa fee for Russian citizens — only the visa centre's service fee (in roubles)",
+    "processing": "Apply 2 weeks to 3 months before the trip",
+    "documents": [
+     "Russian international passport (zagranpasport) valid for the whole stay",
+     "Visa application form, 2 copies, in English or Japanese, signed and dated",
+     "2 photos, 35×45 mm",
+     "Copy of the Russian internal passport (photo page and every page with a registration stamp)",
+     "Original certificate from your employer, signed and stamped, no older than 1 month",
+     "Original bank certificate of your account balance from a Russian bank branch (since Aug 2026)",
+     "Flight booking and a day-by-day schedule of stay (dates, flight numbers, hotels, plans)",
+     "For a multiple-entry visa: a letter in English or Japanese explaining why you need several visits, the request form, and a previous Japan visit in your passport"
+    ],
+    "steps": [
+     "Book flights and hotels (reservations are enough) and write the schedule of stay",
+     "Fill in and sign the application form",
+     "Hand everything in at a Japan Visa Application Centre (or through an accredited agency) and pay the service fee",
+     "Collect your passport with the visa",
+     "Before the flight, register on Visit Japan Web to get the immigration and customs QR code"
+    ]
+   },
+   "notes": "Japan has no visa on arrival. Multiple-entry visas are for people who have visited Japan before; Japan made its document checks for Russian applicants stricter in August 2026."
+  },
+  "VN": {
+   "verified": 1,
+   "source_name": "Government of Viet Nam news portal (baochinhphu.vn) — Resolutions 44/NQ-CP and 229/NQ-CP",
+   "source_url": "https://en.baochinhphu.vn/viet-nam-waives-visas-for-citizens-of-24-countries-from-mid-august-111250815144715035.htm",
+   "status": "visa_free",
+   "max_stay_days": 45,
+   "stay_rule": "Up to 45 days from date of entry",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival"
+   ],
+   "authorization": {
+    "name": "Vietnam e-Visa (for stays over 45 days)",
+    "url": "https://evisa.xuatnhapcanh.gov.vn/",
+    "fee": "USD 25 single / USD 50 multiple entry",
+    "processing": "About 3 working days",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   },
+   "notes": "Visa-free for up to 45 days. For a longer trip (up to 90 days) apply for the e-Visa before you go."
+  },
+  "TH": {
+   "verified": 1,
+   "source_name": "Tourism Authority of Thailand / Royal Thai Government Gazette (31 Aug 2026)",
+   "source_url": "https://image.mfa.go.th/mfa/0/zE6021nSnu/%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%8A%E0%B8%99/Bilat_Ordinary.pdf",
+   "status": "visa_free",
+   "max_stay_days": 30,
+   "stay_rule": "Up to 30 days (bilateral agreement)",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "forms": [
+    {
+     "name": "Thailand Digital Arrival Card (TDAC)",
+     "url": "https://tdac.immigration.go.th/",
+     "when": "Within 3 days before arrival"
+    }
+   ],
+   "notes": "For longer stays apply for a Thai e-Visa at thaievisa.go.th before the trip"
   },
   "MY": {
    "verified": 1,
@@ -182,7 +350,15 @@
    "max_stay_days": 30,
    "stay_rule": "Up to 30 days (unilateral for Russian citizens)",
    "conditions": [
-    "Malaysia Digital Arrival Card (MDAC): submit online within 3 days before arrival — free, imigresen-online.imi.gov.my/mdac"
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "forms": [
+    {
+     "name": "Malaysia Digital Arrival Card (MDAC)",
+     "url": "https://imigresen-online.imi.gov.my/mdac/main",
+     "when": "Within 3 days before arrival"
+    }
    ]
   },
   "SG": {
@@ -190,12 +366,29 @@
    "source_name": "ICA Singapore — visa requirements; SG Arrival Card",
    "source_url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
    "status": "visa_required",
-   "conditions": [
-    "SG Arrival Card: submit within 3 days before arrival — free, via the ICA website or MyICA app"
+   "forms": [
+    {
+     "name": "SG Arrival Card",
+     "url": "https://eservices.ica.gov.sg/sgarrivalcard/",
+     "when": "Within 3 days before arrival (website or MyICA app)"
+    }
    ],
    "authorization": {
-    "name": "Singapore visa (through an authorised visa agent or a local contact)",
-    "url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements"
+    "name": "Singapore entry visa",
+    "url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
+    "where": "Through an authorised visa agent, or a Singapore company or resident who applies for you on ICA's e-Visa system",
+    "processing": "Usually about 3 working days",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Form 14A, filled in and signed",
+     "A recent passport photo",
+     "Flight and hotel bookings"
+    ],
+    "steps": [
+     "Contact an authorised visa agent (list on ICA's site) or your local contact",
+     "They submit the application online",
+     "Print the e-Visa and show it with your passport"
+    ]
    }
   },
   "BN": {
@@ -204,7 +397,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 14,
-   "stay_rule": "Up to 14 days"
+   "stay_rule": "Up to 14 days",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "PH": {
    "verified": 1,
@@ -214,7 +411,15 @@
    "max_stay_days": 30,
    "stay_rule": "Up to 30 days (unilateral for Russian citizens)",
    "conditions": [
-    "Philippines eTravel registration: within 72 hours before arrival — free, etravel.gov.ph"
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "forms": [
+    {
+     "name": "Philippines eTravel",
+     "url": "https://etravel.gov.ph/",
+     "when": "Within 72 hours before arrival"
+    }
    ]
   },
   "ID": {
@@ -223,14 +428,39 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_on_arrival",
    "max_stay_days": 30,
-   "notes": "The Russian MFA lists 30 days visa-free (unilateral), but Indonesian sources still list Russians for the e-VOA (30 days, extendable once). Check with the embassy before you travel.",
+   "notes": "The Russian MFA lists 30 days visa-free (unilateral), but Indonesian sources still list Russians for the visa on arrival / e-VOA (30 days, extendable once for 30 more). Check with the embassy before you travel.",
    "conditions": [
-    "All Indonesia arrival card (immigration, customs and health): within 3 days before arrival or on arrival — free, allindonesia.imigrasi.go.id",
-    "Bali only: tourist levy IDR 150,000 per person (lovebali.baliprov.go.id)"
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "forms": [
+    {
+     "name": "All Indonesia arrival card (immigration, customs, health)",
+     "url": "https://allindonesia.imigrasi.go.id/",
+     "when": "Within 3 days before arrival, or on arrival"
+    },
+    {
+     "name": "Bali tourist levy (Bali only)",
+     "url": "https://lovebali.baliprov.go.id/",
+     "when": "Before or on arrival",
+     "fee": "IDR 150,000 per person"
+    }
    ],
    "authorization": {
     "name": "Indonesia e-VOA",
-    "url": "https://evisa.imigrasi.go.id/"
+    "url": "https://evisa.imigrasi.go.id/",
+    "fee": "IDR 500,000",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border",
+     "Or buy the visa on arrival at the airport counter"
+    ]
    }
   },
   "TL": {
@@ -239,7 +469,13 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_on_arrival",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required; Timor-Leste issues visas on arrival at Dili airport",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket",
+    "Hotel booking",
+    "The visa fee in cash (US dollars)"
+   ]
   },
   "LA": {
    "verified": 1,
@@ -249,7 +485,14 @@
    "max_stay_days": 30,
    "stay_rule": "Up to 30 days",
    "conditions": [
-    "Lao digital arrival form: within 3 days before arrival (required at the main airports and the Friendship Bridge) — free, immigration.gov.la"
+    "Russian international passport valid at least 6 months from arrival"
+   ],
+   "forms": [
+    {
+     "name": "Lao digital arrival form",
+     "url": "https://immigration.gov.la/",
+     "when": "Within 3 days before arrival (main airports and the Friendship Bridge)"
+    }
    ]
   },
   "KH": {
@@ -260,11 +503,31 @@
    "max_stay_days": 30,
    "notes": "The Russian MFA lists a visa as required; Cambodia issues e-visas and visas on arrival",
    "conditions": [
-    "Cambodia e-Arrival card: within 7 days before arrival — free, arrival.gov.kh"
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "forms": [
+    {
+     "name": "Cambodia e-Arrival card",
+     "url": "https://arrival.gov.kh/",
+     "when": "Within 7 days before arrival"
+    }
    ],
    "authorization": {
-    "name": "Cambodia e-Visa",
-    "url": "https://www.evisa.gov.kh/"
+    "name": "Cambodia e-Visa (tourist, 30 days)",
+    "url": "https://www.evisa.gov.kh/",
+    "processing": "About 3 working days",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border",
+     "Or get the visa on arrival at the main airports (cash, a photo)"
+    ]
    }
   },
   "MM": {
@@ -273,7 +536,10 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 30,
-   "stay_rule": "30 days per visit, no more than 90 days per calendar year (agreement in force since 27 Jan 2026)"
+   "stay_rule": "30 days per visit, no more than 90 days per calendar year (agreement in force since 27 Jan 2026)",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival"
+   ]
   },
   "IN": {
    "verified": 1,
@@ -281,11 +547,33 @@
    "source_url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
    "status": "evisa",
    "conditions": [
-    "India e-Arrival card: online up to 72 hours before arrival — free, indianvisaonline.gov.in"
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "forms": [
+    {
+     "name": "India e-Arrival card",
+     "url": "https://indianvisaonline.gov.in/",
+     "when": "Up to 72 hours before arrival"
+    }
    ],
    "authorization": {
-    "name": "Indian e-Visa",
-    "url": "https://indianvisaonline.gov.in/evisa/"
+    "name": "Indian e-Visa (e-Tourist)",
+    "url": "https://indianvisaonline.gov.in/evisa/",
+    "where": "Online on the official Indian visa portal (or a regular visa at the visa centre in Russia)",
+    "fee": "Depends on the visa's length; shown when you apply",
+    "processing": "Apply at least 4 days before arrival",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival, with 2 blank pages",
+     "Scan of the passport photo page",
+     "A recent photo with a white background"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border",
+     "Enter at one of the e-Visa airports or seaports listed on the portal"
+    ]
    }
   },
   "LK": {
@@ -295,10 +583,23 @@
    "status": "eta",
    "max_stay_days": 30,
    "stay_rule": "30 days, double entry; the tourist ETA is free for Russian citizens since 25 May 2026",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
    "authorization": {
     "name": "Sri Lanka ETA",
     "url": "https://eta.gov.lk/",
-    "fee": "Free (tourist ETA)"
+    "fee": "Free (tourist ETA)",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Return ticket",
+     "Address in Sri Lanka"
+    ],
+    "steps": [
+     "Apply on eta.gov.lk only",
+     "Print or save the approval and show it at check-in"
+    ]
    }
   },
   "MV": {
@@ -309,7 +610,16 @@
    "max_stay_days": 90,
    "stay_rule": "Up to 90 days",
    "conditions": [
-    "IMUGA traveller declaration: within 96 hours before arrival — free, imuga.immigration.gov.mv"
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "A confirmed booking at a registered hotel or guesthouse"
+   ],
+   "forms": [
+    {
+     "name": "IMUGA traveller declaration",
+     "url": "https://imuga.immigration.gov.mv/",
+     "when": "Within 96 hours before arrival"
+    }
    ]
   },
   "NP": {
@@ -318,7 +628,20 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_on_arrival",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required; Nepal issues tourist visas on arrival"
+   "notes": "The Russian MFA lists a visa as required; Nepal issues tourist visas on arrival (15, 30 or 90 days)",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket",
+    "Hotel booking",
+    "The visa fee in cash (US dollars)"
+   ],
+   "forms": [
+    {
+     "name": "Nepal online arrival form",
+     "url": "https://nepaliport.immigration.gov.np/",
+     "when": "Within 15 days before arrival (or at the airport kiosks)"
+    }
+   ]
   },
   "BD": {
    "verified": 0,
@@ -326,14 +649,35 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_on_arrival",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required; get a visa at the embassy in Moscow to be safe",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket",
+    "Hotel booking",
+    "The visa fee in cash (US dollars)"
+   ]
   },
   "BT": {
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_required",
-   "notes": "Visa arranged in advance, with the Sustainable Development Fee"
+   "authorization": {
+    "name": "Bhutan visa (with the Sustainable Development Fee)",
+    "url": "https://visit.doi.gov.bt/",
+    "where": "Online on Bhutan's official visa portal, or through a licensed Bhutanese tour operator",
+    "fee": "USD 40 visa fee plus the Sustainable Development Fee of USD 100 per night",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "A photo",
+     "Travel insurance",
+     "Flights and hotel bookings"
+    ],
+    "steps": [
+     "Apply online and pay the SDF for every night",
+     "Print the visa approval and show it at Paro airport or the land border"
+    ]
+   }
   },
   "PK": {
    "verified": 0,
@@ -341,13 +685,28 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "evisa",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required; Pakistan issues e-visas"
+   "notes": "The Russian MFA lists a visa as required; Pakistan issues e-visas",
+   "authorization": {
+    "name": "Pakistan e-Visa",
+    "url": "https://visa.nadra.gov.pk/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "AF": {
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_required"
+   "status": "visa_required",
+   "notes": "Most countries, including Russia, advise against travel"
   },
   "AE": {
    "verified": 1,
@@ -355,7 +714,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "QA": {
    "verified": 1,
@@ -363,7 +726,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "OM": {
    "verified": 1,
@@ -371,7 +738,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 30,
-   "stay_rule": "30 days per visit, no more than 90 days per calendar year"
+   "stay_rule": "30 days per visit, no more than 90 days per calendar year",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "SA": {
    "verified": 1,
@@ -380,6 +751,10 @@
    "status": "visa_free",
    "max_stay_days": 90,
    "stay_rule": "Up to 90 days per calendar year (agreement in force since 11 May 2026)",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
    "notes": "Does not cover Hajj, or Umrah during the Hajj season"
   },
   "BH": {
@@ -388,13 +763,43 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_on_arrival",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required; Bahrain issues e-visas"
+   "notes": "The Russian MFA lists a visa as required; Bahrain issues e-visas",
+   "authorization": {
+    "name": "Bahrain eVisa",
+    "url": "https://www.evisa.gov.bh/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "KW": {
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_required"
+   "status": "visa_required",
+   "authorization": {
+    "name": "Kuwait visa",
+    "url": "https://kuwaitvisa.moi.gov.kw/",
+    "where": "Kuwait's e-visa portal if your nationality is offered there; otherwise the embassy in Moscow",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "A photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   }
   },
   "JO": {
    "verified": 1,
@@ -402,7 +807,12 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 30,
-   "stay_rule": "30 days per visit, no more than 90 days per calendar year"
+   "stay_rule": "30 days per visit, no more than 90 days per calendar year",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "notes": "The optional Jordan Pass (jordanpass.jo) bundles entry to Petra and other sites"
   },
   "IL": {
    "verified": 1,
@@ -411,10 +821,25 @@
    "status": "eta",
    "max_stay_days": 90,
    "stay_rule": "Visa-free up to 90 days in any 180-day period; ETA-IL needed before the flight",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
    "authorization": {
     "name": "ETA-IL",
     "url": "https://israel-entry.piba.gov.il/",
-    "fee": "ILS 25"
+    "fee": "ILS 25",
+    "processing": "Usually within 72 hours",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "A photo",
+     "Email address and trip details"
+    ],
+    "steps": [
+     "Apply on the official ETA-IL site at least 72 hours before the flight",
+     "Pay by card",
+     "Keep the approval: valid 2 years for several trips"
+    ]
    }
   },
   "PS": {
@@ -431,7 +856,13 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_on_arrival",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket",
+    "Hotel booking",
+    "The visa fee in cash (US dollars)"
+   ]
   },
   "IR": {
    "verified": 0,
@@ -439,7 +870,27 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_on_arrival",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required, except organised tour groups (visa-free up to 15 days, no more than 90 days in 180)"
+   "notes": "The Russian MFA lists a visa as required, except organised tour groups (visa-free up to 15 days, no more than 90 days in 180)",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Travel medical insurance valid in Iran (sold at the airport)",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "authorization": {
+    "name": "Iran e-Visa",
+    "url": "https://evisatraveller.mfa.ir/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border",
+     "Collect the visa at the airport or the embassy you chose"
+    ]
+   }
   },
   "IQ": {
    "verified": 0,
@@ -447,7 +898,21 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "evisa",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "authorization": {
+    "name": "Iraq e-Visa",
+    "url": "https://evisa.iq/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "SY": {
    "verified": 0,
@@ -461,7 +926,8 @@
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_required"
+   "status": "visa_required",
+   "notes": "Most countries, including Russia, advise against travel"
   },
   "TR": {
    "verified": 1,
@@ -469,13 +935,64 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 60,
-   "stay_rule": "Up to 60 days per visit, no more than 90 days in any 180-day period"
+   "stay_rule": "Up to 60 days per visit, no more than 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
+  },
+  "GB": {
+   "verified": 1,
+   "source_name": "GOV.UK — Standard Visitor visa; TLScontact (UKVI partner in Russia)",
+   "source_url": "https://www.gov.uk/standard-visitor",
+   "status": "visa_required",
+   "authorization": {
+    "name": "UK Standard Visitor visa",
+    "url": "https://www.gov.uk/standard-visitor",
+    "where": "Apply online on GOV.UK, then give fingerprints and a photo at a TLScontact UK visa centre in Russia (the only official partner)",
+    "fee": "Shown on GOV.UK when you apply",
+    "processing": "About 3 weeks after the appointment",
+    "documents": [
+     "Russian international passport (zagranpasport) valid for the whole stay",
+     "Online application form and the fee",
+     "Bank statements for the last 6 months",
+     "Employer's letter with your position, salary and approved leave",
+     "Where you'll stay and your travel plans",
+     "Documents in Russian translated into English"
+    ],
+    "steps": [
+     "Apply and pay online on GOV.UK (up to 3 months before the trip)",
+     "Book a free appointment with TLScontact — only on its own site",
+     "Give biometrics and hand in the documents",
+     "Collect the passport with the visa"
+    ]
+   },
+   "notes": "Appointments in Russia are scarce: book early"
   },
   "IE": {
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_required"
+   "status": "visa_required",
+   "authorization": {
+    "name": "Irish short-stay visa (C)",
+    "url": "https://www.irishimmigration.ie/coming-to-visit-ireland/",
+    "where": "Apply online (AVATS), then send the documents to the Irish visa office named in the application",
+    "documents": [
+     "Russian international passport (zagranpasport) valid for the whole stay",
+     "Signed summary of the online application",
+     "Bank statements for 6 months",
+     "Employer's letter",
+     "Flight and hotel bookings",
+     "2 photos"
+    ],
+    "steps": [
+     "Fill in the online application",
+     "Print, sign and send it with the documents",
+     "Wait for the decision (about 8 weeks)"
+    ]
+   },
+   "notes": "A UK visa doesn't let you into Ireland, and an Irish visa doesn't let you into the UK"
   },
   "RS": {
    "verified": 1,
@@ -483,7 +1000,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 30,
-   "stay_rule": "Up to 30 days"
+   "stay_rule": "Up to 30 days",
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Register with the police within 24 hours (hotels do it for you)"
+   ]
   },
   "BA": {
    "verified": 1,
@@ -491,7 +1012,10 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 30,
-   "stay_rule": "Up to 30 days in any 60-day period"
+   "stay_rule": "Up to 30 days in any 60-day period",
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay"
+   ]
   },
   "ME": {
    "verified": 1,
@@ -501,7 +1025,25 @@
    "notes": "Visa required from 1 Nov 2026 (Montenegro aligned its visa policy with the EU)",
    "exceptions": [
     "Holders of a valid EU/Schengen, US, UK, Canadian, Japanese, Australian or New Zealand visa or residence permit may be exempt — confirm with the embassy"
-   ]
+   ],
+   "authorization": {
+    "name": "Montenegro visa",
+    "where": "Embassy of Montenegro in Moscow",
+    "documents": [
+     "Russian international passport (zagranpasport) valid for the whole stay",
+     "Application form and photo",
+     "Hotel booking or invitation",
+     "Return ticket",
+     "Travel medical insurance",
+     "Bank statement"
+    ],
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   }
   },
   "AL": {
    "verified": 1,
@@ -509,16 +1051,52 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "evisa",
    "notes": "Albania requires a visa from Russian citizens (unilateral)",
+   "exceptions": [
+    "Holders of a valid multiple-entry Schengen, US or UK visa used at least once can enter without an Albanian visa — confirm with the embassy"
+   ],
    "authorization": {
     "name": "Albania e-Visa",
-    "url": "https://e-albania.al/"
+    "url": "https://e-albania.al/",
+    "documents": [
+     "Russian international passport (zagranpasport) valid for the whole stay",
+     "A photo",
+     "Bank statement",
+     "Hotel booking or invitation",
+     "Return ticket",
+     "Travel medical insurance"
+    ],
+    "steps": [
+     "Create an account on e-albania.al and fill in the visa application",
+     "Upload the documents and pay",
+     "Print the e-visa"
+    ]
    }
   },
   "MK": {
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_required"
+   "status": "visa_required",
+   "exceptions": [
+    "Holders of a valid multiple-entry Schengen, US or UK visa may enter without a Macedonian visa — confirm with the embassy"
+   ],
+   "authorization": {
+    "name": "North Macedonia visa",
+    "where": "Embassy of North Macedonia in Moscow",
+    "documents": [
+     "Russian international passport (zagranpasport) valid for the whole stay",
+     "Application form and photo",
+     "Hotel booking",
+     "Return ticket",
+     "Travel medical insurance"
+    ],
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   }
   },
   "AD": {
    "verified": 1,
@@ -536,27 +1114,49 @@
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_required",
-   "notes": "Entry with a Schengen visa"
+   "notes": "Entry with a Schengen visa (apply to France)"
   },
   "SM": {
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_required",
-   "notes": "Entry with a Schengen visa"
+   "notes": "Entry with a Schengen visa (apply to Italy)"
   },
   "VA": {
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_required",
-   "notes": "Entry with a Schengen visa"
+   "notes": "Entry with a Schengen visa (apply to Italy)"
   },
   "CY": {
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_required"
+   "status": "visa_required",
+   "exceptions": [
+    "Holders of a valid double- or multiple-entry Schengen visa (or a Bulgarian or Romanian one) can enter without a Cypriot visa"
+   ],
+   "authorization": {
+    "name": "Cyprus visa",
+    "where": "Consulate of Cyprus in Russia",
+    "documents": [
+     "Russian international passport (zagranpasport) valid for the whole stay",
+     "Application form and photo",
+     "Hotel booking",
+     "Return ticket",
+     "Travel medical insurance",
+     "Bank statement and employer's letter"
+    ],
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   },
+   "notes": "Cyprus has not issued its quick online pro-visa to Russian citizens since 2022"
   },
   "EG": {
    "verified": 0,
@@ -565,9 +1165,26 @@
    "status": "visa_on_arrival",
    "max_stay_days": 30,
    "notes": "The Russian MFA lists a visa as required; Egypt issues visas on arrival and e-visas",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "exceptions": [
+    "Sinai stamp: arriving at Sharm el-Sheikh, St Catherine or Taba and staying only in the South Sinai resorts — free, up to 15 days (the Russian MFA says 14)"
+   ],
    "authorization": {
-    "name": "Egypt e-Visa",
-    "url": "https://www.visa2egypt.gov.eg/"
+    "name": "Egypt e-Visa or visa on arrival",
+    "url": "https://www.visa2egypt.gov.eg/",
+    "fee": "USD 30 (single entry); e-Visa multiple entry USD 65",
+    "processing": "e-Visa: apply at least 7 days before the trip",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "For the e-Visa: passport scan and photo"
+    ],
+    "steps": [
+     "Either apply for the e-Visa on visa2egypt.gov.eg",
+     "Or buy the visa at the bank counter in the airport before passport control (US dollars)"
+    ]
    }
   },
   "MA": {
@@ -576,7 +1193,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days (unilateral)"
+   "stay_rule": "Up to 90 days (unilateral)",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "TN": {
    "verified": 1,
@@ -584,13 +1205,35 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days (unilateral)"
+   "stay_rule": "Up to 90 days (unilateral)",
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "DZ": {
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_required"
+   "status": "visa_required",
+   "authorization": {
+    "name": "Algeria visa",
+    "where": "Embassy of Algeria in Moscow (or through a travel agency with a tour)",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "2 application forms and 2 photos",
+     "Hotel booking or invitation",
+     "Return ticket",
+     "Travel medical insurance",
+     "Employer's letter and bank statement"
+    ],
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   }
   },
   "LY": {
    "verified": 0,
@@ -598,7 +1241,7 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "evisa",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required; most countries advise against travel"
   },
   "ZA": {
    "verified": 1,
@@ -606,7 +1249,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days"
+   "stay_rule": "Up to 90 days",
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay, with 2 blank pages",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "NA": {
    "verified": 1,
@@ -614,7 +1261,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival, with 2 blank pages",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "BW": {
    "verified": 1,
@@ -622,7 +1273,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 30,
-   "stay_rule": "Up to 30 days per visit, no more than 90 days in any 180-day period"
+   "stay_rule": "Up to 30 days per visit, no more than 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "MU": {
    "verified": 1,
@@ -632,7 +1287,15 @@
    "max_stay_days": 60,
    "stay_rule": "Up to 60 days per visit, no more than 90 days in any 180-day period",
    "conditions": [
-    "Mauritius All-in-One Travel Digital Form: before departure — free, the official government portal"
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "forms": [
+    {
+     "name": "Mauritius All-in-One Travel Digital Form",
+     "url": "https://safemauritius.govmu.org/",
+     "when": "Before departure"
+    }
    ]
   },
   "SC": {
@@ -643,7 +1306,17 @@
    "max_stay_days": 30,
    "stay_rule": "Up to 30 days",
    "conditions": [
-    "Seychelles Travel Authorisation: apply online before departure (fee) — seychelles.govtas.com"
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Hotel booking and enough money for the stay"
+   ],
+   "forms": [
+    {
+     "name": "Seychelles Travel Authorisation",
+     "url": "https://seychelles.govtas.com/",
+     "when": "Before departure",
+     "fee": "EUR 10 plus charges (about EUR 12)"
+    }
    ]
   },
   "CV": {
@@ -654,7 +1327,16 @@
    "max_stay_days": 60,
    "stay_rule": "Up to 60 days",
    "conditions": [
-    "EASE pre-registration at least 5 days before arrival and the airport security fee (TSA) — ease.gov.cv"
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "forms": [
+    {
+     "name": "Cape Verde EASE pre-registration and airport security fee (TSA)",
+     "url": "https://www.ease.gov.cv/",
+     "when": "At least 5 days before arrival",
+     "fee": "Airport security fee, paid online"
+    }
    ]
   },
   "ST": {
@@ -663,7 +1345,10 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 15,
-   "stay_rule": "Up to 15 days (unilateral)"
+   "stay_rule": "Up to 15 days (unilateral)",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival"
+   ]
   },
   "AO": {
    "verified": 1,
@@ -671,7 +1356,12 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 30,
-   "stay_rule": "Tourism only: up to 30 days per visit, no more than 90 days a year"
+   "stay_rule": "Tourism only: up to 30 days per visit, no more than 90 days a year",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ]
   },
   "KE": {
    "verified": 0,
@@ -679,10 +1369,25 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "eta",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required; Kenya uses an online eTA",
+   "notes": "The Russian MFA lists a visa as required; Kenya uses an online eTA for visitors",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
    "authorization": {
     "name": "Kenya eTA",
-    "url": "https://www.etakenya.go.ke/"
+    "url": "https://www.etakenya.go.ke/",
+    "processing": "Apply at least 3 working days before the trip",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
    }
   },
   "TZ": {
@@ -691,10 +1396,27 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_on_arrival",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required; Tanzania issues e-visas",
+   "notes": "The Russian MFA lists a visa as required; Tanzania issues e-visas and visas on arrival",
    "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
     "Zanzibar only: mandatory inbound travel insurance (visitzanzibar.go.tz)"
-   ]
+   ],
+   "authorization": {
+    "name": "Tanzania e-Visa",
+    "url": "https://visa.immigration.go.tz/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border",
+     "Or buy the visa on arrival (US dollars)"
+    ]
+   }
   },
   "MZ": {
    "verified": 0,
@@ -732,7 +1454,27 @@
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_required"
+   "status": "visa_required",
+   "conditions": [
+    "Yellow fever vaccination certificate"
+   ],
+   "authorization": {
+    "name": "Ghana visa",
+    "where": "Embassy of Ghana in Moscow",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Application form and photos",
+     "Hotel booking or invitation",
+     "Return ticket",
+     "Yellow fever certificate"
+    ],
+    "steps": [
+     "Check the current list on the website of the embassy or consulate in Russia",
+     "Fill in the application form and gather the documents",
+     "Submit them at the embassy (or its visa centre) and pay the fee",
+     "Collect your passport with the visa"
+    ]
+   }
   },
   "GM": {
    "verified": 1,
@@ -796,12 +1538,23 @@
    "max_stay_days": 180,
    "stay_rule": "Up to 180 days with the SAE electronic authorisation",
    "conditions": [
-    "Air travel only, on an airline that takes part in the SAE programme"
+    "Russian international passport valid at least 6 months from arrival",
+    "Air travel only, on an airline that takes part in the SAE programme",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
    ],
    "authorization": {
     "name": "Mexico SAE (electronic authorisation)",
     "url": "https://embamex.sre.gob.mx/irlanda/index.php/destacados/2-uncategorised/261-sae",
-    "fee": "Free"
+    "fee": "Free",
+    "processing": "Issued online straight away; valid 30 days for one entry",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Flight details"
+    ],
+    "steps": [
+     "Apply on the official SAE page of Mexico's National Migration Institute (linked from the embassy page)",
+     "Print the SAE and show it at check-in and at the border"
+    ]
    }
   },
   "CU": {
@@ -812,8 +1565,16 @@
    "max_stay_days": 90,
    "stay_rule": "Up to 90 days in any 180-day period",
    "conditions": [
-    "D'Viajeros form before the flight — free, dviajeros.mitrans.gob.cu",
-    "Travel medical insurance valid in Cuba"
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Travel medical insurance valid in Cuba",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "forms": [
+    {
+     "name": "D'Viajeros (immigration, customs and health)",
+     "url": "https://dviajeros.mitrans.gob.cu/",
+     "when": "Before the flight"
+    }
    ]
   },
   "DO": {
@@ -824,7 +1585,15 @@
    "max_stay_days": 60,
    "stay_rule": "Up to 60 days in any 180-day period",
    "conditions": [
-    "Dominican Republic e-Ticket (arrival form): online before the flight — free, eticket.migracion.gob.do"
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "forms": [
+    {
+     "name": "Dominican Republic e-Ticket (immigration and customs)",
+     "url": "https://eticket.migracion.gob.do/",
+     "when": "Before the flight"
+    }
    ]
   },
   "CO": {
@@ -835,7 +1604,15 @@
    "max_stay_days": 90,
    "stay_rule": "Up to 90 days in any 180-day period",
    "conditions": [
-    "Check-MIG form (Migración Colombia): online 72 h to 1 h before the flight — airlines may ask for it"
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "forms": [
+    {
+     "name": "Check-MIG (Migración Colombia)",
+     "url": "https://apps.migracioncolombia.gov.co/pre-registro/",
+     "when": "72 hours to 1 hour before the flight"
+    }
    ]
   },
   "CR": {
@@ -844,7 +1621,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 30,
-   "stay_rule": "In practice up to 30 days (extendable to 90 by immigration)"
+   "stay_rule": "In practice up to 30 days (extendable to 90 by immigration)",
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "AR": {
    "verified": 1,
@@ -852,7 +1633,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "BR": {
    "verified": 1,
@@ -860,7 +1645,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "CL": {
    "verified": 1,
@@ -868,7 +1657,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "PE": {
    "verified": 1,
@@ -876,7 +1669,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "EC": {
    "verified": 1,
@@ -884,7 +1681,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "BO": {
    "verified": 1,
@@ -892,7 +1693,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "UY": {
    "verified": 1,
@@ -900,7 +1705,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "PY": {
    "verified": 1,
@@ -908,7 +1717,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "VE": {
    "verified": 1,
@@ -916,7 +1729,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "GY": {
    "verified": 1,
@@ -924,7 +1741,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "SR": {
    "verified": 1,
@@ -932,7 +1753,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days"
+   "stay_rule": "Up to 90 days",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "GT": {
    "verified": 1,
@@ -940,7 +1765,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "HN": {
    "verified": 1,
@@ -948,7 +1777,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "SV": {
    "verified": 1,
@@ -956,7 +1789,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "NI": {
    "verified": 1,
@@ -964,7 +1801,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "PA": {
    "verified": 1,
@@ -972,7 +1813,12 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Proof of at least USD 500"
+   ]
   },
   "BZ": {
    "verified": 1,
@@ -980,7 +1826,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "JM": {
    "verified": 1,
@@ -988,7 +1838,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days a year"
+   "stay_rule": "Up to 90 days a year",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "BS": {
    "verified": 1,
@@ -996,7 +1850,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days (unilateral)"
+   "stay_rule": "Up to 90 days (unilateral)",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "BB": {
    "verified": 1,
@@ -1004,7 +1862,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": null,
-   "stay_rule": "Stay set by immigration on arrival (unilateral)"
+   "stay_rule": "Stay set by immigration on arrival (unilateral)",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "TT": {
    "verified": 1,
@@ -1012,7 +1874,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days (unilateral)"
+   "stay_rule": "Up to 90 days (unilateral)",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "AG": {
    "verified": 1,
@@ -1020,7 +1886,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "DM": {
    "verified": 1,
@@ -1028,7 +1898,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "GD": {
    "verified": 1,
@@ -1036,7 +1910,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "VC": {
    "verified": 1,
@@ -1044,7 +1922,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "KN": {
    "verified": 1,
@@ -1052,7 +1934,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days in any 180-day period"
+   "stay_rule": "Up to 90 days in any 180-day period",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "LC": {
    "verified": 1,
@@ -1060,13 +1946,64 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": null,
-   "stay_rule": "Stay set by immigration on arrival (unilateral)"
+   "stay_rule": "Stay set by immigration on arrival (unilateral)",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "CA": {
    "verified": 1,
-   "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
-   "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_required"
+   "source_name": "Government of Canada — Visit Canada; VFS Global Canada visa centres in Russia (Jan 2026)",
+   "source_url": "https://visa.vfsglobal.com/rus/en/can",
+   "status": "visa_required",
+   "authorization": {
+    "name": "Canada visitor visa (TRV)",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html",
+    "where": "Apply online in an IRCC account. Fingerprints can still be given at the visa centres in Russia, but since 28 Jan 2026 passports are handed in and collected only abroad (for example in Armenia, Georgia or Kazakhstan)",
+    "fee": "CAD 100 plus CAD 85 for biometrics",
+    "documents": [
+     "Russian international passport (zagranpasport) valid for the whole stay",
+     "Online application forms",
+     "Bank statements and proof of income",
+     "Employer's letter",
+     "Travel plans and bookings",
+     "A digital photo"
+    ],
+    "steps": [
+     "Create an IRCC account and apply online",
+     "Pay the visa and biometrics fees",
+     "Give fingerprints at a visa application centre within 30 days of the letter",
+     "When asked, hand in the passport at a visa centre outside Russia and collect it there"
+    ]
+   },
+   "notes": "Canada closed its visa and immigration services in Moscow on 28 Jan 2026; the visa centres in Russia no longer take passports"
+  },
+  "US": {
+   "verified": 1,
+   "source_name": "US Department of State — Visitor visa; nonimmigrant visa processing for residents of Russia",
+   "source_url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+   "status": "visa_required",
+   "authorization": {
+    "name": "US visitor visa (B-1/B-2)",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+    "where": "Interview at the US Embassy in Warsaw or Astana (the posts designated for residents of Russia), or where you legally live",
+    "fee": "USD 185 application fee (MRV), paid before the interview",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "DS-160 confirmation page",
+     "Fee receipt and interview appointment letter",
+     "A 5×5 cm photo (if the upload failed)",
+     "Proof of ties to home: employer's letter, bank statements, property, family"
+    ],
+    "steps": [
+     "Fill in the DS-160 form online",
+     "Pay the fee and book the interview at Warsaw or Astana on the official visa appointment site",
+     "Go to the interview with your documents and give fingerprints",
+     "Wait for the passport with the visa (some cases need extra checks)"
+    ]
+   },
+   "notes": "The US Embassy in Moscow doesn't issue visitor visas. Poland lets Russian citizens in only on a few grounds, so Astana is usually the practical choice."
   },
   "AU": {
    "verified": 1,
@@ -1074,15 +2011,48 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "evisa",
    "authorization": {
-    "name": "Australian Visitor visa (subclass 600), apply online",
-    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600"
+    "name": "Australian Visitor visa (subclass 600)",
+    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600",
+    "where": "Online in ImmiAccount; you may be asked to give biometrics at an Australian visa application centre",
+    "fee": "Shown in ImmiAccount when you apply",
+    "documents": [
+     "Russian international passport (zagranpasport) valid for the whole stay",
+     "Bank statements and proof of income",
+     "Employer's letter or other ties to home",
+     "Travel plans",
+     "Health insurance (recommended)"
+    ],
+    "steps": [
+     "Create an ImmiAccount and fill in the application",
+     "Upload the documents and pay",
+     "Give biometrics or have a health check if asked",
+     "The visa is linked to your passport — no label"
+    ]
    }
   },
   "NZ": {
    "verified": 1,
    "source_name": "MFA of Russia, Consular Department — visa regimes for Russian citizens (as of 13 Nov 2026)",
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
-   "status": "visa_required"
+   "status": "visa_required",
+   "authorization": {
+    "name": "New Zealand Visitor Visa",
+    "url": "https://www.immigration.govt.nz/",
+    "where": "Online with Immigration New Zealand",
+    "documents": [
+     "Russian international passport (zagranpasport) valid for the whole stay",
+     "A photo",
+     "Bank statements",
+     "Return ticket",
+     "Travel plans"
+    ],
+    "steps": [
+     "Apply online and pay",
+     "Answer any questions from Immigration NZ",
+     "The eVisa is linked to your passport"
+    ]
+   },
+   "notes": "The NZeTA is not available to Russian citizens: you need a visitor visa"
   },
   "FJ": {
    "verified": 1,
@@ -1090,7 +2060,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days"
+   "stay_rule": "Up to 90 days",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "VU": {
    "verified": 1,
@@ -1098,7 +2072,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 90,
-   "stay_rule": "Up to 90 days"
+   "stay_rule": "Up to 90 days",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "WS": {
    "verified": 1,
@@ -1106,7 +2084,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 60,
-   "stay_rule": "Up to 60 days"
+   "stay_rule": "Up to 60 days",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "PW": {
    "verified": 1,
@@ -1114,7 +2096,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 30,
-   "stay_rule": "Up to 30 days"
+   "stay_rule": "Up to 30 days",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "NR": {
    "verified": 1,
@@ -1122,7 +2108,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 14,
-   "stay_rule": "Up to 14 days"
+   "stay_rule": "Up to 14 days",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "TO": {
    "verified": 1,
@@ -1130,7 +2120,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 30,
-   "stay_rule": "Up to 30 days (unilateral)"
+   "stay_rule": "Up to 30 days (unilateral)",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "FM": {
    "verified": 1,
@@ -1138,7 +2132,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 30,
-   "stay_rule": "Up to 30 days (unilateral)"
+   "stay_rule": "Up to 30 days (unilateral)",
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "MH": {
    "verified": 1,
@@ -1146,7 +2144,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_free",
    "max_stay_days": 30,
-   "stay_rule": "Up to 30 days (unilateral)"
+   "stay_rule": "Up to 30 days (unilateral)",
+   "conditions": [
+    "Russian international passport (zagranpasport) valid for the whole stay",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "SB": {
    "verified": 1,
@@ -1160,7 +2162,21 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "evisa",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "authorization": {
+    "name": "Papua New Guinea e-Visa",
+    "url": "https://evisa.ica.gov.pg/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "TV": {
    "verified": 0,
@@ -1168,7 +2184,831 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": "visa_on_arrival",
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket",
+    "Hotel booking",
+    "The visa fee in cash (US dollars)"
+   ]
+  },
+  "IT": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Italy's visa centres in Russia (VFS Global since July 2026); long-stay visas at the consulate",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "FR": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "France's visa centres in Russia (VFS Global); from 15 July 2026 you hand in the papers yourself, not through an agency",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "ES": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Spain's consulates in Moscow and St Petersburg and their visa centre — check the consulate's site for the current one",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "GR": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Greece's visa centres in Russia (GVC World)",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "HU": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Hungary's visa centres in Russia (VFS Global)",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "AT": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Austria's visa centres in Russia (VFS Global)",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "DE": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Germany's visa centres in Russia (VisaMetric); they ask for insurance from an approved EU insurer and an EU bank statement, which is hard from Russia",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "PT": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Portugal's consulate in Moscow — processing can take up to 3 months",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "HR": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Croatia's visa centres in Russia (VFS Global)",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "SI": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Slovenia's embassy in Moscow — expect calls or an interview",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "SK": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Slovakia's visa centres in Russia (VFS Global; tourist visas again since 2025)",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "BG": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Bulgaria's embassy and consulates in Russia",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "RO": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Romania's embassy in Moscow",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "MT": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Malta's visa centre in Moscow",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "SE": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Sweden's embassy in Moscow",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "LU": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Luxembourg is represented by another Schengen country's consulate in Moscow — check its embassy page",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "CH": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Switzerland's embassy in Moscow and its visa centre",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "LI": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "max_stay_days": 90,
+   "stay_rule": "Up to 90 days in any 180-day period, within the dates on the visa",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Liechtenstein: apply at the Swiss embassy in Moscow",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "processing": "15 days by the rules; often 30–45 days",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ],
+    "steps": [
+     "Apply to the country where you'll spend the most nights (or enter first, if equal)",
+     "Book an appointment at that country's visa centre or consulate, 15 days to 6 months before the trip",
+     "Hand in the documents, give fingerprints and pay the fee",
+     "Wait for the decision: 15 days by the rules, often 30–45 days for Russian applicants now",
+     "Collect the passport; at the first border you'll be registered in the EU Entry/Exit System (photo and fingerprints)"
+    ]
+   },
+   "notes": "Since November 2025 Russian citizens applying in Russia usually get single-entry visas for the trip dates only (multiple-entry visas only for close relatives of EU residents, transport workers and a few others). Estonia, Latvia, Lithuania, Poland, Finland, Norway and Czechia refuse entry to Russian tourists even with a Schengen visa from another country — plan a route that avoids their borders."
+  },
+  "EE": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Only for family, humanitarian or business visits — at the country's consulate in Russia",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ]
+   },
+   "notes": "Doesn't issue tourist visas to Russian citizens: only for visits to close relatives, and some humanitarian or business trips. It also refuses entry to Russian tourists holding other countries' Schengen visas"
+  },
+  "LV": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Only for family, humanitarian or business visits — at the country's consulate in Russia",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ]
+   },
+   "notes": "Doesn't issue tourist visas to Russian citizens: only for visits to close relatives, and some humanitarian or business trips. It also refuses entry to Russian tourists holding other countries' Schengen visas"
+  },
+  "LT": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Only for family, humanitarian or business visits — at the country's consulate in Russia",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ]
+   },
+   "notes": "Doesn't issue tourist visas to Russian citizens: only for visits to close relatives, and some humanitarian or business trips. It also refuses entry to Russian tourists holding other countries' Schengen visas"
+  },
+  "PL": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Only for family, humanitarian or business visits — at the country's consulate in Russia",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ]
+   },
+   "notes": "Doesn't issue tourist visas to Russian citizens: only for visits to close relatives, and some humanitarian or business trips. It also refuses entry to Russian tourists holding other countries' Schengen visas"
+  },
+  "CZ": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Only for family, humanitarian or business visits — at the country's consulate in Russia",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ]
+   },
+   "notes": "Doesn't issue tourist visas to Russian citizens: only for visits to close relatives, and some humanitarian or business trips. It also refuses entry to Russian tourists holding other countries' Schengen visas"
+  },
+  "FI": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Only for family, humanitarian or business visits — at the country's consulate in Russia",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ]
+   },
+   "notes": "Doesn't issue tourist visas to Russian citizens: only for visits to close relatives, and some humanitarian or business trips. It also refuses entry to Russian tourists holding other countries' Schengen visas"
+  },
+  "NO": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Only for family, humanitarian or business visits — at the country's consulate in Russia",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ]
+   },
+   "notes": "Doesn't issue tourist visas to Russian citizens: only for visits to close relatives, and some humanitarian or business trips. It also refuses entry to Russian tourists holding other countries' Schengen visas"
+  },
+  "BE": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Only for family, humanitarian or business visits — at the country's consulate in Russia",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ]
+   },
+   "notes": "Doesn't issue tourist visas to Russian citizens: only for visits to close relatives, and some humanitarian or business trips"
+  },
+  "DK": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Only for family, humanitarian or business visits — at the country's consulate in Russia",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ]
+   },
+   "notes": "Doesn't issue tourist visas to Russian citizens: only for visits to close relatives, and some humanitarian or business trips"
+  },
+  "IS": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Only for family, humanitarian or business visits — at the country's consulate in Russia",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ]
+   },
+   "notes": "Doesn't issue tourist visas to Russian citizens: only for visits to close relatives, and some humanitarian or business trips"
+  },
+  "NL": {
+   "verified": 1,
+   "source_name": "Regulation (EU) 2018/1806 and the EU Visa Code; EU decision on visas for Russian nationals (Nov 2025); EES live since 10 Apr 2026",
+   "source_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+   "status": "visa_required",
+   "authorization": {
+    "name": "Schengen short-stay visa (type C)",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+    "where": "Only for family, humanitarian or business visits — at the country's consulate in Russia",
+    "fee": "EUR 90 (children 6–11: EUR 45), plus the visa centre's service fee",
+    "documents": [
+     "Russian international passport issued within the last 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form, filled in and signed, and a 35×45 mm photo",
+     "Copy of the Russian internal passport (photo and registration pages)",
+     "Travel medical insurance for the whole Schengen area, covering at least EUR 30,000",
+     "Flight and hotel bookings, and a day-by-day route",
+     "Bank statement with the bank's stamp (enough money for each day of the trip)",
+     "Employer's letter with your position and salary (or student, pension or business papers)"
+    ]
+   },
+   "notes": "Doesn't issue tourist visas to Russian citizens: only for visits to close relatives, and some humanitarian or business trips"
   },
   "BJ": {
    "verified": 0,
@@ -1176,7 +3016,26 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ],
+   "authorization": {
+    "name": "Benin e-Visa",
+    "url": "https://evisa.bj/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "BF": {
    "verified": 0,
@@ -1184,7 +3043,26 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ],
+   "authorization": {
+    "name": "Burkina Faso e-Visa",
+    "url": "https://www.visaburkina.bf/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "CM": {
    "verified": 0,
@@ -1192,7 +3070,26 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ],
+   "authorization": {
+    "name": "Cameroon e-Visa",
+    "url": "https://www.evisacam.cm/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "CD": {
    "verified": 0,
@@ -1200,7 +3097,12 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ]
   },
   "GQ": {
    "verified": 0,
@@ -1208,7 +3110,12 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ]
   },
   "GA": {
    "verified": 0,
@@ -1216,7 +3123,26 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ],
+   "authorization": {
+    "name": "Gabon e-Visa",
+    "url": "https://evisa.dgdi.ga/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "GN": {
    "verified": 0,
@@ -1224,7 +3150,12 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ]
   },
   "LR": {
    "verified": 0,
@@ -1232,7 +3163,12 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ]
   },
   "MR": {
    "verified": 0,
@@ -1240,7 +3176,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "NG": {
    "verified": 0,
@@ -1248,7 +3188,26 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ],
+   "authorization": {
+    "name": "Nigeria e-Visa",
+    "url": "https://evisa.immigration.gov.ng/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "SO": {
    "verified": 0,
@@ -1256,7 +3215,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "SS": {
    "verified": 0,
@@ -1264,7 +3227,12 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ]
   },
   "TG": {
    "verified": 0,
@@ -1272,7 +3240,26 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ],
+   "authorization": {
+    "name": "Togo e-Visa",
+    "url": "https://voyage.gouv.tg/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "UG": {
    "verified": 0,
@@ -1280,7 +3267,26 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ],
+   "authorization": {
+    "name": "Uganda e-Visa",
+    "url": "https://visas.immigration.go.ug/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "BI": {
    "verified": 0,
@@ -1288,7 +3294,12 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ]
   },
   "KM": {
    "verified": 0,
@@ -1296,7 +3307,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "DJ": {
    "verified": 0,
@@ -1304,7 +3319,25 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "authorization": {
+    "name": "Djibouti e-Visa",
+    "url": "https://www.evisa.gouv.dj/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "ET": {
    "verified": 0,
@@ -1312,7 +3345,25 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "authorization": {
+    "name": "Ethiopia e-Visa",
+    "url": "https://www.evisa.gov.et/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "GW": {
    "verified": 0,
@@ -1320,7 +3371,12 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ]
   },
   "MG": {
    "verified": 0,
@@ -1328,7 +3384,25 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "authorization": {
+    "name": "Madagascar e-Visa",
+    "url": "https://evisamada.gov.mg/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "RW": {
    "verified": 0,
@@ -1336,7 +3410,26 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ],
+   "authorization": {
+    "name": "Rwanda visa (Irembo)",
+    "url": "https://irembo.gov.rw/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "SN": {
    "verified": 0,
@@ -1344,7 +3437,11 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ]
   },
   "SL": {
    "verified": 0,
@@ -1352,7 +3449,12 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ]
   },
   "ZM": {
    "verified": 0,
@@ -1360,7 +3462,25 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "authorization": {
+    "name": "Zambia e-Visa",
+    "url": "https://evisa.zambiaimmigration.gov.zm/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "ZW": {
    "verified": 0,
@@ -1368,7 +3488,25 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask"
+   ],
+   "authorization": {
+    "name": "Zimbabwe e-Visa",
+    "url": "https://www.evisa.gov.zw/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   },
   "CI": {
    "verified": 0,
@@ -1376,7 +3514,26 @@
    "source_url": "https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/",
    "status": null,
    "max_stay_days": null,
-   "notes": "The Russian MFA lists a visa as required"
+   "notes": "The Russian MFA lists a visa as required",
+   "conditions": [
+    "Russian international passport valid at least 6 months from arrival",
+    "Return or onward ticket and where you'll stay: airlines and border officers may ask",
+    "Yellow fever vaccination certificate"
+   ],
+   "authorization": {
+    "name": "Côte d'Ivoire e-Visa",
+    "url": "https://www.snedai.com/e-visa/",
+    "documents": [
+     "Russian international passport valid at least 6 months from arrival",
+     "Passport photo page scan and a recent photo",
+     "Return ticket and hotel booking"
+    ],
+    "steps": [
+     "Apply on the official portal only (look-alike sites charge extra)",
+     "Upload a scan of your passport photo page and a photo, and pay online",
+     "Print the approval or keep it on your phone, and show it at check-in and at the border"
+    ]
+   }
   }
  }
 }
