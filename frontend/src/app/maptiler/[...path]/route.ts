@@ -9,8 +9,9 @@ import type { NextRequest } from "next/server";
 
 const KEY = process.env.MAPTILER_KEY;
 const UPSTREAM = "https://api.maptiler.com/";
-// only what the map needs: the streets style, its tiles, sprites and fonts
-const ALLOWED = /^(maps\/streets-v2\/|tiles\/v3\/|tiles\/v3-openmaptiles\/|fonts\/)/;
+// only what the map needs: the streets style, its tiles, sprites (the style's own, or the shared
+// sheets it points to under sprites/) and fonts
+const ALLOWED = /^(maps\/streets-v2\/|sprites\/|tiles\/v3\/|tiles\/v3-openmaptiles\/|fonts\/)/;
 const PREFIX = "/maptiler/";
 
 /** MapTiler's links → ours, without the key. */
