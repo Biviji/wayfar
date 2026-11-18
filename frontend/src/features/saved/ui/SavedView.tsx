@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "@/shared/lib/toast";
-import { CountryFlag } from "@/shared/ui/CountryFlag";
 import { ArrowRightIcon, HeartIcon, PlusIcon, SearchIcon } from "@/shared/ui/icons";
 import { AlertIcon, Bone, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 import { useSavedDestinations, useToggleSaved, type SavedDestination } from "../api/saved";
@@ -145,7 +144,9 @@ function DestinationCard({ item }: { item: SavedDestination }) {
   return (
     <li className={`${styles.card} ${styles.item}`}>
       <div className={styles.cover}>
-        <CountryFlag code={item.code} width={64} />
+        {/* the flag fills the whole cover */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- static flag SVGs */}
+        <img src={`/flags/${item.code.toUpperCase()}.svg`} alt="" className={styles.coverFlag} />
         <button
           type="button"
           className={styles.heart}
