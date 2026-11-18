@@ -24,7 +24,7 @@ NOT_FOUND = "We couldn't find this trip. It may have been deleted."
 
 def state(trip: Trip, today: date | None = None) -> TripState:
     today = today or date.today()
-    if trip.start_date is None or trip.end_date is None:
+    if trip.start_date is None or trip.end_date is None or not trip.planning_done:
         return "draft"
     if trip.end_date < today:
         return "past"
@@ -68,6 +68,7 @@ def to_out(db: Session, trip: Trip, viewer_id: str) -> TripOut:
         end_date=trip.end_date,
         days=days(trip),
         state=state(trip),
+        planning_done=trip.planning_done,
         notes=trip.notes if mine else None,
         visibility=trip.visibility,
         created_at=trip.created_at,
@@ -110,7 +111,7 @@ def create(db: Session, owner_id: str, data: TripIn) -> Trip:
 def update(db: Session, owner_id: str, trip_id: str, data: TripUpdateIn) -> Trip:
     trip = get_own(db, owner_id, trip_id)
     sent = data.model_fields_set
-    for field in ("title", "destination", "visibility"):
+    for field in ("title", "destination", "visibility", "planning_done"):
         if field in sent and getattr(data, field) is not None:
             setattr(trip, field, getattr(data, field))
     if "notes" in sent:

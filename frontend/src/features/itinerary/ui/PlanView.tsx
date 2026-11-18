@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   useEffect,
   useMemo,
@@ -20,6 +20,7 @@ import {
   ArrowRightIcon,
   ArrowUpIcon,
   CalendarIcon,
+  CheckIcon,
   ChevronRightIcon,
   DocIcon,
   GripIcon,
@@ -78,10 +79,13 @@ export interface PlanTrip {
 export function PlanView({
   trip,
   onAddDay,
+  onSave,
 }: {
   trip: PlanTrip;
   /** Adds a day at the end of the trip (the trips feature, composed by the page). */
   onAddDay?: () => Promise<unknown>;
+  /** A new trip's last step: saves the planned trip (it leaves Drafts). */
+  onSave?: () => Promise<unknown>;
 }) {
   const tripHref = `/trips/${encodeURIComponent(trip.id)}`;
 
@@ -106,7 +110,15 @@ export function PlanView({
       </div>
     );
   }
-  return <Planner trip={trip} start={trip.startDate} end={trip.endDate} onAddDay={onAddDay} />;
+  return (
+    <Planner
+      trip={trip}
+      start={trip.startDate}
+      end={trip.endDate}
+      onAddDay={onAddDay}
+      onSave={onSave}
+    />
+  );
 }
 
 function Planner({
@@ -114,13 +126,29 @@ function Planner({
   start,
   end,
   onAddDay,
+  onSave,
 }: {
   trip: PlanTrip;
   start: string;
   end: string;
   onAddDay?: () => Promise<unknown>;
+  onSave?: () => Promise<unknown>;
 }) {
   const params = useSearchParams();
+  const router = useRouter();
+  const [saving, setSaving] = useState(false);
+  async function saveTrip() {
+    if (!onSave) return;
+    setSaving(true);
+    try {
+      await onSave();
+      toast("Trip saved", { afterNavigation: true });
+      router.push(tripHref);
+    } catch {
+      setSaving(false);
+      toast("Couldn't save the trip. Try again.");
+    }
+  }
   const items = usePlanItems(trip.id);
   const bookings = useBookings(trip.id);
   const days = useMemo(() => tripDays(start, end), [start, end]);
@@ -455,9 +483,20 @@ function Planner({
               </Link>
             </nav>
           </section>
-          <Link href={tripHref} className={styles.continue}>
-            Continue <ArrowRightIcon size={15} />
-          </Link>
+          {onSave ? (
+            <button
+              type="button"
+              className={styles.continue}
+              onClick={() => void saveTrip()}
+              disabled={saving}
+            >
+              {saving ? "Saving…" : "Save trip"} <CheckIcon size={15} />
+            </button>
+          ) : (
+            <Link href={tripHref} className={styles.continue}>
+              Continue <ArrowRightIcon size={15} />
+            </Link>
+          )}
         </aside>
       </div>
 

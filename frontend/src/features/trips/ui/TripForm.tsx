@@ -96,7 +96,10 @@ export function TripForm({
         visibility: v.visibility,
       };
       try {
-        const saved = trip ? await update.mutateAsync(body) : await create.mutateAsync(body);
+        // a new trip stays in Drafts until the last planning step (Plan) saves it
+        const saved = trip
+          ? await update.mutateAsync(body)
+          : await create.mutateAsync({ ...body, planning_done: false });
         toast(trip ? "Trip saved" : v.draft ? "Draft saved" : "Trip created", {
           afterNavigation: true,
         });

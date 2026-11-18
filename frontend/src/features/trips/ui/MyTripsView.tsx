@@ -21,7 +21,7 @@ import styles from "./trips.module.css";
 
 const TABS = [
   { id: "upcoming", label: "Upcoming" },
-  { id: "past", label: "Past" },
+  { id: "finished", label: "Finished" },
   { id: "drafts", label: "Drafts" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
@@ -29,7 +29,7 @@ type Tab = (typeof TABS)[number]["id"];
 const inTab = (trip: Trip, tab: Tab) =>
   tab === "upcoming"
     ? trip.state === "upcoming" || trip.state === "ongoing"
-    : tab === "past"
+    : tab === "finished"
       ? trip.state === "past"
       : trip.state === "draft";
 
@@ -57,7 +57,7 @@ export function MyTripsView() {
       <div className={styles.headText}>
         <h1 className={styles.h1}>My trips</h1>
         <p className={styles.lead}>
-          All your trips in one place: upcoming, past and still being planned.
+          All your trips in one place: upcoming, finished and still being planned.
         </p>
       </div>
       {/* new trips start from the "Plan a new trip" card at the end of the list */}
@@ -167,7 +167,7 @@ export function MyTripsView() {
       </div>
 
       <div id="trips-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} {...panelVt}>
-        {tab === "past" ? (
+        {tab === "finished" ? (
           shown.length ? (
             <ul className={`${styles.card} ${styles.rows}`}>
               {shown.map((t) => (
@@ -203,7 +203,7 @@ export function MyTripsView() {
           style={{ display: "flex", flexDirection: "column", gap: 12 }}
         >
           <h2 id="past-title" className={styles.h2}>
-            Past trips
+            Finished trips
           </h2>
           <ul className={`${styles.card} ${styles.rows}`}>
             {pastPreview.slice(0, 5).map((t) => (
@@ -221,9 +221,9 @@ function NothingHere({ tab, query }: { tab: Tab; query: string }) {
     <p className={styles.muted} style={{ padding: "24px 0" }}>
       {query
         ? `No trips match “${query}”.`
-        : tab === "past"
+        : tab === "finished"
           ? "Trips you've finished will show up here."
-          : "No drafts. Trips saved without dates show up here."}
+          : "No drafts. Trips you're still planning show up here until you save them."}
     </p>
   );
 }

@@ -2125,6 +2125,11 @@ export interface components {
        * @enum {string}
        */
       visibility: "private" | "followers" | "public";
+      /**
+       * Planning Done
+       * @default true
+       */
+      planning_done: boolean;
     };
     /** TripOut */
     TripOut: {
@@ -2147,6 +2152,8 @@ export interface components {
        * @enum {string}
        */
       state: "draft" | "upcoming" | "ongoing" | "past";
+      /** Planning Done */
+      planning_done: boolean;
       /** Notes */
       notes: string | null;
       /**
@@ -2187,6 +2194,8 @@ export interface components {
       notes?: string | null;
       /** Visibility */
       visibility?: ("private" | "followers" | "public") | null;
+      /** Planning Done */
+      planning_done?: boolean | null;
     };
     /**
      * TripVisaOut

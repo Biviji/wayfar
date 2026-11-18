@@ -124,6 +124,11 @@ test("the trip flow: create → organize → plan → travel", async ({ browser 
   await expect(page.getByRole("heading", { level: 1, name: "Organize your trip" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Trip steps" })).toContainText("Organize");
   await expect(page.getByText("Final entry decisions are made by border officials.")).toBeVisible();
+  // still being planned: it's a draft until the last step saves it
+  const tripUrl = page.url();
+  await page.goto("/trips");
+  await expect(page.getByRole("tab", { name: /Drafts/ })).toContainText("1");
+  await page.goto(tripUrl);
 
   // 2. Organize: a flight (arriving the next day), a stay, a ticket that goes on the plan
   await page.getByRole("button", { name: "Add flight" }).click();
@@ -174,10 +179,14 @@ test("the trip flow: create → organize → plan → travel", async ({ browser 
   await expect(page.locator("#plan-day ol > li")).toContainText(["teamLab Planets"]);
 
   // 4. Travel: the trip's page, its schedule showing the bookings by the hour
-  await page.getByRole("link", { name: "Continue", exact: true }).click();
+  // the last step saves the new trip: it leaves Drafts for Upcoming
+  await page.getByRole("button", { name: "Save trip" }).click();
   await expect(page.getByRole("navigation", { name: "Trip sections" })).toBeVisible();
   // the departure and the landing the next day (both in the trip's first week)
   await expect(page.getByRole("link", { name: /Flight LH 714/ })).toHaveCount(2);
   await expect(page.getByRole("link", { name: /teamLab Planets/ })).toBeVisible();
+  await page.goto("/trips");
+  await expect(page.getByRole("tab", { name: /Upcoming/ })).toContainText("1");
+  await expect(page.getByRole("tab", { name: /Drafts/ })).toContainText("0");
   await me.context.close();
 });

@@ -54,6 +54,17 @@ def test_create_list_and_visa_for_my_passport(client: TestClient) -> None:
     assert states == ["upcoming", "draft", "past"]
 
 
+def test_a_trip_stays_a_draft_until_planning_is_saved(client: TestClient) -> None:
+    ready(client, "viktoria@example.com")
+    # the new-trip steps create it with dates but not planned yet
+    trip = client.post("/trips", json=japan(planning_done=False)).json()
+    assert trip["state"] == "draft" and trip["planning_done"] is False
+    # the last step saves it
+    res = client.patch(f"/trips/{trip['id']}", json={"planning_done": True})
+    assert res.status_code == 200, res.text
+    assert res.json()["state"] == "upcoming"
+
+
 def test_validation(client: TestClient) -> None:
     ready(client, "viktoria@example.com")
     bad = client.post(

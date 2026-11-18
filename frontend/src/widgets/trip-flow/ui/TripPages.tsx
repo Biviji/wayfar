@@ -89,5 +89,7 @@ function Plan({ trip }: { trip: Trip }) {
     start && end
       ? () => update.mutateAsync({ start_date: start, end_date: addDays(end, 1) })
       : undefined;
-  return <PlanView trip={summary(trip)} onAddDay={addDay} />;
+  // a new trip's last step: "Save trip" takes it out of Drafts
+  const save = trip.planning_done ? undefined : () => update.mutateAsync({ planning_done: true });
+  return <PlanView trip={summary(trip)} onAddDay={addDay} onSave={save} />;
 }

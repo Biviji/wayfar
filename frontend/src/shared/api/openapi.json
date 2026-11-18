@@ -8005,6 +8005,11 @@
             ],
             "title": "Visibility",
             "default": "private"
+          },
+          "planning_done": {
+            "type": "boolean",
+            "title": "Planning Done",
+            "default": true
           }
         },
         "type": "object",
@@ -8077,6 +8082,10 @@
             ],
             "title": "State"
           },
+          "planning_done": {
+            "type": "boolean",
+            "title": "Planning Done"
+          },
           "notes": {
             "anyOf": [
               {
@@ -8144,6 +8153,7 @@
           "end_date",
           "days",
           "state",
+          "planning_done",
           "notes",
           "visibility",
           "created_at",
@@ -8227,6 +8237,17 @@
               }
             ],
             "title": "Visibility"
+          },
+          "planning_done": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planning Done"
           }
         },
         "type": "object",

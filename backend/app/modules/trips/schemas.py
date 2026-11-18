@@ -77,6 +77,8 @@ class TripIn(BaseModel):
     end_date: date | None = None
     notes: Notes = None
     visibility: Visibility = "private"
+    # the new-trip steps send False; the trip stays a draft until its last step saves it
+    planning_done: bool = True
 
     @field_validator("end_date")
     @classmethod
@@ -94,6 +96,7 @@ class TripUpdateIn(BaseModel):
     end_date: date | None = None
     notes: Notes = None
     visibility: Visibility | None = None
+    planning_done: bool | None = None  # True: the last planning step was saved
 
 
 class TripVisaOut(BaseModel):
@@ -118,6 +121,7 @@ class TripOut(BaseModel):
     end_date: date | None
     days: int | None
     state: TripState
+    planning_done: bool
     notes: str | None
     visibility: Visibility
     created_at: UtcDatetime
