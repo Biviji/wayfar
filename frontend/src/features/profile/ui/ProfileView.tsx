@@ -45,6 +45,10 @@ export interface ProfileTripsSlot {
   username: string;
   isMine: boolean;
   firstName: string;
+  /** Only the trips to this country (ISO-2), picked on the Countries tab; null: all trips. */
+  country: string | null;
+  /** Where "Show all trips" goes (the Trips tab without the country). */
+  allHref: string;
 }
 
 export function ProfileView({
@@ -151,10 +155,13 @@ export function ProfileView({
                 username: profile.username,
                 isMine: mine,
                 firstName: profile.name.split(" ")[0],
+                country: params.get("country")?.toUpperCase() ?? null,
+                allHref: base,
               })}
             </div>
           ) : tab === "countries" ? (
             <CountriesTab
+              base={base}
               username={profile.username}
               firstName={profile.name.split(" ")[0]}
               isMine={mine}

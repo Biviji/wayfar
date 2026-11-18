@@ -15,10 +15,15 @@ export function ProfileTrips({
   username,
   isMine,
   firstName,
+  country = null,
+  allHref,
 }: {
   username: string;
   isMine: boolean;
   firstName: string;
+  /** Only the trips to this country (from the Countries tab). */
+  country?: string | null;
+  allHref?: string;
 }) {
   const trips = useProfileTrips(username);
 
@@ -45,13 +50,36 @@ export function ProfileTrips({
   const { hidden } = trips.data;
   // every trip this viewer may see, ahead and finished (a finished one opens its recap), so
   // the list matches the profile's trip count
-  const items = trips.data.items;
+  const all = trips.data.items;
+  const items = country ? all.filter((t) => t.destination === country) : all;
+  const countryName = all.find((t) => t.destination === country)?.destination_name ?? country;
   const href = (id: string) => (isMine ? `/trips/${id}` : `/u/${username}/trips/${id}`);
   // one grid of cards: the trips ahead first, then the finished ones (marked "Completed")
   const ordered = [
     ...items.filter((t) => t.state !== "past"),
     ...items.filter((t) => t.state === "past"),
   ];
+
+  const filter =
+    country && allHref ? (
+      <div className={styles.filterBar}>
+        <span>
+          Trips to <strong>{countryName}</strong> · {items.length}
+        </span>
+        <Link href={allHref} className={styles.filterClear} scroll={false}>
+          Show all trips
+        </Link>
+      </div>
+    ) : null;
+
+  if (country && items.length === 0) {
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        {filter}
+        <p className={styles.muted}>No trips to {countryName} that you can see.</p>
+      </div>
+    );
+  }
 
   if (items.length === 0 && hidden === 0) {
     return (
@@ -78,6 +106,7 @@ export function ProfileTrips({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      {filter}
       {ordered.length ? (
         <div className={styles.grid}>
           {ordered.map((t) => (
@@ -85,7 +114,7 @@ export function ProfileTrips({
           ))}
         </div>
       ) : null}
-      {hidden > 0 ? (
+      {hidden > 0 && !country ? (
         <p className={styles.locked}>
           <LockIcon />
           <span>

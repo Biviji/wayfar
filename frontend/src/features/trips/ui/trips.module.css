@@ -1017,6 +1017,36 @@
 .menuItem[data-danger] {
   color: var(--status-denied-text);
 }
+/* "Trips to Japan · 2 — Show all trips" above a profile's trips filtered by country */
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--text);
+}
+.filterBar strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.filterClear {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.filterClear:hover {
+  color: var(--accent-hover);
+}
+.filterClear:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .locked {
   display: flex;
   align-items: center;

@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { CountryFlag } from "@/shared/ui/CountryFlag";
 import { AlertIcon, Bone, SkeletonGroup } from "@/shared/ui/states";
 import { GlobeIcon } from "./peopleIcons";
 import { useProfileCountries, type CountryVisit } from "../api/people";
@@ -20,10 +22,13 @@ function line(c: CountryVisit, show: Show) {
 
 /** Board PublicProfileCountries: the countries of the trips this viewer can see, by region. */
 export function CountriesTab({
+  base,
   username,
   firstName,
   isMine,
 }: {
+  /** The profile's address: a country opens its trips at `${base}?country=XX`. */
+  base: string;
   username: string;
   firstName: string;
   isMine: boolean;
@@ -173,14 +178,18 @@ export function CountriesTab({
             </div>
             <ul className={styles.countryGrid}>
               {items.map((c) => (
-                <li key={c.code} className={styles.countryTile}>
-                  <span className={styles.countryCode} aria-hidden="true">
-                    {c.code}
-                  </span>
-                  <span className={styles.countryText}>
-                    <span className={styles.countryName}>{c.name}</span>
-                    <span className={styles.countryMeta}>{line(c, show)}</span>
-                  </span>
+                <li key={c.code}>
+                  <Link
+                    href={`${base}?country=${c.code}`}
+                    className={styles.countryTile}
+                    aria-label={`${c.name}: ${line(c, show)}. See the trips`}
+                  >
+                    <CountryFlag code={c.code} width={30} />
+                    <span className={styles.countryText}>
+                      <span className={styles.countryName}>{c.name}</span>
+                      <span className={styles.countryMeta}>{line(c, show)}</span>
+                    </span>
+                  </Link>
                 </li>
               ))}
             </ul>

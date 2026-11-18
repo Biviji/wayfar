@@ -842,20 +842,16 @@ a.stat:hover dt {
   border-radius: 8px;
   background: var(--surface-sunken);
   min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
 }
-.countryCode {
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink);
+.countryTile:hover {
+  background: var(--divider);
+}
+.countryTile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .countryText {
   display: flex;
