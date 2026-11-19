@@ -197,3 +197,38 @@ test("the trip flow: create → organize → plan → travel", async ({ browser 
   await expect(page.getByRole("tab", { name: /Drafts/ })).toContainText("0");
   await me.context.close();
 });
+
+test("a hotel chosen on the map is on the day's route", async ({ browser }) => {
+  const me = await traveller(browser, "Route Hotel", "routehotel");
+  const page = me.page;
+  const res = await me.context.request.post("/api/trips", {
+    data: { title: "Tokyo stay", destination: "JP", start_date: iso(40), end_date: iso(43) },
+  });
+  const trip = (await res.json()) as { id: string };
+  const stay = await me.context.request.post(`/api/trips/${trip.id}/bookings/stays`, {
+    data: {
+      title: "Shinjuku Granbell Hotel",
+      address: "2-14-5 Kabukicho, Shinjuku, Tokyo",
+      lat: 35.6953,
+      lng: 139.7022,
+      start_date: iso(40),
+      start_time: "15:00",
+      end_date: iso(43),
+    },
+  });
+  expect(stay.status()).toBe(201);
+
+  // the check-in day: the hotel is a stop on the map
+  await page.goto(`/trips/${trip.id}/plan?day=${iso(40)}`);
+  await expect(
+    page.getByRole("img", { name: "1. Check in: Shinjuku Granbell Hotel, 15:00" }),
+  ).toBeVisible();
+  await expect(page.getByText("The stop is on the map.")).toBeVisible();
+  // a day in between has nothing of its own
+  await page.goto(`/trips/${trip.id}/plan?day=${iso(41)}`);
+  await expect(page.getByText(/Nothing planned on/)).toBeVisible();
+  // the check-out day
+  await page.goto(`/trips/${trip.id}/plan?day=${iso(43)}`);
+  await expect(page.getByRole("img", { name: /Check out: Shinjuku Granbell Hotel/ })).toBeVisible();
+  await me.context.close();
+});

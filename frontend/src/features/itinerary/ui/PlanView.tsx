@@ -60,7 +60,7 @@ import { BookingIcon } from "./BookingIcon";
 import { CategoryIcon } from "./CategoryIcon";
 import type { MapSpot } from "@/shared/ui/MapView";
 import { spotPlace, useCountryArea } from "../api/places";
-import { RouteMap } from "./RouteMap";
+import { RouteMap, type RouteStop } from "./RouteMap";
 import styles from "./itinerary.module.css";
 
 /** What the plan screen needs to know about the trip (the page loads it). */
@@ -209,20 +209,29 @@ function Planner({
       item,
     })),
   ].sort((a, b) => (a.time || "99").localeCompare(b.time || "99"));
-  // numbered by the day's plan (1 = first activity of the day); every one with a place is
-  // on the map (those without a pin are listed as "not on the map")
-  const stops = inPlanOrder(grouped.get(day) ?? [], (i) => hhmm(i.start_time))
-    .map((i, index) => ({ i, n: index + 1 }))
-    .map(({ i, n }) => ({
-      key: i.id,
-      n,
-      place: i.place,
-      title: i.title,
-      time: hhmm(i.start_time),
-      category: i.category,
-      lat: i.lat,
-      lng: i.lng,
-    }));
+  // numbered in the day's order (1 = first stop of the day); every activity with a place is
+  // on the map (those without a pin are listed as "not on the map"), and so are the day's
+  // bookings whose place was chosen on the map: the hotel to check in or out, a ticket's venue
+  const booked = eventsOn(bookings.data ?? [], day).filter(
+    (e) => (e.kind === "stay" || e.kind === "ticket") && e.lat != null && e.lng != null,
+  );
+  const stops = inPlanOrder<Omit<RouteStop, "n">>(
+    [
+      // checking out starts the day, checking in ends it (when they have no time)
+      ...booked.filter((e) => e.key.endsWith("-out")).map(bookedStop),
+      ...(grouped.get(day) ?? []).map((i) => ({
+        key: i.id,
+        place: i.place,
+        title: i.title,
+        time: hhmm(i.start_time),
+        category: i.category,
+        lat: i.lat,
+        lng: i.lng,
+      })),
+      ...booked.filter((e) => !e.key.endsWith("-out")).map(bookedStop),
+    ],
+    (s) => s.time,
+  ).map((s, index) => ({ ...s, n: index + 1 }));
   const area = useCountryArea(trip.destination, trip.destinationName);
 
   // reordering the day: drag a row, or Move earlier / later in its menu
@@ -400,6 +409,7 @@ function Planner({
             area={area.data}
             country={trip.destination}
             onPick={(spot) => void addFromMap(spot)}
+            onOpenBooking={() => router.push(`${tripHref}/organize`)}
             onEditStop={(id) => {
               const found = (items.data ?? []).find((i) => i.id === id);
               if (found) openEdit(found);
@@ -1012,3 +1022,14 @@ function PlanRow({
     </li>
   );
 }
+
+/** A booking on the day's route: a hotel's check-in or check-out, a ticket's venue. */
+const bookedStop = (e: DayEvent): Omit<RouteStop, "n"> => ({
+  key: e.key,
+  title: e.title,
+  time: e.time,
+  place: e.detail || null,
+  lat: e.lat,
+  lng: e.lng,
+  booking: e.kind === "stay" ? "stay" : "ticket",
+});

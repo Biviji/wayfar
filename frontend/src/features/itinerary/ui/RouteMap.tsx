@@ -12,12 +12,14 @@ import {
 import { metresBetween } from "../model/plan";
 import { useMapPlaces } from "../api/places";
 import {
+  BedIcon,
   CloseIcon,
   ExpandIcon,
   MapIcon,
   PencilIcon,
   PinIcon,
   PlusIcon,
+  TicketIcon,
   TrashIcon,
 } from "@/shared/ui/icons";
 import type { Category } from "../api/itinerary";
@@ -37,6 +39,8 @@ export interface RouteStop {
   /** Set when the place was picked from the search. */
   lat?: number | null;
   lng?: number | null;
+  /** A booking from Organize (a hotel, a ticket), not an activity: it's changed there. */
+  booking?: "stay" | "ticket";
 }
 
 const W = 320;
@@ -84,14 +88,14 @@ function caption(stops: RouteStop[], pinned: number, dayLabel: string) {
   const off = stops.filter((s) => s.lat == null || s.lng == null);
   const head =
     pinned === 0
-      ? "None of the day's activities is on the map yet"
+      ? "None of the day's stops is on the map yet"
       : off.length > 0
-        ? `${pinned} of ${plural(stops.length, "activity", "activities")} on the map`
+        ? `${pinned} of ${plural(stops.length, "stop", "stops")} on the map`
         : stops.length === 1
-          ? "The activity is on the map"
+          ? "The stop is on the map"
           : stops.length === 2
-            ? "Both activities on the map"
-            : `All ${stops.length} activities on the map`;
+            ? "Both stops on the map"
+            : `All ${stops.length} stops on the map`;
   if (off.length === 0) return `${head}.`;
   const names = off.slice(0, 2).map((s) => s.title);
   const more = off.length > 2 ? ` and ${off.length - 2} more` : "";
@@ -114,6 +118,7 @@ export function RouteMap({
   onSetPlace,
   onDeleteStop,
   onAdd,
+  onOpenBooking,
 }: {
   stops: RouteStop[];
   dayLabel: string;
@@ -133,6 +138,8 @@ export function RouteMap({
   onDeleteStop?: (id: string) => void;
   /** Open Add activity for the day (from the expanded map's list). */
   onAdd?: () => void;
+  /** A booking's stop: open Organize, where bookings are changed. */
+  onOpenBooking?: () => void;
 }) {
   const [big, setBig] = useState(false);
   /** The activity whose place the next click on the expanded map sets. */
@@ -158,7 +165,14 @@ export function RouteMap({
     label: String(s.n),
     title: `${s.n}. ${s.title}${s.time ? `, ${s.time}` : ""}`,
     name: s.title,
-    icon: s.category ? <CategoryIcon category={s.category} size={13} bare /> : undefined,
+    icon:
+      s.booking === "stay" ? (
+        <BedIcon size={13} />
+      ) : s.booking === "ticket" ? (
+        <TicketIcon size={13} />
+      ) : s.category ? (
+        <CategoryIcon category={s.category} size={13} bare />
+      ) : undefined,
     selectable: true,
   }));
   // a stop of the day: its pin, or the same place clicked on the map
@@ -171,6 +185,12 @@ export function RouteMap({
   const stopCard = (closeBig: boolean) => (spot: MapSpot & { pinId?: string }) => {
     const s = stopAt(spot);
     if (!s) return null;
+    if (s.booking) {
+      return {
+        note: `Stop ${s.n} of the day${s.time ? ` · ${s.time}` : ""} · booked in Organize`,
+        actions: onOpenBooking ? [{ label: "Open in Organize", run: onOpenBooking }] : [],
+      };
+    }
     const actions: MapCard["actions"] = [];
     if (onEditStop)
       actions.push({
@@ -213,6 +233,7 @@ export function RouteMap({
     return stopCard(true)(spot);
   };
   const showStop = (s: RouteStop) => {
+    if (s.booking && (s.lat == null || s.lng == null)) return;
     if (s.lat == null || s.lng == null) {
       setPlacing(s.key);
       return;
@@ -306,7 +327,21 @@ export function RouteMap({
                         </span>
                       </span>
                     </button>
-                    {confirming ? (
+                    {s.booking ? (
+                      <span className={styles.bigActions}>
+                        {onOpenBooking ? (
+                          <button
+                            type="button"
+                            className={styles.bigIcon}
+                            aria-label={`Edit ${s.title} in Organize`}
+                            title="Edit in Organize"
+                            onClick={onOpenBooking}
+                          >
+                            <PencilIcon size={14} />
+                          </button>
+                        ) : null}
+                      </span>
+                    ) : confirming ? (
                       <span className={styles.bigConfirm}>
                         Delete?
                         <button

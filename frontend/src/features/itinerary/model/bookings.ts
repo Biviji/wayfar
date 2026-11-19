@@ -74,6 +74,9 @@ export interface DayEvent {
   title: string;
   detail: string;
   kind: Booking["kind"];
+  /** Where it is, when its place was chosen on the map (a hotel, a venue). */
+  lat?: number | null;
+  lng?: number | null;
 }
 
 /** What's booked on a day of the plan: departures, arrivals, check-ins, check-outs, tickets. */
@@ -106,6 +109,8 @@ export function eventsOn(bookings: Booking[], day: IsoDate): DayEvent[] {
           title: `Check in: ${b.title}`,
           detail: b.address ?? "",
           kind: b.kind,
+          lat: b.lat,
+          lng: b.lng,
         });
       if (b.end_date === day)
         out.push({
@@ -114,6 +119,8 @@ export function eventsOn(bookings: Booking[], day: IsoDate): DayEvent[] {
           title: `Check out: ${b.title}`,
           detail: b.address ?? "",
           kind: b.kind,
+          lat: b.lat,
+          lng: b.lng,
         });
     } else if (b.kind === "ticket" && b.start_date === day) {
       out.push({
@@ -122,6 +129,8 @@ export function eventsOn(bookings: Booking[], day: IsoDate): DayEvent[] {
         title: b.title,
         detail: join([b.quantity && plural(b.quantity, "ticket"), b.address]),
         kind: b.kind,
+        lat: b.lat,
+        lng: b.lng,
       });
     }
   }
