@@ -39,12 +39,6 @@ export const useProfileTrips = (username: string) =>
   });
 
 /** Trips that people you follow share with followers or everyone, newest first. */
-export const useFeed = () =>
-  useQuery({
-    queryKey: ["trips", "feed"],
-    queryFn: () => api<Schemas["FeedItemOut"][]>("/people/me/feed"),
-  });
-
 function useTripsChanged() {
   const qc = useQueryClient();
   return (trip?: Trip) => {

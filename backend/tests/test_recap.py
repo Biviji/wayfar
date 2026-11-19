@@ -151,3 +151,36 @@ def test_copy_makes_a_draft_with_the_places(pair: tuple[TestClient, TestClient, 
         "No pin cafe",
     ]
     assert places[0]["lat"] == pytest.approx(41.688)
+
+
+def test_feed_shows_published_journal_days_of_people_you_follow(
+    pair: tuple[TestClient, TestClient, str],
+) -> None:
+    viktoria, mei, trip = pair
+    # not following yet: nothing
+    assert mei.get("/feed").json() == []
+
+    assert mei.put("/people/viktoria/follow").status_code == 200
+    feed = mei.get("/feed").json()
+    # the shared trip, but no journal before it's published
+    assert [a["kind"] for a in feed] == ["trip"]
+    assert feed[0]["owner"]["username"] == "viktoria"
+
+    viktoria.put(f"/trips/{trip}/recap")
+    feed = mei.get("/feed").json()
+    day = next(a for a in feed if a["kind"] == "journal")
+    assert day["id"] == f"journal:{trip}:{iso(-5)}"
+    assert day["day_number"] == 1 and day["title"] == "Tbilisi"
+    assert day["note"] == "Sulphur baths." and day["places"] == ["Narikala Fortress"]
+    assert len(day["photos"]) == 1 and mei.get(day["photos"][0]).status_code == 200
+    # newest first: the journal day was written after the trip was created
+    assert feed[0]["kind"] == "journal"
+
+    # the owner sees their own journal day, not their own trip
+    own = viktoria.get("/feed").json()
+    assert [a["kind"] for a in own] == ["journal"]
+
+    # a private trip leaves everyone's feed
+    viktoria.patch(f"/trips/{trip}", json={"visibility": "private"})
+    assert mei.get("/feed").json() == []
+    assert viktoria.get("/feed").json() == []

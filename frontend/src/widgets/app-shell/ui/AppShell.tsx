@@ -77,7 +77,7 @@ export function AppShell({ slug = "app", label = "Wayfar", active, children }: A
             }}
           >
             <Link
-              href="/"
+              href="/feed"
               aria-label="Wayfar home"
               style={{ display: "flex", alignItems: "center", gap: 10, color: "var(--ink)" }}
             >

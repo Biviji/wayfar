@@ -857,6 +857,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/feed": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Feed
+     * @description The home feed: journal days and trips shared by the people you follow, newest first.
+     */
+    get: operations["feed_feed_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/people/{username}/trips/{trip_id}/recap": {
     parameters: {
       query?: never;
@@ -1205,6 +1225,51 @@ export interface components {
     AccountUpdateIn: {
       /** Marketing Opt In */
       marketing_opt_in?: boolean | null;
+    };
+    /**
+     * ActivityOut
+     * @description A line of the home feed: a journal day someone shared (photos, a note, places), or a
+     *     trip they shared. From the people the viewer follows, and the viewer's own journal.
+     */
+    ActivityOut: {
+      /** Id */
+      id: string;
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "journal" | "trip";
+      /**
+       * At
+       * Format: date-time
+       */
+      at: string;
+      owner: components["schemas"]["PersonOut"];
+      trip: components["schemas"]["TripOut"];
+      /** Day */
+      day?: string | null;
+      /** Day Number */
+      day_number?: number | null;
+      /** Title */
+      title?: string | null;
+      /**
+       * Note
+       * @default
+       */
+      note: string;
+      /**
+       * Places
+       * @default []
+       */
+      places: string[];
+      /**
+       * Photos
+       * @default []
+       */
+      photos: string[];
+      likes: components["schemas"]["LikesOut"];
+      /** Comments */
+      comments: number;
     };
     /**
      * AreaOut
@@ -4507,6 +4572,37 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  feed_feed_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ActivityOut"][];
+        };
       };
       /** @description Validation Error */
       422: {

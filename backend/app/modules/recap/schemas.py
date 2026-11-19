@@ -1,5 +1,5 @@
 from datetime import date
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, BeforeValidator
 
@@ -89,3 +89,23 @@ class CommentsPage(BaseModel):
     items: list[CommentOut]
     total: int
     next_offset: int | None
+
+
+class ActivityOut(BaseModel):
+    """A line of the home feed: a journal day someone shared (photos, a note, places), or a
+    trip they shared. From the people the viewer follows, and the viewer's own journal."""
+
+    id: str  # "journal:<trip>:<day>" or "trip:<trip>"
+    kind: Literal["journal", "trip"]
+    at: UtcDatetime  # when it happened: the day's last change, or when the trip was shared
+    owner: PersonOut
+    trip: TripOut
+    # a journal day
+    day: date | None = None
+    day_number: int | None = None
+    title: str | None = None
+    note: str = ""
+    places: list[str] = []
+    photos: list[str] = []  # urls
+    likes: LikesOut
+    comments: int

@@ -9,13 +9,26 @@ from app.core.errors import ApiError
 from app.core.storage import LocalStorage, file_response, get_storage
 from app.modules.auth.router import CurrentUser
 from app.modules.recap import service
-from app.modules.recap.schemas import CommentIn, CommentOut, CommentsPage, LikesOut, RecapOut
+from app.modules.recap.schemas import (
+    ActivityOut,
+    CommentIn,
+    CommentOut,
+    CommentsPage,
+    LikesOut,
+    RecapOut,
+)
 from app.modules.trips import service as trips
 from app.modules.trips.schemas import TripOut
 
 router = APIRouter(tags=["recap"])
 
 StorageDep = Annotated[LocalStorage, Depends(get_storage)]
+
+
+@router.get("/feed", response_model=list[ActivityOut])
+def feed(user: CurrentUser, db: DbSession) -> list[ActivityOut]:
+    """The home feed: journal days and trips shared by the people you follow, newest first."""
+    return service.feed(db, user)
 
 
 @router.get("/people/{username}/trips/{trip_id}/recap", response_model=RecapOut)

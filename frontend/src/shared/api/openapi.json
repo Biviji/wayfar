@@ -3806,6 +3806,60 @@
         }
       }
     },
+    "/feed": {
+      "get": {
+        "tags": [
+          "recap"
+        ],
+        "summary": "Feed",
+        "description": "The home feed: journal days and trips shared by the people you follow, newest first.",
+        "operationId": "feed_feed_get",
+        "parameters": [
+          {
+            "name": "wayfar_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wayfar Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ActivityOut"
+                  },
+                  "title": "Response Feed Feed Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/people/{username}/trips/{trip_id}/recap": {
       "get": {
         "tags": [
@@ -5218,6 +5272,107 @@
         },
         "type": "object",
         "title": "AccountUpdateIn"
+      },
+      "ActivityOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "journal",
+              "trip"
+            ],
+            "title": "Kind"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/PersonOut"
+          },
+          "trip": {
+            "$ref": "#/components/schemas/TripOut"
+          },
+          "day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day"
+          },
+          "day_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day Number"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "default": ""
+          },
+          "places": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Places",
+            "default": []
+          },
+          "photos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Photos",
+            "default": []
+          },
+          "likes": {
+            "$ref": "#/components/schemas/LikesOut"
+          },
+          "comments": {
+            "type": "integer",
+            "title": "Comments"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "at",
+          "owner",
+          "trip",
+          "likes",
+          "comments"
+        ],
+        "title": "ActivityOut",
+        "description": "A line of the home feed: a journal day someone shared (photos, a note, places), or a\ntrip they shared. From the people the viewer follows, and the viewer's own journal."
       },
       "AreaOut": {
         "properties": {

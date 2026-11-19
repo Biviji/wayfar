@@ -423,6 +423,11 @@ def trip_by_id(db: Session, viewer: User, trip_id: str) -> tuple[Trip, PublicPro
     return seen_trip(db, viewer, owner.username, trip_id)
 
 
+def following_ids(db: Session, viewer_id: str) -> list[str]:
+    """The users the viewer follows."""
+    return list(db.scalars(select(Follow.followee_id).where(Follow.follower_id == viewer_id)))
+
+
 def people_out(db: Session, viewer: User, user_ids: list[str]) -> dict[str, PersonOut]:
     """Person cards (name, @username, place, how they relate to the viewer) by user id."""
     ids = list(dict.fromkeys(user_ids))

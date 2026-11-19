@@ -68,7 +68,7 @@ const NAV: { id: AppSection; href: string; label: string; icon: ReactNode }[] = 
   {
     id: "following",
     href: "/feed",
-    label: "Following",
+    label: "Feed",
     icon: icon(
       <>
         <circle cx="9" cy="8" r="3.5" />

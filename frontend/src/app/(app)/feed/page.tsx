@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { FeedView } from "@/features/trips";
+import { HomeFeed } from "@/widgets/home-feed";
 
-export const metadata: Metadata = { title: "Following" };
+export const metadata: Metadata = { title: "Feed" };
 
-/** Board Feed: trips from travellers you follow. */
+/** The home feed, where the logo leads once logged in: what the travellers you follow share. */
 export default function Page() {
-  return <FeedView />;
+  return <HomeFeed />;
 }

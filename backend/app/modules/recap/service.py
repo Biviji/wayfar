@@ -7,7 +7,7 @@ someone slept isn't for everyone.
 """
 
 import math
-from datetime import date
+from datetime import UTC, date, datetime
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
@@ -24,6 +24,7 @@ from app.modules.people import service as people
 from app.modules.people.schemas import PersonOut
 from app.modules.recap.models import TripComment, TripLike
 from app.modules.recap.schemas import (
+    ActivityOut,
     CommentIn,
     CommentOut,
     CommentsPage,
@@ -294,3 +295,90 @@ def copy(db: Session, viewer: User, trip_id: str) -> Trip:
             ),
         )
     return new
+
+
+# ---------------- the home feed ----------------
+
+FEED_LIMIT = 40
+
+
+def _aware(at: datetime) -> datetime:
+    return at if at.tzinfo else at.replace(tzinfo=UTC)
+
+
+def feed(db: Session, viewer: User, limit: int = FEED_LIMIT) -> list[ActivityOut]:
+    """What the people you follow shared, newest first: their published journal days (each
+    day's photos, note and places) and the trips they share; and your own published journal.
+
+    Only trips the viewer may see (public, or for followers) count, and a journal only once
+    its owner has published it, as on the recap.
+    """
+    followed = people.following_ids(db, viewer.id)
+    cards = people.people_out(db, viewer, [*followed, viewer.id])
+    found: list[ActivityOut] = []
+    comments: dict[str, int] = {}
+    likes: dict[str, LikesOut] = {}
+
+    def reactions(trip_id: str) -> tuple[LikesOut, int]:
+        if trip_id not in likes:
+            likes[trip_id] = likes_out(db, viewer, trip_id)
+            comments[trip_id] = (
+                db.scalar(
+                    select(func.count())
+                    .select_from(TripComment)
+                    .where(TripComment.trip_id == trip_id)
+                )
+                or 0
+            )
+        return likes[trip_id], comments[trip_id]
+
+    for owner_id in [*followed, viewer.id]:
+        owner = cards.get(owner_id)
+        if owner is None:
+            continue
+        mine = owner_id == viewer.id
+        # your own too, as your followers see them (not your private trips)
+        shown = trips.visible(db, owner_id, is_owner=False, is_follower=True)
+        for trip in shown:
+            out = trips.to_out(db, trip, viewer.id)
+            if not mine:
+                liked, said = reactions(trip.id)
+                found.append(
+                    ActivityOut(
+                        id=f"trip:{trip.id}",
+                        kind="trip",
+                        at=_aware(trip.created_at),
+                        owner=owner,
+                        trip=out,
+                        likes=liked,
+                        comments=said,
+                    )
+                )
+            if trip.published_at is None:
+                continue
+            for entry, day, shots in journal.days_of(db, trip.id):
+                note = entry.note if entry else ""
+                places = list(entry.places) if entry else []
+                if not (note or places or shots):
+                    continue
+                times = [p.created_at for p in shots] + ([entry.updated_at] if entry else [])
+                liked, said = reactions(trip.id)
+                found.append(
+                    ActivityOut(
+                        id=f"journal:{trip.id}:{day.isoformat()}",
+                        kind="journal",
+                        at=_aware(max(times)),
+                        owner=owner,
+                        trip=out,
+                        day=day,
+                        day_number=_day_number(trip, day),
+                        title=entry.title if entry else None,
+                        note=note,
+                        places=places,
+                        photos=[_photo_url(owner.username, trip.id, p.id) for p in shots],
+                        likes=liked,
+                        comments=said,
+                    )
+                )
+    found.sort(key=lambda a: a.at, reverse=True)
+    return found[:limit]
