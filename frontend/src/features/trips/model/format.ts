@@ -137,6 +137,6 @@ export function tripSteps(tripId?: string) {
     { label: "Create", href: t ? `${t}/edit` : undefined },
     { label: "Organize", href: t ? `${t}/organize` : undefined },
     { label: "Plan", href: t ? `${t}/plan` : undefined },
-    { label: "Travel", href: t ?? undefined },
+    { label: "Travel", href: t ? `${t}/travel` : undefined },
   ];
 }

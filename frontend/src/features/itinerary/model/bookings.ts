@@ -10,7 +10,7 @@ export const tripSteps = (tripId: string) => {
     { label: "Create", href: `${t}/edit` },
     { label: "Organize", href: `${t}/organize` },
     { label: "Plan", href: `${t}/plan` },
-    { label: "Travel", href: t },
+    { label: "Travel", href: `${t}/travel` },
   ];
 };
 

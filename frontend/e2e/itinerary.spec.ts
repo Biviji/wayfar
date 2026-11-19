@@ -181,6 +181,13 @@ test("the trip flow: create → organize → plan → travel", async ({ browser 
   // 4. Travel: the trip's page, its schedule showing the bookings by the hour
   // the last step saves the new trip: it leaves Drafts for Upcoming
   await page.getByRole("button", { name: "Save trip" }).click();
+  await expect(page).toHaveURL(/\/travel$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Everything when you need it" }),
+  ).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Trip steps" })).toContainText("Travel");
+  // the trip's own page has the schedule
+  await page.goto(page.url().replace(/\/travel$/, ""));
   await expect(page.getByRole("navigation", { name: "Trip sections" })).toBeVisible();
   // the departure and the landing the next day (both in the trip's first week)
   await expect(page.getByRole("link", { name: /Flight LH 714/ })).toHaveCount(2);

@@ -143,7 +143,7 @@ function Planner({
     try {
       await onSave();
       toast("Trip saved", { afterNavigation: true });
-      router.push(tripHref);
+      router.push(`${tripHref}/travel`);
     } catch {
       setSaving(false);
       toast("Couldn't save the trip. Try again.");
@@ -493,7 +493,7 @@ function Planner({
               {saving ? "Saving…" : "Save trip"} <CheckIcon size={15} />
             </button>
           ) : (
-            <Link href={tripHref} className={styles.continue}>
+            <Link href={`${tripHref}/travel`} className={styles.continue}>
               Continue <ArrowRightIcon size={15} />
             </Link>
           )}
