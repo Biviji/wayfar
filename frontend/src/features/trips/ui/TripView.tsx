@@ -57,9 +57,15 @@ export function TripView({
   nextUp,
   travel,
   passportExpiry,
+  documents,
+  files,
 }: {
   id: string;
   username?: string;
+  /** The trip's documents with upload (the documents feature), for the Documents tab. */
+  documents?: ReactNode;
+  /** The files uploaded to the trip, so Essential documents can point to them. */
+  files?: UploadedFile[];
   /** Board Travel "Next up" for your own trip (the itinerary feature, composed by the page). */
   nextUp?: (trip: Trip) => ReactNode;
   /** Flights, stays and planned days (the itinerary feature); undefined while loading. */
@@ -115,7 +121,14 @@ export function TripView({
     );
   }
   return (
-    <TravelOverview trip={t} nextUp={nextUp} travel={travel} passportExpiry={passportExpiry} />
+    <TravelOverview
+      trip={t}
+      nextUp={nextUp}
+      travel={travel}
+      passportExpiry={passportExpiry}
+      documents={documents}
+      files={files}
+    />
   );
 }
 
@@ -131,6 +144,13 @@ export interface TravelFacts {
   plannedDays: number;
 }
 
+/** A file uploaded to the trip (the documents feature). */
+export interface UploadedFile {
+  title: string;
+  filename: string;
+  category: string;
+}
+
 type Tab = "overview" | "documents";
 
 function TravelOverview({
@@ -138,14 +158,19 @@ function TravelOverview({
   nextUp,
   travel,
   passportExpiry,
+  documents,
+  files,
 }: {
   trip: Trip;
   nextUp?: (trip: Trip) => ReactNode;
   travel?: TravelFacts;
   passportExpiry?: string | null;
+
+  documents?: ReactNode;
+  files?: UploadedFile[];
 }) {
   const [tab, setTab] = useState<Tab>("overview");
-  const docs = documentRows(trip, travel, passportExpiry);
+  const docs = documentRows(trip, travel, passportExpiry, files);
   const tripHref = `/trips/${trip.id}`;
   const tabButton = (id: Tab, label: string) => (
     <button
@@ -200,7 +225,7 @@ function TravelOverview({
         </div>
       ) : (
         <div className={styles.travelGrid} data-step-content>
-          <EssentialDocuments rows={docs} />
+          {documents ?? <EssentialDocuments rows={docs} />}
           <VisaPanel trip={trip} documents />
         </div>
       )}
@@ -220,10 +245,25 @@ type DocRow = {
 /** "15 Aug 2030" */
 const longDate = (iso: string) => `${formatDayShort(iso)} ${iso.slice(0, 4)}`;
 
+/** The uploaded files a row is about: by name (passport, visa…) or by group (flights…). */
+function filesFor(files: UploadedFile[] | undefined, test: RegExp | string) {
+  return (files ?? []).filter((f) =>
+    typeof test === "string" ? f.category === test : test.test(`${f.title} ${f.filename}`),
+  );
+}
+
+/** "Valid until 4 Jul 2033 · Passport scan uploaded" */
+function withFiles(row: DocRow, found: UploadedFile[]): DocRow {
+  if (found.length === 0) return row;
+  const what = found.length === 1 ? `${found[0].title} uploaded` : `${found.length} files uploaded`;
+  return { ...row, text: row.text ? `${row.text} · ${what}` : what };
+}
+
 function documentRows(
   trip: Trip,
   travel: TravelFacts | undefined,
   passportExpiry: string | null | undefined,
+  files?: UploadedFile[],
 ): DocRow[] {
   const end = trip.end_date ?? trip.start_date;
   const passport: DocRow =
@@ -264,50 +304,64 @@ function documentRows(
   const count = (n: number, one: string, many: string) =>
     n === 0 ? "" : `${n} ${n === 1 ? one : many}`;
   const organize = `/trips/${trip.id}/organize`;
+  const insurance = filesFor(files, /insur|polic/i);
   return [
-    passport,
-    { icon: <ShieldCheckIcon size={16} />, name: "Visa", ...visa, href: visaCheckHref(trip) },
-    travel?.flights
+    withFiles(passport, filesFor(files, /passport/i)),
+    withFiles(
+      { icon: <ShieldCheckIcon size={16} />, name: "Visa", ...visa, href: visaCheckHref(trip) },
+      filesFor(files, /visa|\beta\b|permit/i),
+    ),
+    ...[
+      travel?.flights
+        ? {
+            icon: <PlaneIcon size={16} />,
+            name: "Flight tickets",
+            text: count(travel.flights, "flight", "flights"),
+            badge: "Added",
+            tone: "ok",
+            href: organize,
+          }
+        : {
+            icon: <PlaneIcon size={16} />,
+            name: "Flight tickets",
+            text: "No flights added yet.",
+            badge: "Add",
+            tone: "need",
+            href: organize,
+          },
+      travel?.stays
+        ? {
+            icon: <BedIcon size={16} />,
+            name: "Hotel bookings",
+            text: count(travel.stays, "booking", "bookings"),
+            badge: "Added",
+            tone: "ok",
+            href: organize,
+          }
+        : {
+            icon: <BedIcon size={16} />,
+            name: "Hotel bookings",
+            text: "No stays added yet.",
+            badge: "Add",
+            tone: "need",
+            href: organize,
+          },
+    ].map((row, i) => withFiles(row as DocRow, filesFor(files, i === 0 ? "flights" : "stays"))),
+    insurance.length > 0
       ? {
-          icon: <PlaneIcon size={16} />,
-          name: "Flight tickets",
-          text: count(travel.flights, "flight", "flights"),
+          icon: <InfoIcon size={16} />,
+          name: "Travel insurance",
+          text: insurance.length === 1 ? insurance[0].filename : `${insurance.length} files`,
           badge: "Added",
           tone: "ok",
-          href: organize,
         }
       : {
-          icon: <PlaneIcon size={16} />,
-          name: "Flight tickets",
-          text: "No flights added yet.",
-          badge: "Add",
-          tone: "need",
-          href: organize,
+          icon: <InfoIcon size={16} />,
+          name: "Travel insurance",
+          text: "Not mandatory, but strongly recommended.",
+          badge: "Recommended",
+          tone: "soft",
         },
-    travel?.stays
-      ? {
-          icon: <BedIcon size={16} />,
-          name: "Hotel bookings",
-          text: count(travel.stays, "booking", "bookings"),
-          badge: "Added",
-          tone: "ok",
-          href: organize,
-        }
-      : {
-          icon: <BedIcon size={16} />,
-          name: "Hotel bookings",
-          text: "No stays added yet.",
-          badge: "Add",
-          tone: "need",
-          href: organize,
-        },
-    {
-      icon: <InfoIcon size={16} />,
-      name: "Travel insurance",
-      text: "Not mandatory, but strongly recommended.",
-      badge: "Recommended",
-      tone: "soft",
-    },
   ];
 }
 

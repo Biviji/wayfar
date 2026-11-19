@@ -8,6 +8,7 @@ import {
   useTravelSummary,
   type PlanTrip,
 } from "@/features/itinerary";
+import { DocumentsView, useDocuments } from "@/features/documents";
 import { useTravelProfile } from "@/features/profile";
 import {
   EntryRequirementsPanel,
@@ -78,7 +79,11 @@ export function TripOrganizePage({ tripId }: { tripId: string }) {
   return (
     <WithTrip tripId={tripId}>
       {(t) => (
-        <OrganizeView trip={summary(t)} entry={<EntryRequirementsPanel trip={t} documents />} />
+        <OrganizeView
+          trip={summary(t)}
+          entry={<EntryRequirementsPanel trip={t} documents />}
+          documents={<DocumentsView tripId={t.id} section />}
+        />
       )}
     </WithTrip>
   );
@@ -123,5 +128,16 @@ export function TripTravelPage({ tripId }: { tripId: string }) {
   const travel = useTravelSummary(tripId);
   const profile = useTravelProfile();
   const passportExpiry = profile.isPending ? undefined : (profile.data?.passport_expiry ?? null);
-  return <TripView id={tripId} nextUp={nextUp} travel={travel} passportExpiry={passportExpiry} />;
+  // the same files as the trip page's Documents tab
+  const files = useDocuments(tripId);
+  return (
+    <TripView
+      id={tripId}
+      nextUp={nextUp}
+      travel={travel}
+      passportExpiry={passportExpiry}
+      documents={<DocumentsView tripId={tripId} section />}
+      files={files.data}
+    />
+  );
 }

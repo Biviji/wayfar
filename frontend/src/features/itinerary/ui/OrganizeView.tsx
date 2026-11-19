@@ -77,9 +77,18 @@ type Editing = { kind: BookingKind; booking: Booking | null } | null;
 
 /**
  * Board Organize: step 2 of a trip. Flights, stays, tickets and places, plus the entry
- * requirements for the traveller's passport (`entry`, from the trips feature).
+ * requirements for the traveller's passport (`entry`, from the trips feature) and the trip's
+ * documents with upload (`documents`, from the documents feature).
  */
-export function OrganizeView({ trip, entry }: { trip: BookingTrip; entry: ReactNode }) {
+export function OrganizeView({
+  trip,
+  entry,
+  documents,
+}: {
+  trip: BookingTrip;
+  entry: ReactNode;
+  documents?: ReactNode;
+}) {
   const bookings = useBookings(trip.id);
   const [editing, setEditing] = useState<Editing>(null);
   const tripHref = `/trips/${encodeURIComponent(trip.id)}`;
@@ -183,6 +192,7 @@ export function OrganizeView({ trip, entry }: { trip: BookingTrip; entry: ReactN
           {section(SECTIONS[0])}
           {section(SECTIONS[1])}
           {entry}
+          {documents}
           {section(SECTIONS[2])}
           {section(SECTIONS[3])}
         </div>
