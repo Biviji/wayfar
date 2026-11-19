@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState, type InputHTMLAttributes, type ReactNode } from "react";
+import { useEffect, useRef, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import {
   Controller,
   useForm,
@@ -134,7 +134,9 @@ function TextInput({
 
 /**
  * An address you can type, or choose on the map (the map button, as in an activity's Place
- * field). A spot from the map also pins the booking; typing over it drops the pin.
+ * field). A spot from the map also pins the booking; typing over it drops the pin. With `name`,
+ * a named place from the map (a hotel, a museum) also fills in the booking's name, unless the
+ * traveller has typed their own.
  */
 function AddressInput({
   id,
@@ -147,6 +149,7 @@ function AddressInput({
   pin,
   setText,
   setPin,
+  name,
 }: {
   id: string;
   label: ReactNode;
@@ -158,8 +161,11 @@ function AddressInput({
   pin: BookingPin;
   setText: (text: string) => void;
   setPin: (pin: BookingPin) => void;
+  name?: { value: string; set: (name: string) => void };
 }) {
   const [picking, setPicking] = useState(false);
+  // the name the map filled in last, so a later pick may replace it
+  const filled = useRef<string | null>(null);
   const area = useCountryArea(trip.destination ?? "", trip.destinationName);
   const hint = pin ? "Pinned on the map." : undefined;
   return (
@@ -202,10 +208,18 @@ function AddressInput({
           requestAnimationFrame(() => document.getElementById(id)?.focus());
         }}
         onPick={(spot) =>
-          void spotPlace(spot).then(({ place, pin: picked }) => {
-            setText(place);
-            setPin(picked);
-          })
+          void spotPlace(spot, { address: !!name }).then(
+            ({ place, pin: picked, name: placeName }) => {
+              setText(place);
+              setPin(picked);
+              const own = name?.value.trim() ?? "";
+              if (name && placeName && (!own || own === filled.current)) {
+                const value = placeName.slice(0, 120);
+                name.set(value);
+                filled.current = value;
+              }
+            },
+          )
         }
         pins={[]}
         area={area.data}
@@ -483,6 +497,7 @@ export function StayDialog({ open, onClose, trip, booking }: DialogProps) {
   });
   const { register, handleSubmit, reset, setError, control, formState } = form;
   const address = useWatch({ control, name: "address" });
+  const title = useWatch({ control: control, name: "title" });
   const pin = useWatch({ control, name: "pin" });
   const errors = formState.errors;
   const save = useSave<StayForm>(trip, "stay", booking, setError, STAY_FIELDS, onClose);
@@ -533,6 +548,10 @@ export function StayDialog({ open, onClose, trip, booking }: DialogProps) {
           pin={pin ?? null}
           setText={(t) => form.setValue("address", t, { shouldDirty: true, shouldValidate: true })}
           setPin={(p) => form.setValue("pin", p, { shouldDirty: true })}
+          name={{
+            value: title,
+            set: (n) => form.setValue("title", n, { shouldDirty: true, shouldValidate: true }),
+          }}
         />
         <div className={styles.pair}>
           <DateInput
@@ -605,6 +624,7 @@ export function TicketDialog({ open, onClose, trip, booking }: DialogProps) {
   });
   const { register, handleSubmit, reset, setError, control, formState } = form;
   const location = useWatch({ control, name: "location" });
+  const title = useWatch({ control: control, name: "title" });
   const pin = useWatch({ control, name: "pin" });
   const errors = formState.errors;
   const save = useSave<TicketForm>(trip, "ticket", booking, setError, TICKET_FIELDS, onClose);
@@ -698,6 +718,10 @@ export function TicketDialog({ open, onClose, trip, booking }: DialogProps) {
           pin={pin ?? null}
           setText={(t) => form.setValue("location", t, { shouldDirty: true, shouldValidate: true })}
           setPin={(p) => form.setValue("pin", p, { shouldDirty: true })}
+          name={{
+            value: title,
+            set: (n) => form.setValue("title", n, { shouldDirty: true, shouldValidate: true }),
+          }}
         />
         <TextInput
           id="tk-ref"
@@ -732,6 +756,7 @@ export function PlaceDialog({ open, onClose, trip, booking }: DialogProps) {
   });
   const { register, handleSubmit, reset, setError, formState } = form;
   const address = useWatch({ control: form.control, name: "address" });
+  const title = useWatch({ control: form.control, name: "title" });
   const pin = useWatch({ control: form.control, name: "pin" });
   const errors = formState.errors;
   const save = useSave<PlaceForm>(trip, "place", booking, setError, PLACE_FIELDS, onClose);
@@ -781,6 +806,10 @@ export function PlaceDialog({ open, onClose, trip, booking }: DialogProps) {
           pin={pin ?? null}
           setText={(t) => form.setValue("address", t, { shouldDirty: true, shouldValidate: true })}
           setPin={(p) => form.setValue("pin", p, { shouldDirty: true })}
+          name={{
+            value: title,
+            set: (n) => form.setValue("title", n, { shouldDirty: true, shouldValidate: true }),
+          }}
         />
         <div className={styles.fieldset}>
           <label htmlFor="pl-notes" className={styles.legend}>

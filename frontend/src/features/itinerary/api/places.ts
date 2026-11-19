@@ -45,16 +45,35 @@ export const placeAt = (lat: number, lng: number) =>
 
 /**
  * The place text and pin for a spot clicked on the map. A dropped pin gets the address there
- * ("31 Taito, Taito, Tokyo…"), or its coordinates when nothing is known.
+ * ("31 Taito, Taito, Tokyo…"), or its coordinates when nothing is known. `name` is the place's
+ * own name (a hotel, a museum), when it has one.
  */
-export async function spotPlace(spot: {
-  name: string;
-  lat: number;
-  lng: number;
-  dropped?: boolean;
-}): Promise<{ place: string; pin: { lat: number; lng: number; placeId: string | null } }> {
+export async function spotPlace(
+  spot: {
+    name: string;
+    lat: number;
+    lng: number;
+    dropped?: boolean;
+  },
+  /** For a named place, give its street address instead of its name (the name goes elsewhere). */
+  { address = false }: { address?: boolean } = {},
+): Promise<{
+  place: string;
+  pin: { lat: number; lng: number; placeId: string | null };
+  /** The place's own name (a hotel, a museum), when the spot is one; null for a bare address. */
+  name: string | null;
+}> {
   const pin = { lat: spot.lat, lng: spot.lng, placeId: null as string | null };
-  if (!spot.dropped) return { place: spot.name.slice(0, 200), pin };
+  if (!spot.dropped && !address)
+    return { place: spot.name.slice(0, 200), pin, name: spot.name || null };
+  if (!spot.dropped) {
+    const found = await placeAt(spot.lat, spot.lng).catch(() => null);
+    return {
+      place: (found?.address || spot.name).slice(0, 200),
+      pin: { ...pin, placeId: found?.id ?? null },
+      name: spot.name || null,
+    };
+  }
   const found = await placeAt(spot.lat, spot.lng).catch(() => null);
   // "31 Taito, Taito, Tokyo…" already names the street; else "Name, address"
   const text = !found
@@ -65,6 +84,8 @@ export async function spotPlace(spot: {
   return {
     place: text.slice(0, 200) || `${spot.lat.toFixed(5)}, ${spot.lng.toFixed(5)}`,
     pin: { ...pin, placeId: found?.id ?? null },
+    // a street address isn't a name
+    name: found?.name && !found.address.includes(found.name) ? found.name : null,
   };
 }
 
