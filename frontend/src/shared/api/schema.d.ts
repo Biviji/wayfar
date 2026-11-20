@@ -1787,6 +1787,11 @@ export interface components {
       /** Names */
       names: string[];
       /**
+       * Usernames
+       * @default []
+       */
+      usernames: string[];
+      /**
        * Avatars
        * @default []
        */

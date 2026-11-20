@@ -250,13 +250,44 @@ function ProfileHeader({ profile }: { profile: Profile }) {
 
       {mutuals.names.length ? (
         <p className={styles.mutuals} style={{ margin: 0 }}>
-          <span className={styles.mutualFaces}>
-            {mutuals.names.map((n, i) => (
-              <Avatar key={n} name={n} username={n} size={24} photo={mutuals.avatars[i]} />
-            ))}
+          {/* the faces repeat the names, so only the names are tab stops */}
+          <span className={styles.mutualFaces} aria-hidden="true">
+            {mutuals.names.map((n, i) => {
+              const face = <Avatar name={n} username={n} size={24} photo={mutuals.avatars[i]} />;
+              const handle = mutuals.usernames[i];
+              return handle ? (
+                <Link
+                  key={handle}
+                  href={`/u/${handle}`}
+                  tabIndex={-1}
+                  className={styles.mutualFace}
+                >
+                  {face}
+                </Link>
+              ) : (
+                <span key={n}>{face}</span>
+              );
+            })}
           </span>
-          Followed by {mutuals.names.join(", ")}
-          {mutuals.others ? ` and ${mutuals.others} others you know` : ""}
+          <span>
+            Followed by{" "}
+            {mutuals.names.map((n, i) => {
+              const handle = mutuals.usernames[i];
+              return (
+                <span key={handle ?? n}>
+                  {i ? ", " : ""}
+                  {handle ? (
+                    <Link href={`/u/${handle}`} className={styles.mutualName}>
+                      {n}
+                    </Link>
+                  ) : (
+                    n
+                  )}
+                </span>
+              );
+            })}
+            {mutuals.others ? ` and ${mutuals.others} others you know` : ""}
+          </span>
         </p>
       ) : null}
 

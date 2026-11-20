@@ -120,6 +120,7 @@ def test_remove_a_follower_and_mutuals() -> None:
     ann.put("/people/meiling.eats/follow")
     assert viktoria.get("/people/meiling.eats").json()["mutuals"] == {
         "names": ["Ann"],
+        "usernames": ["ann.travels"],
         "avatars": [None],
         "others": 0,
     }

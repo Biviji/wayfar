@@ -200,6 +200,22 @@ a.stat:hover dt {
 .mutualFaces > * + * {
   margin-left: -6px;
 }
+.mutualFace {
+  display: flex;
+  border-radius: 50%;
+}
+.mutualName {
+  color: inherit;
+  font-weight: 600;
+  border-radius: 2px;
+}
+.mutualName:hover {
+  text-decoration: underline;
+}
+.mutualName:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 /* ---------- avatar ---------- */
 .avatar {

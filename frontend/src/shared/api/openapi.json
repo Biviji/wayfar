@@ -6940,6 +6940,14 @@
             "type": "array",
             "title": "Names"
           },
+          "usernames": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Usernames",
+            "default": []
+          },
           "avatars": {
             "items": {
               "anyOf": [

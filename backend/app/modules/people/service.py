@@ -150,14 +150,16 @@ def _mutuals(db: Session, viewer_id: str, target_id: str) -> MutualsOut:
         )
     )
     users = auth.users_by_id(db, ids[:2])
-    shown = [i for i in ids[:2] if i in users]
     profiles = {
         p.user_id: p
-        for p in db.scalars(select(PublicProfile).where(PublicProfile.user_id.in_(shown)))
+        for p in db.scalars(select(PublicProfile).where(PublicProfile.user_id.in_(ids[:2])))
     }
+    # only people with a profile: each name links to it
+    shown = [i for i in ids[:2] if i in users and i in profiles]
     return MutualsOut(
         names=[users[i].name for i in shown],
-        avatars=[avatar_url(profiles[i]) if i in profiles else None for i in shown],
+        usernames=[profiles[i].username for i in shown],
+        avatars=[avatar_url(profiles[i]) for i in shown],
         others=max(0, len(ids) - 2),
     )
 
