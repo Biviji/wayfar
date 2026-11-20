@@ -6,13 +6,13 @@ import { ApiError } from "@/shared/api/client";
 import { toast } from "@/shared/lib/toast";
 import { Avatar } from "@/shared/ui/Avatar";
 import { CountryFlag } from "@/shared/ui/CountryFlag";
+import { HeartToggle } from "@/shared/ui/HeartToggle";
 import {
   ArrowLeftIcon,
   CalendarIcon,
   CheckIcon,
   ChevronRightIcon,
   CommentIcon,
-  HeartIcon,
   ImageIcon,
   LockIcon,
   MapIcon as RouteIcon,
@@ -459,18 +459,17 @@ function Reactions({ recap, username }: { recap: Recap; username: string }) {
     <div className={styles.reactions}>
       <p className={styles.muted}>{likedLine(likes)}</p>
       <div className={styles.reactionButtons}>
-        <button
-          type="button"
-          className={styles.likeButton}
-          aria-pressed={likes.liked_by_me}
+        <HeartToggle
+          size={38}
+          iconSize={16}
+          pressed={likes.liked_by_me}
           aria-label={`${likes.liked_by_me ? "Unlike" : "Like"} this trip, ${likes.count} ${likes.count === 1 ? "like" : "likes"}`}
           disabled={mine}
           title={mine ? "You can't like your own trip" : undefined}
           onClick={() => like.mutate(!likes.liked_by_me, { onError: (e) => toast(e.message) })}
         >
-          <HeartIcon size={16} fill={likes.liked_by_me ? "currentColor" : "none"} />
           {likes.count}
-        </button>
+        </HeartToggle>
         <a
           href="#comments"
           className={styles.countButton}

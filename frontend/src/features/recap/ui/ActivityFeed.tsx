@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { Avatar } from "@/shared/ui/Avatar";
 import { CountryFlag } from "@/shared/ui/CountryFlag";
-import { CommentIcon, HeartIcon, PinIcon, SearchIcon, UsersIcon } from "@/shared/ui/icons";
+import { HeartToggle } from "@/shared/ui/HeartToggle";
+import { CommentIcon, PinIcon, SearchIcon, UsersIcon } from "@/shared/ui/icons";
 import { AlertIcon, Bone, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 import { useFeed, useFeedLike, type Activity } from "../api/feed";
 import { photoSrc } from "../api/recap";
@@ -221,17 +222,15 @@ function ActivityCard({ activity: a, cover }: { activity: Activity; cover: Cover
       )}
 
       <footer className={styles.actions}>
-        <button
-          type="button"
-          className={styles.likeButton}
-          aria-pressed={a.likes.liked_by_me}
+        <HeartToggle
+          pressed={a.likes.liked_by_me}
           aria-label={`${a.likes.liked_by_me ? "Unlike" : "Like"} ${a.trip.title}`}
           disabled={me}
           title={me ? "Your trip" : undefined}
           onClick={() => like.mutate({ tripId: a.trip.id, liked: !a.likes.liked_by_me })}
         >
-          <HeartIcon size={15} /> {a.likes.count}
-        </button>
+          {a.likes.count}
+        </HeartToggle>
         <Link
           href={`${tripHref}#comments`}
           className={styles.countButton}

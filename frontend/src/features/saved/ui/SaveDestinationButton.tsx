@@ -1,7 +1,7 @@
 "use client";
 
 import { toast } from "@/shared/lib/toast";
-import { HeartIcon } from "@/shared/ui/icons";
+import { HeartToggle } from "@/shared/ui/HeartToggle";
 import { useSavedDestinations, useToggleSaved } from "../api/saved";
 import styles from "./saved.module.css";
 
@@ -11,10 +11,10 @@ export function SaveDestinationButton({ code, name }: { code: string; name: stri
   const toggle = useToggleSaved();
   const isSaved = !!saved.data?.some((d) => d.code === code);
   return (
-    <button
-      type="button"
+    <HeartToggle
+      size={40}
       className={styles.saveButton}
-      aria-pressed={isSaved}
+      pressed={isSaved}
       disabled={saved.isPending || toggle.isPending}
       onClick={() =>
         toggle.mutate(
@@ -26,8 +26,7 @@ export function SaveDestinationButton({ code, name }: { code: string; name: stri
         )
       }
     >
-      <HeartIcon size={15} fill={isSaved ? "currentColor" : "none"} />
       {isSaved ? "Saved" : "Save destination"}
-    </button>
+    </HeartToggle>
   );
 }

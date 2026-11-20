@@ -511,7 +511,6 @@
   align-items: center;
   gap: 8px;
 }
-.likeButton,
 .countButton,
 .iconButton,
 .primary,
@@ -531,7 +530,6 @@
   text-decoration: none;
   cursor: pointer;
 }
-.likeButton,
 .countButton,
 .iconButton,
 .secondary {
@@ -539,17 +537,6 @@
   border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
-}
-.likeButton {
-  border-color: var(--status-denied-bg);
-  color: var(--status-denied-text);
-}
-.likeButton[aria-pressed="true"] {
-  background: var(--status-denied-bg);
-}
-.likeButton:disabled {
-  cursor: default;
-  opacity: 0.7;
 }
 .iconButton {
   width: 38px;
@@ -741,7 +728,6 @@
 .link:focus-visible,
 .more:focus-visible,
 .tile:focus-visible,
-.likeButton:focus-visible,
 .countButton:focus-visible,
 .iconButton:focus-visible,
 .primary:focus-visible,

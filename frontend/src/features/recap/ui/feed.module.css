@@ -234,7 +234,6 @@
   align-items: center;
   gap: 8px;
 }
-.likeButton,
 .countButton,
 .secondary,
 .primary {
@@ -253,17 +252,6 @@
   border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
-}
-.likeButton {
-  border-color: var(--status-denied-bg);
-  color: var(--status-denied-text);
-}
-.likeButton[aria-pressed="true"] {
-  background: var(--status-denied-bg);
-}
-.likeButton:disabled {
-  cursor: default;
-  opacity: 0.7;
 }
 .countButton:hover,
 .secondary:hover {
