@@ -292,8 +292,8 @@ def profile_trip(db: Session, viewer: User, username: str, trip_id: str) -> Trip
 
 
 def profile_trips(db: Session, viewer: User, username: str) -> ProfileTripsOut:
-    """Trips on a profile: everything for the owner; public (+ followers-only for followers)
-    for everyone else, with a count of the ones they can't see."""
+    """Trips on a profile, never drafts: every dated trip for the owner; public (+ followers-only
+    for followers) for everyone else, with a count of the ones they can't see."""
     owner = by_username(db, username)
     is_owner, is_follower = _can_see(db, viewer, owner.user_id)
     shown = trips.visible(db, owner.user_id, is_owner=is_owner, is_follower=is_follower)

@@ -139,7 +139,8 @@ def test_profile_shows_only_what_the_viewer_may_see() -> None:
     assert seen["hidden"] == 0
 
     mine = owner.get("/people/owner.travels/trips").json()
-    assert len(mine["items"]) == 5
+    assert "Draft" not in [t["title"] for t in mine["items"]]  # drafts stay in My Trips
+    assert len(mine["items"]) == 4
     stats = owner.get("/people/me").json()["stats"]
     assert stats["trips"] == 4 and stats["countries"] == 1  # drafts don't count; TR is finished
     # others never learn private trips exist, not even as a number: the finished TR trip and

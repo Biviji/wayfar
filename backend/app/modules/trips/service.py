@@ -183,14 +183,14 @@ def set_published(db: Session, owner_id: str, trip_id: str, published: bool) -> 
 
 
 def visible(db: Session, owner_id: str, *, is_owner: bool, is_follower: bool) -> list[Trip]:
-    """Trips of `owner_id` that a viewer may see (drafts only to the owner)."""
+    """Trips of `owner_id` a viewer may see on their profile. Never drafts, not even to the
+    owner: a profile shows trips, not plans in progress (those stay under My Trips)."""
     allowed = {"public"} | ({"followers"} if is_follower or is_owner else set())
-    trips = [
+    return [
         t
         for t in mine(db, owner_id)
-        if is_owner or (t.visibility in allowed and state(t) != "draft")
+        if state(t) != "draft" and (is_owner or t.visibility in allowed)
     ]
-    return trips
 
 
 def hidden_count(db: Session, owner_id: str, *, is_follower: bool) -> int:

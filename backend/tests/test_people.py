@@ -223,3 +223,34 @@ def test_every_destination_has_a_region() -> None:
     from app.modules.visa.service import countries
 
     assert set(countries()) <= set(REGION_OF)
+
+
+def test_drafts_never_show_on_a_profile() -> None:
+    viktoria, mei = two_travellers()
+    viktoria.put("/people/meiling.eats/follow")
+
+    def trip(title: str, planning_done: bool) -> str:
+        res = mei.post(
+            "/trips",
+            json={
+                "title": title,
+                "destination": "JP",
+                "start_date": (date.today() + timedelta(days=10)).isoformat(),
+                "end_date": (date.today() + timedelta(days=14)).isoformat(),
+                "visibility": "public",
+                "planning_done": planning_done,
+            },
+        )
+        assert res.status_code == 201, res.text
+        return res.json()["id"]
+
+    trip("Tokyo", planning_done=True)
+    draft = trip("Still planning", planning_done=False)
+
+    for who in (mei, viktoria):  # not even the owner sees it there
+        items = who.get("/people/meiling.eats/trips").json()["items"]
+        assert [t["title"] for t in items] == ["Tokyo"]
+        assert who.get(f"/people/meiling.eats/trips/{draft}").status_code == 404
+        assert who.get("/people/meiling.eats").json()["stats"]["trips"] == 1
+    # it's still under the owner's own trips
+    assert draft in [t["id"] for t in mei.get("/trips").json()]
