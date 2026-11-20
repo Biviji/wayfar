@@ -41,3 +41,40 @@ test("choosing a destination shows its result straight away", async ({ page }) =
   await expect(page).toHaveURL(/from=RU&to=GE/);
   await expect(page.getByRole("heading", { level: 1, name: "Georgia" })).toBeVisible();
 });
+
+test("going back returns to the list with the passport and filters you chose", async ({ page }) => {
+  await page.goto("/visa-check?from=RU");
+  await page.getByRole("button", { name: "Your passport (citizenship)", exact: true }).click();
+  const search = page.getByRole("combobox", { name: "Search a country" });
+  await search.fill("Somalia");
+  await search.press("Enter");
+  await expect(page).toHaveURL(/from=SO$/);
+
+  await page.getByRole("button", { name: /^Visa required/ }).click();
+  await page.getByRole("switch", { name: "Official only" }).click();
+  await expect(page).toHaveURL(/from=SO&type=visa-required&official=1$/);
+
+  const list = page.getByRole("region", { name: "Visa required" });
+  await list.getByRole("link").first().click();
+  await expect(page).toHaveURL(/from=SO&to=/);
+
+  // the page's own arrow…
+  await page.getByRole("main").getByRole("link", { name: "Visa check", exact: true }).click();
+  await expect(page).toHaveURL(/from=SO&type=visa-required&official=1$/);
+  await expect(page.getByRole("button", { name: /^Visa required/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.getByRole("switch", { name: "Official only" })).toHaveAttribute(
+    "aria-checked",
+    "true",
+  );
+  await expect(page.getByText(/for your passport from Somalia/)).toBeVisible();
+
+  // …and the browser's Back button
+  await list.getByRole("link").first().click();
+  await expect(page).toHaveURL(/from=SO&to=/);
+  await page.goBack();
+  await expect(page).toHaveURL(/from=SO&type=visa-required&official=1$/);
+  await expect(page.getByText(/for your passport from Somalia/)).toBeVisible();
+});

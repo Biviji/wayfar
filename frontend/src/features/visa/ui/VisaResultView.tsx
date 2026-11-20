@@ -45,6 +45,8 @@ interface VisaResultViewProps {
   planHref: (destination: string) => string;
   /** Extra button under "Plan a trip here", e.g. Save (from the saved feature). */
   extraAction?: ReactNode;
+  /** Where "← Visa check" goes: the destination list as it was left; that passport's list by default. */
+  backHref?: string;
 }
 
 /** Boards VisaFree / VisaArrival / VisaEvisa / VisaRequired / VisaNoData. */
@@ -52,6 +54,7 @@ export function VisaResultView({
   search,
   onSubmit,
   onPassportChange,
+  backHref,
   planHref,
   extraAction,
 }: VisaResultViewProps) {
@@ -67,7 +70,7 @@ export function VisaResultView({
   return (
     <>
       <div className={styles.head}>
-        <Link href={searchHref({ passport: search.passport })} className={styles.back}>
+        <Link href={backHref ?? searchHref({ passport: search.passport })} className={styles.back}>
           <ArrowLeftIcon />
           <span>Visa check</span>
         </Link>

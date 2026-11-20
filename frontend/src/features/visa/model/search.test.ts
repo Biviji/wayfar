@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseSearch, searchHref, visaSearchSchema } from "./search";
+import { parseExplore, parseSearch, searchHref, visaSearchSchema } from "./search";
 
 const empty = { depart: null, returnDate: null };
 
@@ -58,5 +58,22 @@ describe("visa search URL", () => {
       days: 90,
     });
     expect(r.days).toBe(10);
+  });
+
+  it("keeps the destination list's filters in the URL", () => {
+    expect(searchHref({ passport: "SO", filter: "success", officialOnly: true })).toBe(
+      "/visa-check?from=SO&type=visa-free&official=1",
+    );
+    expect(searchHref({ passport: "SO", filter: "all", officialOnly: false })).toBe(
+      "/visa-check?from=SO",
+    );
+    expect(parseExplore(new URLSearchParams("from=SO&type=e-visa&official=1"))).toEqual({
+      filter: "violet",
+      officialOnly: true,
+    });
+    expect(parseExplore(new URLSearchParams("type=<x>&official=yes"))).toEqual({
+      filter: "all",
+      officialOnly: false,
+    });
   });
 });

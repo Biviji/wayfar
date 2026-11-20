@@ -10,7 +10,7 @@ import { smoothly, useViewTransitionName } from "@/shared/lib/viewTransition";
 import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import { useDestinations, type DestinationStatus } from "../api/visa";
 import { formatDatasetDate, visaDataset } from "../model/dataset";
-import { searchHref, type VisaSearch } from "../model/search";
+import { searchHref, type ExploreFilter, type ExploreView, type VisaSearch } from "../model/search";
 import {
   POPULAR_DESTINATIONS,
   STATUS,
@@ -27,9 +27,12 @@ interface VisaCheckHomeProps {
   passport: string | null;
   onSubmit: (values: VisaSearch) => void;
   onPassportChange?: (code: string | null) => void;
+  /** The list's visa-type chip and "Official only" switch; kept in the URL by the page. */
+  view: ExploreView;
+  onViewChange: (view: ExploreView) => void;
 }
 
-type Filter = "all" | Exclude<StatusTone, "neutral">;
+type Filter = ExploreFilter;
 /** `label` is the short chip text; `name` is used in sentences and for screen readers. */
 const FILTERS: { id: Filter; label: string; name: string }[] = [
   { id: "all", label: "All", name: "All destinations" },
@@ -49,11 +52,16 @@ const toneOf = (d: DestinationStatus | undefined): StatusTone =>
  * Visa check home: one search row (passport → destination → optional dates), then every
  * destination for that passport in one filterable list; the visa types are explained in a dialog.
  */
-export function VisaCheckHome({ passport, onSubmit, onPassportChange }: VisaCheckHomeProps) {
+export function VisaCheckHome({
+  passport,
+  onSubmit,
+  onPassportChange,
+  view,
+  onViewChange,
+}: VisaCheckHomeProps) {
   const form = useVisaSearchForm({ passport });
   const { setValue, handleSubmit, setFocus, control } = form;
   const currentPassport = useWatch({ control, name: "passport" }) || null;
-  const [filter, setFilter] = useState<Filter>("all");
 
   function pick(code: string) {
     setValue("destination", code, { shouldValidate: true });
@@ -83,8 +91,8 @@ export function VisaCheckHome({ passport, onSubmit, onPassportChange }: VisaChec
 
       <Explore
         passport={currentPassport}
-        filter={filter}
-        onFilter={(f) => smoothly(() => setFilter(f))}
+        view={view}
+        onView={(v) => smoothly(() => onViewChange(v))}
         onPick={pick}
         onChoosePassport={() => setFocus("passport")}
       />
@@ -113,20 +121,21 @@ function sortRows(rows: Row[]): Row[] {
  */
 function Explore({
   passport,
-  filter,
-  onFilter,
+  view,
+  onView,
   onPick,
   onChoosePassport,
 }: {
   passport: string | null;
-  filter: Filter;
-  onFilter: (f: Filter) => void;
+  view: ExploreView;
+  onView: (view: ExploreView) => void;
   onPick: (code: string) => void;
   onChoosePassport: () => void;
 }) {
   const countries = useCountries();
   const statuses = useDestinations(passport);
-  const [officialOnly, setOfficialOnly] = useState(false);
+  const { filter, officialOnly } = view;
+  const onFilter = (f: Filter) => onView({ ...view, filter: f });
   const [expanded, setExpanded] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
   const panelVt = useViewTransitionName("panel");
@@ -213,7 +222,7 @@ function Explore({
             aria-checked={officialOnly}
             className={styles.switch}
             title="Show only rules checked against an official government source"
-            onClick={() => smoothly(() => setOfficialOnly((v) => !v))}
+            onClick={() => onView({ ...view, officialOnly: !officialOnly })}
           >
             <span className={styles.switchTrack} aria-hidden="true">
               <span className={styles.switchKnob} />
@@ -262,10 +271,7 @@ function Explore({
             <button
               type="button"
               className={styles.clear}
-              onClick={() => {
-                setOfficialOnly(false);
-                onFilter("all");
-              }}
+              onClick={() => onView({ filter: "all", officialOnly: false })}
             >
               Clear filters
             </button>
