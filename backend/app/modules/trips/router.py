@@ -6,7 +6,7 @@ from fastapi.concurrency import run_in_threadpool
 from app.core.audit import audit
 from app.core.db import DbSession
 from app.core.errors import ApiError
-from app.core.storage import LocalStorage, file_response, get_storage
+from app.core.storage import Storage, file_response, get_storage
 from app.core.uploads import COVER_MAX_BYTES, check_rate, cover_image, read_upload
 from app.modules.auth.router import CurrentUser
 from app.modules.people import service as people
@@ -41,12 +41,12 @@ def delete_trip(
     trip_id: str,
     user: CurrentUser,
     db: DbSession,
-    storage: Annotated[LocalStorage, Depends(get_storage)],
+    storage: Annotated[Storage, Depends(get_storage)],
 ) -> None:
     service.delete(db, user.id, trip_id, storage)
 
 
-Storage = Annotated[LocalStorage, Depends(get_storage)]
+StorageDep = Annotated[Storage, Depends(get_storage)]
 
 
 @router.put("/{trip_id}/cover", response_model=TripOut)
@@ -54,7 +54,7 @@ async def set_cover(
     trip_id: str,
     user: CurrentUser,
     db: DbSession,
-    storage: Storage,
+    storage: StorageDep,
     file: Annotated[UploadFile, File(description="JPEG or PNG, up to 10 MB")],
 ) -> TripOut:
     """The traveller's own cover photo instead of the destination's: checked like every
@@ -69,13 +69,13 @@ async def set_cover(
 
 
 @router.delete("/{trip_id}/cover", response_model=TripOut)
-def remove_cover(trip_id: str, user: CurrentUser, db: DbSession, storage: Storage) -> TripOut:
+def remove_cover(trip_id: str, user: CurrentUser, db: DbSession, storage: StorageDep) -> TripOut:
     """Back to the destination's default photo."""
     return service.to_out(db, service.remove_cover(db, storage, user.id, trip_id), user.id)
 
 
 @router.get("/{trip_id}/cover", response_class=Response)
-def cover(trip_id: str, user: CurrentUser, db: DbSession, storage: Storage) -> Response:
+def cover(trip_id: str, user: CurrentUser, db: DbSession, storage: StorageDep) -> Response:
     """A trip's cover photo, for anyone who may see the trip (its URL carries a version)."""
     trip, _ = people.trip_by_id(db, user, trip_id)
     data = storage.read(trip.cover_key) if trip.cover_key else None

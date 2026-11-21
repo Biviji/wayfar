@@ -6,7 +6,7 @@ from fastapi.responses import Response
 from app.core.audit import audit
 from app.core.db import DbSession
 from app.core.errors import ApiError
-from app.core.storage import LocalStorage, file_response, get_storage
+from app.core.storage import Storage, file_response, get_storage
 from app.modules.auth.router import CurrentUser
 from app.modules.recap import service
 from app.modules.recap.schemas import (
@@ -22,7 +22,7 @@ from app.modules.trips.schemas import TripOut
 
 router = APIRouter(tags=["recap"])
 
-StorageDep = Annotated[LocalStorage, Depends(get_storage)]
+StorageDep = Annotated[Storage, Depends(get_storage)]
 
 
 @router.get("/feed", response_model=list[ActivityOut])

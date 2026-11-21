@@ -11,7 +11,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.core.storage import LocalStorage, folder
+from app.core.storage import Storage, folder
 from app.modules.journal.models import JournalDay, JournalPhoto
 from app.modules.journal.schemas import JournalDayIn, JournalDayOut, PhotoOut
 from app.modules.trips import service as trips
@@ -96,7 +96,7 @@ def check_can_add(db: Session, owner_id: str, trip_id: str, day: date) -> None:
 
 def add_photo(
     db: Session,
-    storage: LocalStorage,
+    storage: Storage,
     owner_id: str,
     trip_id: str,
     day: date,
@@ -119,9 +119,7 @@ def _photo(db: Session, owner_id: str, trip_id: str, photo_id: str) -> JournalPh
     return photo
 
 
-def delete_photo(
-    db: Session, storage: LocalStorage, owner_id: str, trip_id: str, photo_id: str
-) -> None:
+def delete_photo(db: Session, storage: Storage, owner_id: str, trip_id: str, photo_id: str) -> None:
     photo = _photo(db, owner_id, trip_id, photo_id)
     key = photo.storage_key
     db.delete(photo)
@@ -130,7 +128,7 @@ def delete_photo(
 
 
 def photo_file(
-    db: Session, storage: LocalStorage, owner_id: str, trip_id: str, photo_id: str
+    db: Session, storage: Storage, owner_id: str, trip_id: str, photo_id: str
 ) -> tuple[bytes | None, str]:
     photo = _photo(db, owner_id, trip_id, photo_id)
     return storage.read(photo.storage_key), photo.file_type
@@ -155,7 +153,7 @@ def days_of(db: Session, trip_id: str) -> list[tuple[JournalDay | None, date, li
 
 
 def any_photo_file(
-    db: Session, storage: LocalStorage, trip_id: str, photo_id: str
+    db: Session, storage: Storage, trip_id: str, photo_id: str
 ) -> tuple[bytes | None, str]:
     photo = db.get(JournalPhoto, photo_id)
     if photo is None or photo.trip_id != trip_id:

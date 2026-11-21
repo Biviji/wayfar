@@ -6,7 +6,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.core.storage import LocalStorage, folder
+from app.core.storage import Storage, folder
 from app.modules.documents.models import TripDocument
 from app.modules.documents.schemas import DocumentOut, DocumentUpdateIn
 from app.modules.trips import service as trips
@@ -77,7 +77,7 @@ def _title_from(filename: str) -> str:
 
 def add(
     db: Session,
-    storage: LocalStorage,
+    storage: Storage,
     owner_id: str,
     trip_id: str,
     data: bytes,
@@ -119,7 +119,7 @@ def update(
     return doc
 
 
-def delete(db: Session, storage: LocalStorage, owner_id: str, trip_id: str, doc_id: str) -> None:
+def delete(db: Session, storage: Storage, owner_id: str, trip_id: str, doc_id: str) -> None:
     doc = _own(db, owner_id, trip_id, doc_id)
     key = doc.storage_key
     db.delete(doc)
@@ -128,7 +128,7 @@ def delete(db: Session, storage: LocalStorage, owner_id: str, trip_id: str, doc_
 
 
 def file_of(
-    db: Session, storage: LocalStorage, owner_id: str, trip_id: str, doc_id: str
+    db: Session, storage: Storage, owner_id: str, trip_id: str, doc_id: str
 ) -> tuple[bytes | None, str, str]:
     """The stored file (None if it's gone), its type and the name to download it as."""
     doc = _own(db, owner_id, trip_id, doc_id)

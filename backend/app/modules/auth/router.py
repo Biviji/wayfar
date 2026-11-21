@@ -5,7 +5,7 @@ from fastapi.responses import RedirectResponse
 
 from app.core.config import get_settings
 from app.core.db import DbSession
-from app.core.storage import LocalStorage, get_storage, user_folder
+from app.core.storage import Storage, get_storage, user_folder
 from app.modules.auth import oauth, service
 from app.modules.auth.models import User
 from app.modules.auth.schemas import (
@@ -94,7 +94,7 @@ def delete_me(
     response: Response,
     user: CurrentUser,
     db: DbSession,
-    storage: Annotated[LocalStorage, Depends(get_storage)],
+    storage: Annotated[Storage, Depends(get_storage)],
 ) -> None:
     user_id = user.id
     service.delete_account(db, user, data.password)

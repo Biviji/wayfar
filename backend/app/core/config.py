@@ -48,6 +48,14 @@ class Settings(BaseSettings):
     places_db_file: Path = REPO_ROOT / "data" / "places.sqlite"
     # uploaded trip documents and journal photos (see app/core/storage.py)
     upload_dir: Path = REPO_ROOT / "backend" / "uploads"
+    # where uploaded files are kept: "local" (UPLOAD_DIR, development) or "s3" (a private bucket
+    # of an S3-compatible store: MinIO, Cloudflare R2, AWS S3; production)
+    storage_backend: Literal["local", "s3"] = "local"
+    s3_bucket: str | None = None
+    s3_endpoint_url: str | None = None  # e.g. http://minio:9000; empty for AWS itself
+    s3_region: str = "us-east-1"  # R2 uses "auto"
+    s3_access_key: str | None = None
+    s3_secret_key: str | None = None
     # AES-256 key for files at rest (base64, 32 bytes): required in production; on a dev machine
     # a key is made once and kept in UPLOAD_DIR/.key
     upload_key: str | None = None

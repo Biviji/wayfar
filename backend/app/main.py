@@ -103,6 +103,11 @@ def create_app() -> FastAPI:
     if settings.env == "prod" and not (settings.upload_key and settings.clamav_host):
         # uploads hold passports: production never runs without encryption and a virus scanner
         raise RuntimeError("Production needs UPLOAD_KEY and CLAMAV_HOST (see .env.example)")
+    if settings.env == "prod" and settings.storage_backend != "s3":
+        # a server's own disk is lost on redeploy and isn't backed up with the bucket
+        raise RuntimeError(
+            "Production keeps uploads in S3: set STORAGE_BACKEND=s3 (see .env.example)"
+        )
     return app
 
 

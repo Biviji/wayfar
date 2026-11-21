@@ -14,7 +14,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.core.storage import LocalStorage
+from app.core.storage import Storage
 from app.modules.auth.models import User
 from app.modules.bookings import service as bookings
 from app.modules.bookings.schemas import PlaceIn
@@ -177,7 +177,7 @@ def recap(db: Session, viewer: User, username: str, trip_id: str) -> RecapOut:
 
 
 def photo_file(
-    db: Session, storage: LocalStorage, viewer: User, username: str, trip_id: str, photo_id: str
+    db: Session, storage: Storage, viewer: User, username: str, trip_id: str, photo_id: str
 ) -> tuple[bytes | None, str]:
     """A journal photo, for viewers who may see the trip once its journal is shared."""
     trip, _ = people.seen_trip(db, viewer, username, trip_id)

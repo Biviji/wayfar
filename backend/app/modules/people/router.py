@@ -7,7 +7,7 @@ from starlette.concurrency import run_in_threadpool
 from app.core.audit import audit
 from app.core.db import DbSession
 from app.core.errors import ApiError
-from app.core.storage import LocalStorage, file_response, get_storage
+from app.core.storage import Storage, file_response, get_storage
 from app.core.uploads import AVATAR_MAX_BYTES, check_rate, read_upload, square_avatar
 from app.modules.auth.router import CurrentUser
 from app.modules.people import service
@@ -25,7 +25,7 @@ from app.modules.trips.schemas import TripOut
 # Every route needs a logged-in traveller: profiles aren't open to the whole internet.
 router = APIRouter(prefix="/people", tags=["people"])
 
-StorageDep = Annotated[LocalStorage, Depends(get_storage)]
+StorageDep = Annotated[Storage, Depends(get_storage)]
 
 
 @router.get("/me", response_model=ProfileOut)

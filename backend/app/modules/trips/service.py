@@ -6,7 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError, field_error
-from app.core.storage import LocalStorage, trip_folders
+from app.core.storage import Storage, trip_folders
 from app.modules.profile import service as profile
 from app.modules.trips.models import Trip
 from app.modules.trips.schemas import (
@@ -88,9 +88,7 @@ def cover_url(trip: Trip) -> str | None:
     return f"/trips/{trip.id}/cover?v={version}"
 
 
-def set_cover(
-    db: Session, storage: LocalStorage, owner_id: str, trip_id: str, image: bytes
-) -> Trip:
+def set_cover(db: Session, storage: Storage, owner_id: str, trip_id: str, image: bytes) -> Trip:
     """Keeps the new cover (already checked and resized) and removes the old one."""
     trip = get_own(db, owner_id, trip_id)
     old = trip.cover_key
@@ -101,7 +99,7 @@ def set_cover(
     return trip
 
 
-def remove_cover(db: Session, storage: LocalStorage, owner_id: str, trip_id: str) -> Trip:
+def remove_cover(db: Session, storage: Storage, owner_id: str, trip_id: str) -> Trip:
     trip = get_own(db, owner_id, trip_id)
     old = trip.cover_key
     trip.cover_key = None
@@ -160,7 +158,7 @@ def update(db: Session, owner_id: str, trip_id: str, data: TripUpdateIn) -> Trip
     return trip
 
 
-def delete(db: Session, owner_id: str, trip_id: str, storage: LocalStorage) -> None:
+def delete(db: Session, owner_id: str, trip_id: str, storage: Storage) -> None:
     """The trip, everything in it (ON DELETE CASCADE) and its uploaded files."""
     db.delete(get_own(db, owner_id, trip_id))
     db.commit()

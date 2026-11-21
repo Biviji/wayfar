@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.core.db import utcnow
 from app.core.errors import ApiError, field_error
-from app.core.storage import LocalStorage, user_folder
+from app.core.storage import Storage, user_folder
 from app.modules.auth import service as auth
 from app.modules.auth.models import User
 from app.modules.people.models import Follow, PublicProfile
@@ -460,7 +460,7 @@ def avatar_url(profile: PublicProfile) -> str | None:
     return f"/people/{profile.username}/avatar?v={version}"
 
 
-def set_avatar(db: Session, storage: LocalStorage, user: User, image: bytes) -> PublicProfile:
+def set_avatar(db: Session, storage: Storage, user: User, image: bytes) -> PublicProfile:
     """Keeps the new photo (already checked and squared) and removes the old one."""
     profile = ensure(db, user)
     old = profile.avatar_key
@@ -472,7 +472,7 @@ def set_avatar(db: Session, storage: LocalStorage, user: User, image: bytes) -> 
     return profile
 
 
-def remove_avatar(db: Session, storage: LocalStorage, user: User) -> PublicProfile:
+def remove_avatar(db: Session, storage: Storage, user: User) -> PublicProfile:
     profile = ensure(db, user)
     old = profile.avatar_key
     profile.avatar_key = None
@@ -483,7 +483,7 @@ def remove_avatar(db: Session, storage: LocalStorage, user: User) -> PublicProfi
     return profile
 
 
-def avatar_of(db: Session, storage: LocalStorage, username: str) -> bytes | None:
+def avatar_of(db: Session, storage: Storage, username: str) -> bytes | None:
     """Anyone logged in may see a profile photo, like the rest of a profile."""
     profile = by_username(db, username)
     return storage.read(profile.avatar_key) if profile.avatar_key else None
