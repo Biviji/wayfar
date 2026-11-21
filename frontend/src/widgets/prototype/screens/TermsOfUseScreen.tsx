@@ -281,7 +281,7 @@ export function TermsOfUseScreen() {
                   {"7. Third-party links and services"}
                 </h2>
                 <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.7", color: "#2C323A" }}>
-                  {"Wayfar may link to embassies, airlines, hotels and other services, or let you sign in with Google or Apple. Those services are run by others under their own terms. We are not responsible for them."}
+                  {"Wayfar may link to embassies, airlines, hotels and other services, or let you sign in with Google. Those services are run by others under their own terms. We are not responsible for them."}
                 </p>
               </section>
               <section style={{ display: "flex", flexDirection: "column", gap: "10px", paddingTop: "24px", borderTop: "1px solid #EEF0F3" }}>

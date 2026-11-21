@@ -8739,10 +8739,7 @@
           "sign_in_with": {
             "items": {
               "type": "string",
-              "enum": [
-                "google",
-                "apple"
-              ]
+              "const": "google"
             },
             "type": "array",
             "title": "Sign In With"

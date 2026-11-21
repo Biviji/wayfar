@@ -3,7 +3,6 @@
 import Link from "next/link";
 
 import { forwardRef, useState, type ComponentProps } from "react";
-import { toast } from "@/shared/lib/toast";
 import type { Strength } from "../model/validation";
 
 /* ---------------- icons used in the auth boards ---------------- */
@@ -46,7 +45,7 @@ export const ArrowRight = () => (
   </svg>
 );
 
-/* ---------------- Google / Apple ---------------- */
+/* ---------------- Google ---------------- */
 
 const socialStyle = {
   height: 42,
@@ -65,8 +64,8 @@ const socialStyle = {
 } as const;
 
 /**
- * Google and Apple sign-in. Google goes through the backend (it sends the browser to Google and
- * back, then signs the traveller in); Apple isn't connected yet, so it says so.
+ * Google sign-in. It goes through the backend (it sends the browser to Google and back, then
+ * signs the traveller in).
  */
 export function SocialButtons({
   verb,
@@ -75,8 +74,6 @@ export function SocialButtons({
   verb: "Continue" | "Sign up";
   next?: string | null;
 }) {
-  const notYet = (provider: string) =>
-    toast(`${provider} sign-in isn't available yet. Use your email for now.`);
   const google = `/api/auth/google/start${next ? `?${new URLSearchParams({ next })}` : ""}`;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -99,15 +96,6 @@ export function SocialButtons({
         </svg>
         <span>{verb} with Google</span>
       </a>
-      <button type="button" style={socialStyle} onClick={() => notYet("Apple")}>
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24">
-          <path
-            fill="#000000"
-            d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"
-          />
-        </svg>
-        <span>{verb} with Apple</span>
-      </button>
       <p
         style={{
           margin: 0,
@@ -117,7 +105,7 @@ export function SocialButtons({
           textAlign: "center",
         }}
       >
-        By continuing with Google or Apple, you agree to the{" "}
+        By continuing with Google, you agree to the{" "}
         <Link href="/terms" style={{ color: "var(--accent)" }}>
           Terms
         </Link>{" "}

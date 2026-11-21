@@ -11,7 +11,7 @@ class User(Base, IdMixin):
 
     email: Mapped[str] = mapped_column(String(320), unique=True, index=True)
     name: Mapped[str] = mapped_column(String(100))
-    # null for travellers who only sign in with Google or Apple
+    # null for travellers who only sign in with Google
     password_hash: Mapped[str | None] = mapped_column(String(200), default=None)
     email_verified_at: Mapped[datetime | None] = mapped_column(default=None)
     terms_accepted_at: Mapped[datetime] = mapped_column(default=utcnow)
@@ -65,20 +65,20 @@ class PasswordReset(Base, IdMixin):
 
 
 class UserIdentity(Base, IdMixin):
-    """A Google or Apple account that signs in as this user."""
+    """A Google account that signs in as this user."""
 
     __tablename__ = "user_identities"
     __table_args__ = (UniqueConstraint("provider", "subject"),)
 
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    provider: Mapped[str] = mapped_column(String(20))  # "google", "apple"
+    provider: Mapped[str] = mapped_column(String(20))  # "google"
     subject: Mapped[str] = mapped_column(String(255))  # the provider's id for the person
     email: Mapped[str | None] = mapped_column(String(320), default=None)
     created_at: Mapped[datetime] = mapped_column(default=utcnow)
 
 
 class OAuthAttempt(Base, IdMixin):
-    """A sign-in with Google or Apple that has started and not come back yet (minutes at most).
+    """A sign-in with Google that has started and not come back yet (minutes at most).
     The browser holds the state in a cookie, so only that browser can finish it."""
 
     __tablename__ = "oauth_attempts"

@@ -103,13 +103,13 @@ class ResetPasswordIn(BaseModel):
 
 
 class ChangePasswordIn(BaseModel):
-    # empty for an account that only signs in with Google or Apple (setting its first password)
+    # empty for an account that only signs in with Google (setting its first password)
     current_password: Annotated[str, Field(max_length=128)] = ""
     new_password: NewPassword
 
 
 class DeleteAccountIn(BaseModel):
-    # empty for an account that only signs in with Google or Apple
+    # empty for an account that only signs in with Google
     password: Annotated[str, Field(max_length=128)] = ""
 
 
@@ -123,10 +123,10 @@ class UserOut(BaseModel):
     name: str
     email_verified: bool
     marketing_opt_in: bool
-    # false for an account that only signs in with Google or Apple
+    # false for an account that only signs in with Google
     has_password: bool
-    # the Google/Apple accounts that sign in as this user
-    sign_in_with: list[Literal["google", "apple"]]
+    # the Google account that signs in as this user, if any
+    sign_in_with: list[Literal["google"]]
     # next sign-up step: verify the email, add travel documents, or nothing left to do
     onboarding: Literal["verify_email", "travel_profile", "done"]
 

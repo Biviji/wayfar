@@ -206,7 +206,7 @@ export function PrivacyPolicyScreen() {
                           {"Account"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Name, email, password (stored hashed), Google or Apple sign-in ID"}
+                          {"Name, email, password (stored hashed), Google sign-in ID"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
                           {"You"}

@@ -185,7 +185,7 @@ def finish(
 
 
 def sign_in_as(db: Session, provider: str, who: Identity) -> User:
-    """The Wayfar account for this Google/Apple account: already linked, linked now by the same
+    """The Wayfar account for this Google account: already linked, linked now by the same
     verified email, or new."""
     link = db.scalar(
         select(UserIdentity).where(

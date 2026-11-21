@@ -353,7 +353,7 @@ def change_password(
     db: Session, user: User, current: str, new: str, keep_token: str | None
 ) -> None:
     """Sets a new password and logs out every other device (this one stays logged in). An
-    account that only signs in with Google or Apple sets its first one without a current one."""
+    account that only signs in with Google sets its first one without a current one."""
     if user.password_hash is not None:
         _confirm_password(db, user, current, "current_password")
     if current == new:
@@ -378,7 +378,7 @@ def update_account(db: Session, user: User, marketing_opt_in: bool | None) -> Us
 
 def delete_account(db: Session, user: User, password: str) -> None:
     """Removes the account; trips, profile, follows and sessions go with it (ON DELETE CASCADE).
-    The password is asked again; an account without one (Google/Apple only) is confirmed by the
+    The password is asked again; an account without one (Google only) is confirmed by the
     dialog alone."""
     if user.password_hash is not None:
         _confirm_password(db, user, password, "password")

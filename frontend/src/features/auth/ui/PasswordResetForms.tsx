@@ -146,8 +146,8 @@ export function ForgotPasswordForm() {
       </Field>
       <SubmitButton loading={forgot.isPending}>Send reset link</SubmitButton>
       <NoteBox tone="blue" icon={<InfoIcon />}>
-        Signed up with Google or Apple? You don&apos;t have a Wayfar password. Log in with that
-        account instead.
+        Signed up with Google? You don&apos;t have a Wayfar password. Log in with that account
+        instead.
       </NoteBox>
       <Link href="/login" style={backLink}>
         <svg

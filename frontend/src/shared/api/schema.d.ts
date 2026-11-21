@@ -2346,7 +2346,7 @@ export interface components {
       /** Has Password */
       has_password: boolean;
       /** Sign In With */
-      sign_in_with: ("google" | "apple")[];
+      sign_in_with: "google"[];
       /**
        * Onboarding
        * @enum {string}
