@@ -1,0 +1,16 @@
+# The backend image is built from the repo root; send only what it needs.
+*
+!backend/
+!data/wayfar-visa.json
+!data/wayfar-visa.sqlite
+backend/.venv/
+backend/uploads/
+backend/**/__pycache__/
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/*.db
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.ruff_cache/
+backend/tests/
