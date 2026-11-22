@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
-import { HelpCenterScreen } from "@/widgets/prototype";
+import { Suspense } from "react";
+import { HelpCenter } from "@/widgets/help-center";
 
-export const metadata: Metadata = { title: "Help centre" };
+export const metadata: Metadata = {
+  title: "Help centre",
+  description:
+    "Answers about visa results, planning trips, documents, profiles and your account on Wayfar.",
+};
 
 export default function Page() {
-  return <HelpCenterScreen />;
+  return (
+    <Suspense>
+      <HelpCenter />
+    </Suspense>
+  );
 }
