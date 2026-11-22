@@ -147,13 +147,13 @@ export function PrivacyPolicyScreen() {
                     {"We collect what we need to plan your trips and check visa rules for your passport."}
                   </li>
                   <li>
-                    {"Your passport details and documents are encrypted, private by default and never shown to companions."}
+                    {"Your passport details and documents are private by default and never shown to companions. Uploaded documents are encrypted before they're stored."}
                   </li>
                   <li>
-                    {"We don't sell your data, we don't show ads, and analytics only run if you allow them."}
+                    {"We don't sell your data, we don't show ads, and we don't use analytics or tracking."}
                   </li>
                   <li>
-                    {"You can download or delete your data at any time in Settings."}
+                    {"You can delete your account at any time in Settings, and ask us for a copy of your data."}
                   </li>
                 </ul>
               </div>
@@ -272,7 +272,7 @@ export function PrivacyPolicyScreen() {
                           {"Device and usage"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"IP address, device and browser type, app version, crash reports, security logs"}
+                          {"IP address, browser type, sign-in activity, and a log of who opened, added or deleted stored files"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
                           {"Your device, automatically"}
@@ -280,13 +280,13 @@ export function PrivacyPolicyScreen() {
                       </tr>
                       <tr>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Analytics"}
+                          {"Browser storage"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Pages viewed and features used, only if you accept analytics cookies"}
+                          {"Settings kept on your device, such as the passport you chose for visa checks (see the Cookie policy)"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Your device, with consent"}
+                          {"Your device"}
                         </td>
                       </tr>
                       <tr>
@@ -304,7 +304,7 @@ export function PrivacyPolicyScreen() {
                   </table>
                 </div>
                 <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.7", color: "#2C323A" }}>
-                  {"We treat citizenship, passport details and uploaded documents as sensitive: they are encrypted, access is limited to the staff who need it, and we never use them for marketing. We don't use your photos for facial recognition or any biometric purpose."}
+                  {"We treat citizenship, passport details and uploaded documents as sensitive. Uploaded files are checked for viruses and encrypted with a separate key before they're stored, access is limited to the staff who need it, and we never use any of it for marketing. We don't use your photos for facial recognition or any biometric purpose."}
                 </p>
                 <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.7", color: "#2C323A" }}>
                   {"When you invite a companion, we use their email only to send the invitation and, if they join, to give them access to that trip. Please tell people before you invite them."}
@@ -348,10 +348,10 @@ export function PrivacyPolicyScreen() {
                       </tr>
                       <tr>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Send reminders you turn on, such as visa deadlines and check-in"}
+                          {"Send emails the service needs, such as verification codes, password resets and trip invitations"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Contract; consent for push notifications"}
+                          {"Contract"}
                         </td>
                       </tr>
                       <tr>
@@ -372,15 +372,15 @@ export function PrivacyPolicyScreen() {
                       </tr>
                       <tr>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Understand how the app is used and improve it"}
+                          {"Show your public profile, trips and likes to other users, as your privacy settings allow"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Consent (analytics cookies)"}
+                          {"Contract, at your request"}
                         </td>
                       </tr>
                       <tr>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Send product news and tips by email"}
+                          {"Send trip tips and product news by email, if you turn this on in Settings"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
                           {"Consent, which you can withdraw at any time"}
@@ -388,7 +388,7 @@ export function PrivacyPolicyScreen() {
                       </tr>
                       <tr>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Improve visa data using de-identified, aggregated searches"}
+                          {"Check uploaded files for viruses"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
                           {"Legitimate interests"}
@@ -426,7 +426,7 @@ export function PrivacyPolicyScreen() {
                     <b>
                       {"Service providers"}
                     </b>
-                    {" who host and run Wayfar for us: cloud hosting and storage, database, email delivery, crash reporting, customer support and, only with your consent, analytics. They act on our instructions under data processing agreements. Current list: [link to sub-processor list]."}
+                    {" who run parts of Wayfar for us: [hosting provider] for servers, the database and file storage; [email provider] to send emails; MapTiler to show maps, which receives your IP address and the map area shown; and Google, only if you choose to sign in with Google. They act on our instructions under data processing agreements, except Google, which acts under its own terms when you sign in."}
                   </li>
                   <li>
                     <b>
@@ -487,7 +487,7 @@ export function PrivacyPolicyScreen() {
                           {"Account, travel profile, trips"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"While your account is open. Deleted within 30 days after you delete your account"}
+                          {"While your account is open. Deleted straight away when you delete your account"}
                         </td>
                       </tr>
                       <tr>
@@ -503,7 +503,7 @@ export function PrivacyPolicyScreen() {
                           {"Backups"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Up to 35 more days, then overwritten"}
+                          {"Up to [30] more days, then overwritten"}
                         </td>
                       </tr>
                       <tr>
@@ -527,7 +527,7 @@ export function PrivacyPolicyScreen() {
                           {"Records of your consent choices"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"As long as needed to show we asked properly"}
+                          {"Stored only on your device, until you clear it"}
                         </td>
                       </tr>
                     </tbody>
@@ -542,7 +542,7 @@ export function PrivacyPolicyScreen() {
                   {"8. How we protect it"}
                 </h2>
                 <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.7", color: "#2C323A" }}>
-                  {"We use encryption in transit (TLS) and at rest, extra encryption for documents, strict access controls, and regular security reviews. If a data breach is likely to put you at risk, we will tell you and the relevant authorities within the time the law requires."}
+                  {"We use encryption in transit (TLS), encrypt uploaded documents and photos with a separate key before storing them, scan uploads for viruses, store passwords only as strong one-way hashes, and pause sign-in after repeated failed attempts. If a data breach is likely to put you at risk, we will tell you and the relevant authorities within the time the law requires."}
                 </p>
               </section>
               <section style={{ display: "flex", flexDirection: "column", gap: "10px", paddingTop: "24px", borderTop: "1px solid #EEF0F3" }}>
@@ -588,11 +588,11 @@ export function PrivacyPolicyScreen() {
                   {"You can ask to know, delete and correct your personal information, and you won't be treated differently for using these rights. We don't sell or share personal information, and we only use sensitive personal information to provide the service. You can use an authorised agent."}
                 </p>
                 <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.7", color: "#2C323A" }}>
-                  {"The quickest way is "}
+                  {"To delete your account, go to "}
                   <b>
-                    {"Settings → Privacy"}
+                    {"Settings"}
                   </b>
-                  {": download your data or delete your account there. You can also email privacy@wayfar.app. We may need to confirm your identity first."}
+                  {". For a copy of your data, or anything else on this list, email privacy@wayfar.app. We may need to confirm your identity first."}
                 </p>
               </section>
               <section style={{ display: "flex", flexDirection: "column", gap: "10px", paddingTop: "24px", borderTop: "1px solid #EEF0F3" }}>
