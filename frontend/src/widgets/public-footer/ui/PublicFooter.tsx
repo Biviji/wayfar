@@ -9,7 +9,6 @@ const columns = [
     links: [
       { href: routes.visaCheck, label: "Visa check" },
       { href: routes.trips, label: "Trips" },
-      { href: routes.trips, label: "Offline mode" },
     ],
   },
   {
