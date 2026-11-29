@@ -1,6 +1,6 @@
 name: Images
-# Builds the backend and frontend Docker images. On main and on release tags (v*) they are
-# published to GitHub's container registry (ghcr.io/<owner>/wayfar-backend, -frontend);
+# Builds the backend, frontend and backup Docker images. On main and on release tags (v*) they are
+# published to GitHub's container registry (ghcr.io/<owner>/wayfar-backend, -frontend, -backup);
 # pull requests that touch how images are built only check that they still build.
 on:
   push:
@@ -38,6 +38,9 @@ jobs:
           - name: frontend
             context: frontend
             file: frontend/Dockerfile
+          - name: backup
+            context: deploy/backup
+            file: deploy/backup/Dockerfile
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
@@ -86,6 +89,7 @@ jobs:
             owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
             export BACKEND_IMAGE=ghcr.io/$owner/wayfar-backend:sha-${{ github.sha }}
             export FRONTEND_IMAGE=ghcr.io/$owner/wayfar-frontend:sha-${{ github.sha }}
-            docker compose pull backend frontend
+            export BACKUP_IMAGE=ghcr.io/$owner/wayfar-backup:sha-${{ github.sha }}
+            docker compose pull backend frontend backup
             docker compose up -d --wait
             docker image prune -f
