@@ -32,7 +32,7 @@ test("invite a companion, they join, the owner changes their role", async ({ bro
   await page.getByRole("button", { name: "Share" }).click();
   const share = page.getByRole("dialog", { name: "Share Japan Trip" });
   await share.getByPlaceholder("Add people by email").fill(ann.email);
-  await share.getByRole("button", { name: "Invite" }).click();
+  await share.getByRole("button", { name: "Invite", exact: true }).click();
   await expect(share.getByText("Invite sent · waiting to join")).toBeVisible();
 
   // Ann opens the link from her email and joins
@@ -42,7 +42,7 @@ test("invite a companion, they join, the owner changes their role", async ({ bro
   await expect(ann.page.getByText("You'll be able to edit")).toBeVisible();
   await ann.page.getByRole("button", { name: "Accept and join" }).click();
   await expect(ann.page).toHaveURL(new RegExp(`/trips/${trip.id}$`));
-  await expect(ann.page.getByText("Viktoria Ivanova and you")).toBeVisible();
+  await expect(ann.page.getByText("Viktoria Ivanova and you").first()).toBeVisible();
   // documents and the journal stay with the owner
   await expect(ann.page.getByRole("link", { name: "Documents" })).toHaveCount(0);
 
@@ -81,7 +81,7 @@ test("an invite link for someone without an account", async ({ browser }) => {
   // accepting starts sign-up with the invited address filled in
   await page.getByRole("button", { name: "Accept and join" }).click();
   await expect(page).toHaveURL(/\/register\?email=/);
-  await expect(page.getByLabel("Email")).toHaveValue(email);
+  await expect(page.getByLabel("Email", { exact: true })).toHaveValue(email);
 
   // declining ends the invite
   await page.goto(link);

@@ -9,23 +9,11 @@ import { ApiError } from "@/shared/api/client";
 import { useIsClient } from "@/shared/lib/hooks";
 import { toast } from "@/shared/lib/toast";
 import { Dialog } from "@/shared/ui/Dialog";
-import {
-  describedBy,
-  Field,
-  inputClassName,
-  PasswordInput,
-  SecondaryButton,
-  SubmitButton,
-} from "@/shared/ui/form";
-import { AlertIcon, LockIcon } from "@/shared/ui/icons";
-import {
-  useChangePassword,
-  useDeleteAccount,
-  useLogout,
-  useMe,
-  useUpdateAccount,
-} from "../api/auth";
+import { describedBy, Field, PasswordInput, SecondaryButton, SubmitButton } from "@/shared/ui/form";
+import { LockIcon } from "@/shared/ui/icons";
+import { useChangePassword, useLogout, useMe, useUpdateAccount } from "../api/auth";
 import { MESSAGES, newPasswordField } from "../model/validation";
+import { DeleteAccountDialog } from "./DeleteAccountDialog";
 
 const row: React.CSSProperties = {
   display: "flex",
@@ -348,127 +336,6 @@ function ChangePasswordForm({ onDone, hasPassword }: { onDone: () => void; hasPa
         <SubmitButton loading={change.isPending} style={{ width: "auto", padding: "0 24px" }}>
           {hasPassword ? "Change password" : "Set password"}
         </SubmitButton>
-      </div>
-    </form>
-  );
-}
-
-function DeleteAccountDialog({
-  open,
-  onClose,
-  hasPassword,
-}: {
-  open: boolean;
-  onClose: () => void;
-  hasPassword: boolean;
-}) {
-  return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      title="Delete your account?"
-      subtitle="Your profile, trips, saved list and followers are removed for good. This can't be undone."
-      icon={<AlertIcon size={18} />}
-      width={480}
-    >
-      {open ? <DeleteAccountForm onCancel={onClose} hasPassword={hasPassword} /> : null}
-    </Dialog>
-  );
-}
-
-function DeleteAccountForm({
-  onCancel,
-  hasPassword,
-}: {
-  onCancel: () => void;
-  hasPassword: boolean;
-}) {
-  const remove = useDeleteAccount();
-  const router = useRouter();
-  // with a password it's typed again; a Google-only account types DELETE instead
-  const schema = hasPassword
-    ? z.object({ password: z.string().min(1, MESSAGES.passwordRequired) })
-    : z.object({
-        password: z.string().refine((v) => v.trim().toUpperCase() === "DELETE", {
-          message: "Type DELETE to confirm",
-        }),
-      });
-  const {
-    register,
-    handleSubmit,
-    setError,
-    formState: { errors },
-  } = useForm<{ password: string }>({ resolver: zodResolver(schema) });
-
-  const onSubmit = handleSubmit((v) =>
-    remove.mutate(
-      { password: hasPassword ? v.password : "" },
-      {
-        onSuccess: () => {
-          toast("Your account was deleted", { afterNavigation: true });
-          router.push("/");
-        },
-        onError: (error) => {
-          const message =
-            error instanceof ApiError
-              ? (error.fieldErrors.password ?? error.message)
-              : "Try again.";
-          setError("password", { message }, { shouldFocus: true });
-        },
-      },
-    ),
-  );
-
-  return (
-    <form
-      noValidate
-      onSubmit={onSubmit}
-      style={{ display: "flex", flexDirection: "column", gap: 16 }}
-    >
-      <Field
-        id="da-password"
-        label={hasPassword ? "Enter your password to confirm" : "Type DELETE to confirm"}
-        error={errors.password?.message}
-      >
-        {hasPassword ? (
-          <PasswordInput
-            id="da-password"
-            autoComplete="current-password"
-            data-autofocus
-            aria-invalid={!!errors.password}
-            aria-describedby={describedBy("da-password", errors.password?.message)}
-            {...register("password")}
-          />
-        ) : (
-          <input
-            id="da-password"
-            className={inputClassName}
-            autoComplete="off"
-            data-autofocus
-            aria-invalid={!!errors.password}
-            aria-describedby={describedBy("da-password", errors.password?.message)}
-            {...register("password")}
-          />
-        )}
-      </Field>
-      <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
-        <SecondaryButton onClick={onCancel}>Cancel</SecondaryButton>
-        <button
-          type="submit"
-          disabled={remove.isPending}
-          style={{
-            height: 44,
-            padding: "0 22px",
-            borderRadius: 999,
-            border: 0,
-            background: "var(--status-denied-text)",
-            color: "#fff",
-            font: "600 13px var(--font-inter), Inter, system-ui, sans-serif",
-            cursor: "pointer",
-          }}
-        >
-          {remove.isPending ? "Deleting…" : "Delete my account"}
-        </button>
       </div>
     </form>
   );

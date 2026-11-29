@@ -9,6 +9,8 @@ interface DialogProps {
   title: string;
   subtitle?: ReactNode;
   icon?: ReactNode;
+  /** "danger": the icon in red, for dialogs that delete something for good. */
+  tone?: "danger";
   /** Buttons row at the bottom. */
   footer?: ReactNode;
   width?: number;
@@ -26,6 +28,7 @@ export function Dialog({
   title,
   subtitle,
   icon,
+  tone,
   footer,
   width = 520,
   children,
@@ -69,7 +72,7 @@ export function Dialog({
         <div className={styles.body}>
           <div className={styles.header}>
             {icon ? (
-              <span className={styles.icon} aria-hidden="true">
+              <span className={styles.icon} data-tone={tone} aria-hidden="true">
                 {icon}
               </span>
             ) : null}

@@ -64,6 +64,11 @@
   align-items: center;
   justify-content: center;
 }
+.icon[data-tone="danger"] {
+  border-radius: 50%;
+  background: var(--status-denied-bg);
+  color: var(--status-denied-text);
+}
 .title {
   margin: 0;
   font-size: 18px;

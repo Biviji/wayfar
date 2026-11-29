@@ -69,12 +69,24 @@ export const useChangePassword = () =>
     mutationFn: (body: Schemas["ChangePasswordIn"]) => api<void>("/auth/password", { body }),
   });
 
+/** What deleting the account takes with it (the Delete account dialog). */
+export const useAccountSummary = (enabled: boolean) =>
+  useQuery({
+    queryKey: ["account", "summary"],
+    queryFn: () => api<Schemas["AccountSummaryOut"]>("/account/summary"),
+    enabled,
+    staleTime: 0,
+  });
+
+/** A zip of everything in the account (the browser downloads it; the session cookie goes along). */
+export const ACCOUNT_EXPORT_URL = "/api/account/export";
+
 /** Deletes the account; the cache is cleared like a logout. */
 export function useDeleteAccount() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: Schemas["DeleteAccountIn"]) =>
-      api<void>("/auth/me", { method: "DELETE", body }),
+      api<void>("/account", { method: "DELETE", body }),
     onSuccess: () => {
       forgetLastUser();
       qc.setQueryData(meKey, null);
