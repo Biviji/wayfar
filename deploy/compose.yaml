@@ -29,7 +29,9 @@ services:
     environment:
       API_URL: http://backend:8000
       MAPTILER_KEY: ${MAPTILER_KEY:-}
-      NEXT_PUBLIC_STATUS_URL: ${STATUS_URL:-}
+      # the website server's own errors (the browser's DSN and STATUS_URL are baked into the
+      # image at build time: GitHub variables SENTRY_DSN_FRONTEND and STATUS_URL)
+      SENTRY_DSN: ${SENTRY_DSN_FRONTEND:-}
     depends_on:
       backend: { condition: service_healthy }
 
@@ -49,6 +51,7 @@ services:
       PLACES_DB_FILE: /srv/data/places/places.sqlite
       UPLOAD_KEY: ${UPLOAD_KEY:?set UPLOAD_KEY}
       CLAMAV_HOST: clamav
+      SENTRY_DSN: ${SENTRY_DSN_BACKEND:-}
       STORAGE_BACKEND: s3
       S3_BUCKET: ${S3_BUCKET:?set S3_BUCKET}
       S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}

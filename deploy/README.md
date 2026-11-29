@@ -48,10 +48,41 @@ docker compose --profile local-s3 up -d --wait
 ```
 Caddy serves `https://localhost` with its own local certificate.
 
+## Monitoring
+
+**Error reports (Sentry).** Without a DSN nothing is sent. To turn them on:
+
+1. Make a Sentry account in the **EU region** (so the reports stay in the EU; the privacy
+   policy should name Sentry as a processor) and two projects: *wayfar-api* (Python, FastAPI) and *wayfar-web* (Next.js). The free
+   plan is enough to start. GlitchTip (self-hosted or hosted) takes the same DSNs.
+2. In each project, turn on *Settings → Security & Privacy → Data Scrubber* and *Prevent
+   Storing of IP Addresses*. The app already sends no personal data; this is the second lock.
+3. `.env`: `SENTRY_DSN_BACKEND` and `SENTRY_DSN_FRONTEND` (the website's server).
+4. GitHub, *Settings → Secrets and variables → Actions → Variables*: `SENTRY_DSN_FRONTEND`
+   again. The browser's copy is baked into the image, so the next image build picks it up.
+
+What a report holds: the error, its stack trace (code only), the page or API route with tokens
+cut out, the browser, and the release (the commit). Never the traveller, their IP, cookies,
+form or request contents, or variables' values: see `backend/app/core/monitoring.py` and
+`frontend/src/shared/lib/monitoring.ts`, both with tests. The browser sends its reports to
+`/monitoring` on this site, which passes them on, so Sentry doesn't see visitors' addresses.
+
+**Uptime.** A check from outside, so it also catches the whole server being down. With
+[UptimeRobot](https://uptimerobot.com) or [Better Stack](https://betterstack.com) (both have a
+free plan), check every 5 minutes:
+
+| URL | Expect | It means |
+|---|---|---|
+| `https://<DOMAIN>/api/health/ready` | 200 | Caddy, the website, the API and the database all answer |
+| `https://<DOMAIN>/` | 200 | the home page renders |
+
+`/health/ready` answers 503 when the API can't reach the database. Alert by email and
+on your phone. Both services can also host a public status page: put its address in the
+GitHub variable `STATUS_URL`, and the error pages link to it ("Service status").
+
 ## Not covered yet
 
 - Real email delivery: emails are kept in the database's outbox until SMTP is configured.
 - Backups of Postgres (e.g. a nightly `pg_dump` to the bucket) and bucket versioning.
-- Error monitoring (Sentry) and uptime checks.
 - The imported places database (18 GB, optional): build it into the `places` volume with
   `backend/scripts/import_places.py`; without it, MapTiler answers place searches.

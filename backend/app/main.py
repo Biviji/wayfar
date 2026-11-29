@@ -2,11 +2,14 @@ from collections.abc import Awaitable, Callable
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Request, Response
+from sqlalchemy import text
 from starlette.types import Scope
 
 from app.core.body_limit import BodyLimit
 from app.core.config import get_settings
+from app.core.db import DbSession
 from app.core.errors import install_error_handlers, problem_response
+from app.core.monitoring import init_monitoring
 from app.core.uploads import MAX_BYTES
 from app.modules.auth.router import router as auth_router
 from app.modules.bookings.router import router as bookings_router
@@ -44,6 +47,7 @@ def _origin(url: str) -> str:
 
 def create_app() -> FastAPI:
     settings = get_settings()
+    init_monitoring(settings)
     app = FastAPI(title="Wayfar API", version="0.1.0")
     install_error_handlers(app)
 
@@ -91,7 +95,18 @@ def create_app() -> FastAPI:
 
     @app.get("/health", tags=["meta"])
     def health() -> dict[str, str]:
+        """The process answers (the container's health check)."""
         return {"status": "ok"}
+
+    @app.get("/health/ready", tags=["meta"], responses={503: {"description": "Not ready"}})
+    def ready(db: DbSession) -> Response:
+        """The API can serve: it reaches the database. For uptime checks from outside
+        (https://<domain>/api/health/ready goes through Caddy and the website as well)."""
+        try:
+            db.execute(text("SELECT 1"))
+        except Exception:
+            return problem_response(503, "not_ready", "The database can't be reached.")
+        return Response('{"status":"ok"}', media_type="application/json")
 
     # outermost: request bodies are capped while they arrive (uploads up to their limit)
     app.add_middleware(

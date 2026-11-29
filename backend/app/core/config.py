@@ -63,6 +63,9 @@ class Settings(BaseSettings):
     clamav_host: str | None = None
     clamav_port: int = 3310
     hf_token: str | None = None
+    # error reports (app/core/monitoring.py): off without a DSN; the release is the image's commit
+    sentry_dsn: str | None = None
+    app_release: str | None = None
 
 
 @lru_cache

@@ -11,7 +11,9 @@ COPY backend/ ./
 RUN uv sync --frozen --no-dev
 
 FROM python:3.14-slim-bookworm
-ENV PATH="/srv/backend/.venv/bin:$PATH" PYTHONUNBUFFERED=1 ENV=prod
+# the commit the image is built from: error reports say which version failed
+ARG APP_RELEASE=""
+ENV PATH="/srv/backend/.venv/bin:$PATH" PYTHONUNBUFFERED=1 ENV=prod APP_RELEASE=$APP_RELEASE
 RUN useradd --system --uid 10001 --home /srv wayfar
 WORKDIR /srv/backend
 COPY --from=build --chown=wayfar /srv/backend /srv/backend
