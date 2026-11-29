@@ -29,7 +29,7 @@ def _sort_key(item: ItineraryItem) -> tuple[date, bool, time, int, object]:
 
 
 def _check_day(db: Session, owner_id: str, trip_id: str, day: date) -> None:
-    trip = trips.get_own(db, owner_id, trip_id)
+    trip = trips.get_shared(db, owner_id, trip_id, "edit")
     if trip.start_date is None or trip.end_date is None:
         raise field_error(
             422, "trip_has_no_dates", "day", "Add travel dates to the trip before planning days"
@@ -52,13 +52,13 @@ def _check_room(db: Session, trip_id: str, day: date) -> None:
 
 def for_trip(db: Session, owner_id: str, trip_id: str) -> list[ItineraryItem]:
     """All items of a trip in plan order. Items outside changed trip dates are kept."""
-    trips.get_own(db, owner_id, trip_id)
+    trips.get_shared(db, owner_id, trip_id)
     items = list(db.scalars(select(ItineraryItem).where(ItineraryItem.trip_id == trip_id)))
     return sorted(items, key=_sort_key)
 
 
 def _get(db: Session, owner_id: str, trip_id: str, item_id: str) -> ItineraryItem:
-    trips.get_own(db, owner_id, trip_id)
+    trips.get_shared(db, owner_id, trip_id, "edit")
     item = db.get(ItineraryItem, item_id)
     if item is None or item.trip_id != trip_id:
         raise ApiError(404, "item_not_found", NOT_FOUND)
@@ -124,7 +124,7 @@ def reorder(db: Session, owner_id: str, trip_id: str, data: ReorderIn) -> list[I
     the activities move through them: the one now first takes the first start time, and so
     on; each keeps its length, and one moved into an untimed slot loses its time.
     """
-    trips.get_own(db, owner_id, trip_id)
+    trips.get_shared(db, owner_id, trip_id, "edit")
     day_items = sorted(
         db.scalars(
             select(ItineraryItem).where(

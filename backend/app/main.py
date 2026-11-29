@@ -19,6 +19,7 @@ from app.modules.places.router import router as places_router
 from app.modules.profile.router import router as profile_router
 from app.modules.recap.router import router as recap_router
 from app.modules.saved.router import router as saved_router
+from app.modules.trips.router import invites_router
 from app.modules.trips.router import router as trips_router
 from app.modules.visa.router import router as visa_router
 
@@ -77,6 +78,7 @@ def create_app() -> FastAPI:
     app.include_router(profile_router)
     app.include_router(people_router)
     app.include_router(trips_router)
+    app.include_router(invites_router)
     app.include_router(itinerary_router)
     app.include_router(bookings_router)
     app.include_router(documents_router)

@@ -11,7 +11,7 @@ from app.modules.people.models import Follow, PublicProfile
 from app.modules.profile.models import TravelProfile
 from app.modules.recap.models import TripComment, TripLike
 from app.modules.saved.models import SavedDestination
-from app.modules.trips.models import Trip
+from app.modules.trips.models import Trip, TripInvite, TripMember
 from app.modules.visa.models import DestinationPolicy, VisaRule
 
 __all__ = [
@@ -30,7 +30,9 @@ __all__ = [
     "Trip",
     "TripComment",
     "TripDocument",
+    "TripInvite",
     "TripLike",
+    "TripMember",
     "User",
     "UserSession",
     "VisaRule",

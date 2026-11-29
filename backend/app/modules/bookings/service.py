@@ -36,13 +36,13 @@ def _sort_key(b: Booking) -> tuple[date, time, datetime]:
 
 
 def for_trip(db: Session, owner_id: str, trip_id: str) -> list[Booking]:
-    trips.get_own(db, owner_id, trip_id)
+    trips.get_shared(db, owner_id, trip_id)
     rows = list(db.scalars(select(Booking).where(Booking.trip_id == trip_id)))
     return sorted(rows, key=_sort_key)
 
 
 def _get(db: Session, owner_id: str, trip_id: str, booking_id: str) -> Booking:
-    trips.get_own(db, owner_id, trip_id)
+    trips.get_shared(db, owner_id, trip_id, "edit")
     b = db.get(Booking, booking_id)
     if b is None or b.trip_id != trip_id:
         raise ApiError(404, "booking_not_found", NOT_FOUND)
@@ -107,7 +107,7 @@ def _fill(b: Booking, data: AnyIn) -> None:
 
 
 def create(db: Session, owner_id: str, trip_id: str, data: AnyIn) -> Booking:
-    trip = trips.get_own(db, owner_id, trip_id)
+    trip = trips.get_shared(db, owner_id, trip_id, "edit")
     _check_dates(trip, data)
     count = db.scalar(select(func.count()).select_from(Booking).where(Booking.trip_id == trip_id))
     if (count or 0) >= MAX_PER_TRIP:
@@ -139,7 +139,7 @@ def update(db: Session, owner_id: str, trip_id: str, booking_id: str, data: AnyI
     b = _get(db, owner_id, trip_id, booking_id)
     if b.kind != KIND[type(data)]:
         raise ApiError(404, "booking_not_found", NOT_FOUND)
-    trip = trips.get_own(db, owner_id, trip_id)
+    trip = trips.get_shared(db, owner_id, trip_id, "edit")
     _check_dates(trip, data)
     _fill(b, data)
     db.commit()

@@ -1,17 +1,31 @@
 """Trips: create, list, edit, delete; plus what other travellers may see of them."""
 
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
+from typing import Literal
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
+from app.core.db import aware, utcnow
 from app.core.errors import ApiError, field_error
+from app.core.security import hash_token, new_token
 from app.core.storage import Storage, trip_folders
+from app.modules.auth import service as auth
+from app.modules.auth.models import User
+from app.modules.mail import service as mail
 from app.modules.profile import service as profile
-from app.modules.trips.models import Trip
+from app.modules.trips.models import Trip, TripInvite, TripMember
 from app.modules.trips.schemas import (
+    CompanionRole,
+    InviteIn,
+    InviteInfoOut,
+    PendingInviteOut,
+    PersonWithAccessOut,
+    Role,
     TripIn,
     TripOut,
+    TripPeopleOut,
     TripState,
     TripUpdateIn,
     TripVisaOut,
@@ -20,6 +34,8 @@ from app.modules.trips.schemas import (
 from app.modules.visa import service as visa
 
 NOT_FOUND = "We couldn't find this trip. It may have been deleted."
+VIEW_ONLY = "You can view this trip but not change it. Ask its owner for edit access."
+OWNER_ONLY = "Only the trip's owner can change this."
 
 
 def state(trip: Trip, today: date | None = None) -> TripState:
@@ -39,8 +55,9 @@ def days(trip: Trip) -> int | None:
     return (trip.end_date - trip.start_date).days + 1
 
 
-def _visa(db: Session, trip: Trip) -> TripVisaOut | None:
-    travel = profile.get(db, trip.owner_id)
+def _visa(db: Session, trip: Trip, traveller_id: str) -> TripVisaOut | None:
+    """The rule for this traveller's own main passport (companions each get their own)."""
+    travel = profile.get(db, traveller_id)
     if travel is None or not travel.citizenships:
         return None
     passport = travel.citizenships[0]
@@ -58,7 +75,15 @@ def _visa(db: Session, trip: Trip) -> TripVisaOut | None:
 
 
 def to_out(db: Session, trip: Trip, viewer_id: str) -> TripOut:
-    mine = trip.owner_id == viewer_id
+    role = role_of(db, viewer_id, trip)
+    mine = role == "owner"
+    companions = db.scalar(
+        select(func.count()).select_from(TripMember).where(TripMember.trip_id == trip.id)
+    )
+    owner_name = None
+    if role and not mine:
+        owner = auth.users_by_id(db, [trip.owner_id]).get(trip.owner_id)
+        owner_name = owner.name if owner else None
     return TripOut(
         id=trip.id,
         title=trip.title,
@@ -69,14 +94,18 @@ def to_out(db: Session, trip: Trip, viewer_id: str) -> TripOut:
         days=days(trip),
         state=state(trip),
         planning_done=trip.planning_done,
-        notes=trip.notes if mine else None,
+        notes=trip.notes if role else None,
         visibility=trip.visibility,
         created_at=trip.created_at,
         updated_at=trip.updated_at,
         is_mine=mine,
-        visa=_visa(db, trip) if mine else None,
+        visa=_visa(db, trip, viewer_id) if role else None,
         published_at=trip.published_at,
         cover_url=cover_url(trip),
+        role=role,
+        allow_copy=trip.allow_copy,
+        owner_name=owner_name,
+        companions=companions or 0,
     )
 
 
@@ -110,8 +139,19 @@ def remove_cover(db: Session, storage: Storage, owner_id: str, trip_id: str) -> 
 
 
 def mine(db: Session, owner_id: str) -> list[Trip]:
+    """The trips this traveller owns, in the My Trips order (see `_ordered`)."""
+    return _ordered(list(db.scalars(select(Trip).where(Trip.owner_id == owner_id))))
+
+
+def with_shared(db: Session, user_id: str) -> list[Trip]:
+    """My Trips: the traveller's own trips and those they joined as a companion."""
+    joined = select(TripMember.trip_id).where(TripMember.user_id == user_id)
+    stmt = select(Trip).where((Trip.owner_id == user_id) | Trip.id.in_(joined))
+    return _ordered(list(db.scalars(stmt)))
+
+
+def _ordered(trips: list[Trip]) -> list[Trip]:
     """Upcoming and ongoing soonest first, then drafts (newest first), then past (latest first)."""
-    trips = list(db.scalars(select(Trip).where(Trip.owner_id == owner_id)))
     by_state: dict[str, list[Trip]] = {"ongoing": [], "upcoming": [], "draft": [], "past": []}
     for t in trips:
         by_state[state(t)].append(t)
@@ -124,10 +164,35 @@ def mine(db: Session, owner_id: str) -> list[Trip]:
 
 
 def get_own(db: Session, owner_id: str, trip_id: str) -> Trip:
+    """A trip only its owner may use (documents, journal, sharing, deleting)."""
     trip = db.get(Trip, trip_id)
     if trip is None or trip.owner_id != owner_id:
         # someone else's trip looks exactly like a missing one
         raise ApiError(404, "trip_not_found", NOT_FOUND)
+    return trip
+
+
+def role_of(db: Session, user_id: str, trip: Trip) -> Role | None:
+    """The traveller's place on the trip: owner, a companion's role, or None."""
+    if trip.owner_id == user_id:
+        return "owner"
+    role = db.scalar(
+        select(TripMember.role).where(TripMember.trip_id == trip.id, TripMember.user_id == user_id)
+    )
+    return "editor" if role == "editor" else "viewer" if role == "viewer" else None
+
+
+def get_shared(
+    db: Session, user_id: str, trip_id: str, need: Literal["view", "edit"] = "view"
+) -> Trip:
+    """A trip the owner or a companion may use: everyone on it sees the plan and bookings;
+    the owner and editors change them."""
+    trip = db.get(Trip, trip_id)
+    role = role_of(db, user_id, trip) if trip else None
+    if trip is None or role is None:
+        raise ApiError(404, "trip_not_found", NOT_FOUND)
+    if need == "edit" and role == "viewer":
+        raise ApiError(403, "view_only", VIEW_ONLY)
     return trip
 
 
@@ -138,10 +203,13 @@ def create(db: Session, owner_id: str, data: TripIn) -> Trip:
     return trip
 
 
-def update(db: Session, owner_id: str, trip_id: str, data: TripUpdateIn) -> Trip:
-    trip = get_own(db, owner_id, trip_id)
+def update(db: Session, user_id: str, trip_id: str, data: TripUpdateIn) -> Trip:
+    """The owner and editors change the trip; who sees it and copying stay the owner's."""
+    trip = get_shared(db, user_id, trip_id, "edit")
     sent = data.model_fields_set
-    for field in ("title", "destination", "visibility", "planning_done"):
+    if trip.owner_id != user_id and sent & {"visibility", "allow_copy"}:
+        raise ApiError(403, "owner_only", OWNER_ONLY)
+    for field in ("title", "destination", "visibility", "planning_done", "allow_copy"):
         if field in sent and getattr(data, field) is not None:
             setattr(trip, field, getattr(data, field))
     if "notes" in sent:
@@ -210,3 +278,203 @@ def stats(db: Session, owner_id: str, *, is_owner: bool) -> tuple[int, int]:
     ]
     countries = {t.destination for t in trips if state(t) == "past"}
     return len(trips), len(countries)
+
+
+# ---------------- companions ----------------
+
+INVITE_DAYS = 30
+MAX_COMPANIONS = 20  # members and open invites together
+INVITE_GONE = "This invite has expired or was cancelled. Ask for a new one."
+
+
+def _member(db: Session, trip_id: str, user_id: str) -> TripMember | None:
+    return db.scalar(
+        select(TripMember).where(TripMember.trip_id == trip_id, TripMember.user_id == user_id)
+    )
+
+
+def _members(db: Session, trip_id: str) -> list[TripMember]:
+    stmt = select(TripMember).where(TripMember.trip_id == trip_id).order_by(TripMember.created_at)
+    return list(db.scalars(stmt))
+
+
+def _invites(db: Session, trip_id: str) -> list[TripInvite]:
+    stmt = select(TripInvite).where(TripInvite.trip_id == trip_id).order_by(TripInvite.created_at)
+    return [i for i in db.scalars(stmt) if aware(i.expires_at) > utcnow()]
+
+
+def _companion_role(role: str) -> CompanionRole:
+    return "editor" if role == "editor" else "viewer"
+
+
+def people(db: Session, viewer_id: str, trip_id: str) -> TripPeopleOut:
+    """Who has access: the owner, then companions in the order they joined. Everyone on the
+    trip sees the names; emails and open invites only the owner (and each their own email)."""
+    trip = get_shared(db, viewer_id, trip_id)
+    members = _members(db, trip_id)
+    users = auth.users_by_id(db, [trip.owner_id, *(m.user_id for m in members)])
+    is_owner = trip.owner_id == viewer_id
+    roles: list[tuple[str, Role]] = [(trip.owner_id, "owner")]
+    roles += [(m.user_id, _companion_role(m.role)) for m in members]
+    listed = [
+        PersonWithAccessOut(
+            user_id=user_id,
+            name=users[user_id].name,
+            email=users[user_id].email if is_owner or user_id == viewer_id else None,
+            role=role,
+            is_you=user_id == viewer_id,
+        )
+        for user_id, role in roles
+        if user_id in users
+    ]
+    invites = [
+        PendingInviteOut(
+            id=i.id, email=i.email, role=_companion_role(i.role), created_at=i.created_at
+        )
+        for i in (_invites(db, trip_id) if is_owner else [])
+    ]
+    return TripPeopleOut(people=listed, invites=invites, can_manage=is_owner)
+
+
+def invite(db: Session, owner: User, trip_id: str, data: InviteIn) -> None:
+    """Emails an invite link. Inviting the same address again sends a fresh link (with the
+    role chosen now); the old link stops working."""
+    trip = get_own(db, owner.id, trip_id)
+    if data.email == owner.email:
+        raise field_error(422, "invite_yourself", "email", "That's you. You already own this trip.")
+    members = _members(db, trip_id)
+    for user in auth.users_by_id(db, [m.user_id for m in members]).values():
+        if user.email == data.email:
+            raise field_error(
+                409, "already_companion", "email", f"{user.name} is already on this trip."
+            )
+    record = db.scalar(
+        select(TripInvite).where(TripInvite.trip_id == trip_id, TripInvite.email == data.email)
+    )
+    if record is None:
+        if len(members) + len(_invites(db, trip_id)) >= MAX_COMPANIONS:
+            raise field_error(
+                422,
+                "trip_full",
+                "email",
+                f"A trip can have up to {MAX_COMPANIONS} companions and open invites.",
+            )
+        record = TripInvite(trip_id=trip_id, email=data.email)
+        db.add(record)
+    token = new_token()
+    record.role = data.role
+    record.token_hash = hash_token(token)
+    record.invited_by = owner.id
+    record.created_at = utcnow()
+    record.expires_at = utcnow() + timedelta(days=INVITE_DAYS)
+    link = f"{get_settings().frontend_url}/invite/{token}"
+    can = "plan it together" if data.role == "editor" else "see the plan"
+    mail.send(
+        db,
+        data.email,
+        f"{owner.name} invited you to {trip.title} on Wayfar",
+        f"Hi,\n\n{owner.name} invited you to their trip “{trip.title}” on Wayfar, "
+        f"so you can {can}.\n\nOpen the invite here:\n{link}\n\n"
+        f"The link works for {INVITE_DAYS} days. Wayfar checks the visa rules for your own "
+        "passport, and your documents stay private.\n\n"
+        "If you don't know them, you can ignore this email.",
+    )
+    db.commit()
+
+
+def _invite_of(db: Session, trip_id: str, invite_id: str) -> TripInvite:
+    record = db.get(TripInvite, invite_id)
+    if record is None or record.trip_id != trip_id:
+        raise ApiError(404, "invite_not_found", "This invite was already answered or cancelled.")
+    return record
+
+
+def set_invite_role(
+    db: Session, owner_id: str, trip_id: str, invite_id: str, role: CompanionRole
+) -> None:
+    get_own(db, owner_id, trip_id)
+    _invite_of(db, trip_id, invite_id).role = role
+    db.commit()
+
+
+def cancel_invite(db: Session, owner_id: str, trip_id: str, invite_id: str) -> None:
+    get_own(db, owner_id, trip_id)
+    db.delete(_invite_of(db, trip_id, invite_id))
+    db.commit()
+
+
+def set_member_role(
+    db: Session, owner_id: str, trip_id: str, user_id: str, role: CompanionRole
+) -> None:
+    get_own(db, owner_id, trip_id)
+    member = _member(db, trip_id, user_id)
+    if member is None:
+        raise ApiError(404, "companion_not_found", "This person is no longer on the trip.")
+    member.role = role
+    db.commit()
+
+
+def remove_member(db: Session, viewer_id: str, trip_id: str, user_id: str) -> None:
+    """The owner removes a companion, or a companion leaves the trip."""
+    trip = get_shared(db, viewer_id, trip_id)
+    if user_id == trip.owner_id:
+        raise ApiError(422, "owner_stays", "The owner can't leave their own trip.")
+    if viewer_id != user_id and trip.owner_id != viewer_id:
+        raise ApiError(403, "owner_only", OWNER_ONLY)
+    member = _member(db, trip_id, user_id)
+    if member is None:
+        raise ApiError(404, "companion_not_found", "This person is no longer on the trip.")
+    db.delete(member)
+    db.commit()
+
+
+def _open_invite(db: Session, token: str) -> tuple[TripInvite, Trip]:
+    record = db.scalar(select(TripInvite).where(TripInvite.token_hash == hash_token(token)))
+    trip = db.get(Trip, record.trip_id) if record else None
+    if record is None or trip is None or aware(record.expires_at) <= utcnow():
+        raise ApiError(404, "invite_invalid", INVITE_GONE)
+    return record, trip
+
+
+def invite_info(db: Session, token: str) -> InviteInfoOut:
+    record, trip = _open_invite(db, token)
+    ids = [trip.owner_id, *(m.user_id for m in _members(db, trip.id))]
+    users = auth.users_by_id(db, [*ids, record.invited_by])
+    inviter = users.get(record.invited_by)
+    return InviteInfoOut(
+        email=record.email,
+        role=_companion_role(record.role),
+        inviter_name=inviter.name if inviter else "A traveller",
+        trip_title=trip.title,
+        destination=trip.destination,
+        destination_name=visa.countries().get(trip.destination, trip.destination),
+        start_date=trip.start_date,
+        end_date=trip.end_date,
+        days=days(trip),
+        people=[users[i].name for i in ids if i in users],
+    )
+
+
+def accept_invite(db: Session, user: User, token: str) -> Trip:
+    """Joins the trip. Only the invited address may: an account with a confirmed email."""
+    record, trip = _open_invite(db, token)
+    if user.email != record.email:
+        raise ApiError(
+            403,
+            "invite_other_email",
+            f"This invite was sent to {record.email}. Log in with that address to accept it.",
+        )
+    if user.email_verified_at is None:
+        raise ApiError(403, "email_not_verified", "Confirm your email address first.")
+    if role_of(db, user.id, trip) is None:
+        db.add(TripMember(trip_id=trip.id, user_id=user.id, role=record.role))
+    db.delete(record)
+    db.commit()
+    return trip
+
+
+def decline_invite(db: Session, token: str) -> None:
+    """Whoever holds the link may say no: it was sent to them."""
+    record, _ = _open_invite(db, token)
+    db.delete(record)
+    db.commit()

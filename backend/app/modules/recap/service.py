@@ -269,6 +269,8 @@ def copy(db: Session, viewer: User, trip_id: str) -> Trip:
     """A new draft of yours to the same country, with the trip's stops saved as places to see.
     Dates are yours to choose, so the plan's days aren't copied."""
     trip, _ = people.trip_by_id(db, viewer, trip_id)
+    if not trip.allow_copy and trip.owner_id != viewer.id:
+        raise ApiError(403, "copy_off", "The owner of this trip doesn't let others copy it.")
     title = trip.title if len(trip.title) <= 74 else trip.title[:74]
     new = trips.create(
         db, viewer.id, TripIn(title=f"{title} (copy)"[:80], destination=trip.destination)
