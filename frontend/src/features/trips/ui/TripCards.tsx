@@ -67,7 +67,15 @@ export function TripCard({ trip, href }: { trip: Trip; href: string }) {
         </span>
         {trip.is_mine ? (
           <span className={styles.metaLine}>
-            <UsersIcon size={14} /> Just you · {VISIBILITY[trip.visibility].label}
+            <UsersIcon size={14} />
+            {trip.companions
+              ? `You and ${plural(trip.companions, "companion")}`
+              : "Just you"} · {VISIBILITY[trip.visibility].label}
+          </span>
+        ) : trip.role ? (
+          <span className={styles.metaLine}>
+            <UsersIcon size={14} /> Shared by {trip.owner_name ?? "a traveller"} ·{" "}
+            {trip.role === "editor" ? "Can edit" : "Can view"}
           </span>
         ) : null}
         <div className={styles.pills}>

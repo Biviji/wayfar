@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
-/** Not built yet: the trip overview has everything that's real so far. */
+/** The trip's share dialog opens over the trip page (it closes with Back). */
 export default async function Page({ params }: PageProps<"/trips/[tripId]/share">) {
   const { tripId } = await params;
-  redirect(`/trips/${encodeURIComponent(tripId)}`);
+  redirect(`/trips/${encodeURIComponent(tripId)}?dialog=share`);
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { CSSProperties, ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { todayIso, type IsoDate } from "@/shared/lib/dates";
 import { ArrowLeftIcon, ArrowRightIcon, PlusIcon } from "@/shared/ui/icons";
@@ -36,10 +37,13 @@ export function ScheduleView({
   tripId,
   start,
   end,
+  readOnly = false,
 }: {
   tripId: string;
   start: IsoDate;
   end: IsoDate;
+  /** A companion who can only view: no "Add plan", and the plans don't open for editing. */
+  readOnly?: boolean;
 }) {
   const items = usePlanItems(tripId);
   const bookings = useBookings(tripId);
@@ -114,9 +118,11 @@ export function ScheduleView({
         <p className={styles.range}>
           Week {week} of {pages}
         </p>
-        <Link href={planHref} className={styles.add}>
-          <PlusIcon size={16} /> Add plan
-        </Link>
+        {readOnly ? null : (
+          <Link href={planHref} className={styles.add}>
+            <PlusIcon size={16} /> Add plan
+          </Link>
+        )}
       </div>
 
       <section className={styles.card} aria-label={`Week ${week} of the trip`}>
@@ -140,14 +146,15 @@ export function ScheduleView({
                   {byDay[i]
                     .filter((e) => e.start === null)
                     .map((e) => (
-                      <Link
+                      <EventLink
+                        readOnly={readOnly}
                         key={e.key}
                         href={itemHref(e, d)}
                         className={`${styles.chip} ${styles.kind}`}
                         data-kind={e.kind}
                       >
                         {e.title}
-                      </Link>
+                      </EventLink>
                     ))}
                 </div>
               ))}
@@ -177,7 +184,8 @@ export function ScheduleView({
                 const top = Math.max(0, Math.min(px(e.start), px(to) - 36)) + 2;
                 const height = Math.max(px(Math.min(e.end, to)) - top - 1, 36);
                 return (
-                  <Link
+                  <EventLink
+                    readOnly={readOnly}
                     key={e.key}
                     href={itemHref(e, d)}
                     className={`${styles.event} ${styles.kind}`}
@@ -191,7 +199,7 @@ export function ScheduleView({
                   >
                     <span className={styles.time}>{clock(e.start)}</span>
                     <span className={styles.title}>{e.title}</span>
-                  </Link>
+                  </EventLink>
                 );
               })}
             </div>
@@ -210,7 +218,8 @@ export function ScheduleView({
                   {d === today ? <span className={styles.todayChip}>Today</span> : null}
                 </p>
                 {events.map((e) => (
-                  <Link
+                  <EventLink
+                    readOnly={readOnly}
                     key={e.key}
                     href={itemHref(e, d)}
                     className={`${styles.listEvent} ${styles.kind}`}
@@ -220,7 +229,7 @@ export function ScheduleView({
                       {e.start === null ? "Any time" : clock(e.start)}
                     </span>
                     <span className={styles.title}>{e.title}</span>
-                  </Link>
+                  </EventLink>
                 ))}
               </li>
             ))}
@@ -263,4 +272,20 @@ export function ScheduleView({
       </section>
     </div>
   );
+}
+
+/** A plan in the week: opens it in the day plan, or (read-only) just shows it. */
+function EventLink({
+  readOnly,
+  href,
+  ...props
+}: {
+  readOnly: boolean;
+  href: string;
+  className?: string;
+  style?: CSSProperties;
+  "data-kind"?: string;
+  children: ReactNode;
+}) {
+  return readOnly ? <span {...props} /> : <Link href={href} {...props} />;
 }

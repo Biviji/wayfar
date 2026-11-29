@@ -3,7 +3,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { meKey, nextStepPath, useMe, type User } from "@/features/auth";
+import { meKey, nextStepPath, takeAfterSignup, useMe, type User } from "@/features/auth";
 import { TravelProfileForm } from "@/features/profile";
 import { toast } from "@/shared/lib/toast";
 
@@ -35,7 +35,7 @@ export function TravelProfileStep() {
         toast(`Welcome to Wayfar, ${user?.name.split(" ")[0] ?? "traveller"}!`, {
           afterNavigation: true,
         });
-        router.push("/trips/new");
+        router.push(takeAfterSignup() ?? "/trips/new");
       }}
     />
   );

@@ -1,0 +1,165 @@
+/* board TripVisibility (Trip settings) */
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.option {
+  padding: 14px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.option[aria-checked="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.radio {
+  flex-shrink: 0;
+  margin-top: 1px;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1.5px solid var(--checkbox-border);
+  background: var(--surface);
+}
+.option[aria-checked="true"] .radio {
+  border: 5px solid var(--accent);
+}
+.optionText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.optionText strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.optionText span {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--divider);
+}
+.toggle {
+  width: 100%;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  gap: 16px;
+}
+.toggleText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.toggleText strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.toggleText span {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.danger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--status-denied-bg);
+  border-radius: 8px;
+  background: var(--field-error-bg);
+}
+.dangerText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dangerText strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--status-denied-text);
+}
+.dangerText span {
+  font-size: 12px;
+  color: var(--text);
+}
+.dangerButton {
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--status-denied-text);
+  font:
+    600 12px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.dangerButton:hover {
+  background: var(--status-denied-bg);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--divider);
+}
+.save {
+  height: 40px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-night);
+  font:
+    600 14px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.save:hover {
+  background: var(--accent-hover);
+}
+.save:disabled {
+  opacity: 0.7;
+  cursor: default;
+}

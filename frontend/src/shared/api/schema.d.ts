@@ -435,7 +435,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** My Trips */
+    /**
+     * My Trips
+     * @description Your own trips and the ones you joined as a companion.
+     */
     get: operations["my_trips_trips_get"];
     put?: never;
     /** Create Trip */
@@ -489,6 +492,139 @@ export interface paths {
      * @description Back to the destination's default photo.
      */
     delete: operations["remove_cover_trips__trip_id__cover_delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/people": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Trip People
+     * @description Everyone with access to the trip, and (for the owner) the invites not answered yet.
+     */
+    get: operations["trip_people_trips__trip_id__people_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/invites": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Invite
+     * @description Emails an invite link (the owner only). Inviting an address again sends a new link.
+     */
+    post: operations["invite_trips__trip_id__invites_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/trips/{trip_id}/invites/{invite_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Cancel Invite */
+    delete: operations["cancel_invite_trips__trip_id__invites__invite_id__delete"];
+    options?: never;
+    head?: never;
+    /** Invite Role */
+    patch: operations["invite_role_trips__trip_id__invites__invite_id__patch"];
+    trace?: never;
+  };
+  "/trips/{trip_id}/people/{user_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /**
+     * Remove Companion
+     * @description The owner removes a companion; a companion removes themselves to leave the trip.
+     */
+    delete: operations["remove_companion_trips__trip_id__people__user_id__delete"];
+    options?: never;
+    head?: never;
+    /** Companion Role */
+    patch: operations["companion_role_trips__trip_id__people__user_id__patch"];
+    trace?: never;
+  };
+  "/invites/{invite_token}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Invite Info
+     * @description What an invite link shows, before logging in (the token itself is the secret).
+     */
+    get: operations["invite_info_invites__invite_token__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/invites/{invite_token}/accept": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Accept Invite */
+    post: operations["accept_invite_invites__invite_token__accept_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/invites/{invite_token}/decline": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Decline Invite */
+    post: operations["decline_invite_invites__invite_token__decline_post"];
+    delete?: never;
     options?: never;
     head?: never;
     patch?: never;
@@ -1598,6 +1734,46 @@ export interface components {
       /** Detail */
       detail?: components["schemas"]["ValidationError"][];
     };
+    /** InviteIn */
+    InviteIn: {
+      /** Email */
+      email: string;
+      /**
+       * Role
+       * @default editor
+       * @enum {string}
+       */
+      role: "editor" | "viewer";
+    };
+    /**
+     * InviteInfoOut
+     * @description What an invite link shows before it's accepted.
+     */
+    InviteInfoOut: {
+      /** Email */
+      email: string;
+      /**
+       * Role
+       * @enum {string}
+       */
+      role: "editor" | "viewer";
+      /** Inviter Name */
+      inviter_name: string;
+      /** Trip Title */
+      trip_title: string;
+      /** Destination */
+      destination: string;
+      /** Destination Name */
+      destination_name: string;
+      /** Start Date */
+      start_date: string | null;
+      /** End Date */
+      end_date: string | null;
+      /** Days */
+      days: number | null;
+      /** People */
+      people: string[];
+    };
     /** ItemIn */
     ItemIn: {
       /** Lat */
@@ -1708,6 +1884,11 @@ export interface components {
       /** On Map */
       on_map?: boolean | null;
     };
+    /** JoinedOut */
+    JoinedOut: {
+      /** Trip Id */
+      trip_id: string;
+    };
     /**
      * JournalDayIn
      * @description Save a day: its title, the note and the places (all optional).
@@ -1799,6 +1980,23 @@ export interface components {
       /** Others */
       others: number;
     };
+    /** PendingInviteOut */
+    PendingInviteOut: {
+      /** Id */
+      id: string;
+      /** Email */
+      email: string;
+      /**
+       * Role
+       * @enum {string}
+       */
+      role: "editor" | "viewer";
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+    };
     /** PeoplePage */
     PeoplePage: {
       /** Items */
@@ -1824,6 +2022,22 @@ export interface components {
       relation: components["schemas"]["Relation"];
       /** Since */
       since?: string | null;
+    };
+    /** PersonWithAccessOut */
+    PersonWithAccessOut: {
+      /** User Id */
+      user_id: string;
+      /** Name */
+      name: string;
+      /** Email */
+      email: string | null;
+      /**
+       * Role
+       * @enum {string}
+       */
+      role: "owner" | "editor" | "viewer";
+      /** Is You */
+      is_you: boolean;
     };
     /** PhotoOut */
     PhotoOut: {
@@ -2045,6 +2259,14 @@ export interface components {
       token: string;
       /** Password */
       password: string;
+    };
+    /** RoleIn */
+    RoleIn: {
+      /**
+       * Role
+       * @enum {string}
+       */
+      role: "editor" | "viewer";
     };
     /** SavedDestinationOut */
     SavedDestinationOut: {
@@ -2285,6 +2507,29 @@ export interface components {
       published_at?: string | null;
       /** Cover Url */
       cover_url?: string | null;
+      /** Role */
+      role?: ("owner" | "editor" | "viewer") | null;
+      /**
+       * Allow Copy
+       * @default true
+       */
+      allow_copy: boolean;
+      /** Owner Name */
+      owner_name?: string | null;
+      /**
+       * Companions
+       * @default 0
+       */
+      companions: number;
+    };
+    /** TripPeopleOut */
+    TripPeopleOut: {
+      /** People */
+      people: components["schemas"]["PersonWithAccessOut"][];
+      /** Invites */
+      invites: components["schemas"]["PendingInviteOut"][];
+      /** Can Manage */
+      can_manage: boolean;
     };
     /**
      * TripUpdateIn
@@ -2305,6 +2550,8 @@ export interface components {
       visibility?: ("private" | "followers" | "public") | null;
       /** Planning Done */
       planning_done?: boolean | null;
+      /** Allow Copy */
+      allow_copy?: boolean | null;
     };
     /**
      * TripVisaOut
@@ -3688,6 +3935,311 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["TripOut"];
         };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  trip_people_trips__trip_id__people_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripPeopleOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  invite_trips__trip_id__invites_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["InviteIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripPeopleOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  cancel_invite_trips__trip_id__invites__invite_id__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        invite_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripPeopleOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  invite_role_trips__trip_id__invites__invite_id__patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        invite_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RoleIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripPeopleOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  remove_companion_trips__trip_id__people__user_id__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        user_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  companion_role_trips__trip_id__people__user_id__patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        trip_id: string;
+        user_id: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RoleIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripPeopleOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  invite_info_invites__invite_token__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        invite_token: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["InviteInfoOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  accept_invite_invites__invite_token__accept_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        invite_token: string;
+      };
+      cookie?: {
+        wayfar_session?: string | null;
+      };
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["JoinedOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  decline_invite_invites__invite_token__decline_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        invite_token: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation Error */
       422: {

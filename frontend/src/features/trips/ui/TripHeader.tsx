@@ -11,29 +11,23 @@ import { SecondaryButton } from "@/shared/ui/form";
 import {
   ArrowLeftIcon,
   CalendarIcon,
-  CheckIcon,
   ImageIcon,
-  LinkIcon,
   LockIcon,
   PencilIcon,
   PinIcon,
+  SettingsIcon,
   ShareIcon,
   TrashIcon,
   UsersIcon,
 } from "@/shared/ui/icons";
-import {
-  useDeleteTrip,
-  useRemoveTripCover,
-  useSetTripCover,
-  useUpdateTrip,
-  type Trip,
-  type Visibility,
-} from "../api/trips";
+import { useDeleteTrip, useRemoveTripCover, useSetTripCover, type Trip } from "../api/trips";
 import { countdown, formatRange, plural, tripCover, VISIBILITY } from "../model/format";
+import { ShareTripDialog } from "./ShareTripDialog";
+import { TripSettingsDialog } from "./TripSettingsDialog";
 import styles from "./tripHeader.module.css";
 
 /** The ?dialog= the header opens (deep-linkable, closes with Back). */
-type HeaderDialog = "share" | "delete" | "cover";
+type HeaderDialog = "share" | "settings" | "delete" | "cover";
 
 /**
  * wayfar trip-pages TripHeader: back link, cover photo with the trip's status, title and meta,
@@ -54,6 +48,8 @@ export function TripHeader({
   nav?: ReactNode;
 }) {
   const photo = tripCover(trip);
+  const role = trip.role;
+  const owner = role === "owner";
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -66,6 +62,12 @@ export function TripHeader({
     q.set("dialog", d);
     pushed.current = true;
     router.push(`${pathname}?${q}`, { scroll: false });
+  };
+  /** From one dialog straight to another (Settings → Delete), as one step for Back. */
+  const switchTo = (d: HeaderDialog) => {
+    const q = new URLSearchParams(params);
+    q.set("dialog", d);
+    router.replace(`${pathname}?${q}`, { scroll: false });
   };
   const close = () => {
     if (pushed.current) {
@@ -128,23 +130,25 @@ export function TripHeader({
             </span>
             <span>
               <UsersIcon size={14} />
-              {trip.is_mine ? "You" : "Shared with you"}
+              {who(trip)}
             </span>
           </p>
         </div>
         {/* actions on the whole trip sit on the trip itself, apart from each tab's own */}
-        {trip.is_mine ? (
+        {role ? (
           <div className={styles.actions}>
-            <button
-              type="button"
-              className={styles.button}
-              aria-label="Change cover"
-              title="Change cover"
-              onClick={() => open("cover")}
-            >
-              <ImageIcon size={15} />
-              <span className={styles.label}>Cover</span>
-            </button>
+            {owner ? (
+              <button
+                type="button"
+                className={styles.button}
+                aria-label="Change cover"
+                title="Change cover"
+                onClick={() => open("cover")}
+              >
+                <ImageIcon size={15} />
+                <span className={styles.label}>Cover</span>
+              </button>
+            ) : null}
             <button
               type="button"
               className={styles.button}
@@ -154,33 +158,49 @@ export function TripHeader({
               <ShareIcon size={15} />
               <span className={styles.label}>Share</span>
             </button>
-            <Link href={`/trips/${trip.id}/edit`} className={styles.button} aria-label="Edit trip">
-              <PencilIcon size={15} />
-              <span className={styles.label}>Edit trip</span>
-            </Link>
-            <button
-              type="button"
-              className={styles.button}
-              data-danger=""
-              onClick={() => open("delete")}
-              aria-label="Delete trip"
-              title="Delete trip"
-            >
-              <TrashIcon size={16} />
-            </button>
+            {role !== "viewer" ? (
+              <Link
+                href={`/trips/${trip.id}/edit`}
+                className={styles.button}
+                aria-label="Edit trip"
+              >
+                <PencilIcon size={15} />
+                <span className={styles.label}>Edit trip</span>
+              </Link>
+            ) : null}
+            {owner ? (
+              <button
+                type="button"
+                className={styles.button}
+                onClick={() => open("settings")}
+                aria-label="Trip settings"
+                title="Trip settings"
+              >
+                <SettingsIcon size={16} />
+              </button>
+            ) : null}
           </div>
         ) : null}
       </div>
 
       <div className={styles.row}>{nav}</div>
 
-      {trip.is_mine ? (
+      {role ? (
+        <ShareTripDialog
+          open={dialog === "share"}
+          onClose={close}
+          trip={trip}
+          shareUrl={shareUrl}
+          onOpenSettings={owner ? () => switchTo("settings") : undefined}
+        />
+      ) : null}
+      {owner ? (
         <>
-          <ShareTripDialog
-            open={dialog === "share"}
+          <TripSettingsDialog
+            open={dialog === "settings"}
             onClose={close}
             trip={trip}
-            shareUrl={shareUrl}
+            onDelete={() => switchTo("delete")}
           />
           <CoverDialog open={dialog === "cover"} onClose={close} trip={trip} />
           <DeleteTripDialog
@@ -195,85 +215,18 @@ export function TripHeader({
   );
 }
 
+/** Who's on the trip: "You", "You and 2 companions", or whose trip you joined. */
+function who(trip: Trip) {
+  if (trip.role && trip.role !== "owner") {
+    const others = trip.companions - 1;
+    const owner = trip.owner_name ?? "Someone";
+    return others > 0 ? `${owner}, you and ${plural(others, "other")}` : `${owner} and you`;
+  }
+  return trip.companions ? `You and ${plural(trip.companions, "companion")}` : "You";
+}
+
 /** Which day of the trip today is (1 = the first day). */
 const dayNumber = (start: string) => daysInclusive(start, todayIso());
-
-/** Share: who can see the trip, and its link for them. */
-function ShareTripDialog({
-  open,
-  onClose,
-  trip,
-  shareUrl,
-}: {
-  open: boolean;
-  onClose: () => void;
-  trip: Trip;
-  shareUrl: string | null;
-}) {
-  const update = useUpdateTrip(trip.id);
-  const [copied, setCopied] = useState(false);
-  const choose = (v: Visibility) => {
-    if (v === trip.visibility) return;
-    update.mutate(
-      { visibility: v },
-      { onError: (e) => toast(e instanceof Error ? e.message : "We couldn't change who sees it") },
-    );
-  };
-  const copy = async () => {
-    if (!shareUrl) return;
-    await navigator.clipboard.writeText(shareUrl);
-    setCopied(true);
-    toast("Link copied");
-    window.setTimeout(() => setCopied(false), 2000);
-  };
-  return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      title={`Share “${trip.title}”`}
-      subtitle="Choose who can see this trip on your profile."
-      icon={<ShareIcon size={18} />}
-      width={480}
-    >
-      <div className={styles.share}>
-        <div role="radiogroup" aria-label="Who can see it" className={styles.options}>
-          {(Object.keys(VISIBILITY) as Visibility[]).map((v) => (
-            <button
-              key={v}
-              type="button"
-              role="radio"
-              aria-checked={trip.visibility === v}
-              className={styles.option}
-              disabled={update.isPending}
-              onClick={() => choose(v)}
-            >
-              <span className={styles.radio} aria-hidden="true" />
-              <span>
-                <strong>{VISIBILITY[v].label}</strong>
-                <span>{VISIBILITY[v].hint}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-        {trip.visibility === "private" ? (
-          <p className={styles.hint}>
-            A private trip has no link to share. Make it visible to followers or everyone first.
-          </p>
-        ) : (
-          <button
-            type="button"
-            className={styles.copy}
-            onClick={() => void copy()}
-            disabled={!shareUrl}
-          >
-            {copied ? <CheckIcon size={16} /> : <LinkIcon size={16} />}
-            {copied ? "Copied" : "Copy link"}
-          </button>
-        )}
-      </div>
-    </Dialog>
-  );
-}
 
 const COVER_MAX_BYTES = 10 * 1024 * 1024;
 const COVER_ACCEPT = "image/jpeg,image/png,.jpg,.jpeg,.png";

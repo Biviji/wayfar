@@ -9,10 +9,11 @@ interface SwitchProps {
   children: ReactNode;
   id?: string;
   title?: string;
+  className?: string;
 }
 
 /** On/off switch with its label (board AddActivity "Show on the route map"). */
-export function Switch({ checked, onChange, children, id, title }: SwitchProps) {
+export function Switch({ checked, onChange, children, id, title, className }: SwitchProps) {
   return (
     <button
       id={id}
@@ -20,7 +21,7 @@ export function Switch({ checked, onChange, children, id, title }: SwitchProps) 
       role="switch"
       aria-checked={checked}
       title={title}
-      className={styles.switch}
+      className={className ? `${styles.switch} ${className}` : styles.switch}
       onClick={() => onChange(!checked)}
     >
       <span className={styles.track} aria-hidden="true">

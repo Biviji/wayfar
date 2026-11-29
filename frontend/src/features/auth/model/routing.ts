@@ -18,3 +18,25 @@ export function safeNext(next: string | null | undefined): string | null {
     return null;
   return next;
 }
+
+const AFTER_SIGNUP = "wayfar.after-signup";
+
+/** Where to land once sign-up is finished (e.g. back on the invite that brought them). */
+export function rememberAfterSignup(path: string) {
+  try {
+    sessionStorage.setItem(AFTER_SIGNUP, path);
+  } catch {
+    /* storage blocked: they land on the default page */
+  }
+}
+
+/** The remembered page (once), if it is a same-site path. */
+export function takeAfterSignup(): string | null {
+  try {
+    const path = sessionStorage.getItem(AFTER_SIGNUP);
+    sessionStorage.removeItem(AFTER_SIGNUP);
+    return safeNext(path);
+  } catch {
+    return null;
+  }
+}

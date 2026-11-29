@@ -10,7 +10,7 @@ import { useProfile } from "@/features/profile";
 import { EntryRequirementsPanel, TripHeader, useTrip, type Trip } from "@/features/trips";
 import { ApiError } from "@/shared/api/client";
 import { smoothly, useViewTransitionName } from "@/shared/lib/viewTransition";
-import { ArrowLeftIcon } from "@/shared/ui/icons";
+import { ArrowLeftIcon, LockIcon } from "@/shared/ui/icons";
 import { SlidingIndicator } from "@/shared/ui/SlidingIndicator";
 import { AlertIcon, MapIcon, Skeleton, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 import styles from "./tripPage.module.css";
@@ -94,16 +94,23 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
       : "The trip and its notes",
     ...(booked ? [`${plural(booked, "booking")} (flights, stays and tickets)`] : []),
   ];
+  const owner = t.role === "owner";
+  // the trip's public address is on its owner's profile
   const shareUrl =
-    me.data && typeof window !== "undefined"
+    owner && me.data && typeof window !== "undefined"
       ? `${window.location.origin}/u/${me.data.username}/trips/${t.id}`
       : null;
 
   const base = `/trips/${t.id}`;
+  // documents and the journal are the owner's own; companions share the schedule
   const tabs = [
     { href: base, label: "Schedule" },
-    { href: `${base}/documents`, label: "Documents" },
-    { href: `${base}/journal`, label: "Journal" },
+    ...(owner
+      ? [
+          { href: `${base}/documents`, label: "Documents" },
+          { href: `${base}/journal`, label: "Journal" },
+        ]
+      : []),
   ];
 
   return (
@@ -139,6 +146,8 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
               <div key={k} hidden={k !== current}>
                 {k === "schedule" ? (
                   <TripScheduleTab tripId={tripId} />
+                ) : !owner ? (
+                  <OwnersOnly trip={t} />
                 ) : k === "documents" ? (
                   <DocumentsView tripId={tripId} />
                 ) : (
@@ -172,7 +181,24 @@ export function TripScheduleTab({ tripId }: { tripId: string }) {
   return <Schedule trip={trip.data} />;
 }
 
+/** A companion on the Documents or Journal address: those stay with the trip's owner. */
+function OwnersOnly({ trip }: { trip: Trip }) {
+  return (
+    <StatusScreen
+      framed
+      headingLevel={2}
+      icon={<LockIcon size={24} />}
+      title="This part is private"
+      actions={[{ label: "See the schedule", href: `/trips/${trip.id}`, primary: true }]}
+    >
+      Documents and the journal stay with {trip.owner_name ?? "the trip's owner"}. You share the
+      schedule and bookings.
+    </StatusScreen>
+  );
+}
+
 function Schedule({ trip }: { trip: Trip }) {
+  const readOnly = trip.role === "viewer";
   if (!trip.start_date || !trip.end_date) {
     return (
       <StatusScreen
@@ -180,13 +206,24 @@ function Schedule({ trip }: { trip: Trip }) {
         headingLevel={2}
         icon={<MapIcon />}
         title="Add dates to see the schedule"
-        actions={[{ label: "Add dates", href: `/trips/${trip.id}/edit`, primary: true }]}
+        actions={
+          readOnly ? [] : [{ label: "Add dates", href: `/trips/${trip.id}/edit`, primary: true }]
+        }
       >
-        The schedule shows your days week by week once the trip has dates.
+        {readOnly
+          ? "The schedule shows the days week by week once the trip has dates."
+          : "The schedule shows your days week by week once the trip has dates."}
       </StatusScreen>
     );
   }
-  return <ScheduleView tripId={trip.id} start={trip.start_date} end={trip.end_date} />;
+  return (
+    <ScheduleView
+      tripId={trip.id}
+      start={trip.start_date}
+      end={trip.end_date}
+      readOnly={readOnly}
+    />
+  );
 }
 
 /** The Journal tab: a row per day, with the day's planned places as suggestions. */

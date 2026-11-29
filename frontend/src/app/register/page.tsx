@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { RegisterForm } from "@/features/auth";
 import { ASIDES, AuthLayout, TopLink } from "@/widgets/auth-layout";
 
@@ -13,7 +14,9 @@ export default function Page() {
       topBar={<TopLink text="Already have an account?" href="/login" label="Log in" />}
       contentPadding="8px 16px 40px"
     >
-      <RegisterForm />
+      <Suspense>
+        <RegisterForm />
+      </Suspense>
     </AuthLayout>
   );
 }

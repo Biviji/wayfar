@@ -37,8 +37,19 @@ const summary = (t: Trip): PlanTrip => ({
   dates: t.start_date && t.end_date ? formatTripDates(t.start_date, t.end_date) : "No dates yet",
 });
 
-/** Loads one of your trips, with the loading, missing and error states of these steps. */
-function WithTrip({ tripId, children }: { tripId: string; children: (trip: Trip) => ReactNode }) {
+/**
+ * Loads one of your trips, with the loading, missing and error states of these steps.
+ * `editing`: a step for changing the trip, closed to companions who can only view.
+ */
+function WithTrip({
+  tripId,
+  editing = false,
+  children,
+}: {
+  tripId: string;
+  editing?: boolean;
+  children: (trip: Trip) => ReactNode;
+}) {
   const trip = useTrip(tripId);
   if (trip.isPending) {
     return (
@@ -71,18 +82,32 @@ function WithTrip({ tripId, children }: { tripId: string; children: (trip: Trip)
       </StatusScreen>
     );
   }
+  if (editing && trip.data.role === "viewer") {
+    return (
+      <StatusScreen
+        framed
+        icon={<MapIcon />}
+        title="You can view this trip"
+        actions={[{ label: "See the schedule", href: `/trips/${tripId}`, primary: true }]}
+      >
+        {trip.data.owner_name ?? "The owner"} shared it with you to view. Ask them for edit access
+        to change plans and bookings.
+      </StatusScreen>
+    );
+  }
   return <>{children(trip.data)}</>;
 }
 
 /** Step 2, board Organize. */
 export function TripOrganizePage({ tripId }: { tripId: string }) {
   return (
-    <WithTrip tripId={tripId}>
+    <WithTrip tripId={tripId} editing>
       {(t) => (
         <OrganizeView
           trip={summary(t)}
           entry={<EntryRequirementsPanel trip={t} documents />}
-          documents={<DocumentsView tripId={t.id} section />}
+          // a trip's uploaded documents are its owner's own
+          documents={t.role === "owner" ? <DocumentsView tripId={t.id} section /> : undefined}
         />
       )}
     </WithTrip>
@@ -91,7 +116,11 @@ export function TripOrganizePage({ tripId }: { tripId: string }) {
 
 /** Step 3, board Plan. */
 export function TripPlanPage({ tripId }: { tripId: string }) {
-  return <WithTrip tripId={tripId}>{(t) => <Plan trip={t} />}</WithTrip>;
+  return (
+    <WithTrip tripId={tripId} editing>
+      {(t) => <Plan trip={t} />}
+    </WithTrip>
+  );
 }
 
 function Plan({ trip }: { trip: Trip }) {

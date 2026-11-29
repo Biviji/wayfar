@@ -63,6 +63,5 @@ export const config = {
     "/search/:path*",
     "/notifications/:path*",
     "/u/:path*",
-    "/invite/:path*",
   ],
 };

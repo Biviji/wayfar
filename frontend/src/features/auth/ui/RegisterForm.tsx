@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import {
@@ -38,12 +38,14 @@ export function RegisterForm() {
   const me = useMe();
   const signUp = useRegister();
   const [serverAlert, setServerAlert] = useState<string | null>(null);
+  // an invite link sends the invited address along (?email=), so the account matches it
+  const invited = useSearchParams().get("email")?.trim().slice(0, 320) ?? "";
 
   const { register, handleSubmit, setError, control, formState } = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
     mode: "onTouched",
     reValidateMode: "onChange",
-    defaultValues: { name: "", email: "", password: "", acceptTerms: false, marketing: false },
+    defaultValues: { name: "", email: invited, password: "", acceptTerms: false, marketing: false },
   });
   const { errors } = formState;
   const password = useWatch({ control, name: "password" });

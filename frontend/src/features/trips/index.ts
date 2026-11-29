@@ -6,3 +6,4 @@ export { MyTripsView } from "./ui/MyTripsView";
 export { NewTripView } from "./ui/NewTripView";
 export { ProfileTrips } from "./ui/ProfileTrips";
 export { TripView, VisaPanel as EntryRequirementsPanel, type UploadedFile } from "./ui/TripView";
+export { AcceptInviteCard, type InviteViewer } from "./ui/AcceptInviteCard";

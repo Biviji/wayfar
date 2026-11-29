@@ -109,7 +109,7 @@ export function TripView({
   }
 
   const t = trip.data;
-  if (!t.is_mine) {
+  if (!t.role) {
     // someone else's trip: no passport, visa, notes or controls
     return (
       <div className={styles.page}>
@@ -170,7 +170,10 @@ function TravelOverview({
   files?: UploadedFile[];
 }) {
   const [tab, setTab] = useState<Tab>("overview");
-  const docs = documentRows(trip, travel, passportExpiry, files);
+  const owner = trip.role === "owner";
+  // the trip's uploaded files are the owner's; companions keep their own checklist
+  const docs = documentRows(trip, travel, passportExpiry, owner ? files : undefined);
+  const viewer = trip.role === "viewer";
   const tripHref = `/trips/${trip.id}`;
   const tabButton = (id: Tab, label: string) => (
     <button
@@ -204,14 +207,17 @@ function TravelOverview({
         <nav className={styles.tabs} aria-label="Trip sections">
           {tabButton("overview", "Overview")}
           {tabButton("documents", "Documents")}
-          <Link href={`${tripHref}/plan`} className={styles.tab}>
+          {/* viewers read the plan on the trip's schedule; the planning steps are for editing */}
+          <Link href={viewer ? tripHref : `${tripHref}/plan`} className={styles.tab}>
             Itinerary
           </Link>
-          <Link href={`${tripHref}/organize`} className={styles.tab}>
-            Bookings
-          </Link>
+          {viewer ? null : (
+            <Link href={`${tripHref}/organize`} className={styles.tab}>
+              Bookings
+            </Link>
+          )}
         </nav>
-        <TripMenu trip={trip} boxed />
+        {owner ? <TripMenu trip={trip} boxed /> : null}
       </div>
 
       {tab === "overview" ? (
@@ -225,7 +231,7 @@ function TravelOverview({
         </div>
       ) : (
         <div className={styles.travelGrid} data-step-content>
-          {documents ?? <EssentialDocuments rows={docs} />}
+          {(owner ? documents : null) ?? <EssentialDocuments rows={docs} />}
           <VisaPanel trip={trip} documents />
         </div>
       )}
@@ -491,6 +497,9 @@ function TravelChecklist({
   );
 }
 
+/** "Just you", or how many are travelling (the owner and companions). */
+const travellers = (t: Trip) => (t.companions ? plural(t.companions + 1, "traveller") : "Just you");
+
 function ShareCard({ trip }: { trip: Trip }) {
   const v = VISIBILITY[trip.visibility];
   return (
@@ -506,14 +515,17 @@ function ShareCard({ trip }: { trip: Trip }) {
           Share trip
         </h2>
         <p className={styles.muted} style={{ fontSize: 13, color: "var(--text)" }}>
+          {trip.companions
+            ? `${plural(trip.companions, "companion")} on this trip. `
+            : "Invite companions to plan it with you. "}
           <strong style={{ color: "var(--ink)" }}>{v.label}</strong> · {v.hint}.
           {trip.state === "draft" && trip.visibility !== "private"
             ? " Drafts stay hidden until they have dates."
             : ""}
         </p>
       </div>
-      <Link href={`/trips/${trip.id}/edit`} className={styles.secondary}>
-        Who can see it
+      <Link href={`/trips/${trip.id}?dialog=share`} className={styles.secondary}>
+        {trip.role === "owner" ? "Invite people" : "Who's on it"}
       </Link>
     </section>
   );
@@ -569,7 +581,7 @@ function Hero({ trip, travel, docs }: { trip: Trip; travel?: TravelFacts; docs?:
             </Link>
           ) : null}
         </div>
-        {trip.is_mine && !docs ? <TripMenu trip={trip} /> : null}
+        {trip.role === "owner" && !docs ? <TripMenu trip={trip} /> : null}
       </div>
       {docs ? (
         <TravelFactsList trip={trip} travel={travel} docs={docs} />
@@ -582,8 +594,8 @@ function Hero({ trip, travel, docs }: { trip: Trip; travel?: TravelFacts; docs?:
             value={trip.days ? plural(trip.days, "day") : "Not set"}
           />
           <Fact icon={<ClockIcon size={16} />} label="When" value={when} />
-          {trip.is_mine ? (
-            <Fact icon={<UsersIcon size={16} />} label="Travellers" value="Just you" />
+          {trip.role ? (
+            <Fact icon={<UsersIcon size={16} />} label="Travellers" value={travellers(trip)} />
           ) : null}
         </dl>
       )}
@@ -626,7 +638,7 @@ function TravelFactsList({
           value={trip.days ? plural(trip.days, "day") : "Not set"}
         />
       )}
-      <Fact icon={<UsersIcon size={16} />} label="Travellers" value="Just you" />
+      <Fact icon={<UsersIcon size={16} />} label="Travellers" value={travellers(trip)} />
       <Fact
         icon={<DocIcon size={16} />}
         label={open === 0 ? "Documents ready" : "Documents"}
