@@ -159,3 +159,11 @@ def any_photo_file(
     if photo is None or photo.trip_id != trip_id:
         raise ApiError(404, "photo_not_found", "This photo doesn't exist any more.")
     return storage.read(photo.storage_key), photo.file_type
+
+
+def remove_all(db: Session, trip_id: str) -> None:
+    """A trip's whole journal, when its owner deletes their account and the trip goes to a
+    companion. Only the rows: the photos go with the owner's folder. Not committed."""
+    for model in (JournalPhoto, JournalDay):
+        for row in db.scalars(select(model).where(model.trip_id == trip_id)):
+            db.delete(row)

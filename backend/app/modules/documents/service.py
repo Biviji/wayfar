@@ -133,3 +133,20 @@ def file_of(
     """The stored file (None if it's gone), its type and the name to download it as."""
     doc = _own(db, owner_id, trip_id, doc_id)
     return storage.read(doc.storage_key), doc.file_type, doc.filename
+
+
+# ---------------- for the account module ----------------
+
+
+def remove_all(db: Session, trip_id: str) -> None:
+    """Every document of a trip, when its owner deletes their account and the trip goes to a
+    companion. Only the rows: the files go with the owner's folder. Not committed."""
+    for doc in db.scalars(select(TripDocument).where(TripDocument.trip_id == trip_id)):
+        db.delete(doc)
+
+
+def count_for(db: Session, trip_ids: list[str]) -> int:
+    if not trip_ids:
+        return 0
+    stmt = select(func.count()).where(TripDocument.trip_id.in_(trip_ids))
+    return db.scalar(stmt) or 0

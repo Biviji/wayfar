@@ -162,7 +162,7 @@ def test_deleting_a_trip_or_account_removes_its_files(
     ).json()["id"]
     add_doc(client, second, files.pdf())
     assert len(stored()) == 1
-    res = client.request("DELETE", "/auth/me", json={"password": "travel2026"})
+    res = client.request("DELETE", "/account", json={"password": "travel2026"})
     assert res.status_code == 204, res.text
     assert stored() == []
 

@@ -487,3 +487,34 @@ def avatar_of(db: Session, storage: Storage, username: str) -> bytes | None:
     """Anyone logged in may see a profile photo, like the rest of a profile."""
     profile = by_username(db, username)
     return storage.read(profile.avatar_key) if profile.avatar_key else None
+
+
+# ---------------- for the account module ----------------
+
+
+def follower_count(db: Session, user_id: str) -> int:
+    stmt = select(func.count()).where(Follow.followee_id == user_id)
+    return db.scalar(stmt) or 0
+
+
+def follow_lists(db: Session, user_id: str) -> tuple[list[str], list[str]]:
+    """Usernames of (followers, following), for the traveller's data export."""
+
+    followers = (
+        select(PublicProfile.username)
+        .join(Follow, Follow.follower_id == PublicProfile.user_id)
+        .where(Follow.followee_id == user_id)
+    )
+    following = (
+        select(PublicProfile.username)
+        .join(Follow, Follow.followee_id == PublicProfile.user_id)
+        .where(Follow.follower_id == user_id)
+    )
+    return (
+        list(db.scalars(followers.order_by(PublicProfile.username))),
+        list(db.scalars(following.order_by(PublicProfile.username))),
+    )
+
+
+def profile_of(db: Session, user_id: str) -> PublicProfile | None:
+    return db.get(PublicProfile, user_id)

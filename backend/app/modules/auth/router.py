@@ -5,13 +5,11 @@ from fastapi.responses import RedirectResponse
 
 from app.core.config import get_settings
 from app.core.db import DbSession
-from app.core.storage import Storage, get_storage, user_folder
 from app.modules.auth import oauth, service
 from app.modules.auth.models import User
 from app.modules.auth.schemas import (
     AccountUpdateIn,
     ChangePasswordIn,
-    DeleteAccountIn,
     ForgotPasswordIn,
     LoginIn,
     RegisterIn,
@@ -86,21 +84,6 @@ def change_password(
     data: ChangePasswordIn, user: CurrentUser, db: DbSession, token: SessionToken = None
 ) -> None:
     service.change_password(db, user, data.current_password, data.new_password, token)
-
-
-@router.delete("/me", status_code=status.HTTP_204_NO_CONTENT)
-def delete_me(
-    data: DeleteAccountIn,
-    response: Response,
-    user: CurrentUser,
-    db: DbSession,
-    storage: Annotated[Storage, Depends(get_storage)],
-) -> None:
-    user_id = user.id
-    service.delete_account(db, user, data.password)
-    # the account's uploaded files go with it (all kept under the account's folder)
-    storage.delete_folder(user_folder(user_id))
-    response.delete_cookie(get_settings().session_cookie, path="/")
 
 
 @router.post("/verify-email", response_model=UserOut)

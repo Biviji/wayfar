@@ -384,3 +384,19 @@ def feed(db: Session, viewer: User, limit: int = FEED_LIMIT) -> list[ActivityOut
                 )
     found.sort(key=lambda a: a.at, reverse=True)
     return found[:limit]
+
+
+# ---------------- for the account module ----------------
+
+
+def remove_all(db: Session, trip_id: str) -> None:
+    """Likes and comments of a recap that is taken down (its owner deleted their account and
+    the trip went to a companion). Not committed."""
+    db.execute(delete(TripLike).where(TripLike.trip_id == trip_id))
+    db.execute(delete(TripComment).where(TripComment.trip_id == trip_id))
+
+
+def comments_by(db: Session, user_id: str) -> list[TripComment]:
+    """Everything this traveller wrote under recaps, oldest first (their data export)."""
+    stmt = select(TripComment).where(TripComment.author_id == user_id)
+    return list(db.scalars(stmt.order_by(TripComment.created_at)))

@@ -3,7 +3,7 @@
 from datetime import UTC, date, datetime, timedelta
 from typing import Literal
 
-from sqlalchemy import func, select
+from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
@@ -478,3 +478,53 @@ def decline_invite(db: Session, token: str) -> None:
     record, _ = _open_invite(db, token)
     db.delete(record)
     db.commit()
+
+
+# ---------------- when an owner deletes their account (the account module) ----------------
+
+
+def joined(db: Session, user_id: str) -> list[Trip]:
+    """The trips this traveller is a companion on."""
+    ids = select(TripMember.trip_id).where(TripMember.user_id == user_id)
+    return _ordered(list(db.scalars(select(Trip).where(Trip.id.in_(ids)))))
+
+
+def companion_count(db: Session, trip_id: str) -> int:
+    return db.scalar(select(func.count()).where(TripMember.trip_id == trip_id)) or 0
+
+
+def heir(db: Session, trip: Trip) -> TripMember | None:
+    """Who a trip goes to when its owner leaves: the editor who joined first, else the viewer
+    who joined first; None for a trip without companions."""
+    rank = case((TripMember.role == "editor", 0), else_=1)
+    return db.scalar(
+        select(TripMember)
+        .where(TripMember.trip_id == trip.id)
+        .order_by(rank, TripMember.created_at)
+        .limit(1)
+    )
+
+
+def hand_over(db: Session, trip: Trip, heir: TripMember, old_owner: User) -> None:
+    """The owner is leaving Wayfar and the trip stays with `heir`, who becomes its owner. What
+    was only the old owner's goes (the caller removes their documents and journal; here their
+    cover photo and the published recap), and the trip is private until the new owner decides
+    otherwise. Not committed; the old owner's files are deleted with their folder."""
+    new_owner = auth.users_by_id(db, [heir.user_id])[heir.user_id]
+    trip.owner_id = heir.user_id
+    trip.cover_key = None
+    trip.published_at = None
+    trip.visibility = "private"
+    db.delete(heir)
+    link = f"{get_settings().frontend_url}/trips/{trip.id}"
+    mail.send(
+        db,
+        new_owner.email,
+        f"{trip.title} is yours now",
+        f"Hi {new_owner.name},\n\n"
+        f"{old_owner.name} deleted their Wayfar account, so {trip.title} is now yours: you "
+        "can change it, invite people and remove them.\n\n"
+        "The plan and bookings are all still there. Their documents, journal and cover photo "
+        "were deleted with their account, and the trip is private for now.\n\n"
+        f"{link}\n\n— Wayfar",
+    )

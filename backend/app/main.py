@@ -8,6 +8,7 @@ from app.core.body_limit import BodyLimit
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers, problem_response
 from app.core.uploads import MAX_BYTES
+from app.modules.account.router import router as account_router
 from app.modules.auth.router import router as auth_router
 from app.modules.bookings.router import router as bookings_router
 from app.modules.documents.router import router as documents_router
@@ -75,6 +76,7 @@ def create_app() -> FastAPI:
         return response
 
     app.include_router(auth_router)
+    app.include_router(account_router)
     app.include_router(profile_router)
     app.include_router(people_router)
     app.include_router(trips_router)

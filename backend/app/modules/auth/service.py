@@ -376,14 +376,16 @@ def update_account(db: Session, user: User, marketing_opt_in: bool | None) -> Us
     return user
 
 
-def delete_account(db: Session, user: User, password: str) -> None:
-    """Removes the account; trips, profile, follows and sessions go with it (ON DELETE CASCADE).
-    The password is asked again; an account without one (Google only) is confirmed by the
-    dialog alone."""
+def confirm_deletion(db: Session, user: User, password: str) -> None:
+    """Before an account is deleted (the account module): the password is asked again; an
+    account without one (Google only) is confirmed by the dialog alone."""
     if user.password_hash is not None:
         _confirm_password(db, user, password, "password")
+
+
+def remove(db: Session, user: User) -> None:
+    """The account and everything that hangs off it (ON DELETE CASCADE). Not committed."""
     db.delete(user)
-    db.commit()
 
 
 # ---------------- for other modules ----------------

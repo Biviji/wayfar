@@ -105,13 +105,13 @@ def test_a_right_password_resets_the_wrong_guess_count() -> None:
     ready(here)
     wrong = {"password": "guess12345"}
     for _ in range(9):
-        assert here.request("DELETE", "/auth/me", json=wrong).status_code == 400
+        assert here.request("DELETE", "/account", json=wrong).status_code == 400
     ok = here.post(
         "/auth/password", json={"current_password": PASSWORD, "new_password": "Mountains2027"}
     )
     assert ok.status_code == 204
     # counting starts again, so one more slip doesn't lock the account
-    assert here.request("DELETE", "/auth/me", json=wrong).status_code == 400
+    assert here.request("DELETE", "/account", json=wrong).status_code == 400
     assert here.get("/auth/me").status_code == 200
 
 
@@ -121,9 +121,9 @@ def test_delete_account_removes_everything(client: TestClient) -> None:
     client.put("/saved/destinations/GE")
     handle = client.get("/people/me").json()["username"]
 
-    wrong = client.request("DELETE", "/auth/me", json={"password": "wrong-pass1"})
+    wrong = client.request("DELETE", "/account", json={"password": "wrong-pass1"})
     assert wrong.status_code == 400
-    res = client.request("DELETE", "/auth/me", json={"password": PASSWORD})
+    res = client.request("DELETE", "/account", json={"password": PASSWORD})
     assert res.status_code == 204
     assert client.get("/auth/me").status_code == 401
 

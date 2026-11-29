@@ -162,7 +162,7 @@ def test_a_google_only_account_can_set_a_password_and_be_deleted(client: TestCli
         "g-2", "ana@example.com", True, "Ana"
     )
     sign_in(other)
-    assert other.request("DELETE", "/auth/me", json={}).status_code in (200, 204)
+    assert other.request("DELETE", "/account", json={}).status_code in (200, 204)
     assert other.get("/auth/me").status_code == 401
 
 
