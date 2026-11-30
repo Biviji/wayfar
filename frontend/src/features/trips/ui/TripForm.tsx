@@ -15,7 +15,9 @@ import { DateRangePicker } from "@/shared/ui/DateRangePicker";
 import { describedBy, Field, FormAlert, inputClassName } from "@/shared/ui/form";
 import { ArrowLeftIcon, CalendarIcon, InfoIcon, PinIcon, UsersIcon } from "@/shared/ui/icons";
 import { Stepper } from "@/shared/ui/Stepper";
-import { useCreateTrip, useUpdateTrip, type Trip } from "../api/trips";
+import { useQueryClient } from "@tanstack/react-query";
+import { inviteAll } from "../api/companions";
+import { tripKeys, useCreateTrip, useUpdateTrip, type Trip } from "../api/trips";
 import { formatRange, plural, tripSteps, VISIBILITY } from "../model/format";
 import {
   NOTES_MAX,
@@ -23,6 +25,7 @@ import {
   type TripFormData,
   type TripFormValues,
 } from "../model/tripForm";
+import { CompanionsField } from "./CompanionsField";
 import styles from "./trips.module.css";
 
 const FIELD_MAP: Record<string, keyof TripFormValues> = {
@@ -35,16 +38,21 @@ const FIELD_MAP: Record<string, keyof TripFormValues> = {
 
 /**
  * Board Main (create trip) + TripFormErrors. With `trip` it edits that trip instead.
- * `initial` pre-fills a new trip, e.g. the destination from the visa check.
+ * `initial` pre-fills a new trip, e.g. the destination from the visa check. A new trip also
+ * takes companions (`you` is the logged-in traveller, for the "You" chip).
  */
 export function TripForm({
   trip,
   initial,
+  you,
 }: {
   trip?: Trip;
   initial?: { destination?: string | null; start?: string | null; end?: string | null };
+  you?: { name: string; email: string };
 }) {
   const router = useRouter();
+  const qc = useQueryClient();
+  const [companions, setCompanions] = useState<string[]>([]);
   const create = useCreateTrip();
   const update = useUpdateTrip(trip?.id ?? "");
   const countries = useCountries();
@@ -100,9 +108,19 @@ export function TripForm({
         const saved = trip
           ? await update.mutateAsync(body)
           : await create.mutateAsync({ ...body, planning_done: false });
-        toast(trip ? "Trip saved" : v.draft ? "Draft saved" : "Trip created", {
-          afterNavigation: true,
-        });
+        let failed: string[] = [];
+        if (!trip && companions.length) {
+          failed = await inviteAll(saved.id, companions);
+          void qc.invalidateQueries({ queryKey: tripKeys.one(saved.id) });
+        }
+        const sent = companions.length - failed.length;
+        const done = trip ? "Trip saved" : v.draft ? "Draft saved" : "Trip created";
+        const invites = failed.length
+          ? ` · We couldn't invite ${failed.join(", ")}. Try again from Share.`
+          : sent
+            ? ` · ${sent === 1 ? "Invite" : `${sent} invites`} sent`
+            : "";
+        toast(done + invites, { afterNavigation: true });
         // a new dated trip goes on to step 2; drafts and edits go back to the trip
         router.push(!trip && !v.draft ? `/trips/${saved.id}/organize` : `/trips/${saved.id}`);
       } catch (error) {
@@ -132,7 +150,7 @@ export function TripForm({
             <p className={styles.lead}>
               {trip
                 ? "Change the destination, dates, name or who can see it."
-                : "Add a destination and travel dates. We'll check the visa rules for your passport."}
+                : "Add a destination, travel dates and companions. We'll check the visa rules for your passport."}
             </p>
           </div>
         </div>
@@ -235,6 +253,15 @@ export function TripForm({
             }}
           />
 
+          {!trip ? (
+            <CompanionsField
+              you={you?.name}
+              ownEmail={you?.email}
+              value={companions}
+              onChange={setCompanions}
+            />
+          ) : null}
+
           <Field id="trip-title" label="Trip name" error={errors.title?.message}>
             <input
               id="trip-title"
@@ -316,7 +343,9 @@ export function TripForm({
               {start && end ? formatRange(start, end) : "No dates yet"}
             </span>
             <span className={styles.metaLine}>
-              <UsersIcon size={14} /> Just you · {VISIBILITY[visibility ?? "private"].label}
+              <UsersIcon size={14} />{" "}
+              {companions.length ? plural(companions.length + 1, "traveller") : "Just you"} ·{" "}
+              {VISIBILITY[visibility ?? "private"].label}
             </span>
             <p className={styles.note}>
               <InfoIcon size={14} />

@@ -114,3 +114,16 @@ export function useDeclineInvite(token: string) {
     mutationFn: () => api<void>(`${inviteUrl(token)}/decline`, { method: "POST" }),
   });
 }
+
+/**
+ * The invites picked on the create form, sent once the trip exists. Each is its own request,
+ * so one bad address doesn't stop the others; answers the addresses that failed.
+ */
+export async function inviteAll(tripId: string, emails: string[]): Promise<string[]> {
+  const results = await Promise.allSettled(
+    emails.map((email) =>
+      api<TripPeople>(`${trip(tripId)}/invites`, { body: { email, role: "editor" } }),
+    ),
+  );
+  return emails.filter((_, i) => results[i]?.status === "rejected");
+}

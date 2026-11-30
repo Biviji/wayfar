@@ -93,3 +93,28 @@ test("an invite link for someone without an account", async ({ browser }) => {
   await owner.context.close();
   await guest.close();
 });
+
+test("add companions while creating a trip: they get an invite", async ({ browser }) => {
+  const owner = await traveller(browser, "Viktoria Ivanova", "creator");
+  const ann = await traveller(browser, "Ann Lee", "annnew");
+  const page = owner.page;
+  await page.goto(`/trips/new?to=JP&depart=${day(30)}&return=${day(44)}`);
+
+  const companions = page.getByRole("group", { name: "Companions" });
+  await expect(companions.getByText("You", { exact: true })).toBeVisible();
+  await companions.getByRole("button", { name: "Add" }).click();
+  const email = companions.getByLabel("Companion's email address");
+  await email.fill("not-an-email");
+  await email.press("Enter");
+  await expect(companions.getByRole("alert")).toHaveText(/full email address/);
+  await email.fill(ann.email);
+  await email.press("Enter");
+  await expect(companions.getByRole("button", { name: `Remove ${ann.email}` })).toBeVisible();
+  await expect(page.getByLabel("Trip summary").getByText(/2 travellers/)).toBeVisible();
+
+  await page.getByRole("button", { name: "Save and continue" }).click();
+  await expect(page).toHaveURL(/\/organize$/);
+  await expect(page.getByText(/Invite sent/)).toBeVisible();
+  // the email reached Ann
+  await inviteLink(owner.context.request, ann.email);
+});

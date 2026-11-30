@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { NewTripView } from "@/features/trips";
+import { TripCreatePage } from "@/widgets/trip-flow";
 
 export const metadata: Metadata = { title: "Create a trip" };
 
@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Create a trip" };
 export default function Page() {
   return (
     <Suspense>
-      <NewTripView />
+      <TripCreatePage />
     </Suspense>
   );
 }
