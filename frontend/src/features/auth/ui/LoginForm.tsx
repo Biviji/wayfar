@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { IS_DEMO } from "@/shared/config/demo";
 import { toast } from "@/shared/lib/toast";
 import {
   Checkbox,
@@ -13,6 +14,7 @@ import {
   FormAlert,
   inputClassName,
   PasswordInput,
+  SecondaryButton,
   SubmitButton,
 } from "@/shared/ui/form";
 import { CardHeading, FormCard } from "@/shared/ui/FormCard";
@@ -21,6 +23,9 @@ import { applyServerErrors, fixSummary } from "@/shared/lib/formErrors";
 import { nextStepPath, safeNext } from "../model/routing";
 import { loginSchema, type LoginValues } from "../model/validation";
 import { LockIcon, MailIcon, OrDivider, SocialButtons, oauthErrorMessage } from "./parts";
+
+/** The live demo's ready-made account (backend scripts/seed_demo.py, made afresh on each start). */
+const DEMO_ACCOUNT = { email: "lena.weber@example.com", password: "Travel2026!" };
 
 export function LoginForm() {
   const router = useRouter();
@@ -33,7 +38,10 @@ export function LoginForm() {
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     mode: "onTouched",
-    defaultValues: { email: params.get("email") ?? "", password: "", remember: true },
+    defaultValues:
+      IS_DEMO && params.get("demo") === "1"
+        ? { ...DEMO_ACCOUNT, remember: true }
+        : { email: params.get("email") ?? "", password: "", remember: true },
   });
   const { register, handleSubmit, setError, control, formState } = form;
   const { errors } = formState;
@@ -133,6 +141,18 @@ export function LoginForm() {
       </div>
 
       <SubmitButton loading={login.isPending}>Log in</SubmitButton>
+      {IS_DEMO ? (
+        <SecondaryButton
+          disabled={login.isPending}
+          onClick={() => {
+            form.setValue("email", DEMO_ACCOUNT.email);
+            form.setValue("password", DEMO_ACCOUNT.password);
+            void onSubmit();
+          }}
+        >
+          Log in as the demo traveller
+        </SecondaryButton>
+      ) : null}
 
       <div style={{ textAlign: "center", fontSize: 12, color: "var(--text)" }}>
         Don&apos;t have an account?{" "}

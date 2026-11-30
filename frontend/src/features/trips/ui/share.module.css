@@ -412,3 +412,31 @@ button.linkHead {
     flex: 1;
   }
 }
+
+/* the live demo: copy an invite's link instead of emailing it */
+.linkButton {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  font:
+    600 12px var(--font-inter),
+    Inter,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.linkButton:hover {
+  background: var(--accent-soft);
+}
+.linkButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.linkButton:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}

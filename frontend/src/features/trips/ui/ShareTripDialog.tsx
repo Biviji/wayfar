@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ApiError } from "@/shared/api/client";
+import { IS_DEMO } from "@/shared/config/demo";
 import { toast } from "@/shared/lib/toast";
 import { Dialog } from "@/shared/ui/Dialog";
 import { Dropdown } from "@/shared/ui/Dropdown";
@@ -203,9 +204,10 @@ function InviteForm({ tripId }: { tripId: string }) {
     invite.mutate(
       { email: value, role },
       {
-        onSuccess: () => {
+        onSuccess: (people) => {
           setEmail("");
-          toast(`Invite sent to ${value.toLowerCase()}`);
+          if (people.invite_link) void copyInviteLink(people.invite_link, value.toLowerCase());
+          else toast(`Invite sent to ${value.toLowerCase()}`);
         },
         onError: (err) =>
           setError(
@@ -340,9 +342,21 @@ function PersonRow({
   );
 }
 
+/** The live demo sends no email: the owner gets the invite link to send themselves. */
+async function copyInviteLink(link: string, email: string) {
+  try {
+    await navigator.clipboard.writeText(link);
+    toast(`This demo sends no email: the invite link for ${email} is copied. Send it to them.`);
+  } catch {
+    toast(`This demo sends no email. Use "Copy link" next to ${email}.`);
+  }
+}
+
 function InviteRow({ tripId, invite }: { tripId: string; invite: PendingInvite }) {
   const setRole = useSetRole(tripId);
   const cancel = useCancelInvite(tripId);
+  // a fresh link (the old one stops working): links are kept only as hashes
+  const relink = useInvite(tripId);
   return (
     <Row
       avatar={
@@ -351,8 +365,29 @@ function InviteRow({ tripId, invite }: { tripId: string; invite: PendingInvite }
         </span>
       }
       name={invite.email}
-      detail="Invite sent · waiting to join"
+      detail={IS_DEMO ? "Invited · waiting to join" : "Invite sent · waiting to join"}
     >
+      {IS_DEMO ? (
+        <button
+          type="button"
+          className={styles.linkButton}
+          aria-label={`Copy invite link for ${invite.email}`}
+          disabled={relink.isPending}
+          onClick={() =>
+            relink.mutate(
+              { email: invite.email, role: invite.role },
+              {
+                onSuccess: (people) => {
+                  if (people.invite_link) void copyInviteLink(people.invite_link, invite.email);
+                },
+                onError: (e) => toast(e.message),
+              },
+            )
+          }
+        >
+          Copy link
+        </button>
+      ) : null}
       <RoleMenu
         role={invite.role}
         label={`Role for ${invite.email}`}

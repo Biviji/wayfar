@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { ApiError } from "@/shared/api/client";
+import { IS_DEMO } from "@/shared/config/demo";
 import { useCountries } from "@/shared/api/countries";
 import { daysInclusive, todayIso } from "@/shared/lib/dates";
 import { toast } from "@/shared/lib/toast";
@@ -117,9 +118,11 @@ export function TripForm({
         const done = trip ? "Trip saved" : v.draft ? "Draft saved" : "Trip created";
         const invites = failed.length
           ? ` · We couldn't invite ${failed.join(", ")}. Try again from Share.`
-          : sent
-            ? ` · ${sent === 1 ? "Invite" : `${sent} invites`} sent`
-            : "";
+          : sent && IS_DEMO
+            ? " · This demo sends no email: copy their invite links from Share."
+            : sent
+              ? ` · ${sent === 1 ? "Invite" : `${sent} invites`} sent`
+              : "";
         toast(done + invites, { afterNavigation: true });
         // a new dated trip goes on to step 2; drafts and edits go back to the trip
         router.push(!trip && !v.draft ? `/trips/${saved.id}/organize` : `/trips/${saved.id}`);
