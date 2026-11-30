@@ -205,7 +205,8 @@ export const HELP_ARTICLES: HelpArticle[] = [
     topic: "trips",
     question: "Can I invite friends to plan a trip with me?",
     body: [
-      "Not yet. Planning together with companions is on the way. For now you can make a trip visible to your followers or public, so others can see it.",
+      "Yes. Open the trip and choose Share, then invite people by email. Give each one edit access (they can change the plan and bookings) or view access (they can only look). They get an email with a link to join.",
+      "Companions never see your documents or your travel profile. As the owner you can change someone's access or remove them at any time.",
     ],
     keywords: ["invite", "companion", "friend", "collaborate", "share", "together"],
   },
@@ -234,7 +235,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     topic: "documents",
     question: "Who can see my passport and documents?",
     body: [
-      "Only you. Documents are never shown on your profile or on public trips, and followers can't see them.",
+      "Only you. Documents are never shown to companions, on your profile or on public trips, and followers can't see them.",
       "Every file is checked for viruses and encrypted before it's stored. We log who opened or changed stored files, so access can be checked.",
     ],
     keywords: ["private", "secure", "encrypted", "passport", "safety", "security"],
@@ -329,6 +330,8 @@ export const HELP_ARTICLES: HelpArticle[] = [
     question: "How do I delete my account?",
     body: [
       "Go to Settings → Login & security → Delete account and confirm with your password. Your profile, trips, documents, photos, saved list and followers are deleted straight away. This can't be undone.",
+      "Before you go, Download your data in the same dialog gives you a ZIP of everything in your account.",
+      "Trips you shared stay with your companions: the first one who can edit becomes the owner, without your documents, journal and cover photo. Encrypted backups that may still hold your data are deleted within 30 days.",
     ],
     links: [{ label: "Open Settings", href: routes.settings }],
     keywords: ["close", "remove", "delete", "erase", "gdpr"],
