@@ -120,7 +120,7 @@ export function CookiePolicyScreen() {
                     {"Necessary cookies keep you logged in and the app secure. They are always on."}
                   </li>
                   <li>
-                    {"Preference and analytics cookies are off until you switch them on."}
+                    {"We don't use preference or analytics cookies. If we add any, they stay off until you switch them on."}
                   </li>
                   <li>
                     {"We don't use advertising or tracking cookies."}
@@ -164,7 +164,7 @@ export function CookiePolicyScreen() {
                     <tbody>
                       <tr>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"wf_session"}
+                          {"wayfar_session"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
                           {"Necessary"}
@@ -173,26 +173,26 @@ export function CookiePolicyScreen() {
                           {"Keeps you logged in"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Until you log out, up to 30 days"}
+                          {"Until you close the browser, or 30 days with \"Keep me logged in\". Removed when you log out"}
                         </td>
                       </tr>
                       <tr>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"wf_csrf"}
+                          {"wayfar_oauth"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
                           {"Necessary"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Protects forms from cross-site attacks"}
+                          {"Protects sign-in with Google from forged requests. Only set when you use it"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Session"}
+                          {"10 minutes"}
                         </td>
                       </tr>
                       <tr>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"wf_consent"}
+                          {"wf_consent (local storage)"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
                           {"Necessary"}
@@ -201,49 +201,49 @@ export function CookiePolicyScreen() {
                           {"Remembers your cookie choices"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"6 months, then we ask again"}
+                          {"Until you change it or clear your browser data"}
                         </td>
                       </tr>
                       <tr>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Offline storage"}
+                          {"Other local storage"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
                           {"Necessary"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Keeps trips you choose to save available offline on your device"}
+                          {"Remembers the last account used on this device, the passport you chose for visa checks, and which notifications you've seen"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Until you remove them"}
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"wf_prefs"}
-                        </td>
-                        <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Preferences"}
-                        </td>
-                        <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Remembers language, currency and display choices"}
-                        </td>
-                        <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"12 months"}
+                          {"The account's name and email are removed when you log out; the rest stays until you clear your browser data"}
                         </td>
                       </tr>
                       <tr>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"wf_analytics"}
+                          {"Session storage"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Analytics"}
+                          {"Necessary"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"Counts visits and feature use with first-party analytics, without advertising profiles"}
+                          {"Keeps your place in password reset and your last visa-check list while you browse"}
                         </td>
                         <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
-                          {"13 months"}
+                          {"Until you close the tab"}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
+                          {"MapTiler (maps)"}
+                        </td>
+                        <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
+                          {"Third party"}
+                        </td>
+                        <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
+                          {"Loads the map images. MapTiler receives your IP address and the map area shown, under its own privacy policy"}
+                        </td>
+                        <td style={{ verticalAlign: "top", padding: "10px 12px", fontSize: "13px", lineHeight: "1.55", color: "#2C323A", borderBottom: "1px solid #EEF0F3" }}>
+                          {"Not stored by us"}
                         </td>
                       </tr>
                     </tbody>
@@ -258,7 +258,7 @@ export function CookiePolicyScreen() {
                   {"3. Your choices"}
                 </h2>
                 <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.7", color: "#2C323A" }}>
-                  {"When you first visit, you can accept all, reject all, or choose by category. Rejecting is as easy as accepting, and nothing except necessary cookies is set until you choose."}
+                  {"Today we only use what's needed to run Wayfar, so there is nothing to switch on. If we add preference or analytics cookies, you'll be able to accept all, reject all or choose by category, rejecting will be as easy as accepting, and nothing except necessary cookies will be set until you choose."}
                 </p>
                 <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.7", color: "#2C323A" }}>
                   {"Change your mind at any time in "}

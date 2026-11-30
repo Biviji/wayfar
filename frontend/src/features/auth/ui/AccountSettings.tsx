@@ -177,7 +177,7 @@ export function PrivacySettings({ cookieAction }: { cookieAction?: ReactNode }) 
       {cookieAction ? (
         <>
           <div style={{ borderTop: "1px solid var(--border)" }} />
-          <Row label="Cookie preferences" text="Necessary only, or allow preferences and analytics">
+          <Row label="Cookie preferences" text="Wayfar only uses the cookies it needs to work">
             {cookieAction}
           </Row>
         </>

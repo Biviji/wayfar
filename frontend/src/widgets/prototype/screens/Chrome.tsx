@@ -124,7 +124,7 @@ export function PrototypeChrome() {
                 {"We value your privacy"}
               </span>
               <span style={{ fontSize: "13px", lineHeight: "1.55", color: "#4A5361" }}>
-                {"We use necessary cookies to keep Wayfar working. With your OK, we'd also use cookies to remember your preferences and to understand how the app is used. No advertising cookies. "}
+                {"We only use the cookies Wayfar needs to work, such as keeping you logged in. No analytics, advertising or tracking cookies. "}
                 <Link href="/cookies" style={{ color: "#1E63E9", fontWeight: "600" }} prefetch={false}>
                   {"Cookie policy"}
                 </Link>
@@ -180,7 +180,7 @@ export function PrototypeChrome() {
                 {"Strictly necessary"}
               </span>
               <span style={{ fontSize: "12px", lineHeight: "1.5", color: "#4A5361" }}>
-                {"Keep you logged in, protect forms and remember your cookie choice. The app can't work without them."}
+                {"Keep you logged in, protect sign-in and remember your cookie choice. The app can't work without them."}
               </span>
             </div>
             <span style={{ fontSize: "12px", fontWeight: "600", color: "#2E6B45", whiteSpace: "nowrap" }}>
@@ -194,7 +194,7 @@ export function PrototypeChrome() {
                 {"Preferences"}
               </span>
               <span style={{ fontSize: "12px", lineHeight: "1.5", color: "#4A5361" }}>
-                {"Remember your language, currency and display choices."}
+                {"Not used today. If we add them, they stay off until you turn them on."}
               </span>
             </div>
             <span className="ck-toggle" role="switch" tabIndex={0} aria-checked="false" aria-label="Preferences" data-cookie-toggle="preferences" style={{ width: "40px", height: "24px", borderRadius: "999px", background: "#D5DBE3", position: "relative", flexShrink: "0", cursor: "pointer", transition: "background 160ms ease" }}>
@@ -208,7 +208,7 @@ export function PrototypeChrome() {
                 {"Analytics"}
               </span>
               <span style={{ fontSize: "12px", lineHeight: "1.5", color: "#4A5361" }}>
-                {"Help us understand which features are used so we can improve them. First-party only, no advertising profiles."}
+                {"Not used today. If we add them, they stay off until you turn them on."}
               </span>
             </div>
             <span className="ck-toggle" role="switch" tabIndex={0} aria-checked="false" aria-label="Analytics" data-cookie-toggle="analytics" style={{ width: "40px", height: "24px", borderRadius: "999px", background: "#D5DBE3", position: "relative", flexShrink: "0", cursor: "pointer", transition: "background 160ms ease" }}>
