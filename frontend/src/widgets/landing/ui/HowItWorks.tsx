@@ -16,7 +16,7 @@ const steps = [
   {
     n: "03",
     title: "Plan and go",
-    text: "Build the itinerary, invite companions, save it offline.",
+    text: "Build the itinerary, invite companions, keep every booking with it.",
   },
 ];
 
@@ -30,7 +30,7 @@ const before = [
 const after = [
   "Visa answer for your passport in seconds",
   "Every booking attached to the right day",
-  "Documents encrypted and available offline",
+  "Documents encrypted, next to the trip they belong to",
   "One plan that everyone on the trip sees",
 ];
 

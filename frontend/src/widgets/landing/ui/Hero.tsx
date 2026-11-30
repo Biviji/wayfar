@@ -64,7 +64,7 @@ export function Hero() {
         <HeroActions />
 
         <span className={cn("text-xs text-muted", styles.enter)} style={delay(".85s")}>
-          Free to use · No credit card · Works offline
+          Free to use · No credit card · No ads
         </span>
       </Container>
 

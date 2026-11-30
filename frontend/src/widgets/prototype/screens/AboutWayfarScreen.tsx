@@ -92,7 +92,7 @@ export function AboutWayfarScreen() {
                 {"Your data stays yours"}
               </h2>
               <p style={{ margin: "0", fontSize: "13px", lineHeight: "1.6", color: "#4A5361" }}>
-                {"Passport details and documents are encrypted and never shared with companions or third parties."}
+                {"Documents are encrypted, and your passport details and documents are never shown to companions or anyone else. We don't sell data or show ads."}
               </p>
             </div>
             {" "}

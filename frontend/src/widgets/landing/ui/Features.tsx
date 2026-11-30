@@ -9,7 +9,7 @@ import {
   PlaneIcon,
   ShieldCheckIcon,
   UsersIcon,
-  WifiOffIcon,
+  LockIcon,
   type FlagCode,
   type PillTone,
   Pill,
@@ -135,14 +135,14 @@ function DeadlinesCard() {
       />
       <CardText
         dark
-        title="Deadlines you won't miss"
+        title="Deadlines in view"
         icon={
           <span className={cn(styles.iconTile, styles.ring, styles.nightIcon, "text-night-amber")}>
             <BellIcon size={20} />
           </span>
         }
       >
-        Reminders for visa applications, passport expiry and check-in.
+        Passport validity, visa lead times and entry forms, checked against your dates.
       </CardText>
       <div className="mt-auto flex flex-col gap-2 px-7 pb-7">
         <div
@@ -344,7 +344,7 @@ function CompanionsCard() {
   );
 }
 
-function OfflineCard() {
+function DocumentsCard() {
   return (
     <article data-reveal className={styles.card} style={delay(0.36)}>
       <span aria-hidden="true" className={styles.dots} />
@@ -354,14 +354,15 @@ function OfflineCard() {
         style={{ left: -80, top: -140 }}
       />
       <CardText
-        title="Works offline"
+        title="Documents kept safe"
         icon={
           <span className={cn(styles.iconTile, "bg-required-bg text-required")}>
-            <WifiOffIcon size={20} />
+            <LockIcon size={20} />
           </span>
         }
       >
-        Tickets, bookings and your passport copy stay on your phone, even with no signal.
+        Passport copies, tickets and bookings are checked for viruses and encrypted, ready at the
+        border.
       </CardText>
       <div className="mt-auto px-7 pb-7" aria-hidden="true">
         <div
@@ -378,7 +379,7 @@ function OfflineCard() {
               <span className={cn("h-3 w-[3px] rounded-[1px]", styles.signal)} />
             </span>
             <span className="grow">
-              <span className="font-bold">Saving Japan Trip</span> for offline
+              <span className="font-bold">Japan Trip</span> documents encrypted
             </span>
             <span className="text-xs font-semibold text-free">11 files</span>
           </div>
@@ -413,7 +414,7 @@ export function Features() {
           <DeadlinesCard />
           <ItineraryCard />
           <CompanionsCard />
-          <OfflineCard />
+          <DocumentsCard />
         </div>
       </Container>
     </section>
