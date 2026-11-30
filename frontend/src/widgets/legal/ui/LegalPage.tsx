@@ -38,6 +38,11 @@ export function LegalPage({ doc, path }: { doc: LegalDoc; path: string }) {
           <h1>{doc.title}</h1>
           <span className={styles.updated}>Last updated {doc.updated}</span>
         </div>
+        {doc.notice ? (
+          <div className={styles.notice} role="note">
+            {doc.notice}
+          </div>
+        ) : null}
         <div className={styles.short}>
           <strong>The short version</strong>
           <ul>

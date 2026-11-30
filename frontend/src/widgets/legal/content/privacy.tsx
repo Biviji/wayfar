@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LegalTable } from "../ui/LegalPage";
-import { KEEP, LEGAL_UPDATED, OPERATOR } from "../model/operator";
+import { KEEP, DEMO_NOTICE, LEGAL_UPDATED, OPERATOR } from "../model/operator";
 import type { LegalDoc } from "../model/types";
 
 const mail = (to: string) => <a href={`mailto:${to}`}>{to}</a>;
@@ -12,6 +12,7 @@ const mail = (to: string) => <a href={`mailto:${to}`}>{to}</a>;
 export const PRIVACY: LegalDoc = {
   title: "Privacy policy",
   updated: LEGAL_UPDATED,
+  notice: DEMO_NOTICE,
   short: [
     "We collect what Wayfar needs to plan your trips and check entry rules for your passport.",
     "Your passport details and the documents you upload are private: companions and other travellers never see them. Files are checked for viruses and encrypted before they're stored.",

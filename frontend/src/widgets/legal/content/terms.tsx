@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LEGAL_UPDATED, OPERATOR } from "../model/operator";
+import { DEMO_NOTICE, LEGAL_UPDATED, OPERATOR } from "../model/operator";
 import type { LegalDoc } from "../model/types";
 
 const support = <a href={`mailto:${OPERATOR.supportEmail}`}>{OPERATOR.supportEmail}</a>;
@@ -8,6 +8,7 @@ const support = <a href={`mailto:${OPERATOR.supportEmail}`}>{OPERATOR.supportEma
 export const TERMS: LegalDoc = {
   title: "Terms of use",
   updated: LEGAL_UPDATED,
+  notice: DEMO_NOTICE,
   short: [
     "Wayfar helps you plan trips. Visa results are information, not legal advice or a guarantee of entry.",
     "You own what you add. You let us store and show it only so the service works for you and the people you share with.",

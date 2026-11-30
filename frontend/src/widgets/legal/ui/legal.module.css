@@ -103,6 +103,18 @@
   color: var(--text);
 }
 
+.notice {
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: var(--status-required-bg);
+  color: var(--status-required-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.notice b {
+  color: inherit;
+}
+
 .short {
   display: flex;
   flex-direction: column;
