@@ -65,6 +65,12 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          # repository variables (Settings → Secrets and variables → Actions → Variables):
+          # SENTRY_DSN_FRONTEND and STATUS_URL; the browser sees both, so they aren't secrets
+          build-args: |
+            APP_RELEASE=${{ github.sha }}
+            SENTRY_DSN=${{ vars.SENTRY_DSN_FRONTEND }}
+            STATUS_URL=${{ vars.STATUS_URL }}
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
 

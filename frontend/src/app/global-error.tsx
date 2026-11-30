@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { reportError } from "@/shared/lib/monitoring";
 import { ServerErrorState } from "@/widgets/error-pages";
 import "./globals.css";
 
@@ -17,6 +18,7 @@ export default function GlobalError({
 }) {
   useEffect(() => {
     console.error(error);
+    reportError(error);
   }, [error]);
   return (
     <html lang="en">
