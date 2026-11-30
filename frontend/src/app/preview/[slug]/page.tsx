@@ -6,6 +6,8 @@ import { prototypeScreens } from "@/widgets/prototype";
 const previewable = prototypeScreens.filter((s) => s.route === null);
 
 export function generateStaticParams() {
+  // production builds none of them (see below); one placeholder keeps the route valid
+  if (process.env.NODE_ENV === "production") return [{ slug: "none" }];
   return previewable.map((s) => ({ slug: s.slug }));
 }
 
@@ -17,6 +19,7 @@ export async function generateMetadata({
 }
 
 export default async function PreviewPage({ params }: PageProps<"/preview/[slug]">) {
+  if (process.env.NODE_ENV === "production") notFound(); // development only, like /preview
   const { slug } = await params;
   const screen = previewable.find((s) => s.slug === slug);
   if (!screen) notFound();

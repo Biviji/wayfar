@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { prototypeScreens, SAMPLE_PARAMS } from "@/widgets/prototype";
 
 export const metadata: Metadata = { title: "All screens" };
@@ -11,6 +12,8 @@ const hrefFor = (route: string | null, slug: string) =>
 
 /** Index of every ported prototype screen, grouped like the prototype's navigator. */
 export default function ScreensIndex() {
+  // development only: the prototype's screens hold made-up people and trips
+  if (process.env.NODE_ENV === "production") notFound();
   const groups = new Map<string, typeof prototypeScreens>();
   for (const s of prototypeScreens) groups.set(s.group, [...(groups.get(s.group) ?? []), s]);
 
