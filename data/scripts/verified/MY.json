@@ -1,0 +1,66 @@
+{
+ "destination": "MY",
+ "last_checked": "2026-11-30",
+ "next_check_due": "2027-02-28",
+ "source_name": "Immigration Department of Malaysia — Visa requirement by country",
+ "source_url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
+ "summary": "31 nationalities need a visa (India is visa-exempt until 31 Dec 2026). Stays for visa-free nationalities are not confirmed here.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "AF",
+    "BD",
+    "BT",
+    "CO",
+    "ME",
+    "MM",
+    "NP",
+    "PK",
+    "RS",
+    "LK"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "authorization": {
+     "name": "Malaysian visa",
+     "url": "https://malaysiavisa.imi.gov.my/"
+    }
+   }
+  },
+  {
+   "passports": [
+    "AO",
+    "BF",
+    "BI",
+    "CM",
+    "CF",
+    "CD",
+    "CG",
+    "DJ",
+    "GQ",
+    "ER",
+    "ET",
+    "GH",
+    "GW",
+    "CI",
+    "LR",
+    "ML",
+    "MZ",
+    "NG",
+    "NE",
+    "RW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "conditions": [
+     "Entry by air only"
+    ],
+    "authorization": {
+     "name": "Malaysian visa",
+     "url": "https://malaysiavisa.imi.gov.my/"
+    }
+   }
+  }
+ ]
+}

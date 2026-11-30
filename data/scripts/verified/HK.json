@@ -1,0 +1,279 @@
+{
+ "destination": "HK",
+ "last_checked": "2026-11-30",
+ "next_check_due": "2027-02-28",
+ "source_name": "Hong Kong Immigration Department — Visit visa / entry permit requirements (updated Aug 2026)",
+ "source_url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
+ "summary": "British citizens 180 days; about 90 nationalities 90 days; others 30 or 14 days; Indian nationals 14 days after pre-arrival registration; nationals not listed 7 days. A named list needs a visa. Mainland China, Taiwan and Macao residents use their own permits.",
+ "default": {
+  "status": "visa_free",
+  "max_stay_days": 7,
+  "notes": "Nationals of countries not named on the Immigration Department's list may visit for 7 days without a visa"
+ },
+ "keep_dataset": [
+  "CN",
+  "TW",
+  "MO",
+  "TO",
+  "TV"
+ ],
+ "groups": [
+  {
+   "passports": [
+    "GB"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180
+   }
+  },
+  {
+   "passports": [
+    "AD",
+    "AG",
+    "AR",
+    "AU",
+    "AT",
+    "BS",
+    "BB",
+    "BE",
+    "BZ",
+    "BW",
+    "BR",
+    "BN",
+    "BG",
+    "CA",
+    "CL",
+    "CO",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "DM",
+    "EC",
+    "EG",
+    "EE",
+    "FJ",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "GD",
+    "GY",
+    "HU",
+    "IS",
+    "IE",
+    "IL",
+    "IT",
+    "JM",
+    "JP",
+    "KE",
+    "KI",
+    "KR",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MW",
+    "MY",
+    "MV",
+    "MT",
+    "MU",
+    "MX",
+    "MC",
+    "NA",
+    "NR",
+    "NL",
+    "NZ",
+    "NO",
+    "PG",
+    "PL",
+    "PT",
+    "RO",
+    "SM",
+    "SA",
+    "SC",
+    "SG",
+    "SK",
+    "SI",
+    "ES",
+    "KN",
+    "LC",
+    "VC",
+    "SE",
+    "CH",
+    "TZ",
+    "TT",
+    "TR",
+    "UY",
+    "US",
+    "VU",
+    "VE",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90
+   }
+  },
+  {
+   "passports": [
+    "AM",
+    "BH",
+    "BY",
+    "BO",
+    "CV",
+    "CR",
+    "DO",
+    "SV",
+    "GE",
+    "GT",
+    "HN",
+    "ID",
+    "JO",
+    "KW",
+    "MA",
+    "NI",
+    "OM",
+    "PA",
+    "PY",
+    "PE",
+    "QA",
+    "WS",
+    "SB",
+    "ZA",
+    "TH",
+    "TN",
+    "UG",
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30
+   }
+  },
+  {
+   "passports": [
+    "DZ",
+    "BJ",
+    "BT",
+    "BA",
+    "BF",
+    "TD",
+    "KM",
+    "DJ",
+    "GQ",
+    "GA",
+    "GN",
+    "HT",
+    "KZ",
+    "LS",
+    "MG",
+    "ML",
+    "MH",
+    "MR",
+    "FM",
+    "MN",
+    "ME",
+    "MZ",
+    "NE",
+    "MK",
+    "PW",
+    "PH",
+    "RU",
+    "ST",
+    "SR",
+    "UA",
+    "VA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14
+   }
+  },
+  {
+   "passports": [
+    "AL",
+    "RS"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "conditions": [
+     "Biometric passport (otherwise a visa is needed)"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "IN"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 14,
+    "authorization": {
+     "name": "Pre-arrival registration for Indian nationals",
+     "url": "https://www.immd.gov.hk/eng/services/visas/pre-arrival_registration_for_indian_nationals.html"
+    }
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "AO",
+    "AZ",
+    "BD",
+    "BI",
+    "KH",
+    "CM",
+    "CF",
+    "CD",
+    "CG",
+    "CI",
+    "CU",
+    "ER",
+    "SZ",
+    "ET",
+    "GM",
+    "GH",
+    "GW",
+    "IR",
+    "IQ",
+    "KP",
+    "KG",
+    "LA",
+    "LB",
+    "LR",
+    "LY",
+    "MD",
+    "MM",
+    "NP",
+    "NG",
+    "PK",
+    "PS",
+    "RW",
+    "SN",
+    "SL",
+    "SO",
+    "SS",
+    "LK",
+    "SD",
+    "SY",
+    "TJ",
+    "TG",
+    "TM",
+    "UZ",
+    "VN",
+    "YE"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "authorization": {
+     "name": "Hong Kong visit visa",
+     "url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html"
+    }
+   }
+  }
+ ]
+}

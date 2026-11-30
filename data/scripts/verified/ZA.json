@@ -1,0 +1,135 @@
+{
+ "destination": "ZA",
+ "last_checked": "2026-11-30",
+ "next_check_due": "2027-02-28",
+ "source_name": "Department of Home Affairs — Countries exempt from South African visas (issued 9 Dec 2025)",
+ "source_url": "https://www.dha.gov.za/index.php/immigration-services/exempt-countries",
+ "summary": "About 70 nationalities visa-free for 90 days (some 90 days a calendar year), 23 for 30 days. Everyone else needs a visa.",
+ "default": {
+  "status": "visa_required",
+  "authorization": {
+   "name": "South African visitor's visa",
+   "url": "https://www.dha.gov.za/index.php/immigration-services/types-of-visas"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AD",
+    "AR",
+    "AU",
+    "AT",
+    "BE",
+    "BW",
+    "BR",
+    "BG",
+    "CA",
+    "CL",
+    "HR",
+    "CZ",
+    "DK",
+    "EC",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IS",
+    "IE",
+    "IL",
+    "IT",
+    "JM",
+    "JP",
+    "LV",
+    "LS",
+    "LI",
+    "LT",
+    "LU",
+    "MY",
+    "MT",
+    "MU",
+    "MC",
+    "NL",
+    "NZ",
+    "NO",
+    "PA",
+    "PY",
+    "PT",
+    "QA",
+    "RO",
+    "RU",
+    "VC",
+    "SM",
+    "ST",
+    "SA",
+    "SG",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "CH",
+    "TT",
+    "TN",
+    "AE",
+    "GB",
+    "US",
+    "UY",
+    "VE",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90
+   }
+  },
+  {
+   "passports": [
+    "AO",
+    "GH",
+    "KE",
+    "MG",
+    "NA",
+    "SC",
+    "TZ",
+    "ZM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days per calendar year"
+   }
+  },
+  {
+   "passports": [
+    "AG",
+    "BS",
+    "BB",
+    "BZ",
+    "BJ",
+    "BO",
+    "CV",
+    "CR",
+    "CY",
+    "SZ",
+    "GA",
+    "GY",
+    "HK",
+    "JO",
+    "MO",
+    "MW",
+    "MV",
+    "MZ",
+    "PE",
+    "PL",
+    "KR",
+    "TH",
+    "TR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30
+   }
+  }
+ ]
+}

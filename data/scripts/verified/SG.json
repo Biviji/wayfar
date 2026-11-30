@@ -1,0 +1,76 @@
+{
+ "destination": "SG",
+ "last_checked": "2026-11-30",
+ "next_check_due": "2027-02-28",
+ "source_name": "Immigration & Checkpoints Authority — Visa requirements (updated 28 Oct 2026)",
+ "source_url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
+ "summary": "34 nationalities need a visa (through a local contact, an authorised visa agent or a Singapore mission). Everyone else enters without a visa; the officer sets the stay on the e-Pass. All travellers submit the SG Arrival Card.",
+ "default": {
+  "status": "visa_free",
+  "max_stay_days": null,
+  "stay_rule": "The officer sets how long you may stay on the e-Pass you receive on arrival",
+  "forms": [
+   {
+    "name": "SG Arrival Card (with health declaration)",
+    "url": "https://eservices.ica.gov.sg/sgarrivalcard/",
+    "when": "Within 3 days before arrival (website or MyICA app)"
+   }
+  ]
+ },
+ "groups": [
+  {
+   "passports": [
+    "AF",
+    "DZ",
+    "AM",
+    "AZ",
+    "BD",
+    "BY",
+    "KP",
+    "EG",
+    "GE",
+    "IN",
+    "IR",
+    "IQ",
+    "JO",
+    "KZ",
+    "XK",
+    "KG",
+    "LB",
+    "LY",
+    "ML",
+    "MD",
+    "MA",
+    "NG",
+    "PK",
+    "RU",
+    "SO",
+    "SS",
+    "SD",
+    "SY",
+    "TJ",
+    "TN",
+    "TM",
+    "UA",
+    "UZ",
+    "YE",
+    "PS"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "forms": [
+     {
+      "name": "SG Arrival Card (with health declaration)",
+      "url": "https://eservices.ica.gov.sg/sgarrivalcard/",
+      "when": "Within 3 days before arrival (website or MyICA app)"
+     }
+    ],
+    "authorization": {
+     "name": "Singapore visa",
+     "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines",
+     "where": "Through a local contact, an authorised visa agent or a Singapore overseas mission (not at the border)"
+    }
+   }
+  }
+ ]
+}

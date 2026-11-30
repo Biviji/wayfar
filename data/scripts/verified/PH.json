@@ -1,0 +1,295 @@
+{
+ "destination": "PH",
+ "last_checked": "2026-11-30",
+ "next_check_due": "2027-02-28",
+ "source_name": "Philippine eVisa portal (DFA) — visa policy: Executive Order 408 list and special entry rules",
+ "source_url": "https://evisa.gov.ph/page/policy",
+ "summary": "About 155 nationalities visa-free for 30 days (EO 408), Brazil and Israel 59 days, India and China 14 days with conditions, Hong Kong and Macao 14 days. Everyone else applies for a visa (eVisa for many).",
+ "keep_dataset": [
+  "TW"
+ ],
+ "default": {
+  "status": "visa_required",
+  "forms": [
+   {
+    "name": "Philippines eTravel",
+    "url": "https://etravel.gov.ph/",
+    "when": "Within 72 hours before arrival"
+   }
+  ],
+  "authorization": {
+   "name": "Philippine visa (eVisa)",
+   "url": "https://evisa.gov.ph/"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AD",
+    "AO",
+    "AG",
+    "AR",
+    "AU",
+    "AT",
+    "BS",
+    "BH",
+    "BB",
+    "BE",
+    "BZ",
+    "BJ",
+    "BT",
+    "BO",
+    "BW",
+    "BN",
+    "BG",
+    "BF",
+    "BI",
+    "KH",
+    "CM",
+    "CA",
+    "CV",
+    "CF",
+    "TD",
+    "CL",
+    "CO",
+    "KM",
+    "CG",
+    "CR",
+    "CI",
+    "HR",
+    "CY",
+    "CZ",
+    "CD",
+    "DK",
+    "DJ",
+    "DM",
+    "DO",
+    "EC",
+    "SV",
+    "GQ",
+    "ER",
+    "EE",
+    "ET",
+    "FJ",
+    "FI",
+    "FR",
+    "GA",
+    "GM",
+    "DE",
+    "GH",
+    "GR",
+    "GD",
+    "GT",
+    "GN",
+    "GW",
+    "GY",
+    "HT",
+    "HN",
+    "HU",
+    "IS",
+    "ID",
+    "IE",
+    "IT",
+    "JM",
+    "JP",
+    "KZ",
+    "KE",
+    "KI",
+    "KW",
+    "KG",
+    "LA",
+    "LV",
+    "LS",
+    "LR",
+    "LI",
+    "LT",
+    "LU",
+    "MG",
+    "MW",
+    "MY",
+    "MV",
+    "ML",
+    "MT",
+    "MH",
+    "MR",
+    "MU",
+    "MX",
+    "FM",
+    "MC",
+    "MN",
+    "MA",
+    "MZ",
+    "MM",
+    "NA",
+    "NP",
+    "NL",
+    "NZ",
+    "NI",
+    "NE",
+    "NO",
+    "OM",
+    "PW",
+    "PA",
+    "PG",
+    "PY",
+    "PE",
+    "PL",
+    "PT",
+    "QA",
+    "KR",
+    "RO",
+    "RU",
+    "RW",
+    "KN",
+    "LC",
+    "VC",
+    "WS",
+    "SM",
+    "ST",
+    "SA",
+    "SN",
+    "SC",
+    "SG",
+    "SK",
+    "SI",
+    "SB",
+    "ZA",
+    "ES",
+    "SR",
+    "SZ",
+    "SE",
+    "CH",
+    "TJ",
+    "TH",
+    "TG",
+    "TT",
+    "TN",
+    "TR",
+    "TM",
+    "TV",
+    "UG",
+    "AE",
+    "GB",
+    "TZ",
+    "US",
+    "UY",
+    "UZ",
+    "VU",
+    "VA",
+    "VE",
+    "VN",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "conditions": [
+     "Passport valid at least 6 months beyond the stay",
+     "Return or onward ticket"
+    ],
+    "forms": [
+     {
+      "name": "Philippines eTravel",
+      "url": "https://etravel.gov.ph/",
+      "when": "Within 72 hours before arrival"
+     }
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BR",
+    "IL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 59,
+    "notes": "Bilateral agreement",
+    "conditions": [
+     "Passport valid at least 6 months beyond the stay",
+     "Return or onward ticket"
+    ],
+    "forms": [
+     {
+      "name": "Philippines eTravel",
+      "url": "https://etravel.gov.ph/",
+      "when": "Within 72 hours before arrival"
+     }
+    ]
+   }
+  },
+  {
+   "passports": [
+    "IN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "14 days, can't be extended or converted",
+    "conditions": [
+     "Passport valid at least 6 months beyond the stay",
+     "Return or onward ticket",
+     "Confirmed hotel booking",
+     "Proof of funds",
+     "Tourism or business only"
+    ],
+    "forms": [
+     {
+      "name": "Philippines eTravel",
+      "url": "https://etravel.gov.ph/",
+      "when": "Within 72 hours before arrival"
+     }
+    ],
+    "exceptions": [
+     "30 days with a valid visa or residence permit of Australia, Japan, Canada, the Schengen area, Singapore, the UK or the US"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "CN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "14 days, can't be extended or converted",
+    "conditions": [
+     "Passport valid at least 6 months beyond the stay",
+     "Return or onward ticket",
+     "Confirmed hotel booking",
+     "Arrive at Manila (NAIA) or Mactan-Cebu airport",
+     "Tourism or business only"
+    ],
+    "forms": [
+     {
+      "name": "Philippines eTravel",
+      "url": "https://etravel.gov.ph/",
+      "when": "Within 72 hours before arrival"
+     }
+    ]
+   }
+  },
+  {
+   "passports": [
+    "HK",
+    "MO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "conditions": [
+     "Passport valid at least 6 months beyond the stay",
+     "Return or onward ticket"
+    ],
+    "forms": [
+     {
+      "name": "Philippines eTravel",
+      "url": "https://etravel.gov.ph/",
+      "when": "Within 72 hours before arrival"
+     }
+    ]
+   }
+  }
+ ]
+}

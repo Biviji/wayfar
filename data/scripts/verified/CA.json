@@ -1,0 +1,183 @@
+{
+ "destination": "CA",
+ "last_checked": "2026-11-30",
+ "next_check_due": "2027-02-28",
+ "source_name": "IRCC — Find out if you need an eTA or a visa (page details 2026-11-23)",
+ "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html",
+ "summary": "Visa-exempt nationalities need an eTA (CAD 7) to fly in, not by land or sea. 17 visa-required nationalities can use an eTA when flying if they held a Canadian visa in the last 10 years or hold a valid US non-immigrant visa. US citizens need neither. Everyone else needs a visitor visa.",
+ "default": {
+  "status": "visa_required",
+  "authorization": {
+   "name": "Canadian visitor visa",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AD",
+    "AU",
+    "AT",
+    "BS",
+    "BB",
+    "BE",
+    "GB",
+    "BN",
+    "BG",
+    "CL",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HK",
+    "HU",
+    "IS",
+    "IE",
+    "IT",
+    "JP",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MT",
+    "MC",
+    "NL",
+    "NZ",
+    "NO",
+    "PG",
+    "PL",
+    "PT",
+    "QA",
+    "KR",
+    "WS",
+    "SM",
+    "SG",
+    "SK",
+    "SI",
+    "SB",
+    "ES",
+    "SE",
+    "CH",
+    "AE",
+    "VA"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 180,
+    "stay_rule": "Normally up to 6 months, decided by the border officer",
+    "authorization": {
+     "name": "Canada eTA (electronic travel authorization)",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html",
+     "fee": "CAD 7"
+    },
+    "conditions": [
+     "An eTA is needed only to fly to or through Canada; by car, bus, train or boat a passport is enough"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "IL"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 180,
+    "stay_rule": "Normally up to 6 months, decided by the border officer",
+    "authorization": {
+     "name": "Canada eTA (electronic travel authorization)",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html",
+     "fee": "CAD 7"
+    },
+    "conditions": [
+     "National Israeli passport",
+     "eTA needed only when flying"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "RO"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 180,
+    "stay_rule": "Normally up to 6 months, decided by the border officer",
+    "authorization": {
+     "name": "Canada eTA (electronic travel authorization)",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html",
+     "fee": "CAD 7"
+    },
+    "conditions": [
+     "Electronic passport (otherwise a visitor visa)",
+     "eTA needed only when flying"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "TW"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 180,
+    "stay_rule": "Normally up to 6 months, decided by the border officer",
+    "authorization": {
+     "name": "Canada eTA (electronic travel authorization)",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html",
+     "fee": "CAD 7"
+    },
+    "conditions": [
+     "Ordinary passport that includes the personal ID number (otherwise a visitor visa)",
+     "eTA needed only when flying"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AG",
+    "AR",
+    "BR",
+    "CR",
+    "ID",
+    "MY",
+    "MX",
+    "MA",
+    "PA",
+    "PH",
+    "KN",
+    "LC",
+    "VC",
+    "SC",
+    "TH",
+    "TT",
+    "UY"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "authorization": {
+     "name": "Canadian visitor visa",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html"
+    },
+    "exceptions": [
+     "Flying in: an eTA instead of a visa if you held a Canadian visitor visa in the last 10 years or hold a valid US non-immigrant visa (https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html)"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "US"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180,
+    "stay_rule": "Normally up to 6 months, decided by the border officer",
+    "notes": "No visa or eTA needed"
+   }
+  }
+ ]
+}

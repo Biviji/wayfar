@@ -1,0 +1,217 @@
+{
+ "destination": "KR",
+ "last_checked": "2026-11-30",
+ "next_check_due": "2027-02-28",
+ "source_name": "K-ETA (Ministry of Justice) — countries eligible for K-ETA, and the exemption notice of 23 Nov 2026",
+ "source_url": "https://www.k-eta.go.kr/portal/guide/viewetaalification.do",
+ "summary": "Visa-free nationalities (30 days to 6 months) apply for K-ETA before travel; a temporary K-ETA exemption for some of them runs to 31 Dec 2027. Visa-required nationalities are not confirmed here.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "GY",
+    "VA",
+    "NR",
+    "ZA",
+    "MH",
+    "FM",
+    "MC",
+    "MU",
+    "ME",
+    "BH",
+    "BA",
+    "BN",
+    "WS",
+    "SA",
+    "CY",
+    "SM",
+    "SC",
+    "SB",
+    "AD",
+    "AL",
+    "SZ",
+    "OM",
+    "HN",
+    "KI",
+    "TO",
+    "TV",
+    "TN",
+    "PY",
+    "PW",
+    "FJ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": null,
+    "conditions": [
+     "K-ETA approved before boarding, unless your nationality is on the temporary exemption (extended to 31 Dec 2027): scanning your passport on the K-ETA site tells you"
+    ],
+    "authorization": {
+     "name": "K-ETA (Korea Electronic Travel Authorization)",
+     "url": "https://www.k-eta.go.kr/"
+    }
+   }
+  },
+  {
+   "passports": [
+    "LS"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": null,
+    "conditions": [
+     "K-ETA approved before boarding, unless your nationality is on the temporary exemption (extended to 31 Dec 2027): scanning your passport on the K-ETA site tells you"
+    ],
+    "authorization": {
+     "name": "K-ETA (Korea Electronic Travel Authorization)",
+     "url": "https://www.k-eta.go.kr/"
+    }
+   }
+  },
+  {
+   "passports": [
+    "RU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "60 days in a row, at most 90 days in any 180",
+    "conditions": [
+     "K-ETA approved before boarding, unless your nationality is on the temporary exemption (extended to 31 Dec 2027): scanning your passport on the K-ETA site tells you"
+    ],
+    "authorization": {
+     "name": "K-ETA (Korea Electronic Travel Authorization)",
+     "url": "https://www.k-eta.go.kr/"
+    }
+   }
+  },
+  {
+   "passports": [
+    "KZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "30 days in a row, at most 60 days in any 180",
+    "conditions": [
+     "K-ETA approved before boarding, unless your nationality is on the temporary exemption (extended to 31 Dec 2027): scanning your passport on the K-ETA site tells you"
+    ],
+    "authorization": {
+     "name": "K-ETA (Korea Electronic Travel Authorization)",
+     "url": "https://www.k-eta.go.kr/"
+    }
+   }
+  },
+  {
+   "passports": [
+    "PT",
+    "GT",
+    "GD",
+    "NO",
+    "NI",
+    "TW",
+    "DK",
+    "DO",
+    "DM",
+    "DE",
+    "LV",
+    "RO",
+    "LT",
+    "MO",
+    "MA",
+    "MT",
+    "US",
+    "BB",
+    "BS",
+    "VE",
+    "BW",
+    "BG",
+    "BR",
+    "RS",
+    "LC",
+    "VC",
+    "KN",
+    "SE",
+    "ES",
+    "SK",
+    "SI",
+    "SG",
+    "AE",
+    "AR",
+    "IS",
+    "HT",
+    "IE",
+    "AG",
+    "EE",
+    "EC",
+    "SV",
+    "GB",
+    "AT",
+    "UY",
+    "IL",
+    "IT",
+    "JP",
+    "JM",
+    "CZ",
+    "CL",
+    "QA",
+    "CR",
+    "CO",
+    "KW",
+    "HR",
+    "TH",
+    "TT",
+    "TR",
+    "PA",
+    "PE",
+    "PL",
+    "FR",
+    "FI",
+    "HU",
+    "AU",
+    "HK",
+    "GR",
+    "NL",
+    "NZ",
+    "LU",
+    "LI",
+    "MY",
+    "MX",
+    "BE",
+    "SR",
+    "CH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": null,
+    "conditions": [
+     "K-ETA approved before boarding, unless your nationality is on the temporary exemption (extended to 31 Dec 2027): scanning your passport on the K-ETA site tells you"
+    ],
+    "authorization": {
+     "name": "K-ETA (Korea Electronic Travel Authorization)",
+     "url": "https://www.k-eta.go.kr/"
+    }
+   }
+  },
+  {
+   "passports": [
+    "CA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180,
+    "stay_rule": null,
+    "conditions": [
+     "K-ETA approved before boarding, unless your nationality is on the temporary exemption (extended to 31 Dec 2027): scanning your passport on the K-ETA site tells you"
+    ],
+    "authorization": {
+     "name": "K-ETA (Korea Electronic Travel Authorization)",
+     "url": "https://www.k-eta.go.kr/"
+    }
+   }
+  }
+ ]
+}

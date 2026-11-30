@@ -1,0 +1,280 @@
+{
+ "destination": "TR",
+ "last_checked": "2026-11-30",
+ "next_check_due": "2027-02-28",
+ "source_name": "Ministry of Foreign Affairs of Türkiye — Visa information for foreigners",
+ "source_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+ "summary": "Visa-free for most of Europe, the Americas, the Gulf and much of Asia (90 days, mostly in any 180; Russia 60, several countries 30). e-Visa for others, for some only with a Schengen/US/UK/Irish visa or residence permit. Everyone else applies at a Turkish mission.",
+ "keep_dataset": [
+  "MK"
+ ],
+ "default": {
+  "status": "visa_required",
+  "conditions": [
+   "Passport valid at least 60 days beyond the end of your stay (6 months advised)"
+  ],
+  "authorization": {
+   "name": "Turkish visa (sticker visa from a mission)",
+   "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AD",
+    "AU",
+    "AT",
+    "AZ",
+    "BE",
+    "BA",
+    "BG",
+    "CA",
+    "HR",
+    "EC",
+    "EE",
+    "FI",
+    "HU",
+    "IE",
+    "KZ",
+    "KW",
+    "LV",
+    "LT",
+    "MT",
+    "MD",
+    "ME",
+    "NL",
+    "NO",
+    "OM",
+    "PA",
+    "PY",
+    "PE",
+    "PL",
+    "PT",
+    "RO",
+    "SA",
+    "SC",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AE",
+    "GB",
+    "US",
+    "UZ",
+    "AL",
+    "XK",
+    "JO",
+    "LB",
+    "QA",
+    "RS",
+    "VE",
+    "BH",
+    "CN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days in any 180-day period",
+    "conditions": [
+     "Passport valid at least 60 days beyond the end of your stay (6 months advised)"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AR",
+    "BZ",
+    "BR",
+    "CL",
+    "CO",
+    "CZ",
+    "DK",
+    "SV",
+    "FR",
+    "GE",
+    "DE",
+    "GR",
+    "GT",
+    "HN",
+    "HK",
+    "IS",
+    "IR",
+    "IL",
+    "IT",
+    "JP",
+    "KG",
+    "LI",
+    "LU",
+    "MY",
+    "MC",
+    "MA",
+    "NZ",
+    "NI",
+    "KR",
+    "SM",
+    "SG",
+    "CH",
+    "TT",
+    "TN",
+    "UY",
+    "VA",
+    "BO",
+    "UA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "conditions": [
+     "Passport valid at least 60 days beyond the end of your stay (6 months advised)"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "RU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "conditions": [
+     "Passport valid at least 60 days beyond the end of your stay (6 months advised)",
+     "Tourism or business"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BY",
+    "BN",
+    "CR",
+    "ID",
+    "MO",
+    "MN",
+    "TH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "conditions": [
+     "Passport valid at least 60 days beyond the end of your stay (6 months advised)"
+    ],
+    "notes": "Belarus: no more than 90 days a year. Indonesia: no more than 90 days in any 180."
+   }
+  },
+  {
+   "passports": [
+    "AG",
+    "AM",
+    "BS",
+    "BB",
+    "DO",
+    "TL",
+    "FJ",
+    "GD",
+    "JM",
+    "MV",
+    "MU",
+    "MX",
+    "NA",
+    "LC",
+    "VC",
+    "SR",
+    "VN",
+    "ZA",
+    "TW"
+   ],
+   "rule": {
+    "status": "evisa",
+    "authorization": {
+     "name": "Turkish e-Visa",
+     "url": "https://www.evisa.gov.tr/en/"
+    },
+    "conditions": [
+     "Passport valid at least 60 days beyond the end of your stay (6 months advised)"
+    ],
+    "stay_rule": "1 month (single entry) or 3 months (multiple entry), depending on nationality"
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "BD",
+    "BT",
+    "CV",
+    "GQ",
+    "IN",
+    "NP",
+    "PK",
+    "PS",
+    "PH",
+    "SN",
+    "SB",
+    "LK",
+    "VU",
+    "YE"
+   ],
+   "rule": {
+    "status": "evisa",
+    "authorization": {
+     "name": "Turkish e-Visa",
+     "url": "https://www.evisa.gov.tr/en/"
+    },
+    "max_stay_days": 30,
+    "conditions": [
+     "A valid Schengen, US, UK or Irish visa or residence permit (otherwise apply at a mission)",
+     "Passport valid at least 60 days beyond the end of your stay (6 months advised)"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "EG"
+   ],
+   "rule": {
+    "status": "evisa",
+    "authorization": {
+     "name": "Turkish e-Visa",
+     "url": "https://www.evisa.gov.tr/en/"
+    },
+    "max_stay_days": 30,
+    "conditions": [
+     "Passport valid at least 60 days beyond the end of your stay (6 months advised)"
+    ],
+    "notes": "Under 15 or over 45: e-Visa. Ages 15–45: e-Visa only with a valid schengen, us, uk or irish visa or residence permit, flying Turkish Airlines, AJet, Pegasus, EgyptAir or Air Cairo; otherwise a visa from a mission."
+   }
+  },
+  {
+   "passports": [
+    "IQ",
+    "DZ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "conditions": [
+     "Passport valid at least 60 days beyond the end of your stay (6 months advised)"
+    ],
+    "authorization": {
+     "name": "Turkish visa or e-Visa",
+     "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+    },
+    "notes": "Under 15 or over 50: visa-free for 90 days in 180. Iraq ages 15–50 and Algeria ages 15–18 or 35–50: e-Visa with a valid schengen, us, uk or irish visa or residence permit. Otherwise a visa from a mission."
+   }
+  },
+  {
+   "passports": [
+    "LY"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "conditions": [
+     "Passport valid at least 60 days beyond the end of your stay (6 months advised)"
+    ],
+    "authorization": {
+     "name": "Turkish visa or e-Visa",
+     "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+    },
+    "notes": "Under 16 or over 45: visa-free for 90 days in 180. Ages 16–45: e-Visa with a valid schengen, us, uk or irish visa or residence permit. Otherwise a visa from a mission."
+   }
+  }
+ ]
+}
