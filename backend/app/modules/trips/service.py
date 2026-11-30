@@ -336,9 +336,9 @@ def people(db: Session, viewer_id: str, trip_id: str) -> TripPeopleOut:
     return TripPeopleOut(people=listed, invites=invites, can_manage=is_owner)
 
 
-def invite(db: Session, owner: User, trip_id: str, data: InviteIn) -> None:
-    """Emails an invite link. Inviting the same address again sends a fresh link (with the
-    role chosen now); the old link stops working."""
+def invite(db: Session, owner: User, trip_id: str, data: InviteIn) -> str:
+    """Emails an invite link, and answers it. Inviting the same address again sends a fresh
+    link (with the role chosen now); the old link stops working."""
     trip = get_own(db, owner.id, trip_id)
     if data.email == owner.email:
         raise field_error(422, "invite_yourself", "email", "That's you. You already own this trip.")
@@ -380,6 +380,7 @@ def invite(db: Session, owner: User, trip_id: str, data: InviteIn) -> None:
         "If you don't know them, you can ignore this email.",
     )
     db.commit()
+    return link
 
 
 def _invite_of(db: Session, trip_id: str, invite_id: str) -> TripInvite:

@@ -1399,8 +1399,32 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Health */
+    /**
+     * Health
+     * @description The process answers (the container's health check).
+     */
     get: operations["health_health_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/health/ready": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Ready
+     * @description The API can serve: it reaches the database. For uptime checks from outside
+     *     (https://<domain>/api/health/ready goes through Caddy and the website as well).
+     */
+    get: operations["ready_health_ready_get"];
     put?: never;
     post?: never;
     delete?: never;
@@ -2600,6 +2624,8 @@ export interface components {
       invites: components["schemas"]["PendingInviteOut"][];
       /** Can Manage */
       can_manage: boolean;
+      /** Invite Link */
+      invite_link?: string | null;
     };
     /**
      * TripUpdateIn
@@ -6004,6 +6030,33 @@ export interface operations {
             [key: string]: string;
           };
         };
+      };
+    };
+  };
+  ready_health_ready_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": unknown;
+        };
+      };
+      /** @description Not ready */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };

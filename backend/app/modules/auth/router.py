@@ -5,6 +5,7 @@ from fastapi.responses import RedirectResponse
 
 from app.core.config import get_settings
 from app.core.db import DbSession
+from app.core.errors import ApiError
 from app.core.rate_limit import per_ip
 from app.modules.auth import oauth, service
 from app.modules.auth.models import User
@@ -118,6 +119,8 @@ def resend(user: CurrentUser, db: DbSession) -> ResendOut:
     dependencies=[Depends(per_ip("forgot", 10, 3600))],
 )
 def forgot_password(data: ForgotPasswordIn, db: DbSession) -> ResendOut:
+    if not get_settings().sends_email:
+        raise ApiError(503, "no_email", "This demo can't send email, so it can't reset passwords.")
     return ResendOut(retry_after=service.request_password_reset(db, data.email))
 
 

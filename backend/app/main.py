@@ -128,10 +128,13 @@ def create_app() -> FastAPI:
         large=MAX_UPLOAD_BODY_BYTES,
         allows_large=_is_upload,
     )
-    if settings.env == "prod" and not (settings.upload_key and settings.clamav_host):
-        # uploads hold passports: production never runs without encryption and a virus scanner
-        raise RuntimeError("Production needs UPLOAD_KEY and CLAMAV_HOST (see .env.example)")
-    if settings.env == "prod" and settings.storage_backend != "s3":
+    if settings.env == "prod" and not settings.upload_key:
+        raise RuntimeError("Production needs UPLOAD_KEY (see .env.example)")
+    if settings.env == "prod" and not (settings.clamav_host or settings.demo_mode):
+        # uploads hold passports: production never runs without a virus scanner (a demo, whose
+        # visitors are told not to add real documents, may)
+        raise RuntimeError("Production needs CLAMAV_HOST (see .env.example)")
+    if settings.env == "prod" and settings.storage_backend != "s3" and not settings.demo_mode:
         # a server's own disk is lost on redeploy and isn't backed up with the bucket
         raise RuntimeError(
             "Production keeps uploads in S3: set STORAGE_BACKEND=s3 (see .env.example)"

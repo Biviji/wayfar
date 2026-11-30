@@ -2,6 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -81,6 +82,26 @@ class Settings(BaseSettings):
     # error reports (app/core/monitoring.py): off without a DSN; the release is the image's commit
     sentry_dsn: str | None = None
     app_release: str | None = None
+
+    # a free-hosting live demo (deploy/DEMO.md): no virus scanner and no email. Sign-ups are
+    # confirmed straight away, invites answer with their link for the owner to pass on, uploads
+    # aren't scanned (the site says not to add real documents), and the demo accounts
+    # (scripts/seed_demo.py) are made afresh on every start.
+    demo_mode: bool = False
+
+    @field_validator("database_url")
+    @classmethod
+    def _psycopg(cls, url: str) -> str:
+        """Hosted Postgres hands out postgres:// or postgresql:// URLs; use the psycopg driver."""
+        for prefix in ("postgres://", "postgresql://"):
+            if url.startswith(prefix):
+                return "postgresql+psycopg://" + url.removeprefix(prefix)
+        return url
+
+    @property
+    def sends_email(self) -> bool:
+        """False only in a demo without an email provider: then nothing is queued."""
+        return not (self.demo_mode and not self.smtp_host)
 
 
 @lru_cache

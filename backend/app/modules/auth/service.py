@@ -131,7 +131,10 @@ def register(db: Session, data: RegisterIn) -> User:
     )
     db.add(user)
     db.flush()
-    _send_verify_code(db, user)
+    if get_settings().sends_email:
+        _send_verify_code(db, user)
+    else:
+        user.email_verified_at = utcnow()  # a demo without email: no code to wait for
     return user
 
 

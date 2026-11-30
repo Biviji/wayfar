@@ -27,7 +27,10 @@ KEEP_DAYS = 30  # who was sent what, without the text, for support questions
 
 
 def send(db: Session, to: str, subject: str, body: str) -> None:
-    """Queue an email. It's delivered after the caller commits."""
+    """Queue an email. It's delivered after the caller commits. (A demo without an email
+    provider has nobody to deliver it: nothing is kept.)"""
+    if not get_settings().sends_email:
+        return
     db.add(OutboxMessage(to=to, subject=subject, body=body))
     if get_settings().env == "dev":
         log.info("mail to=%s subject=%s\n%s", to, subject, body)

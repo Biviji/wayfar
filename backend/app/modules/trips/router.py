@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, File, Response, UploadFile, status
 from fastapi.concurrency import run_in_threadpool
 
 from app.core.audit import audit
+from app.core.config import get_settings
 from app.core.db import DbSession
 from app.core.errors import ApiError
 from app.core.rate_limit import hit
@@ -112,9 +113,12 @@ def trip_people(trip_id: str, user: CurrentUser, db: DbSession) -> TripPeopleOut
 def invite(trip_id: str, data: InviteIn, user: CurrentUser, db: DbSession) -> TripPeopleOut:
     """Emails an invite link (the owner only). Inviting an address again sends a new link."""
     hit("invite", user.id, 50, 24 * 3600)  # each one is an email to someone else
-    service.invite(db, user, trip_id, data)
+    link = service.invite(db, user, trip_id, data)
     audit("trip.invite", user.id, trip=trip_id, role=data.role)
-    return service.people(db, user.id, trip_id)
+    out = service.people(db, user.id, trip_id)
+    if not get_settings().sends_email:
+        out.invite_link = link
+    return out
 
 
 @router.patch("/{trip_id}/invites/{invite_id}", response_model=TripPeopleOut)

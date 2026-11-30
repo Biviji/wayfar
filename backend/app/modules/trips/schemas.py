@@ -178,6 +178,8 @@ class TripPeopleOut(BaseModel):
     people: list[PersonWithAccessOut]  # the owner first
     invites: list[PendingInviteOut]  # only the owner sees these
     can_manage: bool  # the owner: invites, changes roles, removes people
+    # a demo that can't send email answers a new invite with its link, to pass on yourself
+    invite_link: str | None = None
 
 
 class InviteInfoOut(BaseModel):

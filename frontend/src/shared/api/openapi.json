@@ -5875,6 +5875,7 @@
           "meta"
         ],
         "summary": "Health",
+        "description": "The process answers (the container's health check).",
         "operationId": "health_health_get",
         "responses": {
           "200": {
@@ -5890,6 +5891,29 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Ready",
+        "description": "The API can serve: it reaches the database. For uptime checks from outside\n(https://<domain>/api/health/ready goes through Caddy and the website as well).",
+        "operationId": "ready_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Not ready"
           }
         }
       }
@@ -9473,6 +9497,17 @@
           "can_manage": {
             "type": "boolean",
             "title": "Can Manage"
+          },
+          "invite_link": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invite Link"
           }
         },
         "type": "object",

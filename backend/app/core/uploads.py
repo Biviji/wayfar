@@ -190,7 +190,7 @@ def scan(data: bytes) -> None:
     when a scanner is configured but can't be reached, or when production has none."""
     settings = get_settings()
     if not settings.clamav_host:
-        if settings.env == "prod":
+        if settings.env == "prod" and not settings.demo_mode:
             raise ApiError(503, "scanner_unavailable", SCANNER_DOWN)
         return
     try:
