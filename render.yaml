@@ -1,0 +1,27 @@
+# Render Blueprint for the free live demo (deploy/DEMO.md): the API only. The website runs on
+# Vercel and the database on Neon. Render → New → Blueprint → this repo.
+services:
+  - type: web
+    name: wayfar-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DEMO_MODE # no email, no virus scanner, demo accounts made on every start
+        value: "true"
+      - key: DATABASE_URL # Neon → Connection string (postgresql://…?sslmode=require)
+        sync: false
+      - key: FRONTEND_URL # the Vercel address, e.g. https://wayfar-demo.vercel.app
+        sync: false
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: UPLOAD_KEY # encrypts uploaded files: a random 256-bit key, made once
+        generateValue: true
+      - key: WEB_CONCURRENCY # one process fits the free 512 MB
+        value: "1"
+      - key: MAPTILER_KEY # optional: place search on the map (free key at maptiler.com)
+        sync: false
