@@ -9,9 +9,18 @@
 
 name: wayfar
 
+# every service's logs: rotated, so they can't fill the disk, and old lines (IP addresses,
+# requested paths) are overwritten within weeks, as the privacy policy says
+x-logging: &logging
+  driver: local
+  options:
+    max-size: 10m
+    max-file: "5"
+
 services:
   caddy:
     image: caddy:2.10-alpine
+    logging: *logging
     restart: unless-stopped
     ports: ["80:80", "443:443", "443:443/udp"]
     environment:
@@ -25,6 +34,7 @@ services:
 
   frontend:
     image: ${FRONTEND_IMAGE:-wayfar-frontend:local}
+    logging: *logging
     restart: unless-stopped
     environment:
       API_URL: http://backend:8000
@@ -37,6 +47,7 @@ services:
 
   backend:
     image: ${BACKEND_IMAGE:-wayfar-backend:local}
+    logging: *logging
     restart: unless-stopped
     environment:
       ENV: prod
@@ -72,6 +83,7 @@ services:
   # sessions and codes every hour: same image as the API, `worker` command
   worker:
     image: ${BACKEND_IMAGE:-wayfar-backend:local}
+    logging: *logging
     restart: unless-stopped
     command: ["worker"]
     environment:
@@ -92,6 +104,7 @@ services:
 
   postgres:
     image: postgres:17-alpine
+    logging: *logging
     restart: unless-stopped
     environment:
       POSTGRES_DB: wayfar
@@ -107,6 +120,7 @@ services:
   # a dump of the database every night, encrypted, to a bucket (see README.md, "Backups")
   backup:
     image: ${BACKUP_IMAGE:-wayfar-backup:local}
+    logging: *logging
     restart: unless-stopped
     environment:
       PGHOST: postgres
@@ -132,6 +146,7 @@ services:
   # scans every upload; loads its virus database on start (a few minutes, ~1.5 GB RAM)
   clamav:
     image: clamav/clamav:1.4
+    logging: *logging
     restart: unless-stopped
     volumes: [clamav:/var/lib/clamav]
     healthcheck:
@@ -146,6 +161,7 @@ services:
   s3:
     profiles: [local-s3]
     image: chrislusf/seaweedfs:4.54
+    logging: *logging
     command: server -dir=/data -s3 -s3.port=8333
     volumes: [s3:/data]
     healthcheck:
@@ -157,6 +173,7 @@ services:
   s3-bucket:
     profiles: [local-s3]
     image: amazon/aws-cli:2.27.0
+    logging: *logging
     depends_on:
       s3: { condition: service_healthy }
     entrypoint: ["/bin/sh", "-c"]

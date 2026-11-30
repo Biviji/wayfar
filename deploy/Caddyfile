@@ -8,6 +8,12 @@
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
 		X-Frame-Options "DENY"
+		# no plugins, no other site framing or posting to ours, no <base> tricks; scripts are
+		# Next.js's own (a script-src policy would need per-request nonces)
+		Content-Security-Policy "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+		# browser features the app never uses stay off (copying links still works)
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy "same-origin"
 		-Server
 	}
 
