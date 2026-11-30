@@ -40,6 +40,8 @@ import {
   tripCover,
   dayOfTrip,
   formatRange,
+  PASSPORT_MONTHS_AFTER,
+  passportFit,
   plural,
   VISIBILITY,
   tripSteps,
@@ -290,7 +292,7 @@ function documentRows(
             badge: "Check",
             tone: "need",
           }
-        : end && passportExpiry < end
+        : end && passportFit(passportExpiry, end) === "expires"
           ? {
               icon: <DocIcon size={16} />,
               name: "Passport",
@@ -299,13 +301,21 @@ function documentRows(
               tone: "bad",
               href: "/settings",
             }
-          : {
-              icon: <DocIcon size={16} />,
-              name: "Passport",
-              text: `Valid until ${longDate(passportExpiry)}`,
-              badge: "Valid",
-              tone: "ok",
-            };
+          : end && passportFit(passportExpiry, end) === "short"
+            ? {
+                icon: <DocIcon size={16} />,
+                name: "Passport",
+                text: `Expires ${longDate(passportExpiry)}, less than ${PASSPORT_MONTHS_AFTER} months after the trip. Many countries ask for ${PASSPORT_MONTHS_AFTER}: check the entry rules.`,
+                badge: "Check",
+                tone: "need",
+              }
+            : {
+                icon: <DocIcon size={16} />,
+                name: "Passport",
+                text: `Valid until ${longDate(passportExpiry)}`,
+                badge: "Valid",
+                tone: "ok",
+              };
   const visa = visaDocument(trip);
   const count = (n: number, one: string, many: string) =>
     n === 0 ? "" : `${n} ${n === 1 ? one : many}`;

@@ -140,3 +140,21 @@ export function tripSteps(tripId?: string) {
     { label: "Travel", href: t ? `${t}/travel` : undefined },
   ];
 }
+
+/** The date `months` after an ISO date (the day is kept, or the month's last day). */
+export function addMonths(iso: string, months: number): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  const first = new Date(Date.UTC(y, m - 1 + months, 1));
+  const last = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+  first.setUTCDate(Math.min(d, last));
+  return first.toISOString().slice(0, 10);
+}
+
+/** Many countries want the passport valid 6 months after you leave (Schengen: 3). */
+export const PASSPORT_MONTHS_AFTER = 6;
+
+/** The passport against the trip's last day: runs out during it, soon after, or fine. */
+export function passportFit(expiry: string, end: string): "expires" | "short" | "ok" {
+  if (expiry < end) return "expires";
+  return expiry < addMonths(end, PASSPORT_MONTHS_AFTER) ? "short" : "ok";
+}
