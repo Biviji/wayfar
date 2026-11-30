@@ -5,6 +5,7 @@ from fastapi.responses import RedirectResponse
 
 from app.core.config import get_settings
 from app.core.db import DbSession
+from app.core.rate_limit import per_ip
 from app.modules.auth import oauth, service
 from app.modules.auth.models import User
 from app.modules.auth.schemas import (
@@ -47,7 +48,12 @@ def _set_cookie(response: Response, session: service.NewSession) -> None:
     )
 
 
-@router.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/register",
+    response_model=UserOut,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(per_ip("register", 10, 3600))],
+)
 def register(data: RegisterIn, response: Response, db: DbSession) -> UserOut:
     user = service.register(db, data)
     _set_cookie(response, service.start_session(db, user, remember=False))
@@ -55,7 +61,7 @@ def register(data: RegisterIn, response: Response, db: DbSession) -> UserOut:
     return service.to_out(db, user)
 
 
-@router.post("/login", response_model=UserOut)
+@router.post("/login", response_model=UserOut, dependencies=[Depends(per_ip("login", 20, 900))])
 def login(data: LoginIn, response: Response, db: DbSession) -> UserOut:
     user = service.login(db, data.email, data.password)
     _set_cookie(response, service.start_session(db, user, data.remember))
@@ -86,7 +92,11 @@ def change_password(
     service.change_password(db, user, data.current_password, data.new_password, token)
 
 
-@router.post("/verify-email", response_model=UserOut)
+@router.post(
+    "/verify-email",
+    response_model=UserOut,
+    dependencies=[Depends(per_ip("verify", 30, 3600))],
+)
 def verify_email(data: VerifyEmailIn, user: CurrentUser, db: DbSession) -> UserOut:
     return service.to_out(db, service.verify_email(db, user, data.code))
 
@@ -101,7 +111,12 @@ def resend(user: CurrentUser, db: DbSession) -> ResendOut:
     return ResendOut(retry_after=service.resend_verify_code(db, user))
 
 
-@router.post("/forgot-password", response_model=ResendOut, status_code=status.HTTP_202_ACCEPTED)
+@router.post(
+    "/forgot-password",
+    response_model=ResendOut,
+    status_code=status.HTTP_202_ACCEPTED,
+    dependencies=[Depends(per_ip("forgot", 10, 3600))],
+)
 def forgot_password(data: ForgotPasswordIn, db: DbSession) -> ResendOut:
     return ResendOut(retry_after=service.request_password_reset(db, data.email))
 
@@ -111,7 +126,11 @@ def reset_info(token: str, db: DbSession) -> ResetInfoOut:
     return ResetInfoOut(email=service.reset_info(db, token))
 
 
-@router.post("/reset-password", response_model=UserOut)
+@router.post(
+    "/reset-password",
+    response_model=UserOut,
+    dependencies=[Depends(per_ip("reset", 20, 3600))],
+)
 def reset_password(data: ResetPasswordIn, response: Response, db: DbSession) -> UserOut:
     user = service.reset_password(db, data.token, data.password)
     # "You'll stay logged in on this device."

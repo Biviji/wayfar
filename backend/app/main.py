@@ -50,7 +50,16 @@ def _origin(url: str) -> str:
 def create_app() -> FastAPI:
     settings = get_settings()
     init_monitoring(settings)
-    app = FastAPI(title="Wayfar API", version="0.1.0")
+    # the API's own docs (/docs, /openapi.json) are for development: production doesn't
+    # publish a map of every route (the frontend types come from scripts/export_openapi.py)
+    docs = settings.env != "prod"
+    app = FastAPI(
+        title="Wayfar API",
+        version="0.1.0",
+        docs_url="/docs" if docs else None,
+        redoc_url="/redoc" if docs else None,
+        openapi_url="/openapi.json" if docs else None,
+    )
     install_error_handlers(app)
 
     @app.middleware("http")

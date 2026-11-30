@@ -6,6 +6,7 @@ from fastapi.concurrency import run_in_threadpool
 from app.core.audit import audit
 from app.core.db import DbSession
 from app.core.errors import ApiError
+from app.core.rate_limit import hit
 from app.core.storage import Storage, file_response, get_storage
 from app.core.uploads import COVER_MAX_BYTES, check_rate, cover_image, read_upload
 from app.modules.auth.router import CurrentUser
@@ -110,6 +111,7 @@ def trip_people(trip_id: str, user: CurrentUser, db: DbSession) -> TripPeopleOut
 @router.post("/{trip_id}/invites", response_model=TripPeopleOut, status_code=201)
 def invite(trip_id: str, data: InviteIn, user: CurrentUser, db: DbSession) -> TripPeopleOut:
     """Emails an invite link (the owner only). Inviting an address again sends a new link."""
+    hit("invite", user.id, 50, 24 * 3600)  # each one is an email to someone else
     service.invite(db, user, trip_id, data)
     audit("trip.invite", user.id, trip=trip_id, role=data.role)
     return service.people(db, user.id, trip_id)
