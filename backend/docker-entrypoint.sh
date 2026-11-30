@@ -3,6 +3,11 @@
 # then serve. Both steps are safe to run on every start.
 set -eu
 
+# the background worker (emails, housekeeping): the API's start has migrated the database
+if [ "${1:-}" = "worker" ]; then
+  exec python -m app.worker
+fi
+
 alembic upgrade head
 python -m app.modules.visa.importer
 

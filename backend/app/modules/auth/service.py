@@ -19,7 +19,7 @@ from app.core.security import (
     verify_password,
 )
 from app.modules.auth import oauth
-from app.modules.auth.models import EmailCode, PasswordReset, User, UserSession
+from app.modules.auth.models import EmailCode, OAuthAttempt, PasswordReset, User, UserSession
 from app.modules.auth.schemas import RegisterIn, UserOut
 from app.modules.mail import service as mail
 from app.modules.profile import service as profile
@@ -386,6 +386,16 @@ def confirm_deletion(db: Session, user: User, password: str) -> None:
 def remove(db: Session, user: User) -> None:
     """The account and everything that hangs off it (ON DELETE CASCADE). Not committed."""
     db.delete(user)
+
+
+def purge_expired(db: Session) -> None:
+    """Housekeeping (the worker, hourly): sessions, codes, reset links and Google sign-ins
+    that can't be used any more. Not committed."""
+    now = utcnow()
+    db.execute(delete(UserSession).where(UserSession.expires_at < now))
+    db.execute(delete(EmailCode).where(EmailCode.expires_at < now))
+    db.execute(delete(PasswordReset).where(PasswordReset.expires_at < now))
+    db.execute(delete(OAuthAttempt).where(OAuthAttempt.expires_at < now))
 
 
 # ---------------- for other modules ----------------

@@ -9,6 +9,7 @@ with it).
 | `caddy` | HTTPS (Let's Encrypt), security headers, forwards to the website | 80, 443 |
 | `frontend` | Next.js website; forwards `/api/*` to the backend | no |
 | `backend` | FastAPI; on every start runs the migrations and refreshes the visa rules | no |
+| `worker` | the backend image again: sends the queued emails, clears out expired sessions and codes | no |
 | `postgres` | the database | no |
 | `clamav` | scans every upload (the backend refuses uploads without it) | no |
 | `backup` | dumps the database every night, encrypted, to a bucket | no |
@@ -19,9 +20,10 @@ with it).
 2. Point the domain's DNS `A`/`AAAA` records (and `www`) at the server.
 3. Create a **private** bucket and an access key limited to it (R2, Hetzner Object Storage or AWS S3).
    Better also a second bucket for the backups, with its own key (see [Backups](#backups)).
-4. On your own computer, make the backup key: `age-keygen -o wayfar-backup-key.txt`. Put the
+4. Set up sending email for the domain (see [Email](#email)).
+5. On your own computer, make the backup key: `age-keygen -o wayfar-backup-key.txt`. Put the
    file in your password manager; only its public line (`age1…`) goes in `.env`.
-5. On the server:
+6. On the server:
    ```sh
    git clone <repo> /srv/wayfar && cd /srv/wayfar/deploy
    cp .env.example .env    # fill it in; keep UPLOAD_KEY in your password manager too
@@ -29,7 +31,7 @@ with it).
    docker compose up -d --wait
    ```
    The first start waits for ClamAV to load its virus database (a few minutes).
-6. Open `https://<DOMAIN>` and register.
+7. Open `https://<DOMAIN>` and register: the verification code should arrive within seconds.
 
 ## Updates
 
@@ -52,6 +54,28 @@ cd deploy && cp .env.example .env   # DOMAIN=localhost, S3_ENDPOINT_URL=http://s
 docker compose --profile local-s3 up -d --wait
 ```
 Caddy serves `https://localhost` with its own local certificate.
+
+## Email
+
+The API never talks to the mail provider itself: it queues each email in the database with
+the change that caused it, and the `worker` sends it within a couple of seconds (retrying for
+about four hours if the provider is down). Once sent, the text is deleted (codes and reset
+links aren't kept); who was sent which subject is kept 30 days for support questions.
+
+With [Resend](https://resend.com) (free up to 3,000 emails a month):
+
+1. *Domains → Add domain*: your `DOMAIN`, region **EU (Ireland)**. Add the DNS records it
+   shows (SPF and DKIM; the DMARC record it suggests too) and wait until it says *Verified*.
+2. *API keys → Create*: permission *Sending access*, limited to that domain.
+3. `.env`: `SMTP_PASSWORD=<the key>` and `MAIL_FROM=Wayfar <hello@DOMAIN>`. The other
+   `SMTP_*` lines are already right for Resend. Another provider works the same way: give its
+   SMTP host, port (465 with `ssl`, or 587 with `starttls`), username and password.
+4. Check: `docker compose logs worker` shows `worker started`; register, and the code arrives.
+   An email that couldn't be sent is logged with its id (never the address) as
+   `mail … not sent`, and reported to Sentry if it gave up.
+
+The worker refuses to start in production without `SMTP_HOST`, so a missing setting shows
+up straight away instead of as sign-ups that never get their code.
 
 ## Backups
 
@@ -136,6 +160,5 @@ GitHub variable `STATUS_URL`, and the error pages link to it ("Service status").
 
 ## Not covered yet
 
-- Real email delivery: emails are kept in the database's outbox until SMTP is configured.
 - The imported places database (18 GB, optional): build it into the `places` volume with
   `backend/scripts/import_places.py`; without it, MapTiler answers place searches.

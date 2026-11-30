@@ -63,6 +63,21 @@ class Settings(BaseSettings):
     clamav_host: str | None = None
     clamav_port: int = 3310
     hf_token: str | None = None
+    # sending email (app/worker.py): any SMTP provider, e.g. Resend: smtp.resend.com, port 465,
+    # security ssl, username "resend", password the API key. Without a host, emails stay in the
+    # outbox (the dev inbox at /dev/mail); production needs one.
+    smtp_host: str | None = None
+    smtp_port: int = 587
+    smtp_security: Literal["starttls", "ssl", "none"] = "starttls"
+    smtp_username: str | None = None
+    smtp_password: str | None = None
+    mail_from: str = "Wayfar <hello@localhost>"
+    mail_reply_to: str | None = None
+
+    # per-address limits on sign-up, log-in and email-sending routes (app/core/rate_limit.py):
+    # on in production; off elsewhere, so tests and e2e can make many accounts from one machine
+    rate_limits: bool | None = None
+
     # error reports (app/core/monitoring.py): off without a DSN; the release is the image's commit
     sentry_dsn: str | None = None
     app_release: str | None = None

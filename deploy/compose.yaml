@@ -52,6 +52,7 @@ services:
       UPLOAD_KEY: ${UPLOAD_KEY:?set UPLOAD_KEY}
       CLAMAV_HOST: clamav
       SENTRY_DSN: ${SENTRY_DSN_BACKEND:-}
+      MAIL_FROM: ${MAIL_FROM:-Wayfar <hello@${DOMAIN}>}
       STORAGE_BACKEND: s3
       S3_BUCKET: ${S3_BUCKET:?set S3_BUCKET}
       S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
@@ -66,6 +67,28 @@ services:
       postgres: { condition: service_healthy }
       clamav: { condition: service_healthy }
       s3-bucket: { condition: service_completed_successfully, required: false }
+
+  # sends the emails the API queues (codes, reset links, invites) and clears out expired
+  # sessions and codes every hour: same image as the API, `worker` command
+  worker:
+    image: ${BACKEND_IMAGE:-wayfar-backend:local}
+    restart: unless-stopped
+    command: ["worker"]
+    environment:
+      ENV: prod
+      DATABASE_URL: postgresql+psycopg://wayfar:${POSTGRES_PASSWORD}@postgres:5432/wayfar
+      SMTP_HOST: ${SMTP_HOST:?set SMTP_HOST (see README.md, "Email")}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_SECURITY: ${SMTP_SECURITY:-ssl}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-Wayfar <hello@${DOMAIN}>}
+      MAIL_REPLY_TO: ${MAIL_REPLY_TO:-}
+      SENTRY_DSN: ${SENTRY_DSN_BACKEND:-}
+    # no HTTP server to check: the image's health check is for the API
+    healthcheck: { disable: true }
+    depends_on:
+      backend: { condition: service_healthy }
 
   postgres:
     image: postgres:17-alpine
