@@ -11,13 +11,17 @@ with it).
 | `backend` | FastAPI; on every start runs the migrations and refreshes the visa rules | no |
 | `postgres` | the database | no |
 | `clamav` | scans every upload (the backend refuses uploads without it) | no |
+| `backup` | dumps the database every night, encrypted, to a bucket | no |
 
 ## First time
 
 1. A server with Docker (2 CPU / 4 GB RAM is enough to start; ClamAV alone needs ~1.5 GB).
 2. Point the domain's DNS `A`/`AAAA` records (and `www`) at the server.
 3. Create a **private** bucket and an access key limited to it (R2, Hetzner Object Storage or AWS S3).
-4. On the server:
+   Better also a second bucket for the backups, with its own key (see [Backups](#backups)).
+4. On your own computer, make the backup key: `age-keygen -o wayfar-backup-key.txt`. Put the
+   file in your password manager; only its public line (`age1…`) goes in `.env`.
+5. On the server:
    ```sh
    git clone <repo> /srv/wayfar && cd /srv/wayfar/deploy
    cp .env.example .env    # fill it in; keep UPLOAD_KEY in your password manager too
@@ -25,7 +29,7 @@ with it).
    docker compose up -d --wait
    ```
    The first start waits for ClamAV to load its virus database (a few minutes).
-5. Open `https://<DOMAIN>` and register.
+6. Open `https://<DOMAIN>` and register.
 
 ## Updates
 
@@ -43,15 +47,64 @@ Once the host is chosen, the `deploy` job in that workflow does this over SSH on
 ```sh
 docker build -f backend/Dockerfile -t wayfar-backend:local .
 docker build -t wayfar-frontend:local frontend
+docker build -t wayfar-backup:local deploy/backup
 cd deploy && cp .env.example .env   # DOMAIN=localhost, S3_ENDPOINT_URL=http://s3:8333, any keys
 docker compose --profile local-s3 up -d --wait
 ```
 Caddy serves `https://localhost` with its own local certificate.
 
+## Backups
+
+**The database.** Every night at `BACKUP_AT` the `backup` service runs `pg_dump`, encrypts the
+dump with the age public key `BACKUP_AGE_RECIPIENT` and uploads it to
+`s3://$BACKUP_S3_BUCKET/postgres/wayfar-<date>.dump.age`. Backups older than `BACKUP_KEEP_DAYS`
+(30) are deleted. The server can write backups but can't read them: only the private key in
+your password manager can. Lose that key and the backups are useless.
+
+- **Use a separate bucket and key** (`BACKUP_S3_*`). The website's key can delete files, so
+  with one shared key a break-in could also wipe the backups.
+- **Get told when a night is missed.** Make a check at [healthchecks.io](https://healthchecks.io)
+  (period 1 day, grace 2 hours) and put its URL in `BACKUP_PING_URL`. Each run calls `/start`,
+  then the URL itself on success or `/fail`; no call at all also alerts you.
+- **Take one now:** `docker compose exec backup backup.sh`.
+- **Deleted accounts** stay in the backups until those age out (30 days). The privacy policy
+  has to say so.
+
+**Restore** (it replaces what's in the database now):
+
+```sh
+cd /srv/wayfar/deploy
+docker compose exec backup restore.sh             # list the backups
+nano backup-key.txt                               # paste the private key, just for the restore
+docker compose stop backend frontend
+docker compose run --rm -v ./backup-key.txt:/run/backup-key.txt:ro backup restore.sh latest
+shred -u backup-key.txt
+docker compose start backend frontend             # the backend migrates an older dump up
+```
+
+Instead of `latest`, give a name from the list. Try a restore once after setting up and again
+every few months: a backup you haven't restored isn't a backup yet.
+
+**Uploaded files.** They are encrypted with `UPLOAD_KEY`, so keep that key in the password
+manager too: a bucket without it can't be read. Turn on **object versioning** for the uploads
+bucket, so a file deleted or overwritten by mistake can be brought back, with a rule that
+removes old versions after 30 days (like the database backups, so deleted accounts' files are
+really gone after that). On AWS S3, Hetzner and most S3 stores (add `--endpoint-url` outside AWS):
+
+```sh
+aws s3api put-bucket-versioning --bucket "$S3_BUCKET" --versioning-configuration Status=Enabled
+aws s3api put-bucket-lifecycle-configuration --bucket "$S3_BUCKET" --lifecycle-configuration \
+  '{"Rules":[{"ID":"old-versions","Status":"Enabled","Filter":{},
+    "NoncurrentVersionExpiration":{"NoncurrentDays":30},
+    "Expiration":{"ExpiredObjectDeleteMarker":true}}]}'
+```
+
+If your provider has no versioning (check Cloudflare R2's current docs), copy the bucket every
+night to a second one instead, e.g. with `rclone sync --backup-dir`.
+
 ## Not covered yet
 
 - Real email delivery: emails are kept in the database's outbox until SMTP is configured.
-- Backups of Postgres (e.g. a nightly `pg_dump` to the bucket) and bucket versioning.
 - Error monitoring (Sentry) and uptime checks.
 - The imported places database (18 GB, optional): build it into the `places` volume with
   `backend/scripts/import_places.py`; without it, MapTiler answers place searches.
