@@ -1,0 +1,187 @@
+{
+ "destination": "MO",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Macao SAR Government Portal — Immigration clearance of non-residents (last modified 20 Nov 2026)",
+ "source_url": "https://www.gov.mo/en/services/ps-1474/ps-1474b/",
+ "summary": "88 nationalities are visa-exempt: 30 days by default, 90 days for EU/Schengen and 23 other countries, 14 for Brunei and Kazakhstan, 3 months for Cyprus, Israel, Lebanon and New Zealand, 6 months for British citizens. Others can usually get an entry permit at the checkpoint (MOP 200); Bangladesh, Nepal, Nigeria, Pakistan, Sri Lanka and Vietnam must get a visa in advance.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "ID",
+    "PH",
+    "AU",
+    "AR",
+    "BY",
+    "EC",
+    "KI",
+    "CA",
+    "RU",
+    "WS",
+    "CL",
+    "SC",
+    "SG",
+    "MY",
+    "ZA",
+    "TH",
+    "TR",
+    "NA",
+    "AE",
+    "IN",
+    "US",
+    "SA",
+    "QA",
+    "KW",
+    "BH",
+    "OM",
+    "FJ",
+    "SM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days",
+    "conditions": [
+     "Passport valid at least 90 days beyond your stay",
+     "Return or onward ticket (unless you live in mainland China or Hong Kong)",
+     "Money for the stay: MOP 5,000 up to 7 days, 10,000 up to 14, 15,000 up to 21, 20,000 beyond"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IS",
+    "IE",
+    "IT",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "CH",
+    "AL",
+    "AD",
+    "BA",
+    "BR",
+    "CV",
+    "DM",
+    "EG",
+    "GD",
+    "JP",
+    "MA",
+    "KR",
+    "MK",
+    "ML",
+    "MU",
+    "MX",
+    "MD",
+    "MN",
+    "ME",
+    "AM",
+    "RS",
+    "TZ",
+    "UY",
+    "MC"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days",
+    "conditions": [
+     "Passport valid at least 90 days beyond your stay",
+     "Return or onward ticket (unless you live in mainland China or Hong Kong)",
+     "Money for the stay: MOP 5,000 up to 7 days, 10,000 up to 14, 15,000 up to 21, 20,000 beyond"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BN",
+    "KZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days",
+    "conditions": [
+     "Passport valid at least 90 days beyond your stay",
+     "Return or onward ticket (unless you live in mainland China or Hong Kong)",
+     "Money for the stay: MOP 5,000 up to 7 days, 10,000 up to 14, 15,000 up to 21, 20,000 beyond"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "CY",
+    "IL",
+    "LB",
+    "NZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 3 months",
+    "conditions": [
+     "Passport valid at least 90 days beyond your stay",
+     "Return or onward ticket (unless you live in mainland China or Hong Kong)",
+     "Money for the stay: MOP 5,000 up to 7 days, 10,000 up to 14, 15,000 up to 21, 20,000 beyond"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "GB"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 6 months (British citizens with a British passport)",
+    "conditions": [
+     "Passport valid at least 90 days beyond your stay",
+     "Return or onward ticket (unless you live in mainland China or Hong Kong)",
+     "Money for the stay: MOP 5,000 up to 7 days, 10,000 up to 14, 15,000 up to 21, 20,000 beyond"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BD",
+    "NP",
+    "NG",
+    "PK",
+    "LK",
+    "VN"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "authorization": {
+     "name": "Macao visa",
+     "url": "https://www.gov.mo/en/services/ps-1474/ps-1474b/",
+     "where": "Apply in advance at a Chinese embassy or consulate"
+    }
+   }
+  }
+ ]
+}

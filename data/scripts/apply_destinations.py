@@ -23,6 +23,16 @@ def dataset_rule(dv):
             "visa required": "visa_required", "no admission": "no_admission", "-1": "own_country"}.get(dv or "", None), None
 
 
+def merge_forms(*lists):
+    """One entry per form name, in order."""
+    out, seen = [], set()
+    for f in (f for lst in lists for f in lst):
+        if f["name"] not in seen:
+            seen.add(f["name"])
+            out.append(f)
+    return out
+
+
 def apply(con, pol):
     dests = pol.get("destinations") or [pol["destination"]]
     groups = pol.get("groups", [])
@@ -30,17 +40,22 @@ def apply(con, pol):
     dup = {p for p in seen if seen.count(p) > 1}
     assert not dup, (pol.get("destination"), dup)
     keep = set(pol.get("keep_dataset", []))
+    forms_all, exempt = pol.get("forms_all", []), set(pol.get("forms_exempt", []))
     n = 0
     for d in dests:
         rows = con.execute("SELECT * FROM visa_rules WHERE destination=? AND passport<>?", (d, d)).fetchall()
         for row in rows:
             p, dv = row["passport"], row["dataset_value"]
-            if p in keep or dv in pol.get("keep_dataset_values", []):
-                continue
+            everyone = [] if p in exempt else forms_all
             rule = next((g["rule"] for g in groups if p in g["passports"]), pol["default"])
             if p in pol.get("same_bloc", []):
                 rule = {"status": "free_movement", "max_stay_days": None, "stay_rule": "Freedom of movement"}
-            if rule is None:  # the official page doesn't say: the dataset value stays, unverified
+            if p in keep or dv in pol.get("keep_dataset_values", []) or rule is None:
+                # the official page doesn't say: the dataset value stays, unverified; forms everyone
+                # files still apply
+                if everyone:
+                    con.execute("UPDATE visa_rules SET forms=? WHERE passport=? AND destination=?",
+                                (json.dumps(merge_forms(everyone), ensure_ascii=False), p, d))
                 continue
             ds_status, ds_days = dataset_rule(dv)
             same_status = rule["status"] == ds_status or (rule["status"] == "free_movement" and ds_status == "visa_free")
@@ -52,7 +67,7 @@ def apply(con, pol):
                 (rule["status"], rule.get("max_stay_days"), rule.get("stay_rule"),
                  json.dumps(rule.get("conditions", pol.get("conditions", [])), ensure_ascii=False),
                  json.dumps(rule.get("exceptions", pol.get("exceptions", [])), ensure_ascii=False),
-                 json.dumps(rule.get("forms", pol.get("forms", [])), ensure_ascii=False),
+                 json.dumps(merge_forms(rule.get("forms", pol.get("forms", [])), everyone), ensure_ascii=False),
                  json.dumps(rule["authorization"], ensure_ascii=False) if rule.get("authorization") else None,
                  rule.get("notes"), pol["source_name"], rule.get("source_url", pol["source_url"]),
                  pol["last_checked"], pol["next_check_due"], int(not (same_status and same_days)), p, d))

@@ -1,0 +1,168 @@
+{
+ "destination": "TW",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Bureau of Consular Affairs, MOFA (Taiwan) — Visa-exempt entry (updated 17 Jul 2026)",
+ "source_url": "https://www.boca.gov.tw/cp-149-4486-7785a-2.html",
+ "summary": "Visa-exempt for 90 days (Europe, North America, Japan, Korea, Australia, New Zealand and others), 30 days (Malaysia, Singapore, some Caribbean states) or 14 days (Oman; Thailand, Brunei and the Philippines on a trial to 31 Jul 2027). Others apply for an eVisa or a visa at a mission. Every traveller files the online arrival card.",
+ "forms_all": [
+  {
+   "name": "Taiwan online arrival card",
+   "url": "https://twac.immigration.gov.tw/",
+   "when": "Within 7 days before arrival"
+  }
+ ],
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "AL",
+    "AD",
+    "AU",
+    "AT",
+    "BE",
+    "BG",
+    "CL",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "GT",
+    "VA",
+    "HU",
+    "IS",
+    "IE",
+    "IL",
+    "IT",
+    "JP",
+    "XK",
+    "KR",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MT",
+    "MH",
+    "MC",
+    "NL",
+    "NZ",
+    "NO",
+    "PW",
+    "PY",
+    "PL",
+    "PT",
+    "RO",
+    "SM",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "CH",
+    "TV",
+    "US",
+    "HN",
+    "SZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days from the day after arrival, not extendable",
+    "conditions": [
+     "Passport valid at least 6 months from arrival",
+     "Confirmed return or onward ticket (with a visa for the next country if needed) and a booked departure seat"
+    ],
+    "notes": null
+   }
+  },
+  {
+   "passports": [
+    "MK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days from the day after arrival, not extendable",
+    "conditions": [
+     "Passport valid at least 6 months from arrival",
+     "Confirmed return or onward ticket (with a visa for the next country if needed) and a booked departure seat"
+    ],
+    "notes": "Trial until 31 Mar 2030"
+   }
+  },
+  {
+   "passports": [
+    "CA",
+    "GB"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days, can be extended up to 180",
+    "conditions": [
+     "Passport valid at least 6 months from arrival",
+     "Confirmed return or onward ticket (with a visa for the next country if needed) and a booked departure seat"
+    ],
+    "notes": "United Kingdom: British citizens only."
+   }
+  },
+  {
+   "passports": [
+    "BZ",
+    "MY",
+    "KN",
+    "LC",
+    "VC",
+    "SG",
+    "DO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "30 days from the day after arrival, not extendable",
+    "conditions": [
+     "Passport valid at least 6 months from arrival",
+     "Confirmed return or onward ticket (with a visa for the next country if needed) and a booked departure seat"
+    ],
+    "notes": null
+   }
+  },
+  {
+   "passports": [
+    "OM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "14 days from the day after arrival, not extendable",
+    "conditions": [
+     "Passport valid at least 6 months from arrival",
+     "Confirmed return or onward ticket (with a visa for the next country if needed) and a booked departure seat"
+    ],
+    "notes": "Staying longer than 14 days: apply for a Taiwan eVisa (visawebapp.boca.gov.tw)."
+   }
+  },
+  {
+   "passports": [
+    "TH",
+    "BN",
+    "PH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "14 days from the day after arrival, not extendable",
+    "conditions": [
+     "Passport valid at least 6 months from arrival",
+     "Confirmed return or onward ticket (with a visa for the next country if needed) and a booked departure seat",
+     "Hotel booking, host or sponsor contact details, and enough money for the trip"
+    ],
+    "notes": "Trial until 31 Jul 2027"
+   }
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+# Verified destination policies, part 3 (checked from 2026-12-01): every other destination, read on
+# its own official pages (immigration service, foreign ministry or e-visa portal). Writes
+# verified/*.json like policies.py and policies_top50.py; apply_destinations.py applies them.
+#
+# "default": None keeps the dataset value (unverified) for passports the page doesn't classify.
+# "forms_all" are entry forms every foreign traveller files (arrival cards and the like): they are
+# added to every passport's row for that destination, verified or not, except "forms_exempt".
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from iso import iso  # noqa: E402
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "verified")
+CHECKED, DUE = "2026-12-01", "2027-03-01"
+SKIPPED = set()  # names on official lists that aren't passports in the dataset (territories)
+WRITTEN = []
+
+
+def L(s):
+    out = []
+    for name in (x.strip() for x in s.split(";")):
+        if not name:
+            continue
+        try:
+            out.append(iso(name))
+        except KeyError:
+            SKIPPED.add(name)
+    return out
+
+
+def save(code, pol):
+    pol = {"destination": code, "last_checked": CHECKED, "next_check_due": DUE, **pol}
+    with open(os.path.join(OUT, code + ".json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(pol, f, ensure_ascii=False, indent=1)
+    WRITTEN.append(code)
+
+
+PASS6 = "Passport valid at least 6 months from arrival"
+TICKET = "Return or onward ticket"
+
+# ---------------- Indonesia
+ID_URL = "https://www.imigrasi.go.id/wna/daftar-visa-indonesia"
+ID_EVOA = {"name": "Indonesia visa on arrival (e-VoA, B1)", "url": "https://evisa.imigrasi.go.id/", "fee": "IDR 500,000 for 30 days",
+           "documents": ["Passport bio page, valid at least 6 months", "Recent colour photo", "Return or onward ticket"],
+           "steps": ["Apply online at evisa.imigrasi.go.id (or indonesiavoa.vfsevisa.id) and pay by card; it arrives by email within 24 hours and is valid 90 days",
+                     "Or buy it on arrival: pay at the bank counter in the immigration area, then go to the VoA counter"],
+           "processing": "Within 24 hours (e-VoA)"}
+save("ID", {
+ "source_name": "Directorate General of Immigration, Indonesia — visa types A1 and B1, and the visa-free and visa-on-arrival country lists",
+ "source_url": ID_URL,
+ "summary": "19 nationalities visit visa-free for 30 days (not extendable). 97 nationalities can get a visa on arrival or e-VoA (IDR 500,000, 30 days, extendable once to 60). Everyone else applies for a visa online before travel.",
+ # the English and Indonesian VoA lists differ on these four; Macao is visa-free anyway
+ "keep_dataset": L("Azerbaijan;Mauritius;San Marino"),
+ "default": None,
+ "groups": [
+  {"passports": L("Brunei;Malaysia;Thailand;Vietnam;Philippines;Cambodia;Singapore;Myanmar;Laos;Timor-Leste;Suriname;Colombia;Hong Kong;Turkey;Brazil;Peru;Kazakhstan;Macao;Belarus"),
+   "rule": {"status": "visa_free", "max_stay_days": 30, "stay_rule": "30 days from arrival, cannot be extended or converted",
+            "conditions": [PASS6, TICKET, "No selling goods or services or earning income"],
+            "notes": "Optionally fill in the electronic entry form at evisa.imigrasi.go.id before arrival to use the autogates."}},
+  {"passports": L("South Africa;Albania;United States;Andorra;Saudi Arabia;Argentina;Armenia;Australia;Austria;Bahrain;Netherlands;Belgium;Bosnia and Herzegovina;Bulgaria;Czech Republic;Chile;Denmark;Ecuador;Estonia;Finland;Guatemala;Hungary;India;United Kingdom;Ireland;Italy;Iceland;Japan;Germany;Canada;Kenya;South Korea;Croatia;Kuwait;Latvia;Liechtenstein;Lithuania;Luxembourg;Maldives;Malta;Morocco;Mexico;Egypt;Monaco;Mongolia;Mozambique;Norway;Oman;Palestine;Papua New Guinea;France;Poland;Portugal;Qatar;Romania;Russia;Rwanda;New Zealand;Serbia;Seychelles;Cyprus;Slovakia;Slovenia;Spain;Sweden;Switzerland;Taiwan;Tanzania;China;Tunisia;United Arab Emirates;Uzbekistan;Ukraine;Vatican;Venezuela;Jordan;Greece"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "30 days, extendable once (60 days in total)",
+            "conditions": [PASS6, TICKET], "authorization": ID_EVOA}},
+ ]})
+
+# ---------------- Taiwan
+TW_URL = "https://www.boca.gov.tw/cp-149-4486-7785a-2.html"
+TWAC = {"name": "Taiwan online arrival card", "url": "https://twac.immigration.gov.tw/", "when": "Within 7 days before arrival"}
+TW_COND = [PASS6, "Confirmed return or onward ticket (with a visa for the next country if needed) and a booked departure seat"]
+TW_SEA = TW_COND + ["Hotel booking, host or sponsor contact details, and enough money for the trip"]
+def tw(days, names, extra=None, notes=None):
+    return {"passports": L(names), "rule": {"status": "visa_free", "max_stay_days": days, "stay_rule": f"{days} days from the day after arrival, not extendable",
+            "conditions": extra or TW_COND, "notes": notes}}
+save("TW", {
+ "source_name": "Bureau of Consular Affairs, MOFA (Taiwan) — Visa-exempt entry (updated 17 Jul 2026)",
+ "source_url": TW_URL,
+ "summary": "Visa-exempt for 90 days (Europe, North America, Japan, Korea, Australia, New Zealand and others), 30 days (Malaysia, Singapore, some Caribbean states) or 14 days (Oman; Thailand, Brunei and the Philippines on a trial to 31 Jul 2027). Others apply for an eVisa or a visa at a mission. Every traveller files the online arrival card.",
+ "forms_all": [TWAC],
+ "default": None,
+ "groups": [
+  tw(90, "Albania;Andorra;Australia;Austria;Belgium;Bulgaria;Chile;Croatia;Cyprus;Czech Republic;Denmark;Estonia;Finland;France;Germany;Greece;Guatemala;Vatican;Hungary;Iceland;Ireland;Israel;Italy;Japan;Kosovo;South Korea;Latvia;Liechtenstein;Lithuania;Luxembourg;Malta;Marshall Islands;Monaco;Netherlands;New Zealand;Norway;Palau;Paraguay;Poland;Portugal;Romania;San Marino;Slovakia;Slovenia;Spain;Sweden;Switzerland;Tuvalu;United States;Honduras;Swaziland"),
+  tw(90, "North Macedonia", notes="Trial until 31 Mar 2030"),
+  {"passports": L("Canada;United Kingdom"), "rule": {"status": "visa_free", "max_stay_days": 90, "stay_rule": "90 days, can be extended up to 180", "conditions": TW_COND,
+     "notes": "United Kingdom: British citizens only."}},
+  tw(30, "Belize;Malaysia;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Singapore;Dominican Republic"),
+  tw(14, "Oman", notes="Staying longer than 14 days: apply for a Taiwan eVisa (visawebapp.boca.gov.tw)."),
+  tw(14, "Thailand;Brunei;Philippines", TW_SEA, "Trial until 31 Jul 2027"),
+ ]})
+
+
+# ---------------- Brazil (MRE table "Entry Visas to Brazil", updated 26 Aug 2026; VIVIS column)
+BR_URL = "https://www.gov.br/mre/pt-br/embaixada-bangkok/consular-section/visa-to-brazil/types-of-visa/QGRV_simples_ing.pdf"
+BR_VIVIS = {"name": "Brazilian visit visa (VIVIS)", "url": "https://www.gov.br/mre/pt-br/embaixada-bangkok/consular-section/visa-to-brazil/types-of-visa/vivis",
+            "where": "Apply to a Brazilian embassy or consulate (through the online visa system) before travel"}
+BR_EVISA = {"name": "Brazil e-visa (VIVIS)", "url": "https://brazil.vfsevisa.com/", "steps": ["Apply online at brazil.vfsevisa.com before travel"]}
+BR_ID = "You can also enter with your national identity card"
+save("BR", {
+ "source_name": "Ministry of External Relations (Itamaraty) — Entry Visas to Brazil (updated 26 Aug 2026)",
+ "source_url": BR_URL,
+ "summary": "Most of Europe and the Americas visit visa-free for 90 days (90 in any 180 for some). China, Indonesia, Kazakhstan and Singapore 30 days; the Dominican Republic and Venezuela 60. US, Canadian and Australian citizens need an e-visa. Everyone else needs a visit visa (VIVIS).",
+ "default": None,
+ "groups": [
+  {"passports": L("Albania;Austria;Belgium;Bulgaria;Cyprus;Czech Republic;Denmark;Dominica;Estonia;France;Georgia;Germany;Greece;Hungary;Italy;Latvia;Lithuania;Luxembourg;North Macedonia;Malta;Montenegro;Netherlands;Seychelles;Slovenia;Sweden;Switzerland;Ukraine"),
+   "rule": {"status": "visa_free", "max_stay_days": 90, "stay_rule": "90 days in any 180-day period"}},
+  {"passports": L("Andorra;Antigua and Barbuda;Armenia;Bahamas;Barbados;Belarus;Belize;Bosnia and Herzegovina;Botswana;Costa Rica;Croatia;El Salvador;Fiji;Finland;Grenada;Guatemala;Guyana;Honduras;Hong Kong;Iceland;Ireland;Israel;Jamaica;Japan;South Korea;Liechtenstein;Macao;Malaysia;Mexico;Micronesia;Moldova;Monaco;Mongolia;Morocco;Namibia;New Zealand;Nicaragua;Norway;Panama;Philippines;Poland;Portugal;Qatar;Romania;Russia;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;San Marino;Serbia;Slovakia;South Africa;Spain;Suriname;Thailand;Trinidad and Tobago;Tunisia;Turkey;United Arab Emirates;United Kingdom;Vatican"),
+   "rule": {"status": "visa_free", "max_stay_days": 90, "stay_rule": "Up to 90 days"}},
+  {"passports": L("Argentina;Bolivia;Chile;Colombia;Ecuador;Paraguay;Peru;Uruguay"),
+   "rule": {"status": "visa_free", "max_stay_days": 90, "stay_rule": "Up to 90 days", "conditions": [BR_ID]}},
+  {"passports": L("China;Indonesia;Kazakhstan;Singapore"), "rule": {"status": "visa_free", "max_stay_days": 30, "stay_rule": "Up to 30 days"}},
+  {"passports": L("Dominican Republic"), "rule": {"status": "visa_free", "max_stay_days": 60, "stay_rule": "Up to 60 days"}},
+  {"passports": L("Venezuela"), "rule": {"status": "visa_free", "max_stay_days": 60, "stay_rule": "Up to 60 days", "conditions": [BR_ID],
+     "notes": "Brazil accepts Venezuelan passports for 5 years after they expire."}},
+  {"passports": L("United States;Canada;Australia"), "rule": {"status": "evisa", "max_stay_days": 90, "stay_rule": "Usually up to 90 days", "authorization": BR_EVISA}},
+  {"passports": L("Taiwan"), "rule": {"status": "visa_required", "stay_rule": "Visit visa valid up to 5 years, stays of 90 days", "authorization": BR_VIVIS,
+     "notes": "Brazil has no diplomatic relations with Taiwan."}},
+  {"passports": L("Kosovo"), "rule": {"status": "visa_required", "max_stay_days": 90, "authorization": BR_VIVIS, "notes": "Brazil has no diplomatic relations with Kosovo."}},
+  {"passports": L("Afghanistan;Algeria;Angola;Azerbaijan;Bahrain;Bangladesh;Benin;Bhutan;Brunei;Burkina Faso;Burundi;Cambodia;Cameroon;Cape Verde;Central African Republic;Chad;Comoros;DR Congo;Congo;Ivory Coast;Cuba;Djibouti;Timor-Leste;Egypt;Equatorial Guinea;Eritrea;Swaziland;Ethiopia;Gabon;Gambia;Ghana;Guinea;Guinea-Bissau;Haiti;India;Iran;Iraq;Jordan;Kenya;Kiribati;North Korea;Kuwait;Kyrgyzstan;Laos;Lebanon;Lesotho;Liberia;Libya;Madagascar;Malawi;Maldives;Mali;Marshall Islands;Mauritania;Mauritius;Mozambique;Myanmar;Nauru;Nepal;Niger;Nigeria;Oman;Palau;Palestine;Papua New Guinea;Pakistan;Rwanda;Samoa;Sao Tome and Principe;Saudi Arabia;Senegal;Sierra Leone;Solomon Islands;Somalia;South Sudan;Sri Lanka;Sudan;Syria;Tajikistan;Tanzania;Togo;Tonga;Turkmenistan;Tuvalu;Uganda;Uzbekistan;Vanuatu;Vietnam;Yemen;Zambia;Zimbabwe"),
+   "rule": {"status": "visa_required", "stay_rule": "Usually up to 90 days", "authorization": BR_VIVIS}},
+ ]})
+
+# ---------------- Ireland (Embassy of Ireland, Belgium — visa and non-visa required nationalities, 12 May 2025)
+IE_URL = "https://assets.ireland.ie/documents/List_of_Visa_Required_Non_Visa_Required_Nationalities_-_May_2025.pdf"
+IE_VISA = {"name": "Irish short stay 'C' visa", "url": "https://www.irishimmigration.ie/coming-to-visit-ireland/",
+           "where": "Apply online (AVATS) and send your documents to the visa office before travel"}
+IE_NOTE = ("Ireland is not in the Schengen area: a Schengen visa or residence card does not let you enter. Holders of a valid Irish residence "
+           "permit, an Irish travel document or an EU-family residence card (Art. 10, Directive 2004/38/EC) need no visa.")
+save("IE", {
+ "source_name": "Embassy of Ireland, Belgium (DFA) — Visa and non-visa required nationalities (updated 12 May 2025)",
+ "source_url": IE_URL,
+ "summary": "EU/EEA, Swiss and British citizens move freely. About 50 other nationalities visit without a visa (up to 90 days, set at the border). Everyone else needs an Irish visa; a Schengen visa is not valid for Ireland.",
+ "same_bloc": L("Austria;Belgium;Bulgaria;Croatia;Cyprus;Czech Republic;Denmark;Estonia;Finland;France;Germany;Greece;Hungary;Italy;Latvia;Lithuania;Luxembourg;Malta;Netherlands;Poland;Portugal;Romania;Slovakia;Slovenia;Spain;Sweden;Iceland;Liechtenstein;Norway;Switzerland;United Kingdom"),
+ "default": None,
+ "groups": [
+  {"passports": L("Andorra;Antigua and Barbuda;Argentina;Australia;Bahamas;Barbados;Belize;Brazil;Brunei;Canada;Chile;Costa Rica;El Salvador;Fiji;Grenada;Guatemala;Guyana;Hong Kong;Israel;Japan;Kiribati;South Korea;Macao;Malaysia;Maldives;Mexico;Monaco;New Zealand;Nicaragua;Panama;Paraguay;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Samoa;San Marino;Seychelles;Singapore;Solomon Islands;Taiwan;Tonga;Tuvalu;Ukraine;United Arab Emirates;United States;Uruguay;Vatican"),
+   "rule": {"status": "visa_free", "max_stay_days": 90, "stay_rule": "Up to 90 days, as stamped by the immigration officer", "notes": IE_NOTE}},
+  {"passports": L("Afghanistan;Albania;Algeria;Angola;Armenia;Azerbaijan;Bahrain;Bangladesh;Belarus;Benin;Bhutan;Bolivia;Bosnia and Herzegovina;Botswana;Burkina Faso;Burundi;Cambodia;Cameroon;Cape Verde;Central African Republic;Chad;Colombia;Comoros;Congo;DR Congo;Ivory Coast;Cuba;Djibouti;Dominica;Dominican Republic;Ecuador;Egypt;Equatorial Guinea;Eritrea;Swaziland;Ethiopia;Gabon;Gambia;Georgia;Ghana;Guinea;Guinea-Bissau;Haiti;Honduras;India;Indonesia;Iran;Iraq;Jamaica;Jordan;Kazakhstan;Kenya;North Korea;Kosovo;Kuwait;Kyrgyzstan;Laos;Lebanon;Lesotho;Liberia;Libya;Madagascar;Malawi;Mali;Marshall Islands;Mauritania;Mauritius;Micronesia;Moldova;Mongolia;Montenegro;Morocco;Mozambique;Myanmar;Namibia;Nauru;Nepal;Niger;Nigeria;North Macedonia;Oman;Pakistan;Palau;Palestine;Papua New Guinea;China;Peru;Philippines;Qatar;Russia;Rwanda;Sao Tome and Principe;Saudi Arabia;Senegal;Serbia;Sierra Leone;Somalia;South Africa;South Sudan;Sri Lanka;Sudan;Suriname;Syria;Tajikistan;Thailand;Timor-Leste;Togo;Trinidad and Tobago;Tunisia;Turkey;Turkmenistan;Uganda;Tanzania;Uzbekistan;Vanuatu;Venezuela;Vietnam;Yemen;Zambia;Zimbabwe"),
+   "rule": {"status": "visa_required", "max_stay_days": 90, "stay_rule": "Short stay visa, up to 90 days", "authorization": IE_VISA, "notes": IE_NOTE}},
+ ]})
+
+# ---------------- Macao (gov.mo — Immigration clearance of non-residents, last modified 20 Nov 2026)
+MO_URL = "https://www.gov.mo/en/services/ps-1474/ps-1474b/"
+MO_COND = ["Passport valid at least 90 days beyond your stay", "Return or onward ticket (unless you live in mainland China or Hong Kong)",
+           "Money for the stay: MOP 5,000 up to 7 days, 10,000 up to 14, 15,000 up to 21, 20,000 beyond"]
+def mo(days, names, stay):
+    return {"passports": L(names), "rule": {"status": "visa_free", "max_stay_days": days, "stay_rule": stay, "conditions": MO_COND}}
+save("MO", {
+ "source_name": "Macao SAR Government Portal — Immigration clearance of non-residents (last modified 20 Nov 2026)",
+ "source_url": MO_URL,
+ "summary": "88 nationalities are visa-exempt: 30 days by default, 90 days for EU/Schengen and 23 other countries, 14 for Brunei and Kazakhstan, 3 months for Cyprus, Israel, Lebanon and New Zealand, 6 months for British citizens. Others can usually get an entry permit at the checkpoint (MOP 200); Bangladesh, Nepal, Nigeria, Pakistan, Sri Lanka and Vietnam must get a visa in advance.",
+ "default": None,
+ "groups": [
+  mo(30, "Indonesia;Philippines;Australia;Argentina;Belarus;Ecuador;Kiribati;Canada;Russia;Samoa;Chile;Seychelles;Singapore;Malaysia;South Africa;Thailand;Turkey;Namibia;United Arab Emirates;India;United States;Saudi Arabia;Qatar;Kuwait;Bahrain;Oman;Fiji;San Marino", "Up to 30 days"),
+  mo(90, "Austria;Belgium;Bulgaria;Croatia;Czech Republic;Denmark;Estonia;Finland;France;Germany;Greece;Hungary;Iceland;Ireland;Italy;Latvia;Liechtenstein;Lithuania;Luxembourg;Malta;Netherlands;Norway;Poland;Portugal;Romania;Slovakia;Slovenia;Spain;Sweden;Switzerland;Albania;Andorra;Bosnia and Herzegovina;Brazil;Cape Verde;Dominica;Egypt;Grenada;Japan;Morocco;South Korea;North Macedonia;Mali;Mauritius;Mexico;Moldova;Mongolia;Montenegro;Armenia;Serbia;Tanzania;Uruguay;Monaco", "Up to 90 days"),
+  mo(14, "Brunei;Kazakhstan", "Up to 14 days"),
+  mo(90, "Cyprus;Israel;Lebanon;New Zealand", "Up to 3 months"),
+  mo(180, "United Kingdom", "Up to 6 months (British citizens with a British passport)"),
+  {"passports": L("Bangladesh;Nepal;Nigeria;Pakistan;Sri Lanka;Vietnam"),
+   "rule": {"status": "visa_required", "authorization": {"name": "Macao visa", "url": MO_URL, "where": "Apply in advance at a Chinese embassy or consulate"}}},
+ ]})
+
+
+# ---------------- Cyprus: an EU member outside Schengen; Regulation (EU) 2018/1806 sets its visa list too
+SCH = json.load(open(os.path.join(OUT, "SCHENGEN.json"), encoding="utf-8"))
+CY_NOTE = ("Cyprus is not in the Schengen area yet: days in Cyprus count separately. Cyprus also accepts a valid Schengen visa (type C, two or "
+           "more entries) for a stay of up to 90 days in any 180 (Decision 565/2014/EU); not every nationality may use this, so confirm "
+           "with a Cyprus consulate.")
+save("CY", {
+ "source_name": "Regulation (EU) 2018/1806 (common EU visa list, binding on Cyprus) and Decision 565/2014/EU",
+ "source_url": SCH["source_url"],
+ "summary": "EU/EEA and Swiss citizens move freely. Annex II nationalities visit visa-free for 90 days in any 180. Everyone else needs a Cyprus visa; a valid multiple-entry Schengen visa is usually accepted instead.",
+ "same_bloc": [p for p in SCH["same_bloc"] if p != "CY"],
+ "keep_dataset": SCH.get("keep_dataset", []),
+ "default": {"status": "visa_required", "notes": CY_NOTE,
+             "authorization": {"name": "Cyprus short-stay visa (type C)", "url": "https://www.gov.cy/mfa/",
+                               "where": "Apply at a Cyprus embassy or consulate (or its visa centre) before travel"}},
+ "groups": [{"passports": g["passports"], "rule": {"status": "visa_free", "max_stay_days": 90, "stay_rule": "90 days in any 180-day period (counted for Cyprus alone)",
+             "notes": "Biometric passport required for Albania, Bosnia and Herzegovina, Georgia, Kosovo, Moldova, Montenegro, North Macedonia, Serbia, Ukraine."}}
+            for g in SCH["groups"] if g["rule"]["status"] == "visa_free"],
+})
+
+
+if __name__ == "__main__":
+    print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))

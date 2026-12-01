@@ -1,0 +1,327 @@
+{
+ "destination": "BR",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of External Relations (Itamaraty) — Entry Visas to Brazil (updated 26 Aug 2026)",
+ "source_url": "https://www.gov.br/mre/pt-br/embaixada-bangkok/consular-section/visa-to-brazil/types-of-visa/QGRV_simples_ing.pdf",
+ "summary": "Most of Europe and the Americas visit visa-free for 90 days (90 in any 180 for some). China, Indonesia, Kazakhstan and Singapore 30 days; the Dominican Republic and Venezuela 60. US, Canadian and Australian citizens need an e-visa. Everyone else needs a visit visa (VIVIS).",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "AL",
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DK",
+    "DM",
+    "EE",
+    "FR",
+    "GE",
+    "DE",
+    "GR",
+    "HU",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MK",
+    "MT",
+    "ME",
+    "NL",
+    "SC",
+    "SI",
+    "SE",
+    "CH",
+    "UA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "90 days in any 180-day period"
+   }
+  },
+  {
+   "passports": [
+    "AD",
+    "AG",
+    "AM",
+    "BS",
+    "BB",
+    "BY",
+    "BZ",
+    "BA",
+    "BW",
+    "CR",
+    "HR",
+    "SV",
+    "FJ",
+    "FI",
+    "GD",
+    "GT",
+    "GY",
+    "HN",
+    "HK",
+    "IS",
+    "IE",
+    "IL",
+    "JM",
+    "JP",
+    "KR",
+    "LI",
+    "MO",
+    "MY",
+    "MX",
+    "FM",
+    "MD",
+    "MC",
+    "MN",
+    "MA",
+    "NA",
+    "NZ",
+    "NI",
+    "NO",
+    "PA",
+    "PH",
+    "PL",
+    "PT",
+    "QA",
+    "RO",
+    "RU",
+    "KN",
+    "LC",
+    "VC",
+    "SM",
+    "RS",
+    "SK",
+    "ZA",
+    "ES",
+    "SR",
+    "TH",
+    "TT",
+    "TN",
+    "TR",
+    "AE",
+    "GB",
+    "VA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "AR",
+    "BO",
+    "CL",
+    "CO",
+    "EC",
+    "PY",
+    "PE",
+    "UY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days",
+    "conditions": [
+     "You can also enter with your national identity card"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "CN",
+    "ID",
+    "KZ",
+    "SG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "DO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days"
+   }
+  },
+  {
+   "passports": [
+    "VE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days",
+    "conditions": [
+     "You can also enter with your national identity card"
+    ],
+    "notes": "Brazil accepts Venezuelan passports for 5 years after they expire."
+   }
+  },
+  {
+   "passports": [
+    "US",
+    "CA",
+    "AU"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Usually up to 90 days",
+    "authorization": {
+     "name": "Brazil e-visa (VIVIS)",
+     "url": "https://brazil.vfsevisa.com/",
+     "steps": [
+      "Apply online at brazil.vfsevisa.com before travel"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "TW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "Visit visa valid up to 5 years, stays of 90 days",
+    "authorization": {
+     "name": "Brazilian visit visa (VIVIS)",
+     "url": "https://www.gov.br/mre/pt-br/embaixada-bangkok/consular-section/visa-to-brazil/types-of-visa/vivis",
+     "where": "Apply to a Brazilian embassy or consulate (through the online visa system) before travel"
+    },
+    "notes": "Brazil has no diplomatic relations with Taiwan."
+   }
+  },
+  {
+   "passports": [
+    "XK"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "authorization": {
+     "name": "Brazilian visit visa (VIVIS)",
+     "url": "https://www.gov.br/mre/pt-br/embaixada-bangkok/consular-section/visa-to-brazil/types-of-visa/vivis",
+     "where": "Apply to a Brazilian embassy or consulate (through the online visa system) before travel"
+    },
+    "notes": "Brazil has no diplomatic relations with Kosovo."
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "DZ",
+    "AO",
+    "AZ",
+    "BH",
+    "BD",
+    "BJ",
+    "BT",
+    "BN",
+    "BF",
+    "BI",
+    "KH",
+    "CM",
+    "CV",
+    "CF",
+    "TD",
+    "KM",
+    "CD",
+    "CG",
+    "CI",
+    "CU",
+    "DJ",
+    "TL",
+    "EG",
+    "GQ",
+    "ER",
+    "SZ",
+    "ET",
+    "GA",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "HT",
+    "IN",
+    "IR",
+    "IQ",
+    "JO",
+    "KE",
+    "KI",
+    "KP",
+    "KW",
+    "KG",
+    "LA",
+    "LB",
+    "LS",
+    "LR",
+    "LY",
+    "MG",
+    "MW",
+    "MV",
+    "ML",
+    "MH",
+    "MR",
+    "MU",
+    "MZ",
+    "MM",
+    "NR",
+    "NP",
+    "NE",
+    "NG",
+    "OM",
+    "PW",
+    "PS",
+    "PG",
+    "PK",
+    "RW",
+    "WS",
+    "ST",
+    "SA",
+    "SN",
+    "SL",
+    "SB",
+    "SO",
+    "SS",
+    "LK",
+    "SD",
+    "SY",
+    "TJ",
+    "TZ",
+    "TG",
+    "TO",
+    "TM",
+    "TV",
+    "UG",
+    "UZ",
+    "VU",
+    "VN",
+    "YE",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "Usually up to 90 days",
+    "authorization": {
+     "name": "Brazilian visit visa (VIVIS)",
+     "url": "https://www.gov.br/mre/pt-br/embaixada-bangkok/consular-section/visa-to-brazil/types-of-visa/vivis",
+     "where": "Apply to a Brazilian embassy or consulate (through the online visa system) before travel"
+    }
+   }
+  }
+ ]
+}
