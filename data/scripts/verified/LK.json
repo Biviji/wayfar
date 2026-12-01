@@ -1,0 +1,152 @@
+{
+ "destination": "LK",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Department of Immigration and Emigration, Sri Lanka — ETA portal notices (free visas from 25 May 2026)",
+ "source_url": "https://eta.gov.lk/slvisa/",
+ "summary": "Every foreign visitor needs an ETA before arrival. It is free for 40 countries (30 days, double entry) and for Maldives (90 days), Seychelles and Singapore. Nationals of Afghanistan, Cameroon, Ghana, Ivory Coast, Nigeria, Syria, Taiwan and Kosovo need a local sponsor. Everyone else pays the standard ETA fee.",
+ "default": {
+  "status": "eta",
+  "max_stay_days": 30,
+  "stay_rule": "Tourist ETA, 30 days",
+  "authorization": {
+   "name": "Sri Lanka ETA (Electronic Travel Authorization)",
+   "url": "https://eta.gov.lk/slvisa/",
+   "steps": [
+    "Apply on eta.gov.lk before travel",
+    "Show the approval at check-in and on arrival"
+   ]
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AU",
+    "AT",
+    "BH",
+    "BY",
+    "BE",
+    "CA",
+    "CN",
+    "CZ",
+    "DK",
+    "FI",
+    "FR",
+    "DE",
+    "IN",
+    "ID",
+    "IR",
+    "IL",
+    "IT",
+    "JP",
+    "KZ",
+    "KW",
+    "MY",
+    "NP",
+    "NL",
+    "NZ",
+    "NO",
+    "OM",
+    "PK",
+    "PL",
+    "QA",
+    "RU",
+    "SA",
+    "KR",
+    "ES",
+    "SE",
+    "CH",
+    "TH",
+    "TR",
+    "AE",
+    "GB",
+    "US",
+    "SC",
+    "SG"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 30,
+    "stay_rule": "30 days, double entry; extendable for the normal visa fee",
+    "conditions": [
+     "Double entry within the 30 days"
+    ],
+    "authorization": {
+     "name": "Sri Lanka ETA (Electronic Travel Authorization)",
+     "url": "https://eta.gov.lk/slvisa/",
+     "steps": [
+      "Apply on eta.gov.lk before travel",
+      "Show the approval at check-in and on arrival"
+     ],
+     "fee": "Free (tourist ETA)"
+    }
+   }
+  },
+  {
+   "passports": [
+    "MV"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 90,
+    "stay_rule": "90 days (bilateral agreement)",
+    "authorization": {
+     "name": "Sri Lanka ETA (Electronic Travel Authorization)",
+     "url": "https://eta.gov.lk/slvisa/",
+     "steps": [
+      "Apply on eta.gov.lk before travel",
+      "Show the approval at check-in and on arrival"
+     ],
+     "fee": "Free (tourist ETA)"
+    }
+   }
+  },
+  {
+   "passports": [
+    "CM",
+    "NG",
+    "CI",
+    "GH",
+    "AF",
+    "SY"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "authorization": {
+     "name": "Sri Lanka visa through a local sponsor",
+     "url": "https://eta.gov.lk/slvisa/",
+     "where": "A sponsor in Sri Lanka applies at the Department of Immigration and Emigration, Battaramulla",
+     "documents": [
+      "Sponsor's request letter",
+      "Sponsor's affidavit signed before a Justice of the Peace or lawyer",
+      "Certified copy of the sponsor's ID or passport",
+      "Copy of your passport",
+      "Proof of accommodation",
+      "Police clearance report"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "TW",
+    "XK"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "authorization": {
+     "name": "Sri Lanka visa through a local sponsor",
+     "url": "https://eta.gov.lk/slvisa/",
+     "where": "A sponsor in Sri Lanka applies at the Department of Immigration and Emigration, Battaramulla",
+     "documents": [
+      "Sponsor's request letter",
+      "Sponsor's affidavit signed before a Justice of the Peace or lawyer",
+      "Certified copy of the sponsor's ID or passport",
+      "Copy of your passport",
+      "Proof of accommodation"
+     ]
+    }
+   }
+  }
+ ]
+}

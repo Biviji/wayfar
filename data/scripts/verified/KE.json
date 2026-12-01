@@ -1,0 +1,135 @@
+{
+ "destination": "KE",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Kenya eTA (Directorate of Immigration Services) — general information and exemptions (Amendment Rules 2025)",
+ "source_url": "https://www.etakenya.go.ke/general-information",
+ "summary": "Every visitor needs an approved eTA (USD 30) before travel, except East African Community citizens (up to 180 days), 44 mostly Commonwealth and African states (90 days) and 28 African states (60 days).",
+ "default": {
+  "status": "eta",
+  "authorization": {
+   "name": "Kenya Electronic Travel Authorisation (eTA)",
+   "url": "https://www.etakenya.go.ke/",
+   "fee": "USD 30 (single entry); USD 20 transit; USD 300 one-year multiple entry; express processing +USD 100",
+   "documents": [
+    "Passport valid at least 6 months with a blank page",
+    "Selfie or passport photo",
+    "Email and phone number",
+    "Arrival and departure itinerary",
+    "Accommodation booking"
+   ],
+   "steps": [
+    "Apply on etakenya.go.ke or the 'Kenya Travel Authorisation' app (one application per person, children too)",
+    "Save or print the approval PDF and show it at departure and on arrival"
+   ],
+   "processing": "Usually 3 working days; apply at least 2 weeks before travel"
+  },
+  "stay_rule": "Single entry; the officer sets the stay on arrival"
+ },
+ "groups": [
+  {
+   "passports": [
+    "BI",
+    "CD",
+    "RW",
+    "SS",
+    "TZ",
+    "UG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 180 days (East African Community)"
+   }
+  },
+  {
+   "passports": [
+    "BB",
+    "BZ",
+    "BW",
+    "BN",
+    "CY",
+    "DM",
+    "ER",
+    "SZ",
+    "ET",
+    "FJ",
+    "GM",
+    "GH",
+    "GD",
+    "GY",
+    "JM",
+    "KI",
+    "LS",
+    "MY",
+    "MV",
+    "MW",
+    "MU",
+    "MZ",
+    "NA",
+    "NR",
+    "PG",
+    "KM",
+    "WS",
+    "SM",
+    "SL",
+    "SG",
+    "SB",
+    "ZA",
+    "KN",
+    "LC",
+    "VC",
+    "BS",
+    "TO",
+    "TT",
+    "CG",
+    "TV",
+    "VU",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days, no eTA needed"
+   }
+  },
+  {
+   "passports": [
+    "DZ",
+    "AO",
+    "BJ",
+    "BF",
+    "CV",
+    "CM",
+    "CF",
+    "TD",
+    "CI",
+    "DJ",
+    "EG",
+    "GQ",
+    "GA",
+    "GN",
+    "GW",
+    "LR",
+    "MG",
+    "ML",
+    "MR",
+    "MA",
+    "NE",
+    "NG",
+    "ST",
+    "SN",
+    "SC",
+    "SD",
+    "TG",
+    "TN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days, no eTA needed"
+   }
+  }
+ ]
+}

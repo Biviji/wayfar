@@ -1677,9 +1677,9 @@
    ],
    "forms": [
     {
-     "name": "Check-MIG (Migración Colombia)",
+     "name": "Check-MIG (Migración Colombia), optional",
      "url": "https://apps.migracioncolombia.gov.co/pre-registro/",
-     "when": "72 hours to 1 hour before the flight"
+     "when": "Not required; filling it in 72 hours to 1 hour before the flight speeds up the border check"
     }
    ]
   },

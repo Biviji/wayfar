@@ -83,7 +83,8 @@ SC_TA = form("Seychelles Travel Authorisation", "https://seychelles.govtas.com/"
 CV_EASE = form("Cape Verde EASE pre-registration and airport security fee (TSA)", "https://www.ease.gov.cv/", "At least 5 days before arrival", "Airport security fee, paid online")
 DO_ETICKET = form("Dominican Republic e-Ticket (immigration and customs)", "https://eticket.migracion.gob.do/", "Before the flight")
 CU_FORM = form("D'Viajeros (immigration, customs and health)", "https://dviajeros.mitrans.gob.cu/", "Before the flight")
-CO_MIG = form("Check-MIG (Migración Colombia)", "https://apps.migracioncolombia.gov.co/pre-registro/", "72 hours to 1 hour before the flight")
+CO_MIG = form("Check-MIG (Migración Colombia), optional", "https://apps.migracioncolombia.gov.co/pre-registro/",
+               "Not required; filling it in 72 hours to 1 hour before the flight speeds up the border check")
 TW_ARR = form("Taiwan online arrival card", "https://niaspeedy.immigration.gov.tw/webacard/", "Before arrival")
 VJW = form("Visit Japan Web (immigration and customs QR code)", "https://services.digital.go.jp/en/visit-japan-web/", "Before the flight; one code per traveller (optional — paper forms on board otherwise)")
 NP_ARR = form("Nepal online arrival form", "https://nepaliport.immigration.gov.np/", "Within 15 days before arrival (or at the airport kiosks)")

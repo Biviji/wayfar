@@ -177,5 +177,107 @@ save("CY", {
 })
 
 
+# ---------------- Sri Lanka (eta.gov.lk, alerts of 25 May 2026)
+LK_URL = "https://eta.gov.lk/slvisa/"
+LK_ETA = {"name": "Sri Lanka ETA (Electronic Travel Authorization)", "url": "https://eta.gov.lk/slvisa/",
+          "steps": ["Apply on eta.gov.lk before travel", "Show the approval at check-in and on arrival"]}
+LK_FREE = dict(LK_ETA, fee="Free (tourist ETA)")
+LK_SPONSOR = {"name": "Sri Lanka visa through a local sponsor", "url": LK_URL,
+              "where": "A sponsor in Sri Lanka applies at the Department of Immigration and Emigration, Battaramulla",
+              "documents": ["Sponsor's request letter", "Sponsor's affidavit signed before a Justice of the Peace or lawyer",
+                            "Certified copy of the sponsor's ID or passport", "Copy of your passport", "Proof of accommodation"]}
+LK_DOUBLE = "Double entry within the 30 days"
+save("LK", {
+ "source_name": "Department of Immigration and Emigration, Sri Lanka — ETA portal notices (free visas from 25 May 2026)",
+ "source_url": LK_URL,
+ "summary": "Every foreign visitor needs an ETA before arrival. It is free for 40 countries (30 days, double entry) and for Maldives (90 days), Seychelles and Singapore. Nationals of Afghanistan, Cameroon, Ghana, Ivory Coast, Nigeria, Syria, Taiwan and Kosovo need a local sponsor. Everyone else pays the standard ETA fee.",
+ "default": {"status": "eta", "max_stay_days": 30, "stay_rule": "Tourist ETA, 30 days", "authorization": LK_ETA},
+ "groups": [
+  {"passports": L("Australia;Austria;Bahrain;Belarus;Belgium;Canada;China;Czech Republic;Denmark;Finland;France;Germany;India;Indonesia;Iran;Israel;Italy;Japan;Kazakhstan;Kuwait;Malaysia;Nepal;Netherlands;New Zealand;Norway;Oman;Pakistan;Poland;Qatar;Russia;Saudi Arabia;South Korea;Spain;Sweden;Switzerland;Thailand;Turkey;United Arab Emirates;United Kingdom;United States;Seychelles;Singapore"),
+   "rule": {"status": "eta", "max_stay_days": 30, "stay_rule": "30 days, double entry; extendable for the normal visa fee", "conditions": [LK_DOUBLE], "authorization": LK_FREE}},
+  {"passports": L("Maldives"), "rule": {"status": "eta", "max_stay_days": 90, "stay_rule": "90 days (bilateral agreement)", "authorization": LK_FREE}},
+  {"passports": L("Cameroon;Nigeria;Ivory Coast;Ghana;Afghanistan;Syria"),
+   "rule": {"status": "visa_required", "authorization": dict(LK_SPONSOR, documents=LK_SPONSOR["documents"] + ["Police clearance report"])}},
+  {"passports": L("Taiwan;Kosovo"), "rule": {"status": "visa_required", "authorization": LK_SPONSOR}},
+ ]})
+
+# ---------------- Maldives (Maldives Immigration — tourist visa, updated 2026; IMUGA)
+MV_URL = "https://immigration.gov.mv/visa/tourist-visa/"
+IMUGA = {"name": "IMUGA Traveller Declaration", "url": "https://imuga.immigration.gov.mv/traveller/declaration", "when": "Within 96 hours before arrival (one per traveller, children too)", "fee": "Free"}
+save("MV", {
+ "source_name": "Maldives Immigration — Tourist visa (updated 2026)",
+ "source_url": MV_URL,
+ "summary": "Tourists of every nationality get a visa on arrival without pre-approval, if they meet the entry requirements. Israeli passports are not admitted (from 15 Apr 2025). Every traveller submits the IMUGA Traveller Declaration within 96 hours before arrival.",
+ "forms_all": [IMUGA],
+ "default": {"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "Tourist visa granted on arrival; the officer sets the stay",
+             "conditions": ["Machine-readable passport valid at least 1 month (no extended passports)",
+                            "Confirmed return ticket, a prepaid booking at a registered facility, and enough money for the stay",
+                            "Yellow fever certificate if arriving from a country with yellow fever risk"]},
+ "groups": [{"passports": L("Israel"), "rule": {"status": "no_admission", "notes": "Entry is not granted on Israeli passports since 15 Apr 2025."}}],
+})
+
+# ---------------- Armenia (MFA of Armenia — visa pages; fees valid from 1 Jan 2026)
+AM_URL = "https://www.mfa.am/en/visa/"
+AM_STAY = "Up to 180 days a year"
+AM_VISA = {"name": "Armenian visa (e-visa or from a mission)", "url": "https://evisa.mfa.am/", "fee": "AMD 3,000 (up to 21 days) or AMD 15,000 (up to 120 days)"}
+save("AM", {
+ "source_name": "Ministry of Foreign Affairs of Armenia — Entry visa, visa-free and invitation-only lists",
+ "source_url": AM_URL,
+ "summary": "About 65 nationalities enter visa-free for up to 180 days a year (EU, UK, US, Australia, Japan, Korea, the CIS, China, Iran and others). 57 nationalities may apply only at an Armenian mission with an invitation. Everyone else needs a visa (e-visa available). Holders of US, EU/Schengen or GCC residence permits are visa-exempt from 1 Jul 2026 to 1 Jul 2027.",
+ "default": {"status": "visa_required", "authorization": AM_VISA,
+             "notes": "Holding a valid residence permit of the US, an EU/Schengen state, the UAE, Bahrain, Qatar, Saudi Arabia, Kuwait or Oman (valid 6+ months)? You are visa-exempt for up to 180 days a year from 1 Jul 2026 to 1 Jul 2027 (111 nationalities)."},
+ "groups": [
+  {"passports": L("Andorra;Australia;Austria;Belgium;Bulgaria;Croatia;Cyprus;Czech Republic;Denmark;Estonia;Finland;France;Germany;Greece;Hungary;Iceland;Ireland;Italy;Japan;Latvia;Liechtenstein;Lithuania;Luxembourg;Malta;Monaco;Montenegro;Netherlands;New Zealand;Norway;Poland;Portugal;Qatar;South Korea;Romania;San Marino;Singapore;Slovakia;Slovenia;Spain;Sweden;Switzerland;Vatican;United Arab Emirates;United Kingdom;United States;Albania;Argentina;Belarus;Brazil;China;Georgia;Hong Kong;Iran;Kazakhstan;Kyrgyzstan;Macao;Panama;Moldova;Russia;Serbia;Tajikistan;Ukraine;Uruguay;Uzbekistan;Ecuador"),
+   "rule": {"status": "visa_free", "max_stay_days": 180, "stay_rule": AM_STAY}},
+  {"passports": L("Afghanistan;Angola;Bangladesh;Benin;Botswana;Burkina Faso;Burundi;Cameroon;Cape Verde;Central African Republic;Chad;Comoros;Congo;DR Congo;Ivory Coast;Djibouti;Equatorial Guinea;Eritrea;Swaziland;Ethiopia;Gabon;Gambia;Ghana;Guinea;Guinea-Bissau;Kenya;Lesotho;Liberia;Libya;Madagascar;Malawi;Mali;Mauritania;Mauritius;Mozambique;Namibia;Nepal;Niger;Nigeria;Pakistan;Palestine;Rwanda;Sao Tome and Principe;Senegal;Seychelles;Sierra Leone;Somalia;South Sudan;Sri Lanka;Sudan;Syria;Tanzania;Togo;Uganda;Yemen;Zambia;Zimbabwe"),
+   "rule": {"status": "visa_required", "authorization": {"name": "Armenian visitor visa (invitation only)", "url": "https://e-request.am/en",
+            "where": "Only at an Armenian embassy or consulate, with an invitation registered on e-request.am",
+            "fee": "AMD 5,000 consular fee", "documents": ["Invitation on letterhead, signed and sealed", "Copy of your passport", "Visa application form", "Receipt for the consular fee"]},
+            "notes": "Does not apply to citizens of these countries who are of Armenian nationality. Residence-permit exemption (1 Jul 2026 to 1 Jul 2027) may apply: see the MFA list."}},
+ ]})
+
+
+# ---------------- Kenya (eTA Kenya — Kenya Citizenship and Immigration (Amendment) Rules, 2025)
+KE_URL = "https://www.etakenya.go.ke/general-information"
+KE_ETA = {"name": "Kenya Electronic Travel Authorisation (eTA)", "url": "https://www.etakenya.go.ke/",
+          "fee": "USD 30 (single entry); USD 20 transit; USD 300 one-year multiple entry; express processing +USD 100",
+          "documents": ["Passport valid at least 6 months with a blank page", "Selfie or passport photo", "Email and phone number",
+                        "Arrival and departure itinerary", "Accommodation booking"],
+          "steps": ["Apply on etakenya.go.ke or the 'Kenya Travel Authorisation' app (one application per person, children too)",
+                    "Save or print the approval PDF and show it at departure and on arrival"],
+          "processing": "Usually 3 working days; apply at least 2 weeks before travel"}
+save("KE", {
+ "source_name": "Kenya eTA (Directorate of Immigration Services) — general information and exemptions (Amendment Rules 2025)",
+ "source_url": KE_URL,
+ "summary": "Every visitor needs an approved eTA (USD 30) before travel, except East African Community citizens (up to 180 days), 44 mostly Commonwealth and African states (90 days) and 28 African states (60 days).",
+ "default": {"status": "eta", "authorization": KE_ETA, "stay_rule": "Single entry; the officer sets the stay on arrival"},
+ "groups": [
+  {"passports": L("Burundi;DR Congo;Rwanda;South Sudan;Tanzania;Uganda"),
+   "rule": {"status": "visa_free", "max_stay_days": 180, "stay_rule": "Up to 180 days (East African Community)"}},
+  {"passports": L("Barbados;Belize;Botswana;Brunei;Cyprus;Dominica;Eritrea;Swaziland;Ethiopia;Fiji;Gambia;Ghana;Grenada;Guyana;Jamaica;Kiribati;Lesotho;Malaysia;Maldives;Malawi;Mauritius;Mozambique;Namibia;Nauru;Papua New Guinea;Comoros;Samoa;San Marino;Sierra Leone;Singapore;Solomon Islands;South Africa;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Bahamas;Tonga;Trinidad and Tobago;Congo;Tuvalu;Vanuatu;Zambia;Zimbabwe"),
+   "rule": {"status": "visa_free", "max_stay_days": 90, "stay_rule": "Up to 90 days, no eTA needed"}},
+  {"passports": L("Algeria;Angola;Benin;Burkina Faso;Cape Verde;Cameroon;Central African Republic;Chad;Ivory Coast;Djibouti;Egypt;Equatorial Guinea;Gabon;Guinea;Guinea-Bissau;Liberia;Madagascar;Mali;Mauritania;Morocco;Niger;Nigeria;Sao Tome and Principe;Senegal;Seychelles;Sudan;Togo;Tunisia"),
+   "rule": {"status": "visa_free", "max_stay_days": 60, "stay_rule": "Up to 60 days, no eTA needed"}},
+ ]})
+
+# ---------------- Argentina, in part (Dirección Nacional de Migraciones — AVE): the nationalities
+# that need a visa but may use the electronic travel authorisation with a US visa
+AR_URL = "https://www.migraciones.gob.ar/ave/index.htm"
+save("AR", {
+ "source_name": "Dirección Nacional de Migraciones (Argentina) — Autorización de Viaje Electrónica (AVE)",
+ "source_url": AR_URL,
+ "summary": "Tourists may stay up to 3 months, extendable once. About 70 nationalities that need a visa can instead get an electronic travel authorisation (AVE) if they hold a valid US visa. The visa-free list is not confirmed here.",
+ "default": None,
+ "groups": [
+  {"passports": L("Albania;Angola;Antigua and Barbuda;Saudi Arabia;Bahamas;Bahrain;Belize;Benin;Botswana;Brunei;Burkina Faso;Burundi;Bhutan;Cape Verde;Cambodia;Cameroon;Ivory Coast;Cuba;Eritrea;Swaziland;Ethiopia;Philippines;Gabon;Gambia;Ghana;Guinea;Equatorial Guinea;Guinea-Bissau;Indonesia;Marshall Islands;Solomon Islands;Kenya;Kiribati;Kuwait;Laos;Lesotho;Madagascar;Malawi;Maldives;Mauritius;Moldova;Mozambique;Myanmar;Namibia;Nauru;Nepal;Niger;Oman;Palau;Papua New Guinea;Central African Republic;Congo;DR Congo;Rwanda;Samoa;Sao Tome and Principe;Senegal;Seychelles;Sierra Leone;Taiwan;Tanzania;Togo;Tonga;Tuvalu;Uganda;Vanuatu;Vietnam;Djibouti;Zambia;Zimbabwe"),
+   "rule": {"status": "visa_required", "max_stay_days": 90, "stay_rule": "Up to 3 months, extendable once",
+            "authorization": {"name": "Argentine tourist visa, or the AVE with a US visa", "url": AR_URL,
+                              "steps": ["With a valid US visa (B1/B2, J, O, P, E or H-1B): apply online for the AVE instead of a visa (allow 20 working days)",
+                                        "Otherwise apply for a tourist visa at an Argentine consulate"],
+                              "processing": "AVE: up to 20 working days"},
+            "notes": "The AVE is valid 3 months and allows multiple entries. It is suspended for visas issued by Schengen states."}},
+ ]})
+
+
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))

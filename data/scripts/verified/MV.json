@@ -1,0 +1,37 @@
+{
+ "destination": "MV",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Maldives Immigration — Tourist visa (updated 2026)",
+ "source_url": "https://immigration.gov.mv/visa/tourist-visa/",
+ "summary": "Tourists of every nationality get a visa on arrival without pre-approval, if they meet the entry requirements. Israeli passports are not admitted (from 15 Apr 2025). Every traveller submits the IMUGA Traveller Declaration within 96 hours before arrival.",
+ "forms_all": [
+  {
+   "name": "IMUGA Traveller Declaration",
+   "url": "https://imuga.immigration.gov.mv/traveller/declaration",
+   "when": "Within 96 hours before arrival (one per traveller, children too)",
+   "fee": "Free"
+  }
+ ],
+ "default": {
+  "status": "visa_on_arrival",
+  "max_stay_days": null,
+  "stay_rule": "Tourist visa granted on arrival; the officer sets the stay",
+  "conditions": [
+   "Machine-readable passport valid at least 1 month (no extended passports)",
+   "Confirmed return ticket, a prepaid booking at a registered facility, and enough money for the stay",
+   "Yellow fever certificate if arriving from a country with yellow fever risk"
+  ]
+ },
+ "groups": [
+  {
+   "passports": [
+    "IL"
+   ],
+   "rule": {
+    "status": "no_admission",
+    "notes": "Entry is not granted on Israeli passports since 15 Apr 2025."
+   }
+  }
+ ]
+}
