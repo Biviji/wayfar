@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /** Where the FastAPI backend runs. The browser always talks to `/api/*` on this site. */
-const API_URL = process.env.API_URL ?? "http://localhost:8000";
+const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
 
 const nextConfig: NextConfig = {
   // a self-contained server for the Docker image (see Dockerfile)
