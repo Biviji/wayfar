@@ -9,6 +9,9 @@ export default defineConfig({
   testDir: "./e2e",
   timeout: 60_000,
   fullyParallel: false,
+  // one backend with one database file: test files running at the same time slow it down until
+  // requests time out
+  workers: 1,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",
   use: {
@@ -21,7 +24,7 @@ export default defineConfig({
     {
       command: "uv run uvicorn app.main:app --port 8000",
       cwd: "../backend",
-      url: "http://localhost:8000/health",
+      url: "http://127.0.0.1:8000/health",
       reuseExistingServer: true,
       timeout: 120_000,
     },

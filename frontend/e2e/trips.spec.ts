@@ -45,7 +45,8 @@ test("plan a trip, see it in My trips, edit it and delete it", async ({ browser 
 
   // delete
   await page.getByRole("link", { name: "Tbilisi & Kazbegi" }).click();
-  await page.getByRole("button", { name: "Delete trip", exact: true }).click();
+  await page.getByRole("button", { name: "Trip settings" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete", exact: true }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Delete trip" }).click();
   await expect(page).toHaveURL(/\/trips$/);
   await expect(page.getByRole("heading", { name: "No trips yet" })).toBeVisible();

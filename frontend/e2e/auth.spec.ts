@@ -139,7 +139,6 @@ test("verify email, then travel profile with validation, then the app", async ({
   await page.getByLabel("Passport expiry date *").click();
   await page.getByRole("button", { name: /choose a year/ }).click();
   await page.getByRole("option", { name: "2030" }).click();
-  await page.getByRole("button", { name: "Next month" }).click();
   await page.getByRole("button", { name: /^\w+day, 15 / }).click();
   await expect(page.getByLabel("Passport expiry date *")).toContainText("2030");
   await page.getByRole("button", { name: "Finish setup" }).click();

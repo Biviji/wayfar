@@ -2,6 +2,9 @@ import { expect, type APIRequestContext, type Browser } from "@playwright/test";
 
 export const PASSWORD = "Travel2026!";
 const run = Date.now();
+// tests run one after another in one process: two tests may use the same name, so each account
+// also gets its own number
+let made = 0;
 
 /**
  * A finished account (verified email + travel profile), created through the API in its own
@@ -17,7 +20,8 @@ export async function traveller(browser: Browser, name: string, username: string
     );
   });
   const page = await context.newPage();
-  const email = `e2e-${username}-${run}@example.com`;
+  made += 1;
+  const email = `e2e-${username}-${run}-${made}@example.com`;
   const request: APIRequestContext = context.request;
 
   expect(
@@ -47,7 +51,7 @@ export async function traveller(browser: Browser, name: string, username: string
       })
     ).ok(),
   ).toBe(true);
-  const handle = `${username}${run % 100000}`;
+  const handle = `${username}${run % 100000}${made}`;
   expect((await request.patch("/api/people/me", { data: { username: handle } })).ok()).toBe(true);
   return { context, page, email, handle, name };
 }

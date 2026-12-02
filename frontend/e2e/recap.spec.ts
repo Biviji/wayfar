@@ -46,12 +46,12 @@ test("someone's trip: the route, the published journal, likes and comments", asy
   // the owner previews it from the Journal tab and publishes
   await lena.page.goto(`/trips/${trip.id}/journal`);
   await lena.page.getByRole("link", { name: "Preview recap" }).click();
-  await expect(lena.page.getByText("Straight to the sulphur baths.")).toBeVisible();
+  await expect(lena.page.getByText("Straight to the sulphur baths.").first()).toBeVisible();
   await lena.page.getByRole("button", { name: "Publish journal" }).click();
   await expect(lena.page.getByText("Your journal is published.")).toBeVisible();
 
   await mei.page.reload();
-  await expect(mei.page.getByText("Straight to the sulphur baths.")).toBeVisible();
+  await expect(mei.page.getByText("Straight to the sulphur baths.").first()).toBeVisible();
   await mei.page.getByRole("button", { name: /^Like this trip/ }).click();
   await expect(mei.page.getByText("Liked by you")).toBeVisible();
   await mei.page.getByLabel("Add a comment").fill("Was the car rental easy?");
