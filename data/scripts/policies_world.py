@@ -452,5 +452,151 @@ save("SC", {
  "groups": []})
 
 
+# ---------------- Jamaica (PICA visa unit — visa requirements for foreigners entering Jamaica, updated 13 Mar 2025)
+JM_URL = "http://embwashington.mfaft.gov.jm/pdf/Country-Listing-March-3-2025.pdf"
+JM_PTA = {"name": "Jamaican visa (issued before arrival)", "url": "https://www.pica.gov.jm/immigration/entry-visa-requirements",
+          "steps": ["Apply to PICA or a Jamaican embassy, consulate or British High Commission acting for Jamaica before travelling"]}
+JM_POE = {"name": "Jamaican visa (issued at the port of entry)", "url": "https://www.pica.gov.jm/immigration/entry-visa-requirements",
+          "steps": ["Get the visa on arrival at the airport or seaport"]}
+JM_VAX = "Proof of vaccination against measles, rubella and polio"
+JM_VISA4 = "A valid USA, Canada, UK or Schengen visa"
+def jm(days, rule=None, cond=None, notes=None):
+    r = {"status": "visa_free", "max_stay_days": days, "stay_rule": rule or (f"Up to {days} days without a visa" if days else "No visa needed")}
+    if cond: r["conditions"] = cond
+    if notes: r["notes"] = notes
+    return r
+save("JM", {
+ "source_name": "Passport, Immigration & Citizenship Agency (PICA), Jamaica — visa requirements country listing (updated 13 Mar 2025)",
+ "source_url": JM_URL,
+ "summary": "Most Commonwealth citizens, the Americas' larger states and Western Europe need no visa (30 or 90 days; the USA 6 months). Some Eastern European and Central Asian nationalities need a US, Canadian, UK or Schengen visa and vaccination proof. Others need a visa before arrival or at the port of entry.",
+ "default": None,
+ "groups": [
+  {"passports": L("Belgium;Brazil;Chile;Denmark;Finland;Germany;Iceland;Israel;Italy;South Korea;Liechtenstein;Luxembourg;Mexico;Netherlands;Norway;Russia;San Marino;Spain;Sweden;Switzerland;Turkey;Ireland"),
+   "rule": jm(90, "Up to 90 days for tourism or short business")},
+  {"passports": L("United States"), "rule": jm(180, "Up to 6 months")},
+  {"passports": L("Dominican Republic"), "rule": jm(180, "Up to 180 days for tourism, business or transit")},
+  {"passports": L("Argentina;Austria;Colombia;Costa Rica;Czech Republic;Ecuador;France;Greece;Hungary;Japan;Monaco;Panama;Poland;Portugal;Slovakia;Ukraine;Uruguay;Venezuela;El Salvador;Guatemala"),
+   "rule": jm(30)},
+  {"passports": L("China;Hong Kong;Macao"), "rule": jm(30, "Up to 30 days, for tourism only")},
+  {"passports": L("Albania;Belarus;Bosnia and Herzegovina;Bulgaria;Croatia;Kazakhstan;North Macedonia;Moldova;Montenegro;Romania;Serbia"),
+   "rule": jm(30, "Up to 30 days as a tourist", [JM_VISA4, JM_VAX])},
+  {"passports": L("Estonia;Latvia;Lithuania;Slovenia"), "rule": jm(30, "Up to 30 days as a tourist", [JM_VAX])},
+  {"passports": L("Bolivia;Paraguay;Peru"), "rule": jm(30, "Up to 30 days as a tourist", ["Proof of vaccination against yellow fever"])},
+  {"passports": L("Honduras"), "rule": jm(30, "Up to 30 days as a tourist", [JM_VISA4])},
+  {"passports": L("Antigua and Barbuda;Australia;Bahamas;Bangladesh;Barbados;Belize;Botswana;Brunei;Canada;Cyprus;Dominica;Fiji;Gambia;Ghana;Grenada;Guyana;India;Kenya;Kiribati;Lesotho;Malawi;Malaysia;Malta;Mauritius;Mozambique;Namibia;Nauru;New Zealand;Papua New Guinea;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Samoa;Seychelles;Sierra Leone;Singapore;Solomon Islands;South Africa;Suriname;Eswatini;Tonga;Trinidad and Tobago;Tuvalu;Uganda;United Kingdom;Tanzania;Vanuatu;Zambia"),
+   "rule": jm(None, "No visa needed; the officer sets the stay")},
+  {"passports": L("Andorra;Armenia;Azerbaijan;Georgia;Kyrgyzstan;Tajikistan;Turkmenistan;Uzbekistan"),
+   "rule": {"status": "visa_on_arrival", "stay_rule": "Visa issued at the port of entry", "authorization": JM_POE}},
+  {"passports": L("United Arab Emirates"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 90, "stay_rule": "Visa at the port of entry, up to 90 days", "authorization": JM_POE}},
+  {"passports": L("Kosovo;Palestine;Taiwan"),
+   "rule": {"status": "visa_on_arrival", "stay_rule": "Visa issued at the port of entry", "authorization": JM_POE,
+            "conditions": ["An Affidavit of Identity, completed before travelling"]}},
+  {"passports": L("Afghanistan;Algeria;Angola;Bahrain;Benin;Bhutan;Burkina Faso;Burundi;Cameroon;Cambodia;Cape Verde;Central African Republic;Chad;Comoros;DR Congo;Ivory Coast;Cuba;Djibouti;Egypt;Equatorial Guinea;Eritrea;Ethiopia;Gabon;Guinea;Guinea-Bissau;Haiti;Indonesia;Iran;Iraq;Jordan;North Korea;Kuwait;Laos;Lebanon;Liberia;Libya;Madagascar;Maldives;Mali;Micronesia;Marshall Islands;Mauritania;Mongolia;Morocco;Myanmar;Nepal;Nicaragua;Niger;Nigeria;Oman;Pakistan;Palau;Philippines;Qatar;Rwanda;Sao Tome and Principe;Saudi Arabia;Senegal;Somalia;Sri Lanka;Sudan;South Sudan;Syria;Thailand;Timor-Leste;Togo;Tunisia;Vietnam;Yemen;Zimbabwe"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visa", "authorization": JM_PTA}},
+ ]})
+
+# ---------------- Panama (Servicio Nacional de Migración — visa classification by ordinary passport, Oct 2026)
+PA_URL = "https://www.migracion.gob.pa/wp-content/uploads/2026/10/NacionalesquerequierenVisadeAcuerdoaPasaporteordinario.pdf"
+PA_VISA = {"name": "Panamanian visa", "url": "https://www.migracion.gob.pa/",
+           "steps": ["Apply at a Panamanian consulate or through the Servicio Nacional de Migración before travelling"]}
+save("PA", {
+ "source_name": "Servicio Nacional de Migración de Panamá — Clasificación de visas, pasaporte ordinario (Oct 2026)",
+ "source_url": PA_URL,
+ "summary": "About 120 nationalities need no visa for Panama; about 75 (including China, India, most of Africa and Central Asia) need one before travelling.",
+ "default": None,
+ "groups": [
+  {"passports": L("Germany;Andorra;Antigua and Barbuda;Saudi Arabia;Argentina;Armenia;Australia;Austria;Bahamas;Barbados;Belarus;Belgium;Belize;Bhutan;Bolivia;Bosnia and Herzegovina;Botswana;Brazil;Brunei;Bulgaria;Cambodia;Canada;Chile;Cyprus;Colombia;Comoros;Costa Rica;Croatia;Denmark;Dominica;Ecuador;El Salvador;United Arab Emirates;Slovakia;Slovenia;Spain;United States;Estonia;Russia;Fiji;Finland;France;Grenada;Greece;Guatemala;Guyana;Honduras;Hungary;Ireland;Iceland;Marshall Islands;Solomon Islands;Israel;Italy;Jamaica;Japan;Kiribati;Kuwait;Latvia;Liechtenstein;Lithuania;Luxembourg;North Macedonia;Madagascar;Malaysia;Maldives;Malta;Mauritius;Mexico;Micronesia;Monaco;Mongolia;Montenegro;Namibia;Nauru;Nicaragua;Norway;New Zealand;Netherlands;Palau;Papua New Guinea;Paraguay;Peru;Poland;Portugal;Qatar;United Kingdom;Czech Republic;South Korea;Moldova;Dominican Republic;Romania;Saint Kitts and Nevis;Samoa;San Marino;Saint Vincent and the Grenadines;Saint Lucia;Vatican;Serbia;Seychelles;Singapore;South Africa;Sweden;Switzerland;Thailand;Tonga;Trinidad and Tobago;Turkey;Tuvalu;Ukraine;Uruguay;Vanuatu;Vietnam"),
+   "rule": {"status": "visa_free", "max_stay_days": None, "stay_rule": "No visa needed; the officer sets the stay"}},
+  {"passports": L("Afghanistan;Albania;Angola;Algeria;Azerbaijan;Bahrain;Bangladesh;Benin;Burkina Faso;Burundi;Cape Verde;Cameroon;Chad;China;Congo;Ivory Coast;Cuba;Djibouti;Egypt;Eritrea;Palestine;Eswatini;Ethiopia;Philippines;Gabon;Gambia;Georgia;Ghana;Guinea;Guinea-Bissau;Equatorial Guinea;Haiti;India;Indonesia;Iran;Iraq;Jordan;Kazakhstan;Kenya;Kyrgyzstan;Kosovo;Lesotho;Lebanon;Liberia;Libya;Malawi;Mali;Morocco;Mauritania;Mozambique;Myanmar;Nepal;Niger;Nigeria;Oman;Pakistan;Syria;Central African Republic;Laos;DR Congo;North Korea;Tanzania;Rwanda;Sao Tome and Principe;Senegal;Sierra Leone;Somalia;Sri Lanka;Sudan;South Sudan;Suriname;Tajikistan;Timor-Leste;Togo;Tunisia;Turkmenistan;Uganda;Uzbekistan;Venezuela;Yemen;Zambia;Zimbabwe"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visa", "authorization": PA_VISA}},
+ ]})
+
+# ---------------- Uruguay (Ministerio del Interior — régimen de visas de admisión, 19 Aug 2025)
+UY_URL = "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision"
+UY_VISA = {"name": "Uruguayan consular visa (needs prior authorisation)", "url": UY_URL,
+           "steps": ["Apply at a Uruguayan consulate; the visa needs prior authorisation from Uruguay"]}
+UY_VR = {"status": "visa_required", "stay_rule": "As granted on the visa", "authorization": UY_VISA}
+UY_GATES = "the first entry is through Carrasco airport, the port of Montevideo or Colonia, or Laguna del Sauce airport"
+save("UY", {
+ "source_name": "Ministerio del Interior, Uruguay — Régimen de visas de admisión (19 Aug 2025)",
+ "source_url": UY_URL,
+ "summary": "The Americas, Europe and many other states need no visa for up to 90 days. About 110 nationalities need a consular visa with prior authorisation; holders of some US, Canadian, UK or Schengen visas are exempt (China, India, the Dominican Republic).",
+ "default": None,
+ "groups": [
+  {"passports": L("Germany;Andorra;Argentina;Armenia;Australia;Austria;Bahamas;Barbados;Belgium;Belize;Bolivia;Brazil;Bulgaria;Canada;Czech Republic;Chile;Cyprus;Colombia;Costa Rica;Croatia;Denmark;Ecuador;El Salvador;United Arab Emirates;Slovakia;Slovenia;Spain;United States;Estonia;Finland;France;Georgia;Greece;United Kingdom;Grenada;Guatemala;Honduras;Hungary;Ireland;Iceland;Israel;Italy;Jamaica;Japan;Liechtenstein;Lithuania;Luxembourg;Malta;Mexico;Monaco;Mongolia;Montenegro;Nicaragua;Norway;New Zealand;Netherlands;Panama;Paraguay;Peru;Poland;Portugal;Qatar;Romania;Saint Kitts and Nevis;San Marino;Vatican;Serbia;Seychelles;Singapore;South Africa;Sweden;Switzerland;Trinidad and Tobago;Turkey;Ukraine;Venezuela;Malaysia;Macao;South Korea;Dominica;Guyana;Latvia;Russia;Saint Vincent and the Grenadines"),
+   "rule": {"status": "visa_free", "max_stay_days": 90, "stay_rule": "No visa needed for up to 90 days (longer stays or work need prior consultation)"}},
+  {"passports": L("Hong Kong"), "rule": {"status": "visa_free", "max_stay_days": 90, "stay_rule": "No visa needed for up to 90 days",
+                                          "notes": "Only on HKSAR passports (showing HKSAR or OVERSEAS); otherwise a visa is needed."}},
+  {"passports": L("China"), "rule": UY_VR | {"notes": f"Not needed with a valid US, Canadian, UK or EU visa, if {UY_GATES}."}},
+  {"passports": L("India"), "rule": UY_VR | {"notes": f"Not needed for chip passports with a valid US, Canadian, UK or Schengen visa, travelling for tourism, business or conferences, if {UY_GATES}."}},
+  {"passports": L("Dominican Republic"), "rule": UY_VR | {"notes": "Not needed with a US or UK visa valid at least 6 more months."}},
+  {"passports": L("Taiwan"), "rule": UY_VR | {"notes": "A travel certificate is required (since 5 Dec 2018)."}},
+  {"passports": L("Palestine"), "rule": UY_VR | {"notes": "Granted only after prior consultation."}},
+  {"passports": L("Afghanistan;Albania;Antigua and Barbuda;Saudi Arabia;Algeria;Azerbaijan;Bahrain;Bangladesh;Belarus;Benin;Bhutan;Bosnia and Herzegovina;Botswana;Brunei;Burkina Faso;Burundi;Cape Verde;Cambodia;Cameroon;Central African Republic;Chad;Comoros;Congo;DR Congo;North Korea;Ivory Coast;Cuba;Djibouti;Egypt;Eritrea;Ethiopia;Fiji;Philippines;Gabon;Gambia;Ghana;Guinea;Guinea-Bissau;Equatorial Guinea;Haiti;Indonesia;Iraq;Iran;Jordan;Kazakhstan;Kenya;Kiribati;Kuwait;Kyrgyzstan;Laos;Lesotho;Lebanon;Liberia;Libya;North Macedonia;Madagascar;Malawi;Maldives;Mali;Morocco;Marshall Islands;Mauritius;Mauritania;Micronesia;Moldova;Mozambique;Myanmar;Namibia;Nauru;Nepal;Niger;Nigeria;Oman;Palau;Papua New Guinea;Pakistan;Rwanda;Solomon Islands;Samoa;Saint Lucia;Sao Tome and Principe;Senegal;Sierra Leone;Syria;Somalia;Sri Lanka;Sudan;Suriname;Eswatini;Tajikistan;Tanzania;Thailand;Togo;Tonga;Tunisia;Turkmenistan;Tuvalu;Uganda;Uzbekistan;Vanuatu;Vietnam;Yemen;Zambia;Zimbabwe"),
+   "rule": UY_VR},
+ ]})
+
+# ---------------- Belarus, in part (Ministry of Foreign Affairs — visa-free travel): agreements and the unilateral
+# regime for 38 European states; others (e.g. the 30-day airport regime) keep the dataset value
+BY_URL = "https://mfa.gov.by/en/visa/freemove/general/"
+BY_EU_URL = "https://mfa.gov.by/en/visa/freemove/europe/"
+def by(days, rule=None, notes=None):
+    r = {"status": "visa_free", "max_stay_days": days, "stay_rule": rule or (f"Up to {days} days without a visa" if days else "No visa needed (bilateral agreement)")}
+    if notes: r["notes"] = notes
+    return r
+BY_EU = ("Under the unilateral regime for European citizens: enter at any international road or rail crossing, as many times as you like "
+         "until 31 Dec 2027, at most 90 days a calendar year. You may also transit through Belarusian airports to third countries, except Russia.")
+save("BY", {
+ "source_name": "Ministry of Foreign Affairs of Belarus — visa-free travel (agreements; visa-free entry for citizens of European countries)",
+ "source_url": BY_URL,
+ "summary": "CIS neighbours enter without a visa under agreements, and about 35 more states for 15 to 183 days. Citizens of 38 European states may enter visa-free by road or rail for 30 days (Poland, Lithuania, Latvia 90) until the end of 2027. Others may use the 30-day airport regime or need a visa.",
+ "default": None,
+ "groups": [
+  {"passports": L("Armenia;Azerbaijan;Georgia;Kazakhstan;Kyrgyzstan;Moldova;Russia;Tajikistan;Ukraine;Uzbekistan"),
+   "rule": by(None, "No visa needed (bilateral agreement); the MFA list gives no stay limit")},
+  {"passports": L("Antigua and Barbuda;Cuba;Ecuador;Indonesia;Laos;Myanmar;Oman;Malaysia;Qatar;Micronesia;Saint Kitts and Nevis;Saint Vincent and the Grenadines;Serbia;Turkey;Vanuatu;Vietnam"), "rule": by(30)},
+  {"passports": L("Albania"), "rule": by(30, "Up to 30 days per entry, at most 90 days a calendar year")},
+  {"passports": L("China;Macao"), "rule": by(30, "Up to 30 days per entry, at most 90 days a calendar year")},
+  {"passports": L("Hong Kong"), "rule": by(30, "Up to 30 days per stay")},
+  {"passports": L("Barbados"), "rule": by(28)},
+  {"passports": L("Dominica"), "rule": by(21, "Up to 21 days for tourism", "A return air ticket is required.")},
+  {"passports": L("Iran"), "rule": by(15)},
+  {"passports": L("Brazil;Colombia;Mongolia;Nicaragua;Venezuela;Haiti;United Arab Emirates"), "rule": by(90)},
+  {"passports": L("Argentina"), "rule": by(90, "Up to 90 consecutive days from the first entry in a calendar year")},
+  {"passports": L("Israel"), "rule": by(90, "Up to 90 days in any 180")},
+  {"passports": L("Seychelles"), "rule": by(90, None, "A return ticket and proof of funds are required.")},
+  {"passports": L("Panama"), "rule": by(180)},
+  {"passports": L("Mexico"), "rule": by(180, None, "Conditions apply (e.g. a valid visa or residence of Canada, the US, Japan, the UK or a Schengen state); the border decides.")},
+  {"passports": L("Peru"), "rule": by(183, "Up to 183 days for tourism")},
+  {"passports": L("Poland;Lithuania;Latvia"), "rule": by(90, "Up to 90 days from entry (European visa-free regime)", BY_EU)},
+  {"passports": L("Andorra;Austria;Belgium;Bosnia and Herzegovina;Bulgaria;Croatia;Cyprus;Czech Republic;Denmark;Estonia;Finland;France;Germany;Greece;Hungary;Iceland;Ireland;Italy;Liechtenstein;Luxembourg;Malta;Monaco;North Macedonia;Netherlands;Norway;Portugal;Romania;San Marino;Slovakia;Slovenia;Spain;Switzerland;Sweden;United Kingdom;Vatican"),
+   "rule": by(30, "Up to 30 days from entry (European visa-free regime)", BY_EU)},
+ ]})
+
+# ---------------- Monaco and San Marino: no visa of their own; the Schengen rules decide (own government pages)
+def schengen_for(code, source_name, source_url, summary, max_days, stay_rule, note, bloc=True):
+    groups = [{"passports": g["passports"], "rule": {"status": "visa_free", "max_stay_days": max_days, "stay_rule": stay_rule, "notes": note}}
+              for g in SCH["groups"] if g["rule"]["status"] == "visa_free"]
+    if not bloc:  # EU/EEA citizens are visa-free too, but the country's own stay limit applies to them
+        groups.append({"passports": [p for p in SCH["same_bloc"] if p != code],
+                       "rule": {"status": "visa_free", "max_stay_days": max_days, "stay_rule": stay_rule, "notes": note}})
+    save(code, {"source_name": source_name, "source_url": source_url, "summary": summary,
+                "same_bloc": SCH["same_bloc"] if bloc else [], "keep_dataset": SCH.get("keep_dataset", []),
+                "default": {"status": "visa_required", "notes": note,
+                            "authorization": {"name": "Schengen short-stay visa (type C)", "url": SCH["default"]["authorization"]["url"],
+                                              "where": "Apply at the embassy of the Schengen country where you will first enter"}},
+                "groups": groups})
+schengen_for("MC", "Government of Monaco — Staying in Monaco (Service Public) and Embassy of Monaco in France — Visiting Monaco",
+             "https://monservicepublic.gouv.mc/en/themes/transport-and-mobility/travelling-abroad/visit-monaco/staying-in-monaco",
+             "Monaco has no visa of its own: EEA and Swiss citizens need only an ID card or passport, and everyone else follows the Schengen rules (visa-free nationalities up to 90 days in 180, others a Schengen visa).",
+             90, "90 days in any 180 (Schengen rules)", "Monaco applies the Schengen rules; once in the Schengen area no extra formality is needed to visit Monaco.")
+schengen_for("SM", "Department of Foreign Affairs of San Marino — information for visitors",
+             "https://www.esteri.sm/pub1/EsteriSM/Servizi-per-utenza/Informazioni-per-chi-visita-SMR.html",
+             "San Marino can only be reached through the Schengen area, so the Schengen rules decide who needs a visa. Stays longer than 30 days need a San Marino stay permit from the Gendarmeria (Ufficio Stranieri).",
+             30, "Up to 30 days in San Marino without a permit (Schengen rules to get there)",
+             "To reach San Marino you cross the Schengen area: you need whatever Schengen entry your passport requires. For more than 30 days, ask the Gendarmeria (Ufficio Stranieri) for a stay permit within the first 30 days.", bloc=False)
+
+
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
