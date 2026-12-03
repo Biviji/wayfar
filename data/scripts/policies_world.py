@@ -598,5 +598,41 @@ schengen_for("SM", "Department of Foreign Affairs of San Marino — information 
              "To reach San Marino you cross the Schengen area: you need whatever Schengen entry your passport requires. For more than 30 days, ask the Gendarmeria (Ufficio Stranieri) for a stay permit within the first 30 days.", bloc=False)
 
 
+# ---------------- Zambia (Department of Immigration — no visa / visa on arrival / visa prior to travel; waiver in force
+# from 1 Jan 2025 under SI No 78 of 2024)
+ZM_URL = "https://www.zambiaimmigration.gov.zm/nationals-who-dont-require-visa/"
+ZM_PORTAL = "https://eservices.zambiaimmigration.gov.zm/#/app/services/Visa"
+save("ZM", {
+ "source_name": "Department of Immigration, Zambia — nationals who do not require a visa, visa on arrival, visa prior to travel",
+ "source_url": ZM_URL,
+ "summary": "167 nationalities need no visa (a return air ticket, or enough funds by land). About 30 more get a visa on arrival or online; 51, including India, Nigeria, Pakistan and Vietnam, need approval from the Director General of Immigration before travelling.",
+ "default": None,
+ "groups": [
+  {"passports": L("Albania;Andorra;Angola;Antigua and Barbuda;Argentina;Australia;Austria;Bahamas;Bahrain;Barbados;Belgium;Belize;Bhutan;Bosnia and Herzegovina;Botswana;Brunei;Bulgaria;Canada;Cape Verde;China;Comoros;Costa Rica;Croatia;Cyprus;Czech Republic;Denmark;Dominica;Dominican Republic;Estonia;Fiji;Finland;France;Germany;Greece;Grenada;Guatemala;Guyana;Honduras;Hong Kong;Hungary;Iceland;Iraq;Ireland;Israel;Italy;Jamaica;Japan;Kenya;Kiribati;Kuwait;Laos;Latvia;Lesotho;Liberia;Liechtenstein;Lithuania;Luxembourg;North Macedonia;Madagascar;Malawi;Malaysia;Maldives;Malta;Marshall Islands;Mauritius;Micronesia;Moldova;Monaco;Morocco;Mozambique;Namibia;Nauru;Netherlands;New Zealand;Norway;Oman;Palau;Panama;Papua New Guinea;Poland;Portugal;Qatar;Romania;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Samoa;San Marino;Sao Tome and Principe;Saudi Arabia;Serbia;Montenegro;Seychelles;Singapore;Slovakia;Slovenia;Solomon Islands;South Africa;South Korea;Spain;Suriname;Eswatini;Sweden;Switzerland;Tanzania;Tonga;Trinidad and Tobago;Turkey;Tuvalu;Uganda;Ukraine;United Arab Emirates;United Kingdom;United States;Vanuatu;Vatican;Zimbabwe"),
+   "rule": {"status": "visa_free", "max_stay_days": None, "stay_rule": "No visa needed; the officer sets the stay",
+            "conditions": ["By air: a valid return ticket", "By land or water: enough money for the stay and the departure"]}},
+  {"passports": L("Belarus;Bolivia;Brazil;Burundi;Chile;Colombia;DR Congo;Congo;Cuba;Djibouti;Ecuador;El Salvador;Eritrea;Georgia;Ghana;Haiti;Kazakhstan;Mexico;Mongolia;Myanmar;Nicaragua;Paraguay;Peru;Russia;Rwanda;Thailand;Uruguay;Venezuela"),
+   "rule": {"status": "visa_on_arrival", "stay_rule": "Visa on arrival at any port of entry",
+            "authorization": {"name": "Zambian visa (on arrival or online)", "url": ZM_PORTAL,
+                              "steps": ["Get the visa on arrival at any port of entry, or apply online on the eServices portal before travelling"]}}},
+  {"passports": L("Afghanistan;Algeria;Armenia;Azerbaijan;Bangladesh;Benin;Burkina Faso;Cambodia;Cameroon;Central African Republic;Chad;Egypt;Equatorial Guinea;Ethiopia;Gabon;Gambia;Guinea-Bissau;Guinea;India;Indonesia;Iran;Ivory Coast;Jordan;North Korea;Kyrgyzstan;Lebanon;Libya;Macao;Mali;Mauritania;Nepal;Niger;Nigeria;Pakistan;Palestine;Philippines;Senegal;Sierra Leone;Somalia;South Sudan;Sri Lanka;Sudan;Syria;Tajikistan;Timor-Leste;Togo;Tunisia;Turkmenistan;Uzbekistan;Vietnam;Yemen"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visa",
+            "authorization": {"name": "Zambian visa with prior approval", "url": ZM_PORTAL,
+                              "steps": ["Apply online on the eServices portal to the Director General of Immigration before travelling",
+                                        "Travel only once you have the letter of approval"]}}},
+ ]})
+
+# ---------------- Dominican Republic, forms only (MIREX — embassy in the USA, FAQ): the e-Ticket every traveller files;
+# the visa lists published by MIREX date from 2015, so the rows keep the dataset value
+save("DO", {
+ "source_name": "Ministry of Foreign Affairs (MIREX), Dominican Republic — frequently asked questions (Embassy in the USA)",
+ "source_url": "https://usa.mirex.gob.do/preguntas-frecuentes/",
+ "summary": "Every traveller entering or leaving must fill in the free e-Ticket (migration and customs form). The tourist card is included in the air ticket; a return ticket is required. Holders of a valid US, Canadian, UK or Schengen visa or residence need no extra visa. Who else needs a visa is not confirmed here.",
+ "default": None,
+ "forms_all": [{"name": "Dominican Republic e-Ticket (migration and customs form)", "url": "https://eticket.migracion.gob.do/",
+                "when": "Before passing migration on arrival and on departure; one person may file for up to 7 relatives", "fee": "Free"}],
+ "groups": []})
+
+
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
