@@ -1,0 +1,282 @@
+{
+ "destination": "KZ",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Foreign Affairs of Kazakhstan — visa regime for foreign citizens (ordinary passports)",
+ "source_url": "https://www.gov.kz/org/mfa/activities/34747?parentId=3053&lang=en",
+ "summary": "Most of Europe, the Americas' larger states, the Gulf and East Asia enter visa-free for 30 days; CIS neighbours, Turkey and Mongolia for 90; India, Iran, Hong Kong and Macao for 14. Others need a visa.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "AZ",
+    "AM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Visa-free up to 90 days within 180"
+   }
+  },
+  {
+   "passports": [
+    "AL",
+    "AD",
+    "BY",
+    "GE",
+    "KG",
+    "MD",
+    "MN",
+    "RU",
+    "SM",
+    "KN",
+    "TJ",
+    "TR",
+    "UZ",
+    "UA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Visa-free up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "DO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Visa-free up to 60 days"
+   }
+  },
+  {
+   "passports": [
+    "BB"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 28,
+    "stay_rule": "Visa-free up to 28 days"
+   }
+  },
+  {
+   "passports": [
+    "HK",
+    "MO",
+    "IN",
+    "IR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Visa-free up to 14 days"
+   }
+  },
+  {
+   "passports": [
+    "AU",
+    "AT",
+    "AR",
+    "BH",
+    "BE",
+    "BG",
+    "BR",
+    "VA",
+    "GB",
+    "HU",
+    "VN",
+    "DE",
+    "GR",
+    "DK",
+    "IL",
+    "ID",
+    "IE",
+    "IS",
+    "ES",
+    "IT",
+    "CA",
+    "CY",
+    "CN",
+    "CO",
+    "KR",
+    "KW",
+    "LV",
+    "LT",
+    "LI",
+    "LU",
+    "MY",
+    "MV",
+    "MT",
+    "MA",
+    "MX",
+    "MC",
+    "NL",
+    "NI",
+    "NZ",
+    "NO",
+    "AE",
+    "OM",
+    "PL",
+    "PT",
+    "RO",
+    "SA",
+    "SC",
+    "RS",
+    "SG",
+    "SK",
+    "SI",
+    "US",
+    "TH",
+    "PH",
+    "FI",
+    "FR",
+    "HR",
+    "CZ",
+    "CL",
+    "CH",
+    "SE",
+    "EC",
+    "EE",
+    "JP"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Visa-free up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "MU"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": null,
+    "stay_rule": "Visa on arrival"
+   }
+  },
+  {
+   "passports": [
+    "DZ",
+    "AO",
+    "AG",
+    "AF",
+    "BS",
+    "BD",
+    "BZ",
+    "BJ",
+    "MM",
+    "BO",
+    "BA",
+    "BW",
+    "BN",
+    "BF",
+    "BI",
+    "BT",
+    "VU",
+    "VE",
+    "TL",
+    "GA",
+    "HT",
+    "GY",
+    "GM",
+    "GH",
+    "GT",
+    "GW",
+    "GN",
+    "HN",
+    "GD",
+    "DJ",
+    "DM",
+    "EG",
+    "ZM",
+    "ZW",
+    "JO",
+    "IQ",
+    "YE",
+    "CV",
+    "KH",
+    "CM",
+    "KE",
+    "KI",
+    "KP",
+    "KM",
+    "CG",
+    "CD",
+    "CR",
+    "CI",
+    "CU",
+    "LA",
+    "LS",
+    "LR",
+    "LB",
+    "MR",
+    "MG",
+    "MW",
+    "ML",
+    "MH",
+    "FM",
+    "MZ",
+    "NA",
+    "NR",
+    "NP",
+    "NE",
+    "NG",
+    "PK",
+    "PW",
+    "PA",
+    "PG",
+    "PY",
+    "PE",
+    "RW",
+    "WS",
+    "ST",
+    "MK",
+    "SZ",
+    "SN",
+    "LC",
+    "VC",
+    "SY",
+    "SO",
+    "SB",
+    "SD",
+    "SR",
+    "SL",
+    "TZ",
+    "TG",
+    "TO",
+    "TT",
+    "TV",
+    "TN",
+    "TM",
+    "UG",
+    "UY",
+    "FJ",
+    "CF",
+    "TD",
+    "ME",
+    "LK",
+    "GQ",
+    "SV",
+    "ER",
+    "ET",
+    "ZA",
+    "SS",
+    "JM"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Kazakh visa",
+     "url": "https://www.gov.kz/org/mfa/activities/34747?parentId=3053&lang=en",
+     "steps": [
+      "Apply through a Kazakh embassy or consulate before travelling"
+     ]
+    }
+   }
+  }
+ ]
+}

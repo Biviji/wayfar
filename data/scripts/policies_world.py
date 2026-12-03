@@ -386,5 +386,71 @@ save("JO", {
  ]})
 
 
+# ---------------- Mauritius (Passport and Immigration Office — visa requirement country-wise, 2025)
+MU_URL = "https://passport.govmu.org/passport/wp-content/uploads/2021/03/Visa-Requirement-Country-2025.pdf"
+MU_COND = ["Passport valid beyond the intended stay", "Return ticket to your country of origin or residence",
+           "Confirmed hotel booking or sponsorship for accommodation", "Enough money for the stay", "No paid work without a residence permit"]
+MU_FORM = {"name": "Mauritius All-in-One Travel Digital Form", "url": "https://safemauritius.govmu.org/",
+           "when": "Online form linked from the Passport and Immigration Office's travel requirements", "fee": "Free"}
+MU_VISA = {"name": "Mauritian entry visa", "url": "https://passport.govmu.org/passport/?page_id=587",
+           "steps": ["Apply to the Passport and Immigration Office (or a Mauritian mission) before travelling"]}
+save("MU", {
+ "source_name": "Passport and Immigration Office, Mauritius — Visa Requirement Country-wise (2025) and Travel Requirements",
+ "source_url": MU_URL,
+ "summary": "Most nationalities need no visa or get a free visa on arrival for 60 days (two weeks for a few). Afghanistan, Bangladesh, Iraq, Laos, Libya, Mali, North Korea, Pakistan, Palestine, Somalia, Sudan, South Sudan, Syria and Yemen need a visa before travel. Taiwan passports are not recognised but get 60 days on arrival.",
+ "default": None,
+ "forms_all": [MU_FORM],
+ "groups": [
+  {"passports": L("Angola;Antigua and Barbuda;Argentina;Australia;Austria;Bahamas;Bahrain;Barbados;Belgium;Belize;Benin;Botswana;Brazil;Brunei;Bulgaria;Burundi;Canada;Cape Verde;Chad;Chile;China;Congo;DR Congo;Croatia;Cyprus;Czech Republic;Denmark;Dominica;Egypt;Estonia;Fiji;Finland;France;Gabon;Gambia;Georgia;Germany;Ghana;Greece;Grenada;Hong Kong;Hungary;Iceland;India;Ireland;Israel;Italy;Jamaica;Japan;Kenya;Kiribati;South Korea;Kuwait;Latvia;Lesotho;Liechtenstein;Lithuania;Luxembourg;Macao;Malawi;Malaysia;Maldives;Malta;Mexico;Monaco;Mozambique;Namibia;Nauru;Netherlands;New Zealand;Norway;Oman;Papua New Guinea;Paraguay;Poland;Portugal;Qatar;Romania;Rwanda;Russia;Samoa;San Marino;Saudi Arabia;Seychelles;Sierra Leone;Singapore;Slovenia;Slovakia;Solomon Islands;South Africa;Spain;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Suriname;Eswatini;Sweden;Switzerland;Tanzania;Tonga;Trinidad and Tobago;Tunisia;Turkey;Tuvalu;Uganda;Ukraine;United Arab Emirates;United Kingdom;United States;Vanuatu;Vatican;Zambia;Zimbabwe"),
+   "rule": {"status": "visa_free", "max_stay_days": None, "stay_rule": "No visa required; the officer sets the stay", "conditions": MU_COND}},
+  {"passports": L("Albania;Andorra;Armenia;Azerbaijan;Belarus;Bhutan;Bolivia;Bosnia and Herzegovina;Burkina Faso;Cambodia;Cameroon;Colombia;Central African Republic;Costa Rica;Ivory Coast;Cuba;Djibouti;Dominican Republic;Ecuador;El Salvador;Equatorial Guinea;Eritrea;Ethiopia;Guinea;Guinea-Bissau;Guatemala;Haiti;Honduras;Indonesia;Jordan;Kazakhstan;Kyrgyzstan;Lebanon;Liberia;North Macedonia;Mauritania;Marshall Islands;Micronesia;Moldova;Mongolia;Morocco;Nepal;Nicaragua;Niger;Palau;Panama;Peru;Philippines;Sao Tome and Principe;Senegal;Serbia;Montenegro;Sri Lanka;Tajikistan;Taiwan;Thailand;Timor-Leste;Togo;Turkmenistan;Uzbekistan;Uruguay;Venezuela;Vietnam"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 60, "stay_rule": "Visa on arrival for 60 days", "conditions": MU_COND,
+            "notes": "Taiwan passports are not recognised by Mauritius; their holders may be granted a 60-day visa on arrival."}},
+  {"passports": L("Algeria;Comoros;Iran;Madagascar;Myanmar;Nigeria"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 14, "stay_rule": "Visa on arrival for two weeks", "conditions": MU_COND}},
+  {"passports": L("Afghanistan;Bangladesh;Iraq;North Korea;Laos;Libya;Mali;Pakistan;Palestine;Somalia;Sudan;South Sudan;Syria;Yemen"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visa", "authorization": MU_VISA, "conditions": MU_COND}},
+ ]})
+
+# ---------------- Kazakhstan (Ministry of Foreign Affairs — visa regime for foreign citizens, ordinary passports)
+KZ_URL = "https://www.gov.kz/org/mfa/activities/34747?parentId=3053&lang=en"
+KZ_VISA = {"name": "Kazakh visa", "url": KZ_URL, "steps": ["Apply through a Kazakh embassy or consulate before travelling"]}
+def kz(days, rule=None):
+    return {"status": "visa_free", "max_stay_days": days, "stay_rule": rule or f"Visa-free up to {days} days"}
+save("KZ", {
+ "source_name": "Ministry of Foreign Affairs of Kazakhstan — visa regime for foreign citizens (ordinary passports)",
+ "source_url": KZ_URL,
+ "summary": "Most of Europe, the Americas' larger states, the Gulf and East Asia enter visa-free for 30 days; CIS neighbours, Turkey and Mongolia for 90; India, Iran, Hong Kong and Macao for 14. Others need a visa.",
+ "default": None,
+ "groups": [
+  {"passports": L("Azerbaijan;Armenia"), "rule": kz(90, "Visa-free up to 90 days within 180")},
+  {"passports": L("Albania;Andorra;Belarus;Georgia;Kyrgyzstan;Moldova;Mongolia;Russia;San Marino;Saint Kitts and Nevis;Tajikistan;Turkey;Uzbekistan;Ukraine"), "rule": kz(90)},
+  {"passports": L("Dominican Republic"), "rule": kz(60)},
+  {"passports": L("Barbados"), "rule": kz(28)},
+  {"passports": L("Hong Kong;Macao;India;Iran"), "rule": kz(14)},
+  {"passports": L("Australia;Austria;Argentina;Bahrain;Belgium;Bulgaria;Brazil;Vatican;United Kingdom;Hungary;Vietnam;Germany;Greece;Denmark;Israel;Indonesia;Ireland;Iceland;Spain;Italy;Canada;Cyprus;China;Colombia;South Korea;Kuwait;Latvia;Lithuania;Liechtenstein;Luxembourg;Malaysia;Maldives;Malta;Morocco;Mexico;Monaco;Netherlands;Nicaragua;New Zealand;Norway;United Arab Emirates;Oman;Poland;Portugal;Romania;Saudi Arabia;Seychelles;Serbia;Singapore;Slovakia;Slovenia;United States;Thailand;Philippines;Finland;France;Croatia;Czech Republic;Chile;Switzerland;Sweden;Ecuador;Estonia;Japan"), "rule": kz(30)},
+  {"passports": L("Mauritius"), "rule": {"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "Visa on arrival"}},
+  {"passports": L("Algeria;Angola;Antigua and Barbuda;Afghanistan;Bahamas;Bangladesh;Belize;Benin;Myanmar;Bolivia;Bosnia and Herzegovina;Botswana;Brunei;Burkina Faso;Burundi;Bhutan;Vanuatu;Venezuela;Timor-Leste;Gabon;Haiti;Guyana;Gambia;Ghana;Guatemala;Guinea-Bissau;Guinea;Honduras;Grenada;Djibouti;Dominica;Egypt;Zambia;Zimbabwe;Jordan;Iraq;Yemen;Cape Verde;Cambodia;Cameroon;Kenya;Kiribati;North Korea;Comoros;Congo;DR Congo;Costa Rica;Ivory Coast;Cuba;Laos;Lesotho;Liberia;Lebanon;Mauritania;Madagascar;Malawi;Mali;Marshall Islands;Micronesia;Mozambique;Namibia;Nauru;Nepal;Niger;Nigeria;Pakistan;Palau;Panama;Papua New Guinea;Paraguay;Peru;Rwanda;Samoa;Sao Tome and Principe;North Macedonia;Eswatini;Senegal;Saint Lucia;Saint Vincent and the Grenadines;Syria;Somalia;Solomon Islands;Sudan;Suriname;Sierra Leone;Tanzania;Togo;Tonga;Trinidad and Tobago;Tuvalu;Tunisia;Turkmenistan;Uganda;Uruguay;Fiji;Central African Republic;Chad;Montenegro;Sri Lanka;Equatorial Guinea;El Salvador;Eritrea;Ethiopia;South Africa;South Sudan;Jamaica"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visa", "authorization": KZ_VISA}},
+ ]})
+
+# ---------------- Seychelles (Immigration and Civil Status — visiting Seychelles, visitor's permit): no visa for anyone,
+# a visitor's permit on arrival, and an electronic travel authorisation before departure for every visitor
+SC_URL = "https://www.ics.gov.sc/permits/visitors-permit"
+save("SC", {
+ "source_name": "Immigration and Civil Status Division, Seychelles — Visiting Seychelles and Visitor's Permit",
+ "source_url": SC_URL,
+ "summary": "No visa is needed. Every visitor needs a Seychelles Electronic Travel Authorisation before departure and gets a free visitor's permit for up to 3 months on arrival, extendable to 12 months.",
+ "default": {"status": "eta", "max_stay_days": 90,
+             "stay_rule": "Visitor's permit for up to 3 months, extendable by 3 months at a time to 12 months (SCR 5,000 per extension)",
+             "conditions": ["Passport valid until you are back in your country of origin or residence",
+                            "Return or onward ticket", "Confirmed accommodation",
+                            "Enough money for the stay (at least USD 150 a day)"],
+             "authorization": {"name": "Seychelles Electronic Travel Authorisation (ETA)", "url": "https://seychelles.govtas.com/",
+                               "steps": ["Apply on seychelles.govtas.com or in the Seychelles e-Border app before departing",
+                                         "Show the approval at check-in and on arrival"]}},
+ "groups": []})
+
+
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
