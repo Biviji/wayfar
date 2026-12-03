@@ -279,5 +279,112 @@ save("AR", {
  ]})
 
 
+# ---------------- Georgia (Government Ordinances No 255 and No 256 of 5 June 2015, as published by the MFA):
+# the citizens who may stay a full year; everyone else keeps the dataset value, since bilateral agreements
+# (e.g. with China) are not in the ordinance
+GE_URL = "https://gc-pfiles.mfa.gov.ge/DocFiles/2026/10/29/LegalAct/36/ee578457-0c45-47e0-ba36-8b67c90e3932.pdf"
+GE_EVISA = "https://www.evisa.gov.ge/GeoVisa/en/VisaApp"
+GE_COND = ["Health or accident insurance covering the whole stay, shown at the border on request (or entry may be refused)"]
+GE_256 = ("Holders of a visa or residence permit valid on the day of entry from Australia, Austria, the USA, the UAE, New Zealand, "
+          "Bahrain, Belgium, Bulgaria, Germany, Denmark, the UK, Spain, Estonia, Japan, Ireland, Iceland, Israel, Italy, Canada, Qatar, "
+          "Cyprus, South Korea, Latvia, Lithuania, Liechtenstein, Luxembourg, Malta, the Netherlands, Norway, Oman, Poland, Portugal, "
+          "Romania, Greece, France, Saudi Arabia, Slovakia, Slovenia, Hungary, Finland, Kuwait, Sweden, Switzerland, Czechia or Croatia "
+          "may enter without a visa for 90 days in any 180 (Ordinance No 256).")
+save("GE", {
+ "source_name": "Government of Georgia Ordinances No 255 and No 256 (5 June 2015, amended), published by the Ministry of Foreign Affairs",
+ "source_url": GE_URL,
+ "summary": "Citizens of 95 countries, including the whole EU (also with an EU ID card), may stay a full year without a visa. Holders of a visa or residence permit of 50 listed countries get 90 days in 180. Others apply for an e-Visa; insurance for the whole stay must be shown at the border.",
+ "default": None,
+ "groups": [
+  {"passports": L("Australia;Austria;Azerbaijan;Albania;United States;Andorra;Antigua and Barbuda;United Arab Emirates;Argentina;New Zealand;Barbados;Bahrain;Bahamas;Belarus;Belgium;Belize;Bosnia and Herzegovina;Botswana;Brazil;Brunei;Bulgaria;Germany;Denmark;United Kingdom;Dominican Republic;El Salvador;Ecuador;Spain;Estonia;Turkey;Turkmenistan;Japan;Ireland;Iceland;Israel;Italy;Canada;Qatar;Cyprus;Colombia;South Korea;Costa Rica;Latvia;Lithuania;Lebanon;Liechtenstein;Luxembourg;Mauritius;Malaysia;Malta;Mexico;Monaco;Moldova;Montenegro;Netherlands;Norway;Oman;Panama;Poland;Portugal;Romania;Russia;Greece;South Africa;San Marino;Saudi Arabia;France;Seychelles;Saint Vincent and the Grenadines;Serbia;Singapore;Slovakia;Slovenia;Armenia;Thailand;Tajikistan;Uzbekistan;Ukraine;Hungary;Finland;Kuwait;Kyrgyzstan;Kazakhstan;Sweden;Switzerland;Czech Republic;Vatican;Croatia;Honduras;Jordan"),
+   "rule": {"status": "visa_free", "max_stay_days": 365, "stay_rule": "Up to one full year without a visa",
+            "conditions": GE_COND,
+            "notes": "EU citizens may also enter with a national ID card that shows name, surname, date of birth and a photo."}},
+ ]})
+
+# ---------------- New Zealand (Immigration New Zealand): the visa waiver list and the NZeTA; everyone else
+# needs a visitor visa
+NZ_WAIVER = "https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-waiver-countries-and-territories/"
+NZ_ETA = {"name": "NZeTA (New Zealand Electronic Travel Authority)", "url": "https://nzeta.immigration.govt.nz/",
+          "fee": "From NZD 17 (cheaper in the NZeTA app than online), paid together with the International Visitor Conservation and Tourism Levy",
+          "documents": ["The passport you will travel on, valid at least 3 months after you leave New Zealand", "A photo that meets the requirements",
+                        "Email address and a card to pay"],
+          "steps": ["Apply in the NZeTA app (up to 10 people at once) or on nzeta.immigration.govt.nz (one request per person)",
+                    "Wait for approval; the NZeTA is linked to your passport and valid for 2 years"],
+          "processing": "Allow 72 hours"}
+NZ_COND = ["Passport valid at least 3 months after the date you plan to leave New Zealand",
+           "A paid ticket out of New Zealand", "At least NZD 1,000 per month of stay, or NZD 400 per month if accommodation is already paid"]
+NZTD = {"name": "New Zealand Traveller Declaration (NZTD)", "url": "https://www.travellerdeclaration.govt.nz/",
+        "when": "From 24 hours before your journey starts (by sea: before the ship leaves its last overseas port); free. Not needed when only transiting Auckland airport", "fee": "Free"}
+save("NZ", {
+ "source_name": "Immigration New Zealand — visa waiver countries and territories, NZeTA, travellers who do not need an NZeTA",
+ "source_url": NZ_WAIVER,
+ "summary": "Citizens of 60 visa waiver countries and territories need an NZeTA (from NZD 17 plus the tourism levy) and may stay 3 months, UK citizens 6. Australians need neither. Everyone else needs a visitor visa. Every arrival completes the New Zealand Traveller Declaration.",
+ "default": {"status": "visa_required", "stay_rule": "As granted on the visitor visa",
+             "authorization": {"name": "New Zealand Visitor Visa", "url": "https://www.immigration.govt.nz/process-to-apply/find-a-visa-tool/",
+                               "steps": ["Find the visitor visa in Immigration New Zealand's visa tool and apply online before travel"]},
+             "notes": "Citizens of China and of Pacific Islands Forum countries travelling from Australia with an eligible Australian visa may be able to use an NZeTA instead."},
+ "forms_all": [NZTD],
+ "groups": [
+  {"passports": L("Australia"),
+   "rule": {"status": "visa_free", "max_stay_days": None, "stay_rule": "No visa or NZeTA needed (Australian passport)"}},
+  {"passports": L("United Kingdom"),
+   "rule": {"status": "eta", "max_stay_days": 180, "stay_rule": "Up to 6 months in any 12", "authorization": NZ_ETA, "conditions": NZ_COND}},
+  {"passports": L("Kuwait"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visitor visa",
+            "authorization": {"name": "New Zealand Visitor Visa", "url": "https://www.immigration.govt.nz/process-to-apply/find-a-visa-tool/"},
+            "notes": "Visa waiver travel is temporarily suspended for Kuwait passports."}},
+  {"passports": L("Andorra;Argentina;Austria;Bahrain;Belgium;Brazil;Brunei;Bulgaria;Canada;Chile;Croatia;Cyprus;Czech Republic;Denmark;Estonia;Finland;France;Germany;Greece;Hong Kong;Hungary;Iceland;Ireland;Israel;Italy;Japan;South Korea;Latvia;Liechtenstein;Lithuania;Luxembourg;Macao;Malaysia;Malta;Mauritius;Mexico;Monaco;Netherlands;Norway;Oman;Poland;Portugal;Qatar;Romania;San Marino;Saudi Arabia;Seychelles;Singapore;Slovakia;Slovenia;Spain;Sweden;Switzerland;Taiwan;United Arab Emirates;United States;Uruguay;Vatican"),
+   "rule": {"status": "eta", "max_stay_days": 90, "stay_rule": "Up to 3 months (at most 6 months in any 12)", "authorization": NZ_ETA,
+            "conditions": NZ_COND,
+            "notes": "Some entries have limits: Estonia, Latvia and Lithuania citizens only (not alien passports); Greek passports issued from 1 Jan 2006; Hong Kong on HKSAR or BN(O) passports; Macau on MSAR passports; Taiwan permanent residents on Taiwan passports; Portugal with the right to live there permanently."}},
+ ]})
+
+# ---------------- Moldova (Ministry of Foreign Affairs — visa regime for foreigners; visa types and requirements)
+MD_URL = "https://mfa.gov.md/en/content/visa-regime-foreigners"
+MD_VISA = {"name": "Moldovan short-stay visa (type C)", "url": "https://www.evisa.gov.md/", "fee": "EUR 40",
+           "documents": ["Application form", "Passport issued in the last 10 years, valid 3 months after leaving",
+                         "Colour photo 35 x 45 mm", "Travel medical insurance valid in Moldova, at least EUR 30,000",
+                         "Bank statement (not older than 10 days): EUR 30 a day, at least EUR 300", "Accommodation booking or maintenance commitment",
+                         "Return ticket"],
+           "steps": ["Apply online on evisa.gov.md or at a Moldovan consulate", "Pay the consular fee"]}
+MD_NOTE = ("A valid visa (not transit) or residence permit from an EU or Schengen state, the UK, the USA or Canada lets some "
+           "nationalities enter without a Moldovan visa; check the MFA list for your nationality.")
+save("MD", {
+ "source_name": "Ministry of Foreign Affairs of Moldova — visa regime for foreigners; types of visas and requirements",
+ "source_url": MD_URL,
+ "summary": "Citizens of about 95 countries need no visa (the MFA page does not state the stay limit). Others need a type C visa (EUR 40), applied for on evisa.gov.md; about 65 nationalities also need an invitation from the General Inspectorate for Migration.",
+ "default": {"status": "visa_required", "stay_rule": "As granted on the visa", "authorization": MD_VISA, "notes": MD_NOTE},
+ "groups": [
+  {"passports": L("Albania;United States;Andorra;Antigua and Barbuda;United Arab Emirates;Argentina;Armenia;Australia;Austria;Azerbaijan;Bahamas;Barbados;Belarus;Belgium;Bosnia and Herzegovina;Brazil;Brunei;Bulgaria;Canada;Czech Republic;Chile;Cyprus;Colombia;South Korea;Costa Rica;Croatia;Denmark;Dominican Republic;Greece;Switzerland;Estonia;Finland;France;Georgia;Germany;Grenada;Guatemala;Honduras;Ireland;Iceland;Israel;Italy;Japan;Kazakhstan;Kyrgyzstan;Kiribati;Latvia;Liechtenstein;Lithuania;Luxembourg;North Macedonia;Malaysia;Malta;United Kingdom;Marshall Islands;Mauritius;Mexico;Micronesia;Monaco;Montenegro;Nicaragua;Norway;Palau;Panama;Paraguay;Peru;Poland;Portugal;Romania;Russia;El Salvador;Samoa;San Marino;Serbia;Seychelles;Saint Lucia;Saint Kitts and Nevis;Vatican;Saint Vincent and the Grenadines;Singapore;Slovakia;Slovenia;Solomon Islands;Spain;Sweden;Tajikistan;Netherlands;Timor-Leste;Tonga;Trinidad and Tobago;Turkey;Tuvalu;Ukraine;Hungary;Uruguay;Uzbekistan;Venezuela;Vanuatu;New Zealand;Hong Kong;Macao;Qatar"),
+   "rule": {"status": "visa_free", "max_stay_days": None,
+            "stay_rule": "No visa needed; the MFA page does not state the stay limit, so check it before a long stay",
+            "notes": "Hong Kong and Macao: only holders of SAR passports."}},
+  {"passports": L("Afghanistan;Algeria;Angola;Bangladesh;Benin;Myanmar;Bhutan;Botswana;Burkina Faso;Burundi;Cameroon;Central African Republic;Chad;Congo;Ivory Coast;DR Congo;Djibouti;Egypt;Eritrea;Ethiopia;Gambia;Ghana;Guinea;Guinea-Bissau;Equatorial Guinea;Indonesia;Iran;Iraq;Jordan;Kenya;Laos;Lesotho;Lebanon;Liberia;Libya;Malawi;Mali;Mauritania;Morocco;Mozambique;Namibia;Nepal;Niger;Nigeria;North Korea;Pakistan;Philippines;Rwanda;Senegal;Sierra Leone;Somalia;Sri Lanka;Sudan;South Sudan;Suriname;Eswatini;Syria;Tanzania;Togo;Tunisia;Turkmenistan;Uganda;Vietnam;Yemen;Zambia;Zimbabwe;Palestine"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visa",
+            "authorization": MD_VISA | {"documents": MD_VISA["documents"] + ["Invitation issued by the General Inspectorate for Migration (your host applies in Moldova)"]},
+            "notes": "An invitation is not needed with a valid visa (not transit) or residence permit of an EU or Schengen state, the UK, the USA or Canada."}},
+ ]})
+
+# ---------------- Jordan, in part (Ministry of Interior — restricted nationalities, updated 29 Nov 2026):
+# restricted nationalities need prior approval; the rest keeps the dataset value
+JO_URL = "https://moi.gov.jo/En/Pages/Restricted_and_Non_Restricted_Countries_Nationalities"
+save("JO", {
+ "source_name": "Ministry of Interior of Jordan — restricted and non-restricted nationalities (updated 29 Nov 2026)",
+ "source_url": JO_URL,
+ "summary": "53 restricted nationalities need prior approval before travelling. Non-restricted nationalities can get a visa on arrival (JOD 40, one month) at Queen Alia airport and the Sheikh Hussein bridge; it is waived with a Jordan Pass bought before arrival for stays of at least 2 nights.",
+ "default": None,
+ "groups": [
+  {"passports": L("Afghanistan;Iran;Papua New Guinea;Pakistan;Sri Lanka;Philippines;Cambodia;Laos;Mongolia;Myanmar;Nepal;Iraq;Yemen;Bangladesh;Ethiopia;Eritrea;Central African Republic;Angola;Uganda;Botswana;Benin;Burkina Faso;Burundi;Chad;Tanzania;Togo;Djibouti;DR Congo;Zambia;Ivory Coast;Senegal;Sierra Leone;Somalia;Gabon;Gambia;Ghana;Guinea;Equatorial Guinea;Guinea-Bissau;Cameroon;Congo;Liberia;Mali;Madagascar;Comoros;Mauritania;Mozambique;Namibia;Niger;Nigeria;Sudan;Belize;Cuba"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visa",
+            "authorization": {"name": "Jordanian visa with prior approval (Ministry of Interior e-visa)",
+                              "url": "https://eservices.moi.gov.jo/MOI_EVISA/faces/Pages/Runnables/login.jsf",
+                              "fee": "JOD 2 service fee per invited person, plus a JOD 1,000 financial guarantee",
+                              "steps": ["A host in Jordan or the traveller applies on the Ministry of Interior e-visa portal, from outside Jordan",
+                                        "An interview may be held at the nearest Jordanian embassy"]},
+            "notes": "Restricted nationals cannot use the visa fee waiver of the Jordan Pass."}},
+ ]})
+
+
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))

@@ -1,0 +1,172 @@
+{
+ "destination": "NZ",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Immigration New Zealand — visa waiver countries and territories, NZeTA, travellers who do not need an NZeTA",
+ "source_url": "https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-waiver-countries-and-territories/",
+ "summary": "Citizens of 60 visa waiver countries and territories need an NZeTA (from NZD 17 plus the tourism levy) and may stay 3 months, UK citizens 6. Australians need neither. Everyone else needs a visitor visa. Every arrival completes the New Zealand Traveller Declaration.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visitor visa",
+  "authorization": {
+   "name": "New Zealand Visitor Visa",
+   "url": "https://www.immigration.govt.nz/process-to-apply/find-a-visa-tool/",
+   "steps": [
+    "Find the visitor visa in Immigration New Zealand's visa tool and apply online before travel"
+   ]
+  },
+  "notes": "Citizens of China and of Pacific Islands Forum countries travelling from Australia with an eligible Australian visa may be able to use an NZeTA instead."
+ },
+ "forms_all": [
+  {
+   "name": "New Zealand Traveller Declaration (NZTD)",
+   "url": "https://www.travellerdeclaration.govt.nz/",
+   "when": "From 24 hours before your journey starts (by sea: before the ship leaves its last overseas port); free. Not needed when only transiting Auckland airport",
+   "fee": "Free"
+  }
+ ],
+ "groups": [
+  {
+   "passports": [
+    "AU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa or NZeTA needed (Australian passport)"
+   }
+  },
+  {
+   "passports": [
+    "GB"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 6 months in any 12",
+    "authorization": {
+     "name": "NZeTA (New Zealand Electronic Travel Authority)",
+     "url": "https://nzeta.immigration.govt.nz/",
+     "fee": "From NZD 17 (cheaper in the NZeTA app than online), paid together with the International Visitor Conservation and Tourism Levy",
+     "documents": [
+      "The passport you will travel on, valid at least 3 months after you leave New Zealand",
+      "A photo that meets the requirements",
+      "Email address and a card to pay"
+     ],
+     "steps": [
+      "Apply in the NZeTA app (up to 10 people at once) or on nzeta.immigration.govt.nz (one request per person)",
+      "Wait for approval; the NZeTA is linked to your passport and valid for 2 years"
+     ],
+     "processing": "Allow 72 hours"
+    },
+    "conditions": [
+     "Passport valid at least 3 months after the date you plan to leave New Zealand",
+     "A paid ticket out of New Zealand",
+     "At least NZD 1,000 per month of stay, or NZD 400 per month if accommodation is already paid"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "KW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visitor visa",
+    "authorization": {
+     "name": "New Zealand Visitor Visa",
+     "url": "https://www.immigration.govt.nz/process-to-apply/find-a-visa-tool/"
+    },
+    "notes": "Visa waiver travel is temporarily suspended for Kuwait passports."
+   }
+  },
+  {
+   "passports": [
+    "AD",
+    "AR",
+    "AT",
+    "BH",
+    "BE",
+    "BR",
+    "BN",
+    "BG",
+    "CA",
+    "CL",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HK",
+    "HU",
+    "IS",
+    "IE",
+    "IL",
+    "IT",
+    "JP",
+    "KR",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MO",
+    "MY",
+    "MT",
+    "MU",
+    "MX",
+    "MC",
+    "NL",
+    "NO",
+    "OM",
+    "PL",
+    "PT",
+    "QA",
+    "RO",
+    "SM",
+    "SA",
+    "SC",
+    "SG",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "CH",
+    "TW",
+    "AE",
+    "US",
+    "UY",
+    "VA"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 3 months (at most 6 months in any 12)",
+    "authorization": {
+     "name": "NZeTA (New Zealand Electronic Travel Authority)",
+     "url": "https://nzeta.immigration.govt.nz/",
+     "fee": "From NZD 17 (cheaper in the NZeTA app than online), paid together with the International Visitor Conservation and Tourism Levy",
+     "documents": [
+      "The passport you will travel on, valid at least 3 months after you leave New Zealand",
+      "A photo that meets the requirements",
+      "Email address and a card to pay"
+     ],
+     "steps": [
+      "Apply in the NZeTA app (up to 10 people at once) or on nzeta.immigration.govt.nz (one request per person)",
+      "Wait for approval; the NZeTA is linked to your passport and valid for 2 years"
+     ],
+     "processing": "Allow 72 hours"
+    },
+    "conditions": [
+     "Passport valid at least 3 months after the date you plan to leave New Zealand",
+     "A paid ticket out of New Zealand",
+     "At least NZD 1,000 per month of stay, or NZD 400 per month if accommodation is already paid"
+    ],
+    "notes": "Some entries have limits: Estonia, Latvia and Lithuania citizens only (not alien passports); Greek passports issued from 1 Jan 2006; Hong Kong on HKSAR or BN(O) passports; Macau on MSAR passports; Taiwan permanent residents on Taiwan passports; Portugal with the right to live there permanently."
+   }
+  }
+ ]
+}
