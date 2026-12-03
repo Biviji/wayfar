@@ -1,0 +1,36 @@
+{
+ "destination": "LB",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "General Directorate of General Security, Lebanon — countries entitled to a Lebanese visa",
+ "source_url": "https://www.general-security.gov.lb/en/posts/38",
+ "summary": "Citizens of the Gulf states get a free visa at the border for 6 months and Jordanians for 3 months, extendable to a year. Other nationalities are not confirmed here.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "SA",
+    "KW",
+    "AE",
+    "BH",
+    "QA",
+    "OM"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 180,
+    "stay_rule": "Free visa at the border for 6 months, extendable free to one year"
+   }
+  },
+  {
+   "passports": [
+    "JO"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 90,
+    "stay_rule": "Free visa at the border for 3 months, extendable free to one year"
+   }
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "destination": "TZ",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Tanzania Immigration Services Department — Tanzania Visa Guidelines (Sept 2026)",
+ "source_url": "https://www.immigration.go.tz/websiteportal/uploads/information_links/info_link_20260905_214436_f85f520794.pdf",
+ "summary": "EAC, SADC (except Comoros) and most Commonwealth citizens need no visa. Most others get an Ordinary Visa online or on arrival (USD 50, up to 90 days; US citizens a USD 100 multiple-entry visa). 23 referral nationalities need approval from the Commissioner General before travelling.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "US"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 90,
+    "stay_rule": "Multiple-entry visa valid 1 year, up to 90 days per visit",
+    "conditions": [
+     "Passport valid at least 6 months with an unused visa page",
+     "Return ticket, shown on arrival"
+    ],
+    "authorization": {
+     "name": "Tanzania Multiple Entry Visa (online or on arrival)",
+     "url": "https://visa.immigration.go.tz/",
+     "fee": "USD 100",
+     "documents": [
+      "Copy of the passport data page",
+      "Return ticket",
+      "Application and declaration form",
+      "Photo (JPG, max 500 KB)"
+     ],
+     "steps": [
+      "Apply online (immigration.go.tz → e-Services → e-Visa Application Form) and pay by card, or get the visa on arrival",
+      "Wait for the Visa Grant Notice by email before travelling"
+     ],
+     "processing": "Up to 10 days online"
+    }
+   }
+  },
+  {
+   "passports": [
+    "AL",
+    "DZ",
+    "AD",
+    "AR",
+    "AM",
+    "AU",
+    "AT",
+    "BH",
+    "BY",
+    "BE",
+    "BJ",
+    "BT",
+    "BO",
+    "BA",
+    "BR",
+    "BG",
+    "CV",
+    "KH",
+    "CA",
+    "CF",
+    "CL",
+    "CN",
+    "CO",
+    "KM",
+    "CG",
+    "CR",
+    "CI",
+    "HR",
+    "CU",
+    "CZ",
+    "DK",
+    "DJ",
+    "EC",
+    "EG",
+    "EE",
+    "ET",
+    "FI",
+    "FR",
+    "GE",
+    "DE",
+    "GR",
+    "HU",
+    "IS",
+    "IN",
+    "ID",
+    "IE",
+    "IL",
+    "IT",
+    "JP",
+    "JO",
+    "XK",
+    "KW",
+    "LR",
+    "LY",
+    "LT",
+    "LU",
+    "MX",
+    "MC",
+    "MN",
+    "ME",
+    "MA",
+    "MM",
+    "NP",
+    "NL",
+    "NZ",
+    "KP",
+    "MK",
+    "NO",
+    "OM",
+    "PY",
+    "PE",
+    "PH",
+    "PL",
+    "PT",
+    "QA",
+    "RU",
+    "SA",
+    "SN",
+    "RS",
+    "SK",
+    "SI",
+    "KR",
+    "ES",
+    "SD",
+    "SE",
+    "CH",
+    "TH",
+    "TN",
+    "TR",
+    "UA",
+    "AE",
+    "GB",
+    "UY",
+    "VE",
+    "VN",
+    "DO",
+    "AO",
+    "AZ",
+    "TL",
+    "SV",
+    "GQ",
+    "GT",
+    "HT",
+    "VA",
+    "HN",
+    "KZ",
+    "LV",
+    "LI",
+    "MH",
+    "FM",
+    "MD",
+    "PW",
+    "PA",
+    "LA",
+    "SM",
+    "ST",
+    "SR"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 90,
+    "stay_rule": "Ordinary Visa (single entry), up to 90 days",
+    "conditions": [
+     "Passport valid at least 6 months with an unused visa page",
+     "Return ticket, shown on arrival"
+    ],
+    "authorization": {
+     "name": "Tanzania Ordinary Visa (online or on arrival)",
+     "url": "https://visa.immigration.go.tz/",
+     "fee": "USD 50",
+     "documents": [
+      "Copy of the passport data page",
+      "Return ticket",
+      "Application and declaration form",
+      "Photo (JPG, max 500 KB)"
+     ],
+     "steps": [
+      "Apply online (immigration.go.tz → e-Services → e-Visa Application Form) and pay by card, or get the visa on arrival",
+      "Wait for the Visa Grant Notice by email before travelling"
+     ],
+     "processing": "Up to 10 days online"
+    }
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "BD",
+    "BF",
+    "TD",
+    "ER",
+    "GN",
+    "GW",
+    "IR",
+    "IQ",
+    "KG",
+    "LB",
+    "ML",
+    "MR",
+    "NE",
+    "PK",
+    "PS",
+    "SO",
+    "SY",
+    "SL",
+    "TJ",
+    "TM",
+    "UZ",
+    "YE"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "conditions": [
+     "Passport valid at least 6 months with an unused visa page",
+     "Return ticket, shown on arrival"
+    ],
+    "authorization": {
+     "name": "Tanzania visa (referral category, prior approval)",
+     "url": "https://visa.immigration.go.tz/",
+     "fee": "USD 50",
+     "documents": [
+      "Copy of the passport data page",
+      "Return ticket",
+      "Application and declaration form",
+      "Photo (JPG, max 500 KB)"
+     ],
+     "steps": [
+      "Apply online at least two months before travel and wait for approval before booking flights or hotels",
+      "Address the invitation or application letter to the Commissioner General of Immigration and upload it",
+      "Give your local host's address and contacts if you have them"
+     ],
+     "processing": "Longer than 10 days; apply two months ahead"
+    }
+   }
+  }
+ ]
+}

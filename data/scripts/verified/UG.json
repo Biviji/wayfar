@@ -1,0 +1,81 @@
+{
+ "destination": "UG",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Directorate of Citizenship and Immigration Control, Uganda — visa-exempt countries; Uganda tourist visa",
+ "source_url": "https://www.immigration.go.ug/services/visa-exempt-countries",
+ "summary": "40 nationalities, mostly East African and Commonwealth, need no visa. Everyone else applies online before travel: tourist visa USD 50 (up to 3 months) or the East Africa Tourist Visa USD 100 (Uganda, Kenya, Rwanda).",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": 90,
+  "stay_rule": "Single-entry tourist visa, up to 3 months (extendable by 60 days)",
+  "authorization": {
+   "name": "Uganda tourist visa (online)",
+   "url": "https://www.visas.immigration.go.ug/#/apply",
+   "fee": "USD 50",
+   "documents": [
+    "Passport data page, valid at least 6 months",
+    "Recent passport-size photo",
+    "Tour plan and travel itinerary or booking",
+    "Hotel booking or accommodation address"
+   ],
+   "steps": [
+    "Apply online before travelling",
+    "After approval, give your biometrics at the border",
+    "The approval is cancelled if not used within 90 days"
+   ]
+  },
+  "notes": "The East Africa Tourist Visa (USD 100, multiple entry, 3 months) covers Uganda, Kenya and Rwanda; enter first through the issuing country."
+ },
+ "groups": [
+  {
+   "passports": [
+    "AG",
+    "BS",
+    "BB",
+    "BZ",
+    "BW",
+    "BI",
+    "KM",
+    "CY",
+    "CD",
+    "ER",
+    "FJ",
+    "GM",
+    "GH",
+    "GD",
+    "IE",
+    "JM",
+    "KE",
+    "LS",
+    "MG",
+    "MW",
+    "MY",
+    "MT",
+    "MU",
+    "MZ",
+    "RW",
+    "SC",
+    "SL",
+    "SG",
+    "SB",
+    "SS",
+    "VC",
+    "SZ",
+    "TO",
+    "TT",
+    "TZ",
+    "AE",
+    "VU",
+    "ZM",
+    "ZW",
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed; the officer sets the stay"
+   }
+  }
+ ]
+}

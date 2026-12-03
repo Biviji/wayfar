@@ -634,5 +634,81 @@ save("DO", {
  "groups": []})
 
 
+# ---------------- Tanzania, in part (Immigration Services Department — Tanzania Visa Guidelines, Sept 2026): the
+# explicit visa-on-arrival and referral lists. The visa-free group is defined by EAC/SADC/Commonwealth membership,
+# which overlaps the explicit list for some states, so Commonwealth members on it keep the dataset value.
+TZ_URL = "https://www.immigration.go.tz/websiteportal/uploads/information_links/info_link_20260905_214436_f85f520794.pdf"
+TZ_COND = ["Passport valid at least 6 months with an unused visa page", "Return ticket, shown on arrival"]
+TZ_VISA = {"name": "Tanzania Ordinary Visa (online or on arrival)", "url": "https://visa.immigration.go.tz/", "fee": "USD 50",
+           "documents": ["Copy of the passport data page", "Return ticket", "Application and declaration form", "Photo (JPG, max 500 KB)"],
+           "steps": ["Apply online (immigration.go.tz → e-Services → e-Visa Application Form) and pay by card, or get the visa on arrival",
+                     "Wait for the Visa Grant Notice by email before travelling"],
+           "processing": "Up to 10 days online"}
+save("TZ", {
+ "source_name": "Tanzania Immigration Services Department — Tanzania Visa Guidelines (Sept 2026)",
+ "source_url": TZ_URL,
+ "summary": "EAC, SADC (except Comoros) and most Commonwealth citizens need no visa. Most others get an Ordinary Visa online or on arrival (USD 50, up to 90 days; US citizens a USD 100 multiple-entry visa). 23 referral nationalities need approval from the Commissioner General before travelling.",
+ "default": None,
+ "groups": [
+  {"passports": L("United States"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 90, "stay_rule": "Multiple-entry visa valid 1 year, up to 90 days per visit",
+            "conditions": TZ_COND, "authorization": TZ_VISA | {"name": "Tanzania Multiple Entry Visa (online or on arrival)", "fee": "USD 100"}}},
+  {"passports": L("Albania;Algeria;Andorra;Argentina;Armenia;Australia;Austria;Bahrain;Belarus;Belgium;Benin;Bhutan;Bolivia;Bosnia and Herzegovina;Brazil;Bulgaria;Cape Verde;Cambodia;Canada;Central African Republic;Chile;China;Colombia;Comoros;Congo;Costa Rica;Ivory Coast;Croatia;Cuba;Czech Republic;Denmark;Djibouti;Ecuador;Egypt;Estonia;Ethiopia;Finland;France;Georgia;Germany;Greece;Hungary;Iceland;India;Indonesia;Ireland;Israel;Italy;Japan;Jordan;Kosovo;Kuwait;Liberia;Libya;Lithuania;Luxembourg;Mexico;Monaco;Mongolia;Montenegro;Morocco;Myanmar;Nepal;Netherlands;New Zealand;North Korea;North Macedonia;Norway;Oman;Paraguay;Peru;Philippines;Poland;Portugal;Qatar;Russia;Saudi Arabia;Senegal;Serbia;Slovakia;Slovenia;South Korea;Spain;Sudan;Sweden;Switzerland;Thailand;Tunisia;Turkey;Ukraine;United Arab Emirates;United Kingdom;Uruguay;Venezuela;Vietnam;Dominican Republic;Angola;Azerbaijan;Timor-Leste;El Salvador;Equatorial Guinea;Guatemala;Haiti;Vatican;Honduras;Kazakhstan;Latvia;Liechtenstein;Marshall Islands;Micronesia;Moldova;Palau;Panama;Laos;San Marino;Sao Tome and Principe;Suriname"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 90, "stay_rule": "Ordinary Visa (single entry), up to 90 days",
+            "conditions": TZ_COND, "authorization": TZ_VISA}},
+  {"passports": L("Afghanistan;Bangladesh;Burkina Faso;Chad;Eritrea;Guinea;Guinea-Bissau;Iran;Iraq;Kyrgyzstan;Lebanon;Mali;Mauritania;Niger;Pakistan;Palestine;Somalia;Syria;Sierra Leone;Tajikistan;Turkmenistan;Uzbekistan;Yemen"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visa", "conditions": TZ_COND,
+            "authorization": TZ_VISA | {"name": "Tanzania visa (referral category, prior approval)",
+                                         "steps": ["Apply online at least two months before travel and wait for approval before booking flights or hotels",
+                                                   "Address the invitation or application letter to the Commissioner General of Immigration and upload it",
+                                                   "Give your local host's address and contacts if you have them"],
+                                         "processing": "Longer than 10 days; apply two months ahead"}}},
+ ]})
+
+# ---------------- Uganda (Directorate of Citizenship and Immigration Control — visa-exempt countries; tourist visa)
+UG_URL = "https://www.immigration.go.ug/services/visa-exempt-countries"
+save("UG", {
+ "source_name": "Directorate of Citizenship and Immigration Control, Uganda — visa-exempt countries; Uganda tourist visa",
+ "source_url": UG_URL,
+ "summary": "40 nationalities, mostly East African and Commonwealth, need no visa. Everyone else applies online before travel: tourist visa USD 50 (up to 3 months) or the East Africa Tourist Visa USD 100 (Uganda, Kenya, Rwanda).",
+ "default": {"status": "evisa", "max_stay_days": 90, "stay_rule": "Single-entry tourist visa, up to 3 months (extendable by 60 days)",
+             "authorization": {"name": "Uganda tourist visa (online)", "url": "https://www.visas.immigration.go.ug/#/apply", "fee": "USD 50",
+                               "documents": ["Passport data page, valid at least 6 months", "Recent passport-size photo",
+                                             "Tour plan and travel itinerary or booking", "Hotel booking or accommodation address"],
+                               "steps": ["Apply online before travelling", "After approval, give your biometrics at the border",
+                                         "The approval is cancelled if not used within 90 days"]},
+             "notes": "The East Africa Tourist Visa (USD 100, multiple entry, 3 months) covers Uganda, Kenya and Rwanda; enter first through the issuing country."},
+ "groups": [
+  {"passports": L("Antigua and Barbuda;Bahamas;Barbados;Belize;Botswana;Burundi;Comoros;Cyprus;DR Congo;Eritrea;Fiji;Gambia;Ghana;Grenada;Ireland;Jamaica;Kenya;Lesotho;Madagascar;Malawi;Malaysia;Malta;Mauritius;Mozambique;Rwanda;Seychelles;Sierra Leone;Singapore;Solomon Islands;South Sudan;Saint Vincent and the Grenadines;Eswatini;Tonga;Trinidad and Tobago;Tanzania;United Arab Emirates;Vanuatu;Zambia;Zimbabwe;Hong Kong"),
+   "rule": {"status": "visa_free", "max_stay_days": None, "stay_rule": "No visa needed; the officer sets the stay"}},
+ ]})
+
+# ---------------- Fiji, in part (Ministry of Immigration — visa exempted countries, Americas and Caribbean tab)
+save("FJ", {
+ "source_name": "Ministry of Immigration, Fiji — visa exempted countries and visitor permit",
+ "source_url": "https://www.immigration.gov.fj/visa-exempted-countries",
+ "summary": "Citizens of visa-exempt countries get a visitor permit on arrival for up to 4 months (extendable by 2). Others apply online through IMMI HUB before travel (single-entry visa FJD 95, about 14 working days). Only the Americas list is confirmed here.",
+ "default": None,
+ "groups": [
+  {"passports": L("Antigua and Barbuda;Argentina;Bahamas;Barbados;Belize;Brazil;Canada;Chile;Colombia;Cuba;Dominica;Grenada;Guyana;Jamaica;Mexico;Paraguay;Peru;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Trinidad and Tobago;United States;Uruguay;Venezuela;Macao"),
+   "rule": {"status": "visa_free", "max_stay_days": 120, "stay_rule": "Visitor permit on arrival for up to 4 months, extendable by 2 months",
+            "notes": "The permit does not allow looking for work."}},
+ ]})
+
+# ---------------- Lebanon, in part (General Security — countries entitled to a Lebanese visa): Gulf and Jordanian citizens
+LB_URL = "https://www.general-security.gov.lb/en/posts/38"
+save("LB", {
+ "source_name": "General Directorate of General Security, Lebanon — countries entitled to a Lebanese visa",
+ "source_url": LB_URL,
+ "summary": "Citizens of the Gulf states get a free visa at the border for 6 months and Jordanians for 3 months, extendable to a year. Other nationalities are not confirmed here.",
+ "default": None,
+ "groups": [
+  {"passports": L("Saudi Arabia;Kuwait;United Arab Emirates;Bahrain;Qatar;Oman"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 180, "stay_rule": "Free visa at the border for 6 months, extendable free to one year"}},
+  {"passports": L("Jordan"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 90, "stay_rule": "Free visa at the border for 3 months, extendable free to one year"}},
+ ]})
+
+
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))

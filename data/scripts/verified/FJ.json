@@ -1,0 +1,46 @@
+{
+ "destination": "FJ",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Immigration, Fiji — visa exempted countries and visitor permit",
+ "source_url": "https://www.immigration.gov.fj/visa-exempted-countries",
+ "summary": "Citizens of visa-exempt countries get a visitor permit on arrival for up to 4 months (extendable by 2). Others apply online through IMMI HUB before travel (single-entry visa FJD 95, about 14 working days). Only the Americas list is confirmed here.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "AG",
+    "AR",
+    "BS",
+    "BB",
+    "BZ",
+    "BR",
+    "CA",
+    "CL",
+    "CO",
+    "CU",
+    "DM",
+    "GD",
+    "GY",
+    "JM",
+    "MX",
+    "PY",
+    "PE",
+    "KN",
+    "LC",
+    "VC",
+    "TT",
+    "US",
+    "UY",
+    "VE",
+    "MO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 120,
+    "stay_rule": "Visitor permit on arrival for up to 4 months, extendable by 2 months",
+    "notes": "The permit does not allow looking for work."
+   }
+  }
+ ]
+}
