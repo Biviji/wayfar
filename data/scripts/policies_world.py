@@ -3058,5 +3058,83 @@ save("LR", {
                                "notes": "Apply 7 days to 3 months before the flight; the approval is valid for entry within 3 months, at Roberts International Airport only."}},
  "groups": [{"passports": L(ECOWAS), "rule": free(None, "No visa needed (ECOWAS passport)", source_url="https://www.liberianembassyus.org/page/visa")}]})
 
+# ---------------- Vanuatu (official: Department of Immigration & Passport Services — countries that do / don't need a visitor visa,
+# read 4 Dec 2026). Bahrain, Monaco, Rwanda and Turkey are on both lists and keep their dataset rows.
+VU_BOTH = L("Bahrain;Monaco;Rwanda;Turkey")
+save("VU", {
+ "source_name": "Department of Immigration & Passport Services, Vanuatu — visa-exempt countries and visitor visa",
+ "source_url": "https://immigration.gov.vu/visa-exempted-countries/",
+ "summary": "Citizens of about 120 countries, including the EU states listed, the UK, US, Canada, Australia, New Zealand, China, India, Japan, Russia and most Pacific, Gulf and Commonwealth states, need no visitor visa and are granted entry at the border. About 80 others, including most of Central and South America, Indonesia, Vietnam, Egypt and much of Africa and Central Asia, must get a visitor visa (VUV 7,420, up to 30 days) before travelling.",
+ "default": None,
+ "groups": [
+  {"passports": [x for x in L("Argentina;Antigua and Barbuda;Bahamas;Barbados;Belize;Brazil;Canada;Chile;Cuba;Dominica;Grenada;Guyana;Jamaica;Mauritius;Mexico;Peru;"
+                  "Saint Kitts and Nevis;Saint Lucia;Trinidad and Tobago;Uruguay;Saint Vincent and the Grenadines;United States;Cyprus;Malta;United Kingdom;Andorra;"
+                  "Austria;Belgium;Denmark;Finland;France;Germany;Greece;Ireland;Italy;Liechtenstein;Luxembourg;Netherlands;Norway;Portugal;Romania;Spain;Sweden;"
+                  "Switzerland;Vatican;Bangladesh;Brunei;China;India;Israel;Japan;Kuwait;Malaysia;Maldives;Oman;Pakistan;Philippines;Qatar;Saudi Arabia;Seychelles;"
+                  "Singapore;South Korea;Sri Lanka;Taiwan;Thailand;Tunisia;United Arab Emirates;Hong Kong;Australia;Fiji;Micronesia;Kiribati;Marshall Islands;Nauru;"
+                  "New Zealand;Palau;Papua New Guinea;Samoa;Solomon Islands;Tonga;Tuvalu;Azerbaijan;Belarus;Botswana;Bulgaria;Croatia;Czech Republic;Estonia;Ghana;"
+                  "Hungary;Kenya;Latvia;Lesotho;Lithuania;Malawi;Namibia;Morocco;Nigeria;Poland;Russia;San Marino;Serbia;Sierra Leone;Slovakia;Slovenia;"
+                  "South Africa;Eswatini;Tanzania;Gambia;Uganda;Ukraine;Zambia;Zimbabwe") if x not in VU_BOTH],
+   "rule": free(None, "No visitor visa needed; entry granted at the border", conditions=["Passport valid at least 6 months beyond the stay", "Onward or return ticket"])},
+  {"passports": [x for x in L("Bolivia;Colombia;Comoros;Costa Rica;Dominican Republic;Ecuador;El Salvador;Guinea-Bissau;Guatemala;Haiti;Honduras;Mauritania;Nicaragua;"
+                  "Panama;Paraguay;Sao Tome and Principe;Suriname;Venezuela;Timor-Leste;Afghanistan;Algeria;Bhutan;Cambodia;Egypt;Indonesia;Iraq;Iran;Jordan;Laos;"
+                  "Lebanon;Libya;Madagascar;Myanmar;Nepal;North Korea;Syria;Vietnam;Yemen;Albania;Angola;Armenia;Benin;Bosnia and Herzegovina;Burkina Faso;"
+                  "Burundi;Cameroon;Cape Verde;Central African Republic;Chad;Republic of the Congo;DR Congo;Ivory Coast;Djibouti;Equatorial Guinea;Eritrea;Ethiopia;"
+                  "Gabon;Georgia;Guinea;Iceland;Kazakhstan;Kosovo;Liberia;Mali;Montenegro;Mozambique;Niger;Senegal;Somalia;South Sudan;Sudan;Tajikistan;Togo;"
+                  "Turkmenistan;Uzbekistan") if x not in VU_BOTH],
+   "rule": {"status": "visa_required", "max_stay_days": 30, "stay_rule": "Up to 30 days on a visitor visa",
+            "authorization": {"name": "Vanuatu visitor visa", "url": "https://immigration.gov.vu/visitor-visa/", "fee": "VUV 7,420",
+                              "where": "Apply and be approved before travelling, from outside Vanuatu",
+                              "documents": ["Return or onward ticket within 30 days", "Funds of at least VUV 40,000 a month (or support evidence)"]}}},
+ ]})
+
+# ---------------- Samoa (official: Ministry of Foreign Affairs and Trade — "Entry requirements into Samoa" and visa waiver agreements,
+# read 4 Dec 2026).
+WS_COND = ["Passport valid at least 6 months on entry", "Return or onward ticket", "Copy of a bank statement"]
+save("WS", {
+ "source_name": "Ministry of Foreign Affairs and Trade, Samoa — entry requirements and visa waiver agreements",
+ "source_url": "https://www.mfat.gov.ws/visas/",
+ "summary": "Visitors of every nationality need no entry permit or visa for stays under 60 days, with a passport valid 6 months, a return or onward ticket and a bank statement. EU citizens may stay up to 90 days in any 180 under the EU–Samoa agreement. Longer stays need a permit from a Samoan mission before travelling.",
+ "default": free(60, "Under 60 days", conditions=WS_COND, source_url="https://www.mfat.gov.ws/wp-content/uploads/2013/10/Entry-requirements-into-Samoa.pdf"),
+ "groups": [{"passports": L(EU27), "rule": free(90, "Up to 90 days in any 180 (EU–Samoa visa waiver)", conditions=WS_COND,
+                                                source_url="https://www.mfat.gov.ws/wp-content/uploads/2013/10/List-of-Visa-waiver-Agreements.pdf")}]})
+
+# ---------------- Kiribati (official: Immigration Entry and Visa Exemption Order 2023, in force 1 Sep 2023, published by the
+# Ministry of Foreign Affairs & Immigration, read 4 Dec 2026). Visa fees from the Tourism Authority of Kiribati (kiribatitourism.gov.ki).
+save("KI", {
+ "source_name": "Ministry of Foreign Affairs & Immigration, Kiribati — Immigration Entry and Visa Exemption Order 2023",
+ "source_url": "https://www.mfa.gov.ki/wp-content/uploads/2023/09/VISA-EXEMPTION-ORDER-2023-1.pdf",
+ "summary": "Citizens of about 120 countries and regions, including the EU states listed, the UK, US, Canada, Australia, New Zealand, China, Japan, India, Russia and all Pacific neighbours, need no visa for up to 90 days in any 12 months. Everyone else needs a visitor visa (AUD 40 single entry, AUD 80 multiple).",
+ "default": {"status": "visa_required", "stay_rule": "As granted on the visa",
+             "authorization": {"name": "Kiribati visitor visa", "url": "https://www.mfa.gov.ki/visa/", "fee": "AUD 40 single entry; AUD 80 multiple entry"}},
+ "groups": [{"passports": L("Bangladesh;Brunei;China;Timor-Leste;Hong Kong;India;Indonesia;Israel;Japan;Macao;Malaysia;Maldives;Philippines;Qatar;Saudi Arabia;Singapore;"
+                            "South Korea;Sri Lanka;Thailand;United Arab Emirates;Botswana;Cameroon;Egypt;Gabon;Gambia;Ghana;Kenya;Eswatini;Lesotho;Malawi;Mauritius;"
+                            "Morocco;Mozambique;Namibia;Nigeria;Rwanda;Seychelles;Sierra Leone;South Africa;Togo;Uganda;Tanzania;Zambia;Austria;Belgium;Bulgaria;"
+                            "Croatia;Cyprus;Czech Republic;Denmark;Estonia;Finland;France;Germany;Greece;Hungary;Iceland;Ireland;Italy;Liechtenstein;Luxembourg;"
+                            "Netherlands;Norway;Poland;Portugal;Romania;Russia;Slovakia;Slovenia;Spain;Sweden;Switzerland;Ukraine;United Kingdom;Antigua and Barbuda;"
+                            "Argentina;Bahamas;Barbados;Belize;Bolivia;Brazil;Canada;Chile;Colombia;Costa Rica;Cuba;Dominican Republic;Dominica;El Salvador;Grenada;"
+                            "Guatemala;Guyana;Haiti;Honduras;Jamaica;Mexico;Panama;Paraguay;Peru;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;"
+                            "Suriname;Trinidad and Tobago;United States;Uruguay;Venezuela;Australia;Fiji;Marshall Islands;Micronesia;Nauru;New Zealand;Palau;"
+                            "Papua New Guinea;Solomon Islands;Samoa;Tonga;Tuvalu;Vanuatu"),
+             "rule": free(90, "Up to 90 days in any 12 months", conditions=["Passport valid at least 6 months on the day of departure from Kiribati"])}]})
+
+# ---------------- Afghanistan (official: Ministry of Foreign Affairs — consular affairs, tourist visa, read 4 Dec 2026).
+save("AF", {
+ "source_name": "Ministry of Foreign Affairs, Afghanistan — consular affairs: tourist visa",
+ "source_url": "https://mfa.gov.af/en/tourist-visa",
+ "summary": "Visitors need a tourist visa, issued on the purpose of travel with a valid passport and a hotel booking: USD 80, valid 3 months for a stay of one month.",
+ "default": {"status": "visa_required", "max_stay_days": 30, "stay_rule": "One month (visa valid 3 months)",
+             "authorization": {"name": "Afghanistan tourist visa", "fee": "USD 80", "where": "Apply at an Afghan mission", "documents": ["Valid passport", "Hotel booking confirmation"]}},
+ "groups": []})
+
+# ---------------- Solomon Islands (official, in part: Immigration Division — visa categories, read 4 Dec 2026). Only China and the EU,
+# listed as "exempted visa, single entry, 90 days", are covered; everyone else keeps their unverified row.
+save("SB", {
+ "source_name": "Immigration Division, Solomon Islands — visa categories",
+ "source_url": "https://immigration.gov.sb/visas/",
+ "summary": "Citizens of China and the EU states get an exempted visa: single entry, 90 days, not extendable, no work rights. Other nationalities are not covered here.",
+ "default": None,
+ "groups": [{"passports": L("China;" + EU27), "rule": free(90, "Single entry, up to 90 days (not extendable, no work)")}]})
+
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
