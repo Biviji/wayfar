@@ -2660,6 +2660,94 @@ wiki("LR", "Visa_policy_of_Liberia",
                             "notes": "If Liberia has an embassy in your country, apply there instead. Issued only at Monrovia international airport."}},
  conditions=["Yellow fever vaccination certificate"])
 
+VOA = lambda name, days=None, stay=None, **kw: {"status": "visa_on_arrival", "max_stay_days": days, "stay_rule": stay or (f"Up to {days} days" if days else "As granted"),
+                                                 "authorization": {"name": name, **kw}}
+
+wiki("KM", "Visa_policy_of_the_Comoros", "Visitors of every nationality can get a visa on arrival.", [], default=VOA("Comoros visa on arrival"))
+
+wiki("LY", "Visa_policy_of_Libya",
+ "Algerian, Mauritanian and Tunisian citizens visit visa-free for 3 months and Malaysians for 30 days (landing at Mitiga or Misurata); some Egyptian and Turkish citizens by age and sex. Everyone else needs a tourist e-Visa (USD 63, 30 days) arranged through a sponsor, and tourists must travel with a tourist police escort. Several nationalities face admission restrictions.",
+ [{"passports": L("Algeria;Mauritania;Tunisia"), "rule": free(90, "Up to 3 months")},
+  {"passports": L("Malaysia"), "rule": free(30, notes="Land only at Tripoli Mitiga or Misurata; a security letter may be needed.")},
+  {"passports": L("Egypt"), "rule": EVISA("Libya e-Visa (through a sponsor)", fee="USD 63") | {"notes": "Visa-free for 3 months for males under 18 or over 45 and all females."}},
+  {"passports": L("Turkey"), "rule": EVISA("Libya e-Visa (through a sponsor)", fee="USD 63") | {"notes": "Visa-free for 3 months if under 16 or over 55."}}],
+ default=EVISA("Libya e-Visa (through a sponsor)", fee="USD 63") | {"max_stay_days": 30, "stay_rule": "Up to 30 days (e-Visa valid 90 days)"})
+
+wiki("MR", "Visa_policy_of_Mauritania",
+ "Citizens of Algeria, Burkina Faso, Chad, Côte d'Ivoire, the Gambia, Libya, Mali, Niger, Senegal and Tunisia visit visa-free for 90 days. Everyone else must get an e-Visa before boarding (embassies no longer issue visas).",
+ [{"passports": L("Algeria;Burkina Faso;Chad;Ivory Coast;Gambia;Libya;Mali;Niger;Senegal;Tunisia"), "rule": free(90)}],
+ default=EVISA("Mauritania e-Visa", notes="Apply before boarding; Mauritanian embassies no longer issue visas."))
+
+wiki("NE", "Visa_policy_of_Niger",
+ "ECOWAS citizens, Burkina Faso and Mali need no visa; Chad, Mauritania, Morocco and Tunisia 3 months; Hong Kong 14 days. Everyone else needs a visa from a Nigerien mission.",
+ [{"passports": L(ECOWAS), "rule": free(None, "No visa needed")},
+  {"passports": L("Chad;Mauritania;Morocco;Tunisia"), "rule": free(90, "Up to 3 months")},
+  {"passports": L("Hong Kong"), "rule": free(14)}],
+ default=visa("Niger visa", "Apply at a Nigerien diplomatic mission"), keep_dataset=L("United Arab Emirates"))
+
+wiki("SD", "Visa_policy_of_Sudan",
+ "Citizens of Egypt, Kuwait and the UAE need no visa, Yemen 30 days. Kenyans and Chinese, Eritrean, Malaysian, Qatari and Turkish citizens can get a visa on arrival (60 days). Everyone else needs a visa from a Sudanese mission. Passports must be valid 6 months.",
+ [{"passports": L("Egypt;Kuwait;United Arab Emirates"), "rule": free(None, "No visa needed", conditions=[PASS6])},
+  {"passports": L("Yemen"), "rule": free(30, conditions=[PASS6])},
+  {"passports": L("Kenya"), "rule": VOA("Sudan visa on arrival")},
+  {"passports": L("China;Eritrea;Malaysia;Qatar;Turkey"), "rule": VOA("Sudan visa on arrival", 60)}],
+ default=visa("Sudan visa", "Apply at a Sudanese diplomatic mission", conditions=[PASS6]))
+
+wiki("SL", "Visa_policy_of_Sierra_Leone",
+ "ECOWAS citizens need no visa. Botswana, Eswatini, Kenya, Lesotho, Malawi, Mauritius and several Caribbean and Asian Commonwealth states get a free visa on arrival. Most other African Union citizens (USD 25) and the EU, UK, US, Canada, Australia, China, India and others (USD 80) get a one-month visa on arrival or online. Everyone else needs an e-Visa.",
+ [{"passports": L(ECOWAS), "rule": free(None, "No visa needed")},
+  {"passports": L("Barbados;Botswana;Eswatini;Fiji;Jamaica;Kenya;Lesotho;Malawi;Malaysia;Mauritius;Saint Kitts and Nevis;Singapore;Sri Lanka;Trinidad and Tobago"),
+   "rule": VOA("Sierra Leone visa on arrival", 30, "1 month", fee="Free")},
+  {"passports": minus(AU, ECOWAS + ";Djibouti;Equatorial Guinea;Ethiopia;Botswana;Eswatini;Kenya;Lesotho;Malawi;Mauritius"),
+   "rule": VOA("Sierra Leone visa on arrival / e-Visa", 30, "1 month", fee="USD 25")},
+  {"passports": L(EU27 + ";Antigua and Barbuda;Australia;Bahrain;Bangladesh;Belize;Bolivia;Brazil;Brunei;Cambodia;Canada;China;Dominica;Grenada;Guyana;Hong Kong;India;"
+                  "Indonesia;Iran;Israel;Japan;Kiribati;Kuwait;Lebanon;Liechtenstein;Macao;Nauru;New Zealand;Norway;Oman;Pakistan;Papua New Guinea;Qatar;Russia;Samoa;"
+                  "Saint Lucia;Saint Vincent and the Grenadines;Saudi Arabia;Solomon Islands;South Korea;Switzerland;Thailand;Timor-Leste;Tonga;Turkey;Tuvalu;"
+                  "United Arab Emirates;United Kingdom;United States;Vanuatu;Vietnam"),
+   "rule": VOA("Sierra Leone visa on arrival / e-Visa", 30, "1 month", fee="USD 80", where="Freetown airport, Jendema or Gbalamuya")}],
+ default=EVISA("Sierra Leone e-Visa"))
+
+wiki("SO", "Visa_policy_of_Somalia",
+ "Malaysian and Rwandan citizens visit visa-free for 30 days; Algeria, Burundi, Comoros, Djibouti, Egypt, Ethiopia, Libya, Mauritania, Tanzania, Tunisia and Uganda can get a 30-day visa on arrival. Everyone else needs an approved eTAS before travel. (Somaliland has its own visa policy.)",
+ [{"passports": L("Malaysia;Rwanda"), "rule": free(30, conditions=[PASS6])},
+  {"passports": L("Algeria;Burundi;Comoros;Djibouti;Egypt;Ethiopia;Libya;Mauritania;Tanzania;Tunisia;Uganda"), "rule": VOA("Somalia visa on arrival", 30)}],
+ default={"status": "evisa", "max_stay_days": None, "stay_rule": "As approved", "authorization": {"name": "Somalia eTAS (electronic visa and travel authorization)"},
+          "conditions": [PASS6]})
+
+wiki("SS", "Visa_policy_of_South_Sudan",
+ "Citizens of Kenya, Tanzania and Uganda need no visa; Burundians and Rwandans can get a visa on arrival. Everyone else needs an e-Visa.",
+ [{"passports": L("Kenya;Tanzania;Uganda"), "rule": free(None, "No visa needed")},
+  {"passports": L("Burundi;Rwanda"), "rule": VOA("South Sudan visa on arrival")}],
+ default=EVISA("South Sudan e-Visa"))
+
+wiki("ST", "Visa_policy_of_São_Tomé_and_Príncipe",
+ "Togolese citizens visit visa-free for 90 days; the EU, UK, US, Canada, Brazil, Japan, Russia, Turkey, the UAE and about 20 others for 15 days. Chinese citizens get a 15-day visa on arrival. Everyone else needs an e-Visa (about 7 working days), unless they hold a Schengen or US visa or residence permit (then 15 days visa-free).",
+ [{"passports": L("Togo"), "rule": free(90)},
+  {"passports": L(EU27 + ";Andorra;Angola;Brazil;Canada;Cape Verde;Equatorial Guinea;Gabon;Guinea-Bissau;Iceland;Japan;Kuwait;Liechtenstein;Monaco;Morocco;Mozambique;"
+                  "Norway;Qatar;Russia;Rwanda;San Marino;South Korea;Switzerland;Timor-Leste;Turkey;United Arab Emirates;United Kingdom;United States;Vatican"), "rule": free(15)},
+  {"passports": L("China"), "rule": VOA("São Tomé visa on arrival", 15)}],
+ default=EVISA("São Tomé and Príncipe e-Visa", processing="About 7 working days") | {"notes": "Visa-free for 15 days if you hold a Schengen or US visa or residence permit."})
+
+wiki("TD", "Visa_policy_of_Chad",
+ "Citizens of about 20 countries (CEMAC and West African neighbours, Rwanda, the UAE and a few Caribbean and Pacific states) visit visa-free for 90 days. Everyone else needs an e-Visa or a visa from a Chadian mission.",
+ [{"passports": L("Barbados;Benin;Burkina Faso;Cameroon;Central African Republic;Republic of the Congo;Ivory Coast;Dominica;Equatorial Guinea;Gabon;Mali;Micronesia;"
+                  "Mauritania;Niger;Nigeria;Rwanda;Saint Vincent and the Grenadines;Senegal;Suriname;Togo;United Arab Emirates"), "rule": free(90)}],
+ default=EVISA("Chad e-Visa"))
+
+wiki("TN", "Visa_policy_of_Tunisia",
+ "Canadian and German citizens visit visa-free for 4 months; most of the EU, the UK, US, Australia, China, Japan, Russia, Turkey, the Gulf states and about 70 others for 90 days; Bulgaria 2 months; Iran and Iraq 15 days in 180 (tourism). Citizens of India, Ukraine, Georgia and several Central Asian states are visa-free only on an organised tour with a hotel voucher. Everyone else needs a visa.",
+ [{"passports": L("Canada;Germany"), "rule": free(120, "Up to 4 months")},
+  {"passports": minus(EU27, "Bulgaria;Cyprus;Germany") + L("Algeria;Andorra;Angola;Antigua and Barbuda;Argentina;Australia;Bahrain;Barbados;Belarus;Bosnia and Herzegovina;"
+        "Brazil;Brunei;Burkina Faso;Cape Verde;Chile;China;Costa Rica;Dominica;Equatorial Guinea;Fiji;Gabon;Gambia;Guinea;Guinea-Bissau;Hong Kong;Honduras;Iceland;"
+        "Indonesia;Ivory Coast;Japan;Jordan;Kazakhstan;Kiribati;Kuwait;Libya;Liechtenstein;Malaysia;Maldives;Mali;Mauritania;Mauritius;Mexico;Moldova;Monaco;Montenegro;"
+        "Morocco;Namibia;New Zealand;Niger;North Macedonia;Norway;Oman;Qatar;Russia;Saint Kitts and Nevis;Saint Lucia;San Marino;Saudi Arabia;Senegal;Seychelles;"
+        "Singapore;Solomon Islands;South Africa;South Korea;Switzerland;Turkey;United Arab Emirates;United Kingdom;United States;Vatican"), "rule": free(90)},
+  {"passports": L("Bulgaria"), "rule": free(60, "Up to 2 months")},
+  {"passports": L("Iran;Iraq"), "rule": free(15, "Up to 15 days within any 180 days (tourism only)")},
+  {"passports": L("Azerbaijan;Benin;Georgia;India;Kyrgyzstan;Tajikistan;Turkmenistan;Ukraine;Uzbekistan"),
+   "rule": visa("Tunisia visa", "Apply at a Tunisian embassy or consulate", notes="Visa-free on an organised tour with a hotel voucher.")}],
+ default=visa("Tunisia visa", "Apply at a Tunisian embassy or consulate"), keep_dataset=L("Cyprus"))
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))

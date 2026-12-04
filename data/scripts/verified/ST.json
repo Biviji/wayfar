@@ -1,0 +1,108 @@
+{
+ "destination": "ST",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of São Tomé and Príncipe (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_São_Tomé_and_Príncipe",
+ "summary": "Togolese citizens visit visa-free for 90 days; the EU, UK, US, Canada, Brazil, Japan, Russia, Turkey, the UAE and about 20 others for 15 days. Chinese citizens get a 15-day visa on arrival. Everyone else needs an e-Visa (about 7 working days), unless they hold a Schengen or US visa or residence permit (then 15 days visa-free).",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the e-Visa",
+  "authorization": {
+   "name": "São Tomé and Príncipe e-Visa",
+   "processing": "About 7 working days"
+  },
+  "notes": "Visa-free for 15 days if you hold a Schengen or US visa or residence permit."
+ },
+ "groups": [
+  {
+   "passports": [
+    "TG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AD",
+    "AO",
+    "BR",
+    "CA",
+    "CV",
+    "GQ",
+    "GA",
+    "GW",
+    "IS",
+    "JP",
+    "KW",
+    "LI",
+    "MC",
+    "MA",
+    "MZ",
+    "NO",
+    "QA",
+    "RU",
+    "RW",
+    "SM",
+    "KR",
+    "CH",
+    "TL",
+    "TR",
+    "AE",
+    "GB",
+    "US",
+    "VA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 15,
+    "stay_rule": "Up to 15 days"
+   }
+  },
+  {
+   "passports": [
+    "CN"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 15,
+    "stay_rule": "Up to 15 days",
+    "authorization": {
+     "name": "São Tomé visa on arrival"
+    }
+   }
+  }
+ ]
+}

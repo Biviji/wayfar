@@ -1,0 +1,69 @@
+{
+ "destination": "NE",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Niger (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Niger",
+ "summary": "ECOWAS citizens, Burkina Faso and Mali need no visa; Chad, Mauritania, Morocco and Tunisia 3 months; Hong Kong 14 days. Everyone else needs a visa from a Nigerien mission.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Niger visa",
+   "where": "Apply at a Nigerien diplomatic mission"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BJ",
+    "BF",
+    "CV",
+    "CI",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "LR",
+    "ML",
+    "NE",
+    "NG",
+    "SN",
+    "SL",
+    "TG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed"
+   }
+  },
+  {
+   "passports": [
+    "TD",
+    "MR",
+    "MA",
+    "TN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 3 months"
+   }
+  },
+  {
+   "passports": [
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days"
+   }
+  }
+ ],
+ "keep_dataset": [
+  "AE"
+ ]
+}

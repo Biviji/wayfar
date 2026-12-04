@@ -1,0 +1,49 @@
+{
+ "destination": "TD",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Chad (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Chad",
+ "summary": "Citizens of about 20 countries (CEMAC and West African neighbours, Rwanda, the UAE and a few Caribbean and Pacific states) visit visa-free for 90 days. Everyone else needs an e-Visa or a visa from a Chadian mission.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the e-Visa",
+  "authorization": {
+   "name": "Chad e-Visa"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BB",
+    "BJ",
+    "BF",
+    "CM",
+    "CF",
+    "CG",
+    "CI",
+    "DM",
+    "GQ",
+    "GA",
+    "ML",
+    "FM",
+    "MR",
+    "NE",
+    "NG",
+    "RW",
+    "VC",
+    "SN",
+    "SR",
+    "TG",
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  }
+ ]
+}

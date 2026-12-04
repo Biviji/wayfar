@@ -1,0 +1,59 @@
+{
+ "destination": "SO",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Somalia (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Somalia",
+ "summary": "Malaysian and Rwandan citizens visit visa-free for 30 days; Algeria, Burundi, Comoros, Djibouti, Egypt, Ethiopia, Libya, Mauritania, Tanzania, Tunisia and Uganda can get a 30-day visa on arrival. Everyone else needs an approved eTAS before travel. (Somaliland has its own visa policy.)",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As approved",
+  "authorization": {
+   "name": "Somalia eTAS (electronic visa and travel authorization)"
+  },
+  "conditions": [
+   "Passport valid at least 6 months from arrival"
+  ]
+ },
+ "groups": [
+  {
+   "passports": [
+    "MY",
+    "RW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days",
+    "conditions": [
+     "Passport valid at least 6 months from arrival"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "DZ",
+    "BI",
+    "KM",
+    "DJ",
+    "EG",
+    "ET",
+    "LY",
+    "MR",
+    "TZ",
+    "TN",
+    "UG"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days",
+    "authorization": {
+     "name": "Somalia visa on arrival"
+    }
+   }
+  }
+ ]
+}

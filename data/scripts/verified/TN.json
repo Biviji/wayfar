@@ -1,0 +1,179 @@
+{
+ "destination": "TN",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Tunisia (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Tunisia",
+ "summary": "Canadian and German citizens visit visa-free for 4 months; most of the EU, the UK, US, Australia, China, Japan, Russia, Turkey, the Gulf states and about 70 others for 90 days; Bulgaria 2 months; Iran and Iraq 15 days in 180 (tourism). Citizens of India, Ukraine, Georgia and several Central Asian states are visa-free only on an organised tour with a hotel voucher. Everyone else needs a visa.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Tunisia visa",
+   "where": "Apply at a Tunisian embassy or consulate"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "CA",
+    "DE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 120,
+    "stay_rule": "Up to 4 months"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "HR",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "DZ",
+    "AD",
+    "AO",
+    "AG",
+    "AR",
+    "AU",
+    "BH",
+    "BB",
+    "BY",
+    "BA",
+    "BR",
+    "BN",
+    "BF",
+    "CV",
+    "CL",
+    "CN",
+    "CR",
+    "DM",
+    "GQ",
+    "FJ",
+    "GA",
+    "GM",
+    "GN",
+    "GW",
+    "HK",
+    "HN",
+    "IS",
+    "ID",
+    "CI",
+    "JP",
+    "JO",
+    "KZ",
+    "KI",
+    "KW",
+    "LY",
+    "LI",
+    "MY",
+    "MV",
+    "ML",
+    "MR",
+    "MU",
+    "MX",
+    "MD",
+    "MC",
+    "ME",
+    "MA",
+    "NA",
+    "NZ",
+    "NE",
+    "MK",
+    "NO",
+    "OM",
+    "QA",
+    "RU",
+    "KN",
+    "LC",
+    "SM",
+    "SA",
+    "SN",
+    "SC",
+    "SG",
+    "SB",
+    "ZA",
+    "KR",
+    "CH",
+    "TR",
+    "AE",
+    "GB",
+    "US",
+    "VA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "BG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 2 months"
+   }
+  },
+  {
+   "passports": [
+    "IR",
+    "IQ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 15,
+    "stay_rule": "Up to 15 days within any 180 days (tourism only)"
+   }
+  },
+  {
+   "passports": [
+    "AZ",
+    "BJ",
+    "GE",
+    "IN",
+    "KG",
+    "TJ",
+    "TM",
+    "UA",
+    "UZ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Tunisia visa",
+     "where": "Apply at a Tunisian embassy or consulate"
+    },
+    "notes": "Visa-free on an organised tour with a hotel voucher."
+   }
+  }
+ ],
+ "keep_dataset": [
+  "CY"
+ ]
+}

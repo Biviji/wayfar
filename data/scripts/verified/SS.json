@@ -1,0 +1,45 @@
+{
+ "destination": "SS",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of South Sudan (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_South_Sudan",
+ "summary": "Citizens of Kenya, Tanzania and Uganda need no visa; Burundians and Rwandans can get a visa on arrival. Everyone else needs an e-Visa.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the e-Visa",
+  "authorization": {
+   "name": "South Sudan e-Visa"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "KE",
+    "TZ",
+    "UG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed"
+   }
+  },
+  {
+   "passports": [
+    "BI",
+    "RW"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": null,
+    "stay_rule": "As granted",
+    "authorization": {
+     "name": "South Sudan visa on arrival"
+    }
+   }
+  }
+ ]
+}
