@@ -3136,5 +3136,33 @@ save("SB", {
  "default": None,
  "groups": [{"passports": L("China;" + EU27), "rule": free(90, "Single entry, up to 90 days (not extendable, no work)")}]})
 
+# ---------------- Andorra (official: Andorra Turisme, the national tourism agency — "Passports, visas and customs", read 4 Dec 2026).
+# Andorra issues no visas and isn't in Schengen, but can only be reached through Spain or France, so the Schengen visa rules apply;
+# a visa, where needed, must allow at least two entries (leaving Andorra re-enters Schengen). Passports are sorted by the verified
+# Schengen rules (Regulation (EU) 2018/1806) as built for France.
+def _schengen_groups():
+    import sqlite3
+    con = sqlite3.connect(os.path.join(os.path.dirname(os.path.dirname(OUT)), "wayfar-visa.sqlite"))
+    rows = con.execute("SELECT passport, status FROM visa_rules WHERE destination='FR' AND verified=1").fetchall()
+    con.close()
+    by = {}
+    for p, st in rows:
+        by.setdefault(st, []).append(p)
+    return by
+_SG = _schengen_groups()
+AD_URL = "https://visitandorra.com/en/visitor-information/passports-visas-and-customs/"
+save("AD", {
+ "source_name": "Andorra Turisme — passports, visas and customs (Schengen rules apply via Spain or France)",
+ "source_url": AD_URL,
+ "summary": "Andorra issues no visas of its own, but it can only be reached through Spain or France, so the Schengen rules apply. EU citizens need only an ID card or passport; nationals who need a Schengen visa must hold one valid for at least two entries, because entering Andorra means leaving the Schengen area.",
+ "default": None,
+ "groups": [
+  {"passports": sorted(_SG.get("free_movement", [])), "rule": free(None, "No visa needed (passport or national ID card)")},
+  {"passports": sorted(_SG.get("visa_free", [])), "rule": free(None, "No visa needed (valid passport); Schengen short-stay limits apply on the way through Spain or France")},
+  {"passports": sorted(_SG.get("visa_required", [])), "rule": {"status": "visa_required", "stay_rule": "As granted on the Schengen visa",
+     "authorization": {"name": "Schengen visa (at least two entries)", "where": "Apply to the consulate of Spain or France, the countries you enter Andorra through"},
+     "notes": "The visa must allow at least two entries: leaving Andorra means entering the Schengen area again."}},
+ ]})
+
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
