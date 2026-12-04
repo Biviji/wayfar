@@ -2196,6 +2196,161 @@ wiki("CU", "Visa_policy_of_Cuba",
  default={"status": "evisa", "max_stay_days": 90, "stay_rule": "90 days, extendable by 90", "authorization": {"name": "Cuba e-Visa (tourist card)"}},
  keep_dataset=L("Benin;Bosnia and Herzegovina;Kenya;Mongolia;Montenegro;Namibia;North Macedonia;Serbia"))
 
+ASEAN = "Brunei;Cambodia;Indonesia;Laos;Malaysia;Myanmar;Philippines;Singapore;Thailand;Vietnam"
+
+
+def nodup(*lists):
+    """Later lists lose the passports already in earlier ones (groups must not overlap)."""
+    seen, out = set(), []
+    for lst in lists:
+        cur = [p for p in lst if p not in seen]
+        seen |= set(cur)
+        out.append(cur)
+    return out
+
+
+# ---------------- Bangladesh (secondary: Wikipedia, Visa policy of Bangladesh)
+BD_VOA = {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "Up to 30 days, extendable by 30",
+          "authorization": {"name": "Bangladesh visa on arrival", "fee": "USD 51 or EUR 51, cash",
+                            "documents": ["Passport valid 6+ months", "Return or onward ticket", "Hotel or tour booking, business invitation, or a vouching relative in Bangladesh"],
+                            "where": "On arrival by air, sea or road (not by train), for tourism, business or investment"}}
+wiki("BD", "Visa_policy_of_Bangladesh",
+ "Citizens of 23 countries (mostly small Commonwealth and African states, plus Bhutan and the Maldives) visit visa-free for 90 days. The EU, UK, US, Canada, Australia, China, Japan, the Gulf states and a few others can get a 30-day visa on arrival (USD 51). Citizens of India, Pakistan's neighbours and about 30 others need a visa in advance; Israeli citizens are refused entry.",
+ [
+  {"passports": L("Barbados;Bhutan;Botswana;Burkina Faso;Fiji;Gabon;Gambia;Ghana;Grenada;Guinea;Guinea-Bissau;Jamaica;Lesotho;Malawi;Maldives;Papua New Guinea;"
+                  "Saint Kitts and Nevis;Samoa;Seychelles;Sierra Leone;Tanzania;Tonga;Zambia"), "rule": free(90)},
+  {"passports": L(EU27 + ";Australia;Bahrain;Brunei;Canada;China;Iceland;Indonesia;Japan;Kuwait;Liechtenstein;Malaysia;New Zealand;Norway;Oman;Qatar;Russia;"
+                  "Saudi Arabia;Singapore;South Korea;Switzerland;Turkey;United Arab Emirates;United Kingdom;United States"), "rule": BD_VOA},
+  {"passports": L("Afghanistan;Algeria;Belize;Brazil;Egypt;Hong Kong;India;Iran;Iraq;Jordan;Kenya;Lebanon;Libya;Macao;Mauritius;Mexico;Morocco;Myanmar;Nigeria;"
+                  "Paraguay;Philippines;South Africa;Sri Lanka;Syria;Thailand;Tunisia;Uzbekistan;Vietnam;Yemen"), "rule": visa("Bangladesh visa", "Apply in advance at a Bangladeshi mission or online")},
+  {"passports": L("Israel"), "rule": {"status": "no_admission", "max_stay_days": None, "stay_rule": "Entry and transit refused"}},
+ ])
+
+# ---------------- Bhutan (secondary: Wikipedia, Visa policy of Bhutan)
+wiki("BT", "Visa_policy_of_Bhutan",
+ "Indian citizens move freely (beyond the border towns with a permit issued on arrival). Bangladeshi and Maldivian citizens visit visa-free for 14 days. Everyone else needs an e-Visa (USD 40, 90 days) arranged through a licensed Bhutanese tour operator, and pays the Sustainable Development Fee of USD 100 per night.",
+ [
+  {"passports": L("India"), "rule": {"status": "free_movement", "max_stay_days": None,
+       "stay_rule": "Free movement; a permit (issued on arrival) is needed beyond Phuentsholing, Gelephu and Samdrup Jongkhar"}},
+  {"passports": L("Bangladesh;Maldives"), "rule": free(14)},
+ ],
+ default={"status": "evisa", "max_stay_days": 90, "stay_rule": "Up to 90 days",
+          "authorization": {"name": "Bhutan e-Visa", "fee": "USD 40, plus the Sustainable Development Fee of USD 100 per night",
+                            "where": "Booked through a licensed Bhutanese tour operator (or online); processed within 5 business days"}},
+ forms_all=[])
+
+# ---------------- Cambodia (secondary: Wikipedia, Visa policy of Cambodia; the e-visa site shows a CAPTCHA)
+KH_VOA = {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "Up to 30 days, extendable",
+          "authorization": {"name": "Cambodia visa on arrival / e-Visa", "url": "https://www.evisa.gov.kh/", "fee": "USD 30 (tourist), USD 35 (business)",
+                            "notes": "The e-Visa (USD 30, single entry, 30 days) is accepted at the main airports and selected land crossings."}}
+wiki("KH", "Visa_policy_of_Cambodia",
+ "Citizens of most ASEAN countries visit visa-free (Indonesia, Laos, Malaysia, Philippines, Singapore and Vietnam 30 days; Brunei, Myanmar and Thailand 14; the Maldives 30; Seychelles 15). Everyone else can get a 30-day visa on arrival or an e-Visa (USD 30).",
+ [
+  {"passports": L("Indonesia;Laos;Malaysia;Maldives;Philippines;Singapore;Vietnam"), "rule": free(30)},
+  {"passports": L("Seychelles"), "rule": free(15)},
+  {"passports": L("Brunei;Myanmar;Thailand"), "rule": free(14)},
+ ],
+ default=KH_VOA)
+
+# ---------------- Laos (secondary: Wikipedia, Visa policy of Laos; the e-visa list mixes in visa-exempt countries)
+LA_VOA = {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "30 days, extendable up to 180 days at a provincial immigration office",
+          "authorization": {"name": "Laos visa on arrival / e-Visa", "url": "https://laoevisa.gov.la/",
+                            "notes": "The e-Visa is valid 180 days from issue for a 30-day stay; only some airports and land crossings accept it."}}
+wiki("LA", "Visa_policy_of_Laos",
+ "ASEAN citizens (except Myanmar), Belarus, Japan, Mongolia, Russia and South Korea visit visa-free for 30 days; Luxembourg and Switzerland 15; Myanmar 14. Most others get a 30-day visa on arrival or e-Visa. About 30 nationalities, including Pakistan, Bangladesh, Nigeria and Iran, need a visa in advance.",
+ [
+  {"passports": L(ASEAN.replace("Myanmar;", "") + ";Belarus;Japan;Mongolia;Russia;South Korea"), "rule": free(30)},
+  {"passports": L("Luxembourg;Switzerland"), "rule": free(15)},
+  {"passports": L("Myanmar"), "rule": free(14)},
+  {"passports": L("Afghanistan;Algeria;Bangladesh;Burundi;Cameroon;Republic of the Congo;DR Congo;Eswatini;Ghana;Guinea-Bissau;Ivory Coast;Iran;Iraq;Jordan;Lebanon;"
+                  "Lesotho;Liberia;Libya;Mozambique;Nauru;Niger;Nigeria;Pakistan;Senegal;Sierra Leone;South Sudan;Sudan;Suriname;Syria;Tonga;Zambia;Zimbabwe"),
+   "rule": visa("Laos visa", "Apply at a Laotian embassy or consulate before travel")},
+ ],
+ default=LA_VOA)
+
+# ---------------- Myanmar (secondary: Wikipedia, Visa policy of Myanmar)
+MM_EV = {"status": "evisa", "max_stay_days": 28, "stay_rule": "Up to 28 days (tourist e-Visa)",
+         "authorization": {"name": "Myanmar e-Visa", "url": "https://evisa.moip.gov.mm/", "fee": "USD 50 (tourist), USD 70 (business, 70 days)",
+                           "processing": "About 3 working days", "notes": "Enter via Yangon, Nay Pyi Taw or Mandalay airport, or the Kawthaung land border."}}
+mm_free30, mm_free14, mm_ev = nodup(L("Singapore;Russia;Belarus;Vietnam"), L("Brunei;Cambodia;Indonesia;Laos;Malaysia;Philippines;Thailand"),
+    L(ASEAN + ";" + EU27 + ";Albania;Algeria;Argentina;Australia;Bangladesh;Bhutan;Bolivia;Bosnia and Herzegovina;Brazil;Cameroon;Canada;Chile;China;Colombia;Costa Rica;"
+      "Ivory Coast;Ecuador;Egypt;Eritrea;Fiji;Georgia;Ghana;Guatemala;Guinea;Hong Kong;Iceland;India;Israel;Jamaica;Japan;Jordan;Kazakhstan;Kenya;North Korea;Kuwait;"
+      "Kyrgyzstan;Maldives;Macao;Mauritius;Mexico;Monaco;Mongolia;Morocco;Nepal;New Zealand;Norway;Pakistan;Panama;Peru;Qatar;Saudi Arabia;Serbia;South Africa;"
+      "South Korea;Sri Lanka;Switzerland;Taiwan;Turkey;Uganda;Ukraine;United Kingdom;United States;Uruguay;Uzbekistan;Venezuela"))
+wiki("MM", "Visa_policy_of_Myanmar",
+ "Singapore visits visa-free for 30 days, and Russia, Belarus and Vietnam for 30 days for tourism via Yangon, Nay Pyi Taw or Mandalay airports; other ASEAN neighbours 14 days. About 90 nationalities, including the EU, UK, US, China, India and Japan, can get an e-Visa (USD 50, 28 days). Others need a visa from a Myanmar embassy.",
+ [
+  {"passports": mm_free30, "rule": free(30, "Up to 30 days (tourism; enter and leave via Yangon, Nay Pyi Taw or Mandalay airport, except Singapore)")},
+  {"passports": mm_free14, "rule": free(14, "Up to 14 days (tourism; enter and leave via Yangon, Nay Pyi Taw or Mandalay airport)")},
+  {"passports": mm_ev, "rule": MM_EV},
+ ],
+ default=visa("Myanmar visa", "Apply at a Myanmar embassy or consulate"))
+
+# ---------------- Timor-Leste (secondary: Wikipedia, Visa policy of East Timor)
+wiki("TL", "Visa_policy_of_East_Timor",
+ "Citizens of the Schengen/EU states (except Ireland) and EFTA visit visa-free for 90 days in 180; Cape Verde, Indonesia, Laos, Malaysia, Singapore and Thailand for 30 days. Everyone else can get a 30-day visa on arrival (USD 30) at Dili airport or seaport, or at the Batugade land border; visitors must show accommodation, a return ticket and funds (about USD 150 a day).",
+ [
+  {"passports": minus(EU27, "Ireland") + L(EFTA), "rule": free(90, "Up to 90 days within any 180 days")},
+  {"passports": L("Cape Verde;Indonesia;Laos;Malaysia;Singapore;Thailand"), "rule": free(30)},
+ ],
+ default={"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "Up to 30 days, extendable once",
+          "authorization": {"name": "Timor-Leste visa on arrival", "fee": "USD 30", "where": "Dili airport, Dili seaport or the Batugade land border"},
+          "conditions": ["Passport valid 6+ months", "Accommodation arrangements and a return or onward ticket", "Funds of about USD 150 per day"]})
+
+# ---------------- Uzbekistan (secondary: Wikipedia, Visa policy of Uzbekistan; the e-visa portal's status codes couldn't be confirmed)
+uz_unl, uz_60, uz_30, uz_10, uz_ev = nodup(
+  L("Armenia;Azerbaijan;Belarus;Georgia;Kazakhstan;Moldova;Russia;Ukraine"), L("Kyrgyzstan"),
+  L(EU27 + ";Andorra;Antigua and Barbuda;Argentina;Australia;Bahamas;Bahrain;Barbados;Belize;Bosnia and Herzegovina;Brazil;Brunei;Canada;Chile;China;Costa Rica;"
+    "Cuba;Dominica;Dominican Republic;El Salvador;Grenada;Guatemala;Honduras;Iceland;Indonesia;Israel;Jamaica;Japan;Jordan;Kuwait;Liechtenstein;Malaysia;Mexico;"
+    "Monaco;Mongolia;Montenegro;New Zealand;Nicaragua;Norway;Oman;Panama;Qatar;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;San Marino;"
+    "Saudi Arabia;Serbia;Singapore;South Korea;Switzerland;Tajikistan;Trinidad and Tobago;Turkey;United Arab Emirates;United Kingdom;United States;Vatican"),
+  L("Hong Kong;Macao"),
+  L("Albania;Algeria;Angola;Bhutan;Bolivia;Cambodia;Colombia;Ecuador;Egypt;Fiji;Guinea-Bissau;Guyana;Iran;Kiribati;Laos;Lebanon;Maldives;Marshall Islands;Mauritius;"
+    "Micronesia;Morocco;Nauru;Nepal;North Korea;North Macedonia;Palau;Paraguay;Peru;Philippines;Samoa;Seychelles;Solomon Islands;Sri Lanka;Suriname;Thailand;"
+    "Tonga;Tunisia;Uruguay;Vanuatu;Venezuela;Vietnam"))
+wiki("UZ", "Visa_policy_of_Uzbekistan",
+ "CIS neighbours need no visa; Kyrgyzstan 60 days; the EU, UK, US, Canada, Australia, China, Japan, South Korea, Turkey, the Gulf states and about 50 others 30 days; Hong Kong and Macao 10 days. About 40 nationalities (including Vietnam, the Philippines, Thailand and Morocco) can get a 30-day e-Visa (USD 20). Indian citizens are visa-free for 30 days only with a multiple-entry visa from a Western country; others need a visa.",
+ [
+  {"passports": uz_unl, "rule": free(None, "No visa needed; no time limit stated")},
+  {"passports": uz_60, "rule": free(60)},
+  {"passports": uz_30, "rule": free(30)},
+  {"passports": uz_10, "rule": free(10)},
+  {"passports": uz_ev, "rule": {"status": "evisa", "max_stay_days": 30, "stay_rule": "Up to 30 days",
+                                "authorization": {"name": "Uzbekistan e-Visa", "url": "https://e-visa.gov.uz/", "fee": "USD 20", "notes": "Apply at least 3 days before the trip."}}},
+  {"passports": L("India"), "rule": visa("Uzbekistan visa", "Apply at an Uzbek mission or online",
+        notes="Visa-free for 30 days if you hold a valid multiple-entry visa from Australia, Canada, Japan, New Zealand, South Korea, the UK, the US or a Schengen country (since 1 Sep 2026); conditional exemptions also apply to some tour groups.")},
+ ],
+ default=visa("Uzbekistan visa", "Apply at an Uzbek embassy or consulate"))
+
+# ---------------- Tajikistan (secondary: Wikipedia, Visa policy of Tajikistan; evisa.tj publishes no eligibility list)
+tj_unl, tj_90, tj_90b, tj_30, tj_30b, tj_voa60, tj_voa45, tj_ev = nodup(
+  L("Belarus;Georgia;Kazakhstan;Kyrgyzstan;Russia"), L("Armenia;Azerbaijan;Dominica;Ukraine"), L("Moldova"),
+  L(EU27 + ";Andorra;Argentina;Australia;Bahamas;Bahrain;Bosnia and Herzegovina;Brazil;Brunei;Canada;Chile;Costa Rica;Cuba;Dominican Republic;Ecuador;Iceland;Indonesia;"
+    "Jamaica;Japan;Jordan;Kuwait;Liechtenstein;Malaysia;Maldives;Marshall Islands;Mexico;Monaco;Mongolia;Montenegro;New Zealand;Norway;Oman;Philippines;Qatar;"
+    "Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;San Marino;Saudi Arabia;Serbia;Singapore;Solomon Islands;South Korea;Sri Lanka;Switzerland;"
+    "Thailand;United Arab Emirates;United States;Uzbekistan;Vatican"), L("Iran"), L("Morocco"),
+  L("Algeria;Egypt;Lebanon;South Africa;Tunisia;Turkmenistan;Venezuela;Vietnam"),
+  L("Albania;Antigua and Barbuda;Bangladesh;Barbados;Belize;Benin;Bhutan;Bolivia;Burkina Faso;Cape Verde;Cambodia;Cameroon;China;Colombia;Republic of the Congo;"
+    "El Salvador;Fiji;Ghana;Grenada;Guatemala;Guyana;Haiti;Honduras;Hong Kong;India;Israel;Kenya;Laos;Macao;Madagascar;Mauritius;North Macedonia;Nicaragua;"
+    "Pakistan;Palestine;Panama;Papua New Guinea;Paraguay;Peru;Senegal;Seychelles;Sudan;Suriname;Taiwan;Tanzania;Trinidad and Tobago;Uganda;United Kingdom;"
+    "Uruguay;Vanuatu"))
+TJ_EV = {"status": "evisa", "max_stay_days": 60, "stay_rule": "Up to 60 days within 90",
+         "authorization": {"name": "Tajikistan e-Visa", "url": "https://www.evisa.tj/", "fee": "USD 30 single, USD 50 multiple entry",
+                           "notes": "A Gorno-Badakhshan (Pamir) permit can be added for USD 20."}}
+wiki("TJ", "Visa_policy_of_Tajikistan",
+ "Russia, Belarus, Kazakhstan, Kyrgyzstan and Georgia need no visa; Armenia, Azerbaijan, Ukraine, Moldova and Dominica 90 days; the EU, US, Canada, Australia, Japan, South Korea, the Gulf states and about 40 others 30 days; Iran 30 in 90. A few get a visa on arrival at Dushanbe. Most others, including the UK, China and India, can get an e-Visa (USD 30) for up to 60 days.",
+ [
+  {"passports": tj_unl, "rule": free(None, "No visa needed; no time limit stated")},
+  {"passports": tj_90, "rule": free(90)},
+  {"passports": tj_90b, "rule": free(90, "Up to 90 days within any 180 days")},
+  {"passports": tj_30, "rule": free(30, notes="The e-Visa is also available if you need longer.")},
+  {"passports": tj_30b, "rule": free(30, "Up to 30 days within any 90 days")},
+  {"passports": tj_voa60, "rule": {"status": "visa_on_arrival", "max_stay_days": 60, "stay_rule": "2 months", "authorization": {"name": "Visa on arrival at Dushanbe airport"}}},
+  {"passports": tj_voa45, "rule": {"status": "visa_on_arrival", "max_stay_days": 45, "stay_rule": "45 days", "authorization": {"name": "Visa on arrival at Dushanbe airport"}}},
+  {"passports": tj_ev, "rule": TJ_EV},
+ ],
+ default=visa("Tajikistan visa", "Apply at a Tajik embassy or consulate"))
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))

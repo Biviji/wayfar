@@ -1,0 +1,220 @@
+{
+ "destination": "UZ",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Uzbekistan (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Uzbekistan",
+ "summary": "CIS neighbours need no visa; Kyrgyzstan 60 days; the EU, UK, US, Canada, Australia, China, Japan, South Korea, Turkey, the Gulf states and about 50 others 30 days; Hong Kong and Macao 10 days. About 40 nationalities (including Vietnam, the Philippines, Thailand and Morocco) can get a 30-day e-Visa (USD 20). Indian citizens are visa-free for 30 days only with a multiple-entry visa from a Western country; others need a visa.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Uzbekistan visa",
+   "where": "Apply at an Uzbek embassy or consulate"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AM",
+    "AZ",
+    "BY",
+    "GE",
+    "KZ",
+    "MD",
+    "RU",
+    "UA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed; no time limit stated"
+   }
+  },
+  {
+   "passports": [
+    "KG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AD",
+    "AG",
+    "AR",
+    "AU",
+    "BS",
+    "BH",
+    "BB",
+    "BZ",
+    "BA",
+    "BR",
+    "BN",
+    "CA",
+    "CL",
+    "CN",
+    "CR",
+    "CU",
+    "DM",
+    "DO",
+    "SV",
+    "GD",
+    "GT",
+    "HN",
+    "IS",
+    "ID",
+    "IL",
+    "JM",
+    "JP",
+    "JO",
+    "KW",
+    "LI",
+    "MY",
+    "MX",
+    "MC",
+    "MN",
+    "ME",
+    "NZ",
+    "NI",
+    "NO",
+    "OM",
+    "PA",
+    "QA",
+    "KN",
+    "LC",
+    "VC",
+    "SM",
+    "SA",
+    "RS",
+    "SG",
+    "KR",
+    "CH",
+    "TJ",
+    "TT",
+    "TR",
+    "AE",
+    "GB",
+    "US",
+    "VA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "HK",
+    "MO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 10,
+    "stay_rule": "Up to 10 days"
+   }
+  },
+  {
+   "passports": [
+    "AL",
+    "DZ",
+    "AO",
+    "BT",
+    "BO",
+    "KH",
+    "CO",
+    "EC",
+    "EG",
+    "FJ",
+    "GW",
+    "GY",
+    "IR",
+    "KI",
+    "LA",
+    "LB",
+    "MV",
+    "MH",
+    "MU",
+    "FM",
+    "MA",
+    "NR",
+    "NP",
+    "KP",
+    "MK",
+    "PW",
+    "PY",
+    "PE",
+    "PH",
+    "WS",
+    "SC",
+    "SB",
+    "LK",
+    "SR",
+    "TH",
+    "TO",
+    "TN",
+    "UY",
+    "VU",
+    "VE",
+    "VN"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days",
+    "authorization": {
+     "name": "Uzbekistan e-Visa",
+     "url": "https://e-visa.gov.uz/",
+     "fee": "USD 20",
+     "notes": "Apply at least 3 days before the trip."
+    }
+   }
+  },
+  {
+   "passports": [
+    "IN"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Uzbekistan visa",
+     "where": "Apply at an Uzbek mission or online"
+    },
+    "notes": "Visa-free for 30 days if you hold a valid multiple-entry visa from Australia, Canada, Japan, New Zealand, South Korea, the UK, the US or a Schengen country (since 1 Sep 2026); conditional exemptions also apply to some tour groups."
+   }
+  }
+ ]
+}

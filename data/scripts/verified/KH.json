@@ -1,0 +1,60 @@
+{
+ "destination": "KH",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Cambodia (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Cambodia",
+ "summary": "Citizens of most ASEAN countries visit visa-free (Indonesia, Laos, Malaysia, Philippines, Singapore and Vietnam 30 days; Brunei, Myanmar and Thailand 14; the Maldives 30; Seychelles 15). Everyone else can get a 30-day visa on arrival or an e-Visa (USD 30).",
+ "default": {
+  "status": "visa_on_arrival",
+  "max_stay_days": 30,
+  "stay_rule": "Up to 30 days, extendable",
+  "authorization": {
+   "name": "Cambodia visa on arrival / e-Visa",
+   "url": "https://www.evisa.gov.kh/",
+   "fee": "USD 30 (tourist), USD 35 (business)",
+   "notes": "The e-Visa (USD 30, single entry, 30 days) is accepted at the main airports and selected land crossings."
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "ID",
+    "LA",
+    "MY",
+    "MV",
+    "PH",
+    "SG",
+    "VN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "SC"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 15,
+    "stay_rule": "Up to 15 days"
+   }
+  },
+  {
+   "passports": [
+    "BN",
+    "MM",
+    "TH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days"
+   }
+  }
+ ]
+}

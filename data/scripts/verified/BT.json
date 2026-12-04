@@ -1,0 +1,43 @@
+{
+ "destination": "BT",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Bhutan (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Bhutan",
+ "summary": "Indian citizens move freely (beyond the border towns with a permit issued on arrival). Bangladeshi and Maldivian citizens visit visa-free for 14 days. Everyone else needs an e-Visa (USD 40, 90 days) arranged through a licensed Bhutanese tour operator, and pays the Sustainable Development Fee of USD 100 per night.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": 90,
+  "stay_rule": "Up to 90 days",
+  "authorization": {
+   "name": "Bhutan e-Visa",
+   "fee": "USD 40, plus the Sustainable Development Fee of USD 100 per night",
+   "where": "Booked through a licensed Bhutanese tour operator (or online); processed within 5 business days"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "IN"
+   ],
+   "rule": {
+    "status": "free_movement",
+    "max_stay_days": null,
+    "stay_rule": "Free movement; a permit (issued on arrival) is needed beyond Phuentsholing, Gelephu and Samdrup Jongkhar"
+   }
+  },
+  {
+   "passports": [
+    "BD",
+    "MV"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days"
+   }
+  }
+ ],
+ "forms_all": []
+}

@@ -1,0 +1,80 @@
+{
+ "destination": "TL",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of East Timor (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_East_Timor",
+ "summary": "Citizens of the Schengen/EU states (except Ireland) and EFTA visit visa-free for 90 days in 180; Cape Verde, Indonesia, Laos, Malaysia, Singapore and Thailand for 30 days. Everyone else can get a 30-day visa on arrival (USD 30) at Dili airport or seaport, or at the Batugade land border; visitors must show accommodation, a return ticket and funds (about USD 150 a day).",
+ "default": {
+  "status": "visa_on_arrival",
+  "max_stay_days": 30,
+  "stay_rule": "Up to 30 days, extendable once",
+  "authorization": {
+   "name": "Timor-Leste visa on arrival",
+   "fee": "USD 30",
+   "where": "Dili airport, Dili seaport or the Batugade land border"
+  },
+  "conditions": [
+   "Passport valid 6+ months",
+   "Accommodation arrangements and a return or onward ticket",
+   "Funds of about USD 150 per day"
+  ]
+ },
+ "groups": [
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "IS",
+    "LI",
+    "NO",
+    "CH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within any 180 days"
+   }
+  },
+  {
+   "passports": [
+    "CV",
+    "ID",
+    "LA",
+    "MY",
+    "SG",
+    "TH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "destination": "LA",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Laos (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Laos",
+ "summary": "ASEAN citizens (except Myanmar), Belarus, Japan, Mongolia, Russia and South Korea visit visa-free for 30 days; Luxembourg and Switzerland 15; Myanmar 14. Most others get a 30-day visa on arrival or e-Visa. About 30 nationalities, including Pakistan, Bangladesh, Nigeria and Iran, need a visa in advance.",
+ "default": {
+  "status": "visa_on_arrival",
+  "max_stay_days": 30,
+  "stay_rule": "30 days, extendable up to 180 days at a provincial immigration office",
+  "authorization": {
+   "name": "Laos visa on arrival / e-Visa",
+   "url": "https://laoevisa.gov.la/",
+   "notes": "The e-Visa is valid 180 days from issue for a 30-day stay; only some airports and land crossings accept it."
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BN",
+    "KH",
+    "ID",
+    "LA",
+    "MY",
+    "PH",
+    "SG",
+    "TH",
+    "VN",
+    "BY",
+    "JP",
+    "MN",
+    "RU",
+    "KR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "LU",
+    "CH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 15,
+    "stay_rule": "Up to 15 days"
+   }
+  },
+  {
+   "passports": [
+    "MM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days"
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "DZ",
+    "BD",
+    "BI",
+    "CM",
+    "CG",
+    "CD",
+    "SZ",
+    "GH",
+    "GW",
+    "CI",
+    "IR",
+    "IQ",
+    "JO",
+    "LB",
+    "LS",
+    "LR",
+    "LY",
+    "MZ",
+    "NR",
+    "NE",
+    "NG",
+    "PK",
+    "SN",
+    "SL",
+    "SS",
+    "SD",
+    "SR",
+    "SY",
+    "TO",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Laos visa",
+     "where": "Apply at a Laotian embassy or consulate before travel"
+    }
+   }
+  }
+ ]
+}
