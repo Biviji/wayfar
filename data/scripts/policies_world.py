@@ -1981,19 +1981,25 @@ wiki("PE", "Visa_policy_of_Peru",
  ],
  default=visa("Peru visa", "Apply at a Peruvian consulate before travel"))
 
-# ---------------- Paraguay (secondary: Wikipedia, Visa policy of Paraguay; the official page didn't load)
-wiki("PY", "Visa_policy_of_Paraguay",
- "The EU, UK, US, Canada, Australia, Japan, Russia, Taiwan and most of Latin America visit visa-free for 90 days; the Dominican Republic 60; Malaysia, the Philippines, Singapore and South Korea 30. Indonesia, Oman, Qatar and Vietnam get a 30-day visa on arrival, Thailand 15 days. Others apply online and complete the visa at a Paraguayan consulate.",
- [
-  {"passports": L(EU27 + ";Andorra;Argentina;Australia;Bahamas;Bolivia;Brazil;Canada;Chile;Colombia;Costa Rica;Ecuador;El Salvador;Georgia;Guatemala;Honduras;"
-                  "Iceland;Israel;Japan;Liechtenstein;Mexico;Monaco;Mongolia;New Zealand;Nicaragua;Norway;Panama;Peru;Russia;Saint Kitts and Nevis;South Africa;"
-                  "Switzerland;Taiwan;Turkey;Trinidad and Tobago;Ukraine;United Arab Emirates;United Kingdom;United States;Uruguay"), "rule": free(90)},
-  {"passports": L("Dominican Republic"), "rule": free(60)},
-  {"passports": L("Malaysia;Philippines;Singapore;South Korea"), "rule": free(30)},
-  {"passports": L("Indonesia;Oman;Qatar;Vietnam"), "rule": {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "30 days", "authorization": {"name": "Paraguay visa on arrival"}}},
-  {"passports": L("Thailand"), "rule": {"status": "visa_on_arrival", "max_stay_days": 15, "stay_rule": "15 days", "authorization": {"name": "Paraguay visa on arrival"}}},
- ],
- default=visa("Paraguay visa", "Apply online, then complete the process at a Paraguayan embassy or consulate"))
+# ---------------- Paraguay (official: Ministry of Foreign Affairs — "Requisitos de Visa por Países", read 4 Dec 2026). Countries
+# exempted only for diplomatic, official or service passports (Cuba, Serbia, Montenegro, Saudi Arabia, Azerbaijan, India, Indonesia,
+# Jordan, Kazakhstan, Lebanon, Qatar, Vietnam, Egypt, Morocco) need a visa with an ordinary passport, like every unlisted country.
+PY_URL = "https://www.mre.gov.py/requisitos-de-visa-por-paises/"
+save("PY", {
+ "source_name": "Ministry of Foreign Affairs, Paraguay — visa requirements by country",
+ "source_url": PY_URL,
+ "summary": "Citizens of South America, the US, Canada, Mexico, most of Central America, the EU, UK, Russia, Turkey, Ukraine, Georgia, Japan, South Korea, Taiwan, Singapore, Malaysia, the Philippines, Israel, the UAE, South Africa, Australia and New Zealand need no visa. Everyone else needs a visa, applied for online and collected at a Paraguayan consulate after an interview.",
+ "default": {"status": "visa_required", "stay_rule": "As granted on the visa",
+             "authorization": {"name": "Paraguay tourist visa", "url": "https://www.mre.gov.py/visasenlinea/tipo-visa",
+                               "where": "Apply online, then attend an interview at a Paraguayan embassy or consulate (apply at least 30 days ahead)",
+                               "documents": ["Photo 3x4 cm, white background", "Colour copy of the passport", "Copies of visas from other countries", "Invitation letter from a person or company in Paraguay",
+                                             "Proof of funds", "Police record from the country of residence (legalised or apostilled)", "Hotel or accommodation booking", "Travel itinerary"]}},
+ "groups": [{"passports": L("Argentina;Bolivia;Brazil;Chile;Colombia;Ecuador;Peru;Uruguay;Bahamas;Canada;Costa Rica;El Salvador;United States;Guatemala;Honduras;"
+                            "Mexico;Nicaragua;Panama;Dominican Republic;Saint Kitts and Nevis;Trinidad and Tobago;Germany;Andorra;Austria;Belgium;Bulgaria;Cyprus;"
+                            "Croatia;Denmark;Slovakia;Slovenia;Spain;Estonia;Finland;France;Georgia;Greece;Hungary;Ireland;Iceland;Italy;Latvia;Liechtenstein;"
+                            "Lithuania;Luxembourg;Malta;Monaco;Norway;Netherlands;Poland;Portugal;United Kingdom;Czech Republic;Romania;Russia;Sweden;Switzerland;"
+                            "Turkey;Ukraine;South Korea;United Arab Emirates;Israel;Japan;Singapore;Taiwan;Philippines;Malaysia;South Africa;Australia;New Zealand"),
+             "rule": free(None, "No visa needed; stay as granted on arrival")}]})
 
 # ---------------- Guatemala (secondary: Wikipedia, Visa policy of Guatemala; igm.gob.gt shows a Cloudflare bot check)
 CA4 = "Under the CA-4 agreement a visa from Guatemala, El Salvador, Honduras or Nicaragua is valid for all four; the allowed stay counts across the whole area."
@@ -2081,42 +2087,61 @@ wiki("VE", "Visa_policy_of_Venezuela",
 
 OECS_FM = {"status": "free_movement", "max_stay_days": None, "stay_rule": "OECS/CARICOM freedom of movement"}
 
-# ---------------- Dominica (secondary: Wikipedia, Visa policy of Dominica)
-wiki("DM", "Visa_policy_of_Dominica",
- "OECS and other CARICOM neighbours move freely. The EU, UK, US, Canada, Australia, Japan, India and most of the Commonwealth visit visa-free for 6 months; Brazil 3 months; Benin, Tajikistan, Uruguay, Russia and Ukraine 90 days; China 30; Cuba 28. All other nationalities get 21 days visa-free, except Dominican Republic and Haitian citizens, who need a visa.",
- [
-  {"passports": L("Antigua and Barbuda;Barbados;Belize;Grenada;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines"), "rule": OECS_FM},
-  {"passports": L(EU27 + ";Argentina;Australia;Bahamas;Bangladesh;Botswana;Brunei;Cameroon;Canada;Costa Rica;Eswatini;Gambia;Ghana;Guyana;Hong Kong;Iceland;India;"
-                  "Israel;Jamaica;Japan;Kenya;Kiribati;Lesotho;Liechtenstein;Macao;Malawi;Malaysia;Maldives;Mauritius;Mexico;Mozambique;Namibia;Nauru;New Zealand;"
-                  "Nigeria;Norway;Pakistan;Papua New Guinea;Rwanda;Samoa;Seychelles;Sierra Leone;Singapore;Solomon Islands;South Africa;South Korea;Sri Lanka;"
-                  "Suriname;Switzerland;Taiwan;Tanzania;Tonga;Trinidad and Tobago;Tuvalu;Uganda;United Kingdom;United States;Vanuatu;Venezuela;Zambia"),
+# ---------------- Dominica (official: Government of Dominica web portal — "Do I need a visa to enter into Dominica?", undated, read
+# 4 Dec 2026). Category A (6 months) is the Commonwealth, CARICOM and ten named countries; Category B (3 months) names 24 more. The UK,
+# Malta and Suriname are both Commonwealth/CARICOM and named in B: they get the shorter, explicitly listed 3 months. Category C lets any
+# bona fide tourist with a return ticket stay up to 21 days without a visa.
+DM_URL = "https://www.dominica.gov.dm/services/passports-and-travel-documents-non-nationals/do-i-need-a-visa-to-enter-into-dominica"
+DM_CW = ("Antigua and Barbuda;Australia;Bahamas;Bangladesh;Barbados;Belize;Botswana;Brunei;Cameroon;Canada;Cyprus;Eswatini;Fiji;Gabon;Gambia;Ghana;Grenada;"
+         "Guyana;India;Jamaica;Kenya;Kiribati;Lesotho;Malawi;Malaysia;Maldives;Mauritius;Mozambique;Namibia;Nauru;New Zealand;Nigeria;Pakistan;"
+         "Papua New Guinea;Rwanda;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Samoa;Seychelles;Sierra Leone;Singapore;Solomon Islands;"
+         "South Africa;Sri Lanka;Tanzania;Togo;Tonga;Trinidad and Tobago;Tuvalu;Uganda;Vanuatu;Zambia;Haiti")
+DM_B = L("Argentina;Belgium;Costa Rica;Denmark;France;Germany;Greece;Ireland;Israel;Italy;Japan;Luxembourg;Malta;Mexico;Netherlands;Norway;China;Portugal;"
+         "South Korea;Spain;Suriname;Sweden;United Kingdom;Venezuela")
+save("DM", {
+ "source_name": "Government of Dominica — do I need a visa to enter into Dominica?",
+ "source_url": DM_URL,
+ "summary": "Citizens of the Commonwealth, CARICOM, the US and ten EU states can stay up to 6 months without a visa; citizens of 24 more countries, including the UK, France, Germany, China, Japan and Mexico, up to 3 months. Any other bona fide tourist with a return ticket can stay up to 21 days without a visa.",
+ "default": free(21, "Up to 21 days as a bona fide tourist or in transit", conditions=["Return ticket", "Satisfy the immigration officer you won't stay longer than 21 days"]),
+ "groups": [
+  {"passports": [x for x in dict.fromkeys(L(DM_CW + ";Austria;Bulgaria;Cyprus;Czech Republic;Estonia;Finland;Hungary;Latvia;Lithuania;Poland;Romania;Slovakia;Slovenia;United States")) if x not in DM_B],
    "rule": free(180, "Up to 6 months")},
-  {"passports": L("Brazil"), "rule": free(90, "Up to 3 months")},
-  {"passports": L("Benin;Tajikistan;Uruguay"), "rule": free(90)},
-  {"passports": L("Russia;Ukraine"), "rule": free(90, "Up to 90 days within any 180 days")},
-  {"passports": L("China"), "rule": free(30)},
-  {"passports": L("Cuba"), "rule": free(28)},
-  {"passports": L("Dominican Republic;Haiti"), "rule": visa("Dominica visa", "Apply before travel")},
- ],
- default=free(21))
+  {"passports": DM_B, "rule": free(90, "Up to 3 months")},
+ ]})
 
-# ---------------- Grenada (secondary: Wikipedia, Visa policy of Grenada)
-wiki("GD", "Visa_policy_of_Grenada",
- "OECS neighbours move freely. The EU, UK, US, Canada, Australia, Japan, India, Russia and about 100 others visit visa-free for 3 months; Cuba 60 days; Argentina and China 30. Citizens of several former Soviet and Balkan states and Egypt get a visa on arrival. Others need a visa from a Grenadian (or British) mission.",
- [
-  {"passports": L("Antigua and Barbuda;Dominica;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines"), "rule": OECS_FM},
-  {"passports": L(EU27 + ";Australia;Bahamas;Bangladesh;Barbados;Belize;Benin;Botswana;Brazil;Brunei;Cameroon;Canada;Chile;Costa Rica;Dominican Republic;Ecuador;"
-                  "El Salvador;Eswatini;Gambia;Georgia;Ghana;Guyana;Haiti;Hong Kong;Iceland;India;Israel;Jamaica;Japan;Kenya;Kiribati;Lesotho;Liechtenstein;Macao;"
-                  "Malawi;Malaysia;Maldives;Mauritius;Mexico;Micronesia;Monaco;Morocco;Mozambique;Namibia;Nauru;New Zealand;Nicaragua;Norway;Palau;Papua New Guinea;"
-                  "Peru;Russia;Rwanda;Samoa;San Marino;Serbia;Seychelles;Sierra Leone;Singapore;Solomon Islands;South Africa;South Korea;Sri Lanka;Suriname;"
-                  "Switzerland;Tanzania;Tonga;Trinidad and Tobago;Tuvalu;Uganda;Ukraine;United Arab Emirates;United Kingdom;United States;Uruguay;Vanuatu;Vatican;"
-                  "Venezuela;Zambia"), "rule": free(90, "Up to 3 months (extensions at the Immigration Office)")},
+# ---------------- Grenada (official, dated: Embassy of Grenada in Washington — "Visa requirements for traveling to Grenada", updated
+# February 2021, read 4 Dec 2026; gov.gd has no visa page and mofa.gov.gd failed its TLS handshake). The list is over five years old.
+GD_URL = "https://grenadaembassyusa.org/wp-content/uploads/2021/03/Visa-Requirements-for-Grenada-final-UPDATED-February-2021-Approved1.pdf"
+GD_PRIOR = {"status": "visa_required", "stay_rule": "As granted on the visa",
+            "authorization": {"name": "Grenada visa", "where": "Obtain at a Grenada mission or consulate before travelling"}}
+GD_POE = {"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted on arrival",
+          "authorization": {"name": "Grenada visa (port of entry)", "where": "Granted on arrival in Grenada"}}
+GD_FREE = free(None, "No visa needed; stay as granted (a visa is needed to stay longer or to work, study or settle)")
+save("GD", {
+ "source_name": "Embassy of Grenada (Washington) — visa requirements for traveling to Grenada (updated February 2021)",
+ "source_url": GD_URL,
+ "summary": "Citizens of the EU, UK, US, Canada, the Commonwealth, CARICOM, most of Latin America, Russia, Ukraine, Japan, South Korea and others need no visa (China 30 days, Cuba 60, Argentina 30, Brazil 90). Several Eastern European and Central Asian states get a visa on arrival. Everyone else, including Turkey, Thailand, the Philippines and most of Africa and the Middle East, needs a visa from a Grenada mission before travelling. This official list dates from February 2021.",
+ "default": None,
+ "groups": [
+  {"passports": L("Argentina"), "rule": free(30, "Up to 30 days as a visitor")},
+  {"passports": L("Brazil"), "rule": free(90, "Up to 90 days as a visitor")},
+  {"passports": L("China"), "rule": free(30)},
   {"passports": L("Cuba"), "rule": free(60)},
-  {"passports": L("Argentina;China"), "rule": free(30)},
-  {"passports": L("Azerbaijan;Belarus;Bosnia and Herzegovina;Egypt;Kazakhstan;Kyrgyzstan;Moldova;Montenegro;North Macedonia;Tajikistan;Turkmenistan;Uzbekistan"),
-   "rule": {"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted on arrival", "authorization": {"name": "Grenada visa on arrival"}}},
- ],
- default=visa("Grenada visa", "Apply at a Grenadian mission (or a British mission where Grenada has none)"))
+  {"passports": L("Antigua and Barbuda;Australia;Austria;Bahamas;Bangladesh;Barbados;Belgium;Belize;Botswana;Brunei;Bulgaria;Cameroon;Canada;Chile;Costa Rica;"
+                  "Croatia;Cyprus;Czech Republic;Denmark;Dominica;Dominican Republic;Ecuador;El Salvador;Estonia;Finland;France;Gambia;Georgia;Germany;Ghana;"
+                  "Greece;Guyana;Haiti;Vatican;Hong Kong;Hungary;Iceland;India;Ireland;Israel;Italy;Jamaica;Japan;Kenya;Kiribati;South Korea;Latvia;Lesotho;"
+                  "Liechtenstein;Lithuania;Luxembourg;Macao;Malawi;Malaysia;Maldives;Malta;Mauritius;Mexico;Micronesia;Monaco;Morocco;Mozambique;Namibia;Nauru;"
+                  "Netherlands;New Zealand;Nicaragua;Norway;Palau;Papua New Guinea;Peru;Poland;Portugal;Romania;Russia;Rwanda;Saint Kitts and Nevis;Saint Lucia;"
+                  "Saint Vincent and the Grenadines;San Marino;Samoa;Serbia;Seychelles;Sierra Leone;Singapore;Slovakia;Slovenia;Solomon Islands;South Africa;"
+                  "Spain;Sri Lanka;Suriname;Eswatini;Sweden;Switzerland;Tanzania;Tonga;Trinidad and Tobago;Tuvalu;Uganda;Ukraine;United Arab Emirates;"
+                  "United Kingdom;United States;Uruguay;Vanuatu;Venezuela;Zambia"), "rule": GD_FREE},
+  {"passports": L("Azerbaijan;Belarus;Bosnia and Herzegovina;Kazakhstan;Kyrgyzstan;North Macedonia;Moldova;Montenegro;Tajikistan;Turkmenistan;Uzbekistan"), "rule": GD_POE},
+  {"passports": L("Afghanistan;Albania;Algeria;Andorra;Angola;Armenia;Bahrain;Benin;Bhutan;Bolivia;Burkina Faso;Burundi;Cambodia;Cape Verde;Central African Republic;"
+                  "Chad;Colombia;Comoros;Republic of the Congo;Ivory Coast;DR Congo;Djibouti;Egypt;Equatorial Guinea;Eritrea;Ethiopia;Fiji;Gabon;Guatemala;Guinea;"
+                  "Guinea-Bissau;Honduras;Indonesia;Iran;Iraq;Jordan;North Korea;Kosovo;Kuwait;Laos;Lebanon;Liberia;Libya;Madagascar;Mali;Marshall Islands;"
+                  "Mauritania;Mongolia;Myanmar;Nepal;Niger;Nigeria;Oman;Pakistan;Panama;Paraguay;Philippines;Qatar;Sao Tome and Principe;Saudi Arabia;Senegal;"
+                  "Somalia;South Sudan;Sudan;Syria;Taiwan;Thailand;Timor-Leste;Togo;Tunisia;Turkey;Vietnam;Yemen;Zimbabwe"), "rule": GD_PRIOR},
+ ]})
 
 # ---------------- Saint Lucia (secondary: Wikipedia, Visa policy of Saint Lucia; govt.lc returned a server error)
 wiki("LC", "Visa_policy_of_Saint_Lucia",
@@ -2283,34 +2308,45 @@ wiki("LA", "Visa_policy_of_Laos",
  ],
  default=LA_VOA)
 
-# ---------------- Myanmar (secondary: Wikipedia, Visa policy of Myanmar)
-MM_EV = {"status": "evisa", "max_stay_days": 28, "stay_rule": "Up to 28 days (tourist e-Visa)",
-         "authorization": {"name": "Myanmar e-Visa", "fee": "USD 50 (tourist), USD 70 (business, 70 days)",
-                           "processing": "About 3 working days", "notes": "Enter via Yangon, Nay Pyi Taw or Mandalay airport, or the Kawthaung land border."}}
-mm_free30, mm_free14, mm_ev = nodup(L("Singapore;Russia;Belarus;Vietnam"), L("Brunei;Cambodia;Indonesia;Laos;Malaysia;Philippines;Thailand"),
-    L(ASEAN + ";" + EU27 + ";Albania;Algeria;Argentina;Australia;Bangladesh;Bhutan;Bolivia;Bosnia and Herzegovina;Brazil;Cameroon;Canada;Chile;China;Colombia;Costa Rica;"
-      "Ivory Coast;Ecuador;Egypt;Eritrea;Fiji;Georgia;Ghana;Guatemala;Guinea;Hong Kong;Iceland;India;Israel;Jamaica;Japan;Jordan;Kazakhstan;Kenya;North Korea;Kuwait;"
-      "Kyrgyzstan;Maldives;Macao;Mauritius;Mexico;Monaco;Mongolia;Morocco;Nepal;New Zealand;Norway;Pakistan;Panama;Peru;Qatar;Saudi Arabia;Serbia;South Africa;"
-      "South Korea;Sri Lanka;Switzerland;Taiwan;Turkey;Uganda;Ukraine;United Kingdom;United States;Uruguay;Uzbekistan;Venezuela"))
-wiki("MM", "Visa_policy_of_Myanmar",
- "Singapore visits visa-free for 30 days, and Russia, Belarus and Vietnam for 30 days for tourism via Yangon, Nay Pyi Taw or Mandalay airports; other ASEAN neighbours 14 days. About 90 nationalities, including the EU, UK, US, China, India and Japan, can get an e-Visa (USD 50, 28 days). Others need a visa from a Myanmar embassy.",
- [
-  {"passports": mm_free30, "rule": free(30, "Up to 30 days (tourism; enter and leave via Yangon, Nay Pyi Taw or Mandalay airport, except Singapore)")},
-  {"passports": mm_free14, "rule": free(14, "Up to 14 days (tourism; enter and leave via Yangon, Nay Pyi Taw or Mandalay airport)")},
-  {"passports": mm_ev, "rule": MM_EV},
- ],
- default=visa("Myanmar visa", "Apply at a Myanmar embassy or consulate"))
+# ---------------- Myanmar (official, in part: Ministry of Foreign Affairs — bilateral visa exemption agreements, as of 8 Jul 2026, and
+# visa on arrival information, read 4 Dec 2026). Only the ordinary-passport exemptions and the tourist visa-on-arrival list are covered;
+# the e-Visa site didn't render, so every other nationality keeps its unverified row.
+MM_URL = "https://www.mofa.gov.mm/consular-information/visa-free-travel/"
+MM_VOA_URL = "https://www.mofa.gov.mm/consular-information/on-arrival-visa-information/"
+MM_COND = ["Passport valid at least 6 months from entry"]
+save("MM", {
+ "source_name": "Ministry of Foreign Affairs, Myanmar — visa exemption agreements (as of 8 Jul 2026) and visa on arrival",
+ "source_url": MM_URL,
+ "summary": "Ordinary passports of Belarus, Russia, Singapore and Vietnam need no visa for 30 days; Brunei, Cambodia, Indonesia, Laos, Malaysia, the Philippines and Thailand for 14 days. Citizens of China, India, Australia, New Zealand, Germany, Italy, Spain, Switzerland, Austria, Hungary, the Czech Republic and Luxembourg can get a 30-day tourist visa on arrival (USD 50) at Yangon, Mandalay or Nay Pyi Taw airports. Other nationalities are not covered here.",
+ "default": None,
+ "groups": [
+  {"passports": L("Belarus;Russia;Singapore;Vietnam"), "rule": free(30, conditions=MM_COND)},
+  {"passports": L("Brunei;Cambodia;Indonesia;Laos;Malaysia;Philippines;Thailand"), "rule": free(14, conditions=MM_COND)},
+  {"passports": L("China;Italy;Australia;Germany;India;Spain;Switzerland;Austria;Hungary;New Zealand;Czech Republic;Luxembourg"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "Up to 30 days (tourist visa on arrival)", "source_url": MM_VOA_URL,
+            "authorization": {"name": "Myanmar tourist visa on arrival", "fee": "USD 50", "url": MM_VOA_URL,
+                              "where": "Yangon, Mandalay or Nay Pyi Taw international airports", "documents": ["Two 4x6 cm photos taken in the last 6 months"]},
+            "conditions": MM_COND + ["Stay at licensed accommodation"]}},
+ ]})
 
-# ---------------- Timor-Leste (secondary: Wikipedia, Visa policy of East Timor)
-wiki("TL", "Visa_policy_of_East_Timor",
- "Citizens of the Schengen/EU states (except Ireland) and EFTA visit visa-free for 90 days in 180; Cape Verde, Indonesia, Laos, Malaysia, Singapore and Thailand for 30 days. Everyone else can get a 30-day visa on arrival (USD 30) at Dili airport or seaport, or at the Batugade land border; visitors must show accommodation, a return ticket and funds (about USD 150 a day).",
- [
-  {"passports": minus(EU27, "Ireland") + L(EFTA), "rule": free(90, "Up to 90 days within any 180 days")},
-  {"passports": L("Cape Verde;Indonesia;Laos;Malaysia;Singapore;Thailand"), "rule": free(30)},
- ],
- default={"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "Up to 30 days, extendable once",
-          "authorization": {"name": "Timor-Leste visa on arrival", "fee": "USD 30", "where": "Dili airport, Dili seaport or the Batugade land border"},
-          "conditions": ["Passport valid 6+ months", "Accommodation arrangements and a return or onward ticket", "Funds of about USD 150 per day"]})
+# ---------------- Timor-Leste (official: Serviço de Migração — visa exemptions and tourist visa, read 4 Dec 2026). The exemption page
+# lists 29 Schengen states (not the UK or Ireland) for 90 days in 180 and four ASEAN states for 30 days; everyone else gets the 30-day
+# tourist visa on arrival.
+TL_URL = "https://migracao.gov.tl/wp/visa-exemptions/"
+save("TL", {
+ "source_name": "Migration Service (Serviço de Migração), Timor-Leste — visa exemptions and tourist visa",
+ "source_url": TL_URL,
+ "summary": "Citizens of the Schengen states need no visa for 90 days in any 180 (the UK and Ireland are not included); Indonesia, Malaysia, Singapore and Thailand for 30 days. Everyone else gets a 30-day single-entry tourist visa on arrival (USD 30 cash), extendable once for 30 days (USD 40).",
+ "default": {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "30 days, single entry; extendable once by 30 days (USD 40, in Dili)",
+             "source_url": "https://migracao.gov.tl/wp/tourist-visa/",
+             "authorization": {"name": "Timor-Leste tourist visa", "fee": "USD 30, cash", "where": "On arrival at official border posts"},
+             "conditions": ["USD 100 per entry plus USD 50 per day of stay (or a sponsorship letter)"]},
+ "groups": [
+  {"passports": L("Austria;Belgium;Croatia;Cyprus;Czech Republic;Denmark;Estonia;Finland;France;Germany;Greece;Hungary;Italy;Latvia;Lithuania;Luxembourg;Malta;"
+                  "Netherlands;Poland;Portugal;Romania;Slovakia;Slovenia;Spain;Sweden;Iceland;Liechtenstein;Norway;Switzerland"),
+   "rule": free(90, "Up to 90 days in any 180 (not for paid work)")},
+  {"passports": L("Indonesia;Malaysia;Singapore;Thailand"), "rule": free(30, "Up to 30 days for tourism", conditions=["Passport valid 6 months beyond entry"])},
+ ]})
 
 # ---------------- Uzbekistan (secondary: Wikipedia, Visa policy of Uzbekistan; the e-visa portal's status codes couldn't be confirmed)
 uz_unl, uz_60, uz_30, uz_10, uz_ev = nodup(

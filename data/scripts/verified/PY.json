@@ -2,144 +2,106 @@
  "destination": "PY",
  "last_checked": "2026-12-01",
  "next_check_due": "2027-03-01",
- "secondary": true,
- "source_name": "Wikipedia — Visa policy of Paraguay (secondary source; the official pages couldn't be read)",
- "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Paraguay",
- "summary": "The EU, UK, US, Canada, Australia, Japan, Russia, Taiwan and most of Latin America visit visa-free for 90 days; the Dominican Republic 60; Malaysia, the Philippines, Singapore and South Korea 30. Indonesia, Oman, Qatar and Vietnam get a 30-day visa on arrival, Thailand 15 days. Others apply online and complete the visa at a Paraguayan consulate.",
+ "source_name": "Ministry of Foreign Affairs, Paraguay — visa requirements by country",
+ "source_url": "https://www.mre.gov.py/requisitos-de-visa-por-paises/",
+ "summary": "Citizens of South America, the US, Canada, Mexico, most of Central America, the EU, UK, Russia, Turkey, Ukraine, Georgia, Japan, South Korea, Taiwan, Singapore, Malaysia, the Philippines, Israel, the UAE, South Africa, Australia and New Zealand need no visa. Everyone else needs a visa, applied for online and collected at a Paraguayan consulate after an interview.",
  "default": {
   "status": "visa_required",
   "stay_rule": "As granted on the visa",
   "authorization": {
-   "name": "Paraguay visa",
-   "where": "Apply online, then complete the process at a Paraguayan embassy or consulate"
+   "name": "Paraguay tourist visa",
+   "url": "https://www.mre.gov.py/visasenlinea/tipo-visa",
+   "where": "Apply online, then attend an interview at a Paraguayan embassy or consulate (apply at least 30 days ahead)",
+   "documents": [
+    "Photo 3x4 cm, white background",
+    "Colour copy of the passport",
+    "Copies of visas from other countries",
+    "Invitation letter from a person or company in Paraguay",
+    "Proof of funds",
+    "Police record from the country of residence (legalised or apostilled)",
+    "Hotel or accommodation booking",
+    "Travel itinerary"
+   ]
   }
  },
  "groups": [
   {
    "passports": [
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "EC",
+    "PE",
+    "UY",
+    "BS",
+    "CA",
+    "CR",
+    "SV",
+    "US",
+    "GT",
+    "HN",
+    "MX",
+    "NI",
+    "PA",
+    "DO",
+    "KN",
+    "TT",
+    "DE",
+    "AD",
     "AT",
     "BE",
     "BG",
-    "HR",
     "CY",
-    "CZ",
+    "HR",
     "DK",
-    "EE",
-    "FI",
-    "FR",
-    "DE",
-    "GR",
-    "HU",
-    "IE",
-    "IT",
-    "LV",
-    "LT",
-    "LU",
-    "MT",
-    "NL",
-    "PL",
-    "PT",
-    "RO",
     "SK",
     "SI",
     "ES",
-    "SE",
-    "AD",
-    "AR",
-    "AU",
-    "BS",
-    "BO",
-    "BR",
-    "CA",
-    "CL",
-    "CO",
-    "CR",
-    "EC",
-    "SV",
+    "EE",
+    "FI",
+    "FR",
     "GE",
-    "GT",
-    "HN",
+    "GR",
+    "HU",
+    "IE",
     "IS",
+    "IT",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MT",
+    "MC",
+    "NO",
+    "NL",
+    "PL",
+    "PT",
+    "GB",
+    "CZ",
+    "RO",
+    "RU",
+    "SE",
+    "CH",
+    "TR",
+    "UA",
+    "KR",
+    "AE",
     "IL",
     "JP",
-    "LI",
-    "MX",
-    "MC",
-    "MN",
-    "NZ",
-    "NI",
-    "NO",
-    "PA",
-    "PE",
-    "RU",
-    "KN",
-    "ZA",
-    "CH",
-    "TW",
-    "TR",
-    "TT",
-    "UA",
-    "AE",
-    "GB",
-    "US",
-    "UY"
-   ],
-   "rule": {
-    "status": "visa_free",
-    "max_stay_days": 90,
-    "stay_rule": "Up to 90 days"
-   }
-  },
-  {
-   "passports": [
-    "DO"
-   ],
-   "rule": {
-    "status": "visa_free",
-    "max_stay_days": 60,
-    "stay_rule": "Up to 60 days"
-   }
-  },
-  {
-   "passports": [
-    "MY",
-    "PH",
     "SG",
-    "KR"
+    "TW",
+    "PH",
+    "MY",
+    "ZA",
+    "AU",
+    "NZ"
    ],
    "rule": {
     "status": "visa_free",
-    "max_stay_days": 30,
-    "stay_rule": "Up to 30 days"
-   }
-  },
-  {
-   "passports": [
-    "ID",
-    "OM",
-    "QA",
-    "VN"
-   ],
-   "rule": {
-    "status": "visa_on_arrival",
-    "max_stay_days": 30,
-    "stay_rule": "30 days",
-    "authorization": {
-     "name": "Paraguay visa on arrival"
-    }
-   }
-  },
-  {
-   "passports": [
-    "TH"
-   ],
-   "rule": {
-    "status": "visa_on_arrival",
-    "max_stay_days": 15,
-    "stay_rule": "15 days",
-    "authorization": {
-     "name": "Paraguay visa on arrival"
-    }
+    "max_stay_days": null,
+    "stay_rule": "No visa needed; stay as granted on arrival"
    }
   }
  ]

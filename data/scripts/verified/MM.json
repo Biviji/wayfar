@@ -2,30 +2,25 @@
  "destination": "MM",
  "last_checked": "2026-12-01",
  "next_check_due": "2027-03-01",
- "secondary": true,
- "source_name": "Wikipedia — Visa policy of Myanmar (secondary source; the official pages couldn't be read)",
- "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Myanmar",
- "summary": "Singapore visits visa-free for 30 days, and Russia, Belarus and Vietnam for 30 days for tourism via Yangon, Nay Pyi Taw or Mandalay airports; other ASEAN neighbours 14 days. About 90 nationalities, including the EU, UK, US, China, India and Japan, can get an e-Visa (USD 50, 28 days). Others need a visa from a Myanmar embassy.",
- "default": {
-  "status": "visa_required",
-  "stay_rule": "As granted on the visa",
-  "authorization": {
-   "name": "Myanmar visa",
-   "where": "Apply at a Myanmar embassy or consulate"
-  }
- },
+ "source_name": "Ministry of Foreign Affairs, Myanmar — visa exemption agreements (as of 8 Jul 2026) and visa on arrival",
+ "source_url": "https://www.mofa.gov.mm/consular-information/visa-free-travel/",
+ "summary": "Ordinary passports of Belarus, Russia, Singapore and Vietnam need no visa for 30 days; Brunei, Cambodia, Indonesia, Laos, Malaysia, the Philippines and Thailand for 14 days. Citizens of China, India, Australia, New Zealand, Germany, Italy, Spain, Switzerland, Austria, Hungary, the Czech Republic and Luxembourg can get a 30-day tourist visa on arrival (USD 50) at Yangon, Mandalay or Nay Pyi Taw airports. Other nationalities are not covered here.",
+ "default": null,
  "groups": [
   {
    "passports": [
-    "SG",
-    "RU",
     "BY",
+    "RU",
+    "SG",
     "VN"
    ],
    "rule": {
     "status": "visa_free",
     "max_stay_days": 30,
-    "stay_rule": "Up to 30 days (tourism; enter and leave via Yangon, Nay Pyi Taw or Mandalay airport, except Singapore)"
+    "stay_rule": "Up to 30 days",
+    "conditions": [
+     "Passport valid at least 6 months from entry"
+    ]
    }
   },
   {
@@ -41,115 +36,45 @@
    "rule": {
     "status": "visa_free",
     "max_stay_days": 14,
-    "stay_rule": "Up to 14 days (tourism; enter and leave via Yangon, Nay Pyi Taw or Mandalay airport)"
+    "stay_rule": "Up to 14 days",
+    "conditions": [
+     "Passport valid at least 6 months from entry"
+    ]
    }
   },
   {
    "passports": [
-    "MM",
-    "AT",
-    "BE",
-    "BG",
-    "HR",
-    "CY",
-    "CZ",
-    "DK",
-    "EE",
-    "FI",
-    "FR",
-    "DE",
-    "GR",
-    "HU",
-    "IE",
-    "IT",
-    "LV",
-    "LT",
-    "LU",
-    "MT",
-    "NL",
-    "PL",
-    "PT",
-    "RO",
-    "SK",
-    "SI",
-    "ES",
-    "SE",
-    "AL",
-    "DZ",
-    "AR",
-    "AU",
-    "BD",
-    "BT",
-    "BO",
-    "BA",
-    "BR",
-    "CM",
-    "CA",
-    "CL",
     "CN",
-    "CO",
-    "CR",
-    "CI",
-    "EC",
-    "EG",
-    "ER",
-    "FJ",
-    "GE",
-    "GH",
-    "GT",
-    "GN",
-    "HK",
-    "IS",
+    "IT",
+    "AU",
+    "DE",
     "IN",
-    "IL",
-    "JM",
-    "JP",
-    "JO",
-    "KZ",
-    "KE",
-    "KP",
-    "KW",
-    "KG",
-    "MV",
-    "MO",
-    "MU",
-    "MX",
-    "MC",
-    "MN",
-    "MA",
-    "NP",
-    "NZ",
-    "NO",
-    "PK",
-    "PA",
-    "PE",
-    "QA",
-    "SA",
-    "RS",
-    "ZA",
-    "KR",
-    "LK",
+    "ES",
     "CH",
-    "TW",
-    "TR",
-    "UG",
-    "UA",
-    "GB",
-    "US",
-    "UY",
-    "UZ",
-    "VE"
+    "AT",
+    "HU",
+    "NZ",
+    "CZ",
+    "LU"
    ],
    "rule": {
-    "status": "evisa",
-    "max_stay_days": 28,
-    "stay_rule": "Up to 28 days (tourist e-Visa)",
+    "status": "visa_on_arrival",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days (tourist visa on arrival)",
+    "source_url": "https://www.mofa.gov.mm/consular-information/on-arrival-visa-information/",
     "authorization": {
-     "name": "Myanmar e-Visa",
-     "fee": "USD 50 (tourist), USD 70 (business, 70 days)",
-     "processing": "About 3 working days",
-     "notes": "Enter via Yangon, Nay Pyi Taw or Mandalay airport, or the Kawthaung land border."
-    }
+     "name": "Myanmar tourist visa on arrival",
+     "fee": "USD 50",
+     "url": "https://www.mofa.gov.mm/consular-information/on-arrival-visa-information/",
+     "where": "Yangon, Mandalay or Nay Pyi Taw international airports",
+     "documents": [
+      "Two 4x6 cm photos taken in the last 6 months"
+     ]
+    },
+    "conditions": [
+     "Passport valid at least 6 months from entry",
+     "Stay at licensed accommodation"
+    ]
    }
   }
  ]

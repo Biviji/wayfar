@@ -2,120 +2,88 @@
  "destination": "DM",
  "last_checked": "2026-12-01",
  "next_check_due": "2027-03-01",
- "secondary": true,
- "source_name": "Wikipedia — Visa policy of Dominica (secondary source; the official pages couldn't be read)",
- "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Dominica",
- "summary": "OECS and other CARICOM neighbours move freely. The EU, UK, US, Canada, Australia, Japan, India and most of the Commonwealth visit visa-free for 6 months; Brazil 3 months; Benin, Tajikistan, Uruguay, Russia and Ukraine 90 days; China 30; Cuba 28. All other nationalities get 21 days visa-free, except Dominican Republic and Haitian citizens, who need a visa.",
+ "source_name": "Government of Dominica — do I need a visa to enter into Dominica?",
+ "source_url": "https://www.dominica.gov.dm/services/passports-and-travel-documents-non-nationals/do-i-need-a-visa-to-enter-into-dominica",
+ "summary": "Citizens of the Commonwealth, CARICOM, the US and ten EU states can stay up to 6 months without a visa; citizens of 24 more countries, including the UK, France, Germany, China, Japan and Mexico, up to 3 months. Any other bona fide tourist with a return ticket can stay up to 21 days without a visa.",
  "default": {
   "status": "visa_free",
   "max_stay_days": 21,
-  "stay_rule": "Up to 21 days"
+  "stay_rule": "Up to 21 days as a bona fide tourist or in transit",
+  "conditions": [
+   "Return ticket",
+   "Satisfy the immigration officer you won't stay longer than 21 days"
+  ]
  },
  "groups": [
   {
    "passports": [
     "AG",
-    "BB",
-    "BZ",
-    "GD",
-    "KN",
-    "LC",
-    "VC"
-   ],
-   "rule": {
-    "status": "free_movement",
-    "max_stay_days": null,
-    "stay_rule": "OECS/CARICOM freedom of movement"
-   }
-  },
-  {
-   "passports": [
-    "AT",
-    "BE",
-    "BG",
-    "HR",
-    "CY",
-    "CZ",
-    "DK",
-    "EE",
-    "FI",
-    "FR",
-    "DE",
-    "GR",
-    "HU",
-    "IE",
-    "IT",
-    "LV",
-    "LT",
-    "LU",
-    "MT",
-    "NL",
-    "PL",
-    "PT",
-    "RO",
-    "SK",
-    "SI",
-    "ES",
-    "SE",
-    "AR",
     "AU",
     "BS",
     "BD",
+    "BB",
+    "BZ",
     "BW",
     "BN",
     "CM",
     "CA",
-    "CR",
+    "CY",
     "SZ",
+    "FJ",
+    "GA",
     "GM",
     "GH",
+    "GD",
     "GY",
-    "HK",
-    "IS",
     "IN",
-    "IL",
     "JM",
-    "JP",
     "KE",
     "KI",
     "LS",
-    "LI",
-    "MO",
     "MW",
     "MY",
     "MV",
     "MU",
-    "MX",
     "MZ",
     "NA",
     "NR",
     "NZ",
     "NG",
-    "NO",
     "PK",
     "PG",
     "RW",
+    "KN",
+    "LC",
+    "VC",
     "WS",
     "SC",
     "SL",
     "SG",
     "SB",
     "ZA",
-    "KR",
     "LK",
-    "SR",
-    "CH",
-    "TW",
     "TZ",
+    "TG",
     "TO",
     "TT",
     "TV",
     "UG",
-    "GB",
-    "US",
     "VU",
-    "VE",
-    "ZM"
+    "ZM",
+    "HT",
+    "AT",
+    "BG",
+    "CZ",
+    "EE",
+    "FI",
+    "HU",
+    "LV",
+    "LT",
+    "PL",
+    "RO",
+    "SK",
+    "SI",
+    "US"
    ],
    "rule": {
     "status": "visa_free",
@@ -125,69 +93,35 @@
   },
   {
    "passports": [
-    "BR"
+    "AR",
+    "BE",
+    "CR",
+    "DK",
+    "FR",
+    "DE",
+    "GR",
+    "IE",
+    "IL",
+    "IT",
+    "JP",
+    "LU",
+    "MT",
+    "MX",
+    "NL",
+    "NO",
+    "CN",
+    "PT",
+    "KR",
+    "ES",
+    "SR",
+    "SE",
+    "GB",
+    "VE"
    ],
    "rule": {
     "status": "visa_free",
     "max_stay_days": 90,
     "stay_rule": "Up to 3 months"
-   }
-  },
-  {
-   "passports": [
-    "BJ",
-    "TJ",
-    "UY"
-   ],
-   "rule": {
-    "status": "visa_free",
-    "max_stay_days": 90,
-    "stay_rule": "Up to 90 days"
-   }
-  },
-  {
-   "passports": [
-    "RU",
-    "UA"
-   ],
-   "rule": {
-    "status": "visa_free",
-    "max_stay_days": 90,
-    "stay_rule": "Up to 90 days within any 180 days"
-   }
-  },
-  {
-   "passports": [
-    "CN"
-   ],
-   "rule": {
-    "status": "visa_free",
-    "max_stay_days": 30,
-    "stay_rule": "Up to 30 days"
-   }
-  },
-  {
-   "passports": [
-    "CU"
-   ],
-   "rule": {
-    "status": "visa_free",
-    "max_stay_days": 28,
-    "stay_rule": "Up to 28 days"
-   }
-  },
-  {
-   "passports": [
-    "DO",
-    "HT"
-   ],
-   "rule": {
-    "status": "visa_required",
-    "stay_rule": "As granted on the visa",
-    "authorization": {
-     "name": "Dominica visa",
-     "where": "Apply before travel"
-    }
    }
   }
  ]

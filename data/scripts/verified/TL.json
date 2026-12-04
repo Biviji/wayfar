@@ -2,23 +2,21 @@
  "destination": "TL",
  "last_checked": "2026-12-01",
  "next_check_due": "2027-03-01",
- "secondary": true,
- "source_name": "Wikipedia — Visa policy of East Timor (secondary source; the official pages couldn't be read)",
- "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_East_Timor",
- "summary": "Citizens of the Schengen/EU states (except Ireland) and EFTA visit visa-free for 90 days in 180; Cape Verde, Indonesia, Laos, Malaysia, Singapore and Thailand for 30 days. Everyone else can get a 30-day visa on arrival (USD 30) at Dili airport or seaport, or at the Batugade land border; visitors must show accommodation, a return ticket and funds (about USD 150 a day).",
+ "source_name": "Migration Service (Serviço de Migração), Timor-Leste — visa exemptions and tourist visa",
+ "source_url": "https://migracao.gov.tl/wp/visa-exemptions/",
+ "summary": "Citizens of the Schengen states need no visa for 90 days in any 180 (the UK and Ireland are not included); Indonesia, Malaysia, Singapore and Thailand for 30 days. Everyone else gets a 30-day single-entry tourist visa on arrival (USD 30 cash), extendable once for 30 days (USD 40).",
  "default": {
   "status": "visa_on_arrival",
   "max_stay_days": 30,
-  "stay_rule": "Up to 30 days, extendable once",
+  "stay_rule": "30 days, single entry; extendable once by 30 days (USD 40, in Dili)",
+  "source_url": "https://migracao.gov.tl/wp/tourist-visa/",
   "authorization": {
-   "name": "Timor-Leste visa on arrival",
-   "fee": "USD 30",
-   "where": "Dili airport, Dili seaport or the Batugade land border"
+   "name": "Timor-Leste tourist visa",
+   "fee": "USD 30, cash",
+   "where": "On arrival at official border posts"
   },
   "conditions": [
-   "Passport valid 6+ months",
-   "Accommodation arrangements and a return or onward ticket",
-   "Funds of about USD 150 per day"
+   "USD 100 per entry plus USD 50 per day of stay (or a sponsorship letter)"
   ]
  },
  "groups": [
@@ -26,7 +24,6 @@
    "passports": [
     "AT",
     "BE",
-    "BG",
     "HR",
     "CY",
     "CZ",
@@ -58,14 +55,12 @@
    "rule": {
     "status": "visa_free",
     "max_stay_days": 90,
-    "stay_rule": "Up to 90 days within any 180 days"
+    "stay_rule": "Up to 90 days in any 180 (not for paid work)"
    }
   },
   {
    "passports": [
-    "CV",
     "ID",
-    "LA",
     "MY",
     "SG",
     "TH"
@@ -73,7 +68,10 @@
    "rule": {
     "status": "visa_free",
     "max_stay_days": 30,
-    "stay_rule": "Up to 30 days"
+    "stay_rule": "Up to 30 days for tourism",
+    "conditions": [
+     "Passport valid 6 months beyond entry"
+    ]
    }
   }
  ]
