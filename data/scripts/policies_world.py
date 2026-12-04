@@ -1026,6 +1026,51 @@ save("RS", {
             "notes": RS_EXEMPT}},
  ]})
 
+# ---------------- Russia (Consular Department of the MFA — conditions of entry for foreign citizens by passport type, as of
+# November 2026; e-visa portal: eligible states and FAQ)
+RU_URL = "https://www.kdmid.ru/cons/visas/conditions-of-entry-foreign-citizens-in-russian-federation/"
+RU_EVISA = {"name": "Russian unified e-visa", "url": "https://electronic-visa.kdmid.ru/",
+            "processing": "4 calendar days (not counting the day you apply)",
+            "steps": ["Fill in the application on electronic-visa.kdmid.ru (no invitation needed)",
+                      "Pay the consular fee with a card issued outside Russia",
+                      "Print or download the grant notice and show it to the airline and the border officer"]}
+RU_EV_RULE = {"status": "evisa", "max_stay_days": 30,
+              "stay_rule": "Single entry, valid 120 days from issue, up to 30 days in Russia (since 23 Aug 2025)",
+              "authorization": RU_EVISA}
+def ru(days, stay=None, notes=None):
+    r = {"status": "visa_free", "max_stay_days": days,
+         "stay_rule": stay or (f"Up to {days} days without a visa" if days else "No visa needed; the consular table gives no stay limit")}
+    if notes: r["notes"] = notes
+    return r
+RU_EV_ALT = "Can also enter on the e-visa for up to 30 days."
+save("RU", {
+ "source_name": "Consular Department of the Ministry of Foreign Affairs of Russia — conditions of entry for foreign citizens (Nov 2026) and the e-visa portal",
+ "source_url": RU_URL,
+ "summary": "CIS neighbours, Georgia and Abkhazia enter without a visa; most of Latin America, Israel, the Gulf states and South Africa for up to 90 days; China, Vietnam, Thailand and others for 30 days. Citizens of 64 states, including the EU, Japan, India and Turkey, can get a 30-day e-visa online. The US, UK, Canada, Australia and many others need a visa from a Russian consulate.",
+ "default": None,
+ "groups": [
+  {"passports": L("Azerbaijan;Armenia;Belarus;Georgia;Kazakhstan;Kyrgyzstan;Moldova;Tajikistan;Uzbekistan;Ukraine"), "rule": ru(None)},
+  {"passports": L("Andorra;Antigua and Barbuda;Argentina;Belize;Bolivia;Brazil;Vanuatu;Venezuela;Guyana;Guatemala;Honduras;Grenada;Dominica;Israel;Qatar;Colombia;Costa Rica;Cuba;Nicaragua;United Arab Emirates;Panama;Paraguay;Peru;El Salvador;Saudi Arabia;Saint Vincent and the Grenadines;Saint Kitts and Nevis;Suriname;Uruguay;Fiji;Chile;Ecuador;South Africa;Jamaica"),
+   "rule": ru(90)},
+  {"passports": L("Mauritius;Samoa;South Korea;Djibouti;Cape Verde"), "rule": ru(60)},
+  {"passports": L("Laos;Mongolia;Palau;Seychelles;Botswana;Thailand;Montenegro;Jordan"), "rule": ru(30)},
+  {"passports": L("Bosnia and Herzegovina"), "rule": ru(30, "Up to 30 days in any 60")},
+  {"passports": L("Serbia"), "rule": ru(30, "Up to 30 days; biometric passports only")},
+  {"passports": L("Oman"), "rule": ru(30, "Up to 30 days per visit, at most 90 days a calendar year", RU_EV_ALT)},
+  {"passports": L("Myanmar"), "rule": ru(30, None, RU_EV_ALT)},
+  {"passports": L("China"), "rule": ru(30, "Up to 30 days, until 31 Dec 2027", RU_EV_ALT)},
+  {"passports": L("Vietnam"), "rule": ru(30, "Up to 30 days, until 15 Oct 2027", RU_EV_ALT)},
+  {"passports": L("Brunei"), "rule": ru(14)},
+  {"passports": L("Hong Kong"), "rule": ru(14, "Up to 14 days for permanent residents with an HKSAR passport")},
+  {"passports": L("Macao"), "rule": ru(30, "Up to 30 days for permanent residents with a Macao SAR passport")},
+  {"passports": L("Austria;Barbados;Bahrain;Belgium;Bulgaria;Bhutan;Vatican;Hungary;Germany;Greece;Denmark;Zimbabwe;India;Indonesia;Iran;Ireland;Iceland;Spain;Italy;Cambodia;Kenya;Cyprus;Taiwan;North Korea;Kuwait;Latvia;Lithuania;Liechtenstein;Luxembourg;North Macedonia;Malaysia;Malta;Mexico;Monaco;Netherlands;Norway;Papua New Guinea;Poland;Portugal;Romania;San Marino;Saint Lucia;Singapore;Slovakia;Slovenia;Tonga;Trinidad and Tobago;Turkey;Turkmenistan;Philippines;Finland;France;Croatia;Czech Republic;Switzerland;Sweden;Eswatini;Estonia;Japan"),
+   "rule": RU_EV_RULE},
+  {"passports": L("Australia;Albania;Algeria;Angola;Afghanistan;Bahamas;Bangladesh;Benin;Burkina Faso;Burundi;United Kingdom;Timor-Leste;Gabon;Haiti;Gambia;Ghana;Guinea;Guinea-Bissau;Equatorial Guinea;Egypt;Zambia;Iraq;Yemen;Cameroon;Canada;Kiribati;Comoros;Congo;DR Congo;Ivory Coast;Lesotho;Liberia;Lebanon;Libya;Mauritania;Madagascar;Malawi;Mali;Maldives;Morocco;Marshall Islands;Micronesia;Mozambique;Nepal;Niger;Nigeria;New Zealand;Pakistan;Palestine;Rwanda;Sao Tome and Principe;Senegal;Syria;United States;Solomon Islands;Somalia;Sudan;South Sudan;Sierra Leone;Tanzania;Togo;Tuvalu;Tunisia;Uganda;Central African Republic;Chad;Sri Lanka;Eritrea;Ethiopia"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visa",
+            "authorization": {"name": "Russian visa", "url": "https://visa.kdmid.ru/",
+                              "where": "Fill in the form on visa.kdmid.ru and apply at a Russian consulate or visa centre"}}},
+ ]})
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
