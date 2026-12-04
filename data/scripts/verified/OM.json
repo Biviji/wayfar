@@ -2,16 +2,16 @@
  "destination": "OM",
  "last_checked": "2026-12-01",
  "next_check_due": "2027-03-01",
- "secondary": true,
- "source_name": "Wikipedia — Visa policy of Oman (secondary source; the official pages couldn't be read)",
- "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Oman",
- "summary": "GCC citizens move freely. New Zealand gets 90 days; Belarus, Brunei, Kazakhstan, Russia and Turkey 30 days; about 70 others (EU, UK, US, China, Japan and more) 14 days visa-free with a hotel booking, insurance and return ticket. Many can also get a 30-day e-Visa; others need a visa unless they hold a Western visa or GCC residence.",
+ "source_name": "Ministry of Foreign Affairs, Oman — entry visas and the 14-day visa exemption",
+ "source_url": "https://www.fm.gov.om/en/visitors/entry-visas/",
+ "summary": "GCC citizens need no visa. Citizens of about 80 countries (EU, UK, US, Canada, Australia, China, Japan, Russia, Turkey and others) can stay up to 14 days without a visa, with a return ticket, hotel booking, health insurance and enough money. Citizens of 24 more countries, including India, Egypt and Mexico, get the same only with a residence or valid visa of the US, Canada, Australia, the UK, Schengen or Japan, or GCC residence. Everyone else applies for a visa on the Royal Oman Police e-Visa site.",
  "default": {
   "status": "visa_required",
   "stay_rule": "As granted on the visa",
   "authorization": {
-   "name": "Oman visa",
-   "where": "Apply at an Omani diplomatic mission or through the Royal Oman Police e-Visa portal if eligible"
+   "name": "Oman visa (Royal Oman Police e-Visa)",
+   "url": "https://evisa.rop.gov.om/",
+   "where": "Check your options and apply on the Royal Oman Police e-Visa site (Tourist Visit Visa, unsponsored, for tourists)"
   }
  },
  "groups": [
@@ -26,110 +26,83 @@
    "rule": {
     "status": "free_movement",
     "max_stay_days": null,
-    "stay_rule": "GCC freedom of movement"
+    "stay_rule": "GCC citizens: no visa needed"
    }
   },
   {
    "passports": [
-    "NZ"
-   ],
-   "rule": {
-    "status": "visa_free",
-    "max_stay_days": 90,
-    "stay_rule": "Up to 90 days"
-   }
-  },
-  {
-   "passports": [
-    "BN",
-    "TR"
-   ],
-   "rule": {
-    "status": "visa_free",
-    "max_stay_days": 30,
-    "stay_rule": "Up to 30 days"
-   }
-  },
-  {
-   "passports": [
-    "BY",
-    "KZ",
-    "RU"
-   ],
-   "rule": {
-    "status": "visa_free",
-    "max_stay_days": 30,
-    "stay_rule": "Up to 30 days, no more than 90 days in a calendar year"
-   }
-  },
-  {
-   "passports": [
-    "AT",
-    "BE",
-    "BG",
-    "HR",
-    "CY",
-    "CZ",
-    "DK",
-    "EE",
-    "FI",
-    "FR",
-    "DE",
-    "GR",
-    "HU",
-    "IE",
-    "IT",
-    "LV",
-    "LT",
-    "LU",
-    "MT",
-    "NL",
-    "PL",
-    "PT",
-    "RO",
-    "SK",
-    "SI",
-    "ES",
-    "SE",
     "AL",
     "AD",
     "AR",
     "AM",
     "AU",
+    "AT",
+    "BY",
+    "BE",
     "BO",
     "BA",
     "BR",
+    "BN",
+    "BG",
     "CA",
     "CL",
     "CN",
-    "CO",
-    "EC",
-    "GE",
     "HK",
+    "MO",
+    "CO",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EC",
+    "EE",
+    "FI",
+    "FR",
+    "GE",
+    "DE",
+    "GR",
+    "HU",
     "IS",
     "ID",
     "IR",
+    "IE",
+    "IT",
     "JP",
+    "KZ",
+    "LV",
     "LB",
     "LI",
-    "MO",
+    "LT",
+    "LU",
+    "MK",
     "MY",
+    "MT",
+    "MU",
     "MD",
     "MC",
-    "MK",
+    "NL",
+    "NZ",
     "NO",
     "PY",
     "PH",
+    "PL",
+    "PT",
+    "RO",
+    "RU",
     "SM",
     "RS",
     "SC",
     "SG",
+    "SK",
+    "SI",
     "ZA",
     "KR",
+    "ES",
     "SR",
+    "SE",
     "CH",
-    "TW",
     "TH",
+    "TR",
     "UA",
     "GB",
     "US",
@@ -141,14 +114,14 @@
    "rule": {
     "status": "visa_free",
     "max_stay_days": 14,
-    "stay_rule": "Up to 14 days; cannot be extended into residence",
+    "stay_rule": "Up to 14 days; cannot be extended or changed into a residence visa",
     "conditions": [
+     "Passport valid at least 6 months",
+     "Return ticket",
      "Confirmed hotel reservation",
      "Health insurance",
-     "Return ticket",
-     "Proof of funds for the stay"
-    ],
-    "notes": "A 30-day e-Visa is also available online."
+     "Enough money for the stay"
+    ]
    }
   },
   {
@@ -182,10 +155,13 @@
     "status": "visa_required",
     "stay_rule": "As granted on the visa",
     "authorization": {
-     "name": "Oman visa or e-Visa",
-     "where": "Apply online on the Royal Oman Police e-Visa portal or at an Omani mission"
+     "name": "Oman visa (Royal Oman Police e-Visa)",
+     "url": "https://evisa.rop.gov.om/",
+     "where": "Check your options and apply on the Royal Oman Police e-Visa site (Tourist Visit Visa, unsponsored, for tourists)"
     },
-    "notes": "May enter visa-free for up to 14 days if holding a valid Schengen, Australian, Canadian, Japanese, UK or US visa, or a GCC residence permit (with an eligible profession)."
+    "exceptions": [
+     "No visa needed for up to 14 days if you are a resident of, or hold a valid visa for, the US, Canada, Australia, the UK, a Schengen country or Japan, or are a resident of a GCC country in an eligible profession (with a return ticket, hotel booking, health insurance and enough money)"
+    ]
    }
   }
  ]

@@ -2,17 +2,16 @@
  "destination": "GH",
  "last_checked": "2026-12-01",
  "next_check_due": "2027-03-01",
- "secondary": true,
- "source_name": "Wikipedia — Visa policy of Ghana (secondary source; the official pages couldn't be read)",
- "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Ghana",
- "summary": "ECOWAS citizens need no visa. Citizens of all other African Union countries, most CARICOM states and Singapore get a free Electronic Travel Authorization for up to 90 days. Everyone else needs a visa (e-Visa).",
+ "source_name": "Ghana Immigration Service — visas and the Ghana visa regime",
+ "source_url": "https://gis.gov.gh/visas/",
+ "summary": "ECOWAS citizens need no visa. Singapore, Trinidad and Tobago, Mauritius, Botswana, Eswatini, Kenya, Lesotho, Malawi, Namibia, Tanzania, Uganda and Zimbabwe need no visa for 60 days. Other African Union citizens get a visa on arrival for 60 days (free for Egypt and Rwanda). Everyone else needs a visa before travelling.",
  "default": {
-  "status": "evisa",
-  "max_stay_days": null,
+  "status": "visa_required",
   "stay_rule": "As granted on the visa",
   "authorization": {
-   "name": "Ghana e-Visa",
-   "where": "Apply online through the Ghana e-Visa portal or at a Ghanaian mission"
+   "name": "Ghana visa",
+   "url": "https://evisa.immigration.gov.gh/",
+   "where": "Apply online (Ghana e-Visa portal) or at a Ghana mission"
   }
  },
  "groups": [
@@ -37,14 +36,50 @@
    "rule": {
     "status": "visa_free",
     "max_stay_days": null,
-    "stay_rule": "ECOWAS citizens: no visa needed"
+    "stay_rule": "No visa needed (ECOWAS)"
+   }
+  },
+  {
+   "passports": [
+    "SG",
+    "TT",
+    "MU",
+    "LS",
+    "BW",
+    "NA",
+    "MW",
+    "SZ",
+    "TZ",
+    "UG",
+    "ZW",
+    "KE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days"
+   }
+  },
+  {
+   "passports": [
+    "EG",
+    "RW"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days",
+    "authorization": {
+     "name": "Ghana visa (gratis)",
+     "fee": "Free",
+     "where": "On arrival or at a Ghana mission"
+    }
    }
   },
   {
    "passports": [
     "DZ",
     "AO",
-    "BW",
     "BI",
     "CM",
     "CF",
@@ -53,54 +88,31 @@
     "CD",
     "CG",
     "DJ",
-    "EG",
     "GQ",
     "ER",
-    "SZ",
     "ET",
     "GA",
-    "KE",
-    "LS",
     "LY",
     "MG",
-    "MW",
     "MR",
-    "MU",
     "MA",
     "MZ",
-    "NA",
-    "RW",
     "ST",
     "SC",
     "SO",
     "ZA",
     "SS",
     "SD",
-    "TZ",
     "TN",
-    "UG",
-    "ZM",
-    "ZW",
-    "AG",
-    "BS",
-    "BB",
-    "DM",
-    "GD",
-    "GY",
-    "JM",
-    "LC",
-    "KN",
-    "VC",
-    "SG",
-    "TT"
+    "ZM"
    ],
    "rule": {
-    "status": "eta",
-    "max_stay_days": 90,
-    "stay_rule": "Up to 90 days",
+    "status": "visa_on_arrival",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days",
     "authorization": {
-     "name": "Ghana Electronic Travel Authorization",
-     "fee": "Free"
+     "name": "Ghana visa",
+     "where": "On arrival or at a Ghana mission"
     }
    }
   }
