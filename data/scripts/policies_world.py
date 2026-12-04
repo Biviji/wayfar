@@ -1654,6 +1654,53 @@ save("BZ", {
  "default": None,
  "groups": BZ_GROUPS})
 
+# ---------------- Guyana (Ministry of Foreign Affairs — countries whose nationals do not require visas to enter Guyana, updated
+# 17 Jul 2025, read 4 Dec 2026). Entries that exempt only diplomatic/official/service passports leave ordinary passports needing
+# a visa, like every unlisted country.
+GY_URL = "https://minfor.gov.gy/node/173"
+GY_FREE = {"status": "visa_free", "max_stay_days": None, "stay_rule": "No visa needed; stay as granted on arrival"}
+GY_VISA = {"status": "visa_required", "stay_rule": "As granted on the visa",
+           "authorization": {"name": "Guyana visitor's visa", "url": GY_URL,
+                             "where": "Apply with the visitor's visa application form to a Guyanese mission or the Ministry of Home Affairs before travelling"}}
+save("GY", {
+ "source_name": "Ministry of Foreign Affairs, Guyana — countries whose nationals do not require visas to enter Guyana (updated 17 Jul 2025)",
+ "source_url": GY_URL,
+ "summary": "CARICOM citizens, the US, Canada, the UK, Japan, Australia, New Zealand and 15 European countries need no visa; Argentina, Brazil, Chile, Colombia, Costa Rica, Ecuador, Peru, Panama, the Dominican Republic, Hong Kong, the UAE, Russia, Albania and Ghana up to 90 days; Maldives, Qatar, South Korea, Singapore and South Africa up to 30 days. Everyone else needs a visa.",
+ "default": GY_VISA,
+ "groups": [
+  {"passports": L("Antigua and Barbuda;Bahamas;Barbados;Belize;Dominica;Grenada;Jamaica;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;"
+                  "Suriname;Trinidad and Tobago"), "rule": GY_FREE | {"stay_rule": "CARICOM free movement; no visa needed"}},
+  {"passports": L("Canada;United States;Japan;North Korea;Botswana;Austria;Australia;Belgium;Denmark;Finland;France;Greece;Ireland;Italy;Luxembourg;New Zealand;"
+                  "Norway;Portugal;Sweden;Switzerland;Netherlands;United Kingdom"), "rule": GY_FREE},
+  {"passports": L("Dominican Republic;Argentina;Brazil;Chile;Colombia;Costa Rica;Ecuador;Peru;Panama;Hong Kong;United Arab Emirates;Ghana;Albania;Russia"),
+   "rule": GY_FREE | {"max_stay_days": 90, "stay_rule": "Up to 90 days"}},
+  {"passports": L("Maldives;Qatar;South Korea;Singapore;South Africa"), "rule": GY_FREE | {"max_stay_days": 30, "stay_rule": "Up to 30 days"}},
+  {"passports": L("Guatemala"), "rule": GY_VISA | {"notes": "Exempt for up to 90 days if you hold a US permanent resident card or a valid US, Canadian or Schengen visa."}},
+ ]})
+
+# ---------------- Antigua and Barbuda (Department of Immigration — Countries Exempt from Visa, and Visa on Arrival, read
+# 4 Dec 2026): "Citizens of countries which do not appear on any of the above list, require a visa."
+AG_URL = "https://immigration.gov.ag/visa-services/countries-exempt-from-visa/"
+AG_FREE = {"status": "visa_free", "max_stay_days": None, "stay_rule": "No visa needed; stay as granted on arrival"}
+save("AG", {
+ "source_name": "Department of Immigration, Antigua and Barbuda — countries exempt from visa; visa on arrival",
+ "source_url": AG_URL,
+ "summary": "Citizens of the EU, the UK, the US, Commonwealth countries and about 30 others (including Russia, Ukraine, Turkey, Japan, South Korea and the UAE) need no visa; Chinese and Cuban citizens are exempt for up to 30 days. Everyone else needs a visa; with a valid US, Canadian, UK or Schengen visa or residence card it can be granted on arrival for tourism.",
+ "default": {"status": "visa_required", "stay_rule": "As granted on the visa",
+             "authorization": {"name": "Antigua and Barbuda visa", "url": "https://immigration.gov.ag/visa-services/visa-application-process/",
+                               "where": "Apply through the Department of Immigration's electronic visa process before travelling"},
+             "notes": "A tourist visa can be granted on arrival if you hold a valid US, Canadian, UK or Schengen visa or residence card, a passport valid 6+ months, a return ticket and enough funds."},
+ "groups": [
+  {"passports": L("Austria;Belgium;Bulgaria;Czech Republic;Cyprus;Denmark;Estonia;Finland;France;Hungary;Germany;Greece;Ireland;Italy;Latvia;Lithuania;Luxembourg;"
+                  "Malta;Netherlands;Poland;Portugal;Romania;Serbia;Slovakia;Slovenia;Spain;Sweden;United Kingdom;Australia;Bahamas;Barbados;Belize;Botswana;Brunei;"
+                  "Canada;Dominica;Fiji;Grenada;Guyana;Jamaica;Kenya;Kiribati;Lesotho;Malaysia;Malawi;Maldives;Mauritius;Namibia;Nauru;New Zealand;Papua New Guinea;"
+                  "Samoa;Seychelles;Singapore;Solomon Islands;South Africa;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Eswatini;Tanzania;Tonga;"
+                  "Trinidad and Tobago;Tuvalu;Uganda;Vanuatu;Zambia;Albania;Andorra;Argentina;Armenia;Azerbaijan;Belarus;Bolivia;Brazil;Chile;Colombia;Georgia;Japan;"
+                  "Kazakhstan;Kyrgyzstan;Liechtenstein;South Korea;Mexico;Moldova;Monaco;Norway;Peru;Russia;San Marino;Suriname;Switzerland;Tajikistan;Turkey;"
+                  "Turkmenistan;Ukraine;United States;Uzbekistan;Venezuela;United Arab Emirates"), "rule": AG_FREE},
+  {"passports": L("China;Cuba"), "rule": AG_FREE | {"max_stay_days": 30, "stay_rule": "No visa for trips of up to 30 days"}},
+ ]})
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))

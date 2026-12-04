@@ -1,0 +1,123 @@
+{
+ "destination": "GY",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Foreign Affairs, Guyana — countries whose nationals do not require visas to enter Guyana (updated 17 Jul 2025)",
+ "source_url": "https://minfor.gov.gy/node/173",
+ "summary": "CARICOM citizens, the US, Canada, the UK, Japan, Australia, New Zealand and 15 European countries need no visa; Argentina, Brazil, Chile, Colombia, Costa Rica, Ecuador, Peru, Panama, the Dominican Republic, Hong Kong, the UAE, Russia, Albania and Ghana up to 90 days; Maldives, Qatar, South Korea, Singapore and South Africa up to 30 days. Everyone else needs a visa.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Guyana visitor's visa",
+   "url": "https://minfor.gov.gy/node/173",
+   "where": "Apply with the visitor's visa application form to a Guyanese mission or the Ministry of Home Affairs before travelling"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AG",
+    "BS",
+    "BB",
+    "BZ",
+    "DM",
+    "GD",
+    "JM",
+    "KN",
+    "LC",
+    "VC",
+    "SR",
+    "TT"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "CARICOM free movement; no visa needed"
+   }
+  },
+  {
+   "passports": [
+    "CA",
+    "US",
+    "JP",
+    "KP",
+    "BW",
+    "AT",
+    "AU",
+    "BE",
+    "DK",
+    "FI",
+    "FR",
+    "GR",
+    "IE",
+    "IT",
+    "LU",
+    "NZ",
+    "NO",
+    "PT",
+    "SE",
+    "CH",
+    "NL",
+    "GB"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed; stay as granted on arrival"
+   }
+  },
+  {
+   "passports": [
+    "DO",
+    "AR",
+    "BR",
+    "CL",
+    "CO",
+    "CR",
+    "EC",
+    "PE",
+    "PA",
+    "HK",
+    "AE",
+    "GH",
+    "AL",
+    "RU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "MV",
+    "QA",
+    "KR",
+    "SG",
+    "ZA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "GT"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Guyana visitor's visa",
+     "url": "https://minfor.gov.gy/node/173",
+     "where": "Apply with the visitor's visa application form to a Guyanese mission or the Ministry of Home Affairs before travelling"
+    },
+    "notes": "Exempt for up to 90 days if you hold a US permanent resident card or a valid US, Canadian or Schengen visa."
+   }
+  }
+ ]
+}
