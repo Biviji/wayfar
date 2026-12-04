@@ -222,6 +222,70 @@ def fetch():
     json.dump(cache, open(CACHE, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
 
 
+# Cases the per-passport tables don't list as an ordinary destination (cross-strait permits, Taiwan and Macau where the passport's
+# article omits them, restricted pairs). Each is read from the article named; status, days, stay, notes.
+MO_VOA = ("visa_on_arrival", 30, "Up to 30 days (entry permit on arrival)",
+          "Entry permit (visa on arrival): MOP 200 single / MOP 300 multiple entry; or an Authorization to Enter and Stay through a representative in Macau.")
+TW_VISA = ("visa_required", None, "As granted on the visa", "Not visa-exempt or e-Visa eligible: apply for a visitor visa at a Taiwan representative office.")
+TW_EVISA = ("evisa", None, "As granted on the e-Visa", "Eligible for Taiwan's e-Visa (Bureau of Consular Affairs).")
+SPECIAL = {
+ "Visa policy of Macau": {
+  **{(p, "MO"): MO_VOA for p in ("BT", "HT", "KP", "LA", "NI", "PS", "SY", "TJ", "TM", "VA", "YE")},
+  ("CN", "MO"): ("visa_required", 90, "As endorsed on the Two-way Permit",
+                 "Mainland residents need a Two-way Permit (EEP) with an exit endorsement from the Ministry of Public Security; travellers to or from a third place may use a Chinese passport with an exit endorsement for up to 7 days."),
+  ("HK", "MO"): ("visa_free", 365, "Up to 1 year", "Permanent residents of Hong Kong with a Hong Kong Permanent Identity Card or Re-entry Permit; HKSAR passport holders get 7 days in transit."),
+  ("TW", "MO"): ("visa_free", None, "No visa needed", "Listed among the visa-exempt."),
+ },
+ "Visa policy of Taiwan": {
+  **{(p, "TW"): TW_VISA for p in ("GY", "KP", "TJ", "TM", "YE")},
+  **{(p, "TW"): TW_EVISA for p in ("BH", "LA", "TR", "UZ")},
+  **{(p, "TW"): ("visa_required", None, "As granted on the visa", "Subject to Taiwan's special visa requirements for certain nationalities (stricter documents and review).") for p in ("BD", "BT")},
+  ("CN", "TW"): ("visa_required", None, "As granted on the Exit & Entry Permit",
+                 "Mainland residents need prior approval and an Exit & Entry Permit issued by Taiwan, plus a Taiwan Travel Permit with exit endorsement when departing mainland China. Since Oct 2024 tourism is not allowed, except for residents of Fujian or Shanghai visiting Kinmen and Matsu, or those residing outside mainland China."),
+ },
+ "Visa requirements for Chinese citizens": {
+  ("CN", "HK"): ("visa_required", None, "As endorsed on the permit",
+                 "Mainland residents need an Exit-Entry Permit for Travelling to and from Hong Kong and Macau (EEP-HKMO) with an endorsement; transit between mainland China and a third place for up to 7 days without it."),
+ },
+ "Visa requirements for Chinese citizens of Hong Kong": {
+  ("HK", "CN"): ("free_movement", None, "Unlimited (discretionary)", "Enter with the Mainland Travel Permit (Home Return Permit) or a Chinese Travel Document; the HKSAR passport is not accepted for entering mainland China."),
+  ("HK", "TW"): ("evisa", 30, "Up to 30 days", "Online Entry Permit, for applicants born in Hong Kong or Macau or meeting the other listed conditions."),
+ },
+ "Visa requirements for Chinese citizens of Macau": {
+  ("MO", "HK"): ("visa_free", 180, "Up to 180 days", "180 days for holders of a Macau Permanent Resident Identity Card; 7 days otherwise."),
+  ("MO", "TW"): ("visa_on_arrival", 30, "Up to 30 days", "Entry permit on arrival (NT$300), or free online registration before arrival."),
+ },
+ "Visa requirements for Taiwanese citizens": {
+  ("TW", "CN"): ("visa_required", None, "As permitted by the travel permit", "Enter only with a Mainland Travel Permit for Taiwan Residents (or a Chinese Travel Document), including airside transit."),
+  ("TW", "HK"): ("evisa", 30, "Up to 30 days", "Free pre-arrival registration for Taiwan residents (print the authorisation letter); airside transit excepted."),
+  ("TW", "RS"): ("visa_required", None, "As granted on the visa", "The visa is issued on a separate travel certificate, as Serbia does not stamp Taiwanese passports."),
+ },
+ "Visa requirements for Israeli citizens": {
+  ("IL", "MY"): ("no_admission", None, "Entry refused", "Israeli citizens are generally refused entry and transit; for other purposes a visa is required."),
+  ("IL", "SA"): ("no_admission", None, "Entry refused", "Part of the Arab League boycott of Israel."),
+  ("IL", "PK"): ("visa_required", None, "As granted on the visa", "Admission restricted: only with a visa and police registration."),
+ },
+ "Visa requirements for Indian citizens": {
+  ("IN", "PK"): ("visa_required", None, "As granted on the visa", "Visa issuance and travel heavily restricted since the 2025 Pahalgam attack; pilgrim visits are handled separately."),
+ },
+ "Visa requirements for Kosovar citizens": {
+  ("XK", "RS"): ("visa_free", 90, "Up to 90 days", "Enter with a valid Kosovo ID card (Serbia does not accept Kosovo passports); under 16 with a birth certificate."),
+ },
+ "Visa requirements for North Korean citizens": {
+  ("KP", "KR"): ("visa_required", None, "Special inter-Korean visit regime", "Visits require the North/South Korea visitation verification procedure."),
+ },
+ "Visa requirements for Turkish citizens": {
+  ("TR", "MX"): ("eta", 180, "Up to 180 days", "Electronic Authorization System (SAE): ordinary passports, arriving by air only."),
+ },
+ "Visa requirements for Palestinian citizens": {
+  ("PS", "NA"): ("visa_on_arrival", None, "As granted", "eVOA: electronic visa on arrival."),
+ },
+ "Visa requirements for Palauan citizens": {
+  ("PW", "US"): ("visa_free", None, "Indefinite", "Compact of Free Association: Palauan citizens may live and work in the United States without a visa."),
+ },
+}
+
+
 def stay_rule(r):
     if r["status"] in ("visa_required", "no_admission"):
         return "Entry refused" if r["status"] == "no_admission" else "As granted on the visa"
@@ -255,6 +319,19 @@ def apply():
                          "https://en.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")),
                          cache["checked"], DUE,
                          int(not (r["status"] == ds_status and (ds_days is None or r["days"] == ds_days))), p, d))
+            n += 1
+            touched.add(d)
+    for title, rules in SPECIAL.items():
+        for (p, d), (st, days, stay, notes) in rules.items():
+            if (p, d) not in todo:
+                continue
+            row = con.execute("SELECT dataset_value FROM visa_rules WHERE passport=? AND destination=?", (p, d)).fetchone()
+            ds_status, ds_days = apply_destinations.dataset_rule(row["dataset_value"])
+            con.execute("""UPDATE visa_rules SET status=?, max_stay_days=?, stay_rule=?, notes=?, verified=0, source_name=?, source_url=?,
+                           last_checked=?, next_check_due=?, changed_from_dataset=? WHERE passport=? AND destination=?""",
+                        (st, days, stay, notes, f"Wikipedia — {title} (secondary source; no official page covered this passport)",
+                         "https://en.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")), CHECKED, DUE,
+                         int(not (st == ds_status and (ds_days is None or days == ds_days))), p, d))
             n += 1
             touched.add(d)
     con.commit()
