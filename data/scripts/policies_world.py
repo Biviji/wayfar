@@ -2451,39 +2451,57 @@ wiki("MW", "Visa_policy_of_Malawi",
  default={"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the visa", "authorization": {"name": "Malawi e-Visa", "url": "https://evisa.gov.mw/"},
           "notes": "Many nationalities can also get a visa on arrival; check the e-Visa portal for your category."})
 
-# ---------------- Mozambique (secondary: Wikipedia, Visa policy of Mozambique)
-wiki("MZ", "Visa_policy_of_Mozambique",
- "Botswana, Kenya, Rwanda and Tanzania visit visa-free for 3 months, and most southern African neighbours for 30 days. Citizens of about 30 countries (EU core, UK, US, Canada, China, Japan, Russia and others) get an ETA for 30 days (USD 48 tax). Everyone else can get a 30-day visa on arrival.",
- [
-  {"passports": L("Botswana;Kenya;Rwanda;Tanzania"), "rule": free(90, "Up to 3 months")},
-  {"passports": L("Angola;Cape Verde;Eswatini;Lesotho;Malawi;Mauritius;Namibia;Sao Tome and Principe;Seychelles;South Africa;Zambia;Zimbabwe;Uganda"), "rule": free(30)},
+# ---------------- Mozambique (official, in part: National Migration Service e-Visa & eTA portal — "Countries Eligibility for eTA or
+# eVisa", undated, read 4 Dec 2026). Waiver entries limited to diplomatic/service passports leave ordinary passports out; the eVisa
+# roster wasn't read in full, so countries in no group keep their unverified rows.
+MZ_URL = "https://evisa.gov.mz/"
+save("MZ", {
+ "source_name": "National Migration Service (SENAMI), Mozambique — e-Visa & eTA eligibility",
+ "source_url": MZ_URL,
+ "summary": "Botswana, Kenya, Rwanda and Tanzania need no visa for 90 days; Angola, Cabo Verde, Eswatini, Lesotho, Malawi, Mauritius, Namibia, São Tomé and Príncipe, Seychelles, South Africa, Uganda, Zambia and Zimbabwe for 30 days. Citizens of 29 countries including the US, UK, Canada, China, Japan, Russia and much of Western Europe can stay up to 30 days on an eTA. Pakistan, Bangladesh, Ethiopia, Nigeria, Nepal and Somalia must apply at an embassy.",
+ "default": None,
+ "groups": [
+  {"passports": L("Botswana;Kenya;Rwanda;Tanzania"), "rule": free(90)},
+  {"passports": L("Angola;Cape Verde;Lesotho;Malawi;Mauritius;Namibia;Sao Tome and Principe;Seychelles;South Africa;Eswatini;Uganda;Zambia;Zimbabwe"), "rule": free(30)},
   {"passports": L("Belgium;Canada;China;Ivory Coast;Denmark;Finland;France;Germany;Ghana;Indonesia;Ireland;Israel;Italy;Japan;Netherlands;Norway;Portugal;Russia;"
-                  "Saudi Arabia;Senegal;Singapore;South Korea;Spain;Sweden;Switzerland;Ukraine;United Arab Emirates;United Kingdom;United States"),
-   "rule": {"status": "eta", "max_stay_days": 30, "stay_rule": "30 days, extendable by 30",
-            "authorization": {"name": "Mozambique Electronic Travel Authorisation", "fee": "USD 48 tax"}}},
- ],
- default={"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "Up to 30 days", "authorization": {"name": "Mozambique visa on arrival"},
-          "conditions": ["Passport valid 6+ months", "Return or onward ticket"]})
+                  "Saudi Arabia;Senegal;Singapore;Spain;South Korea;Sweden;Switzerland;Ukraine;United Arab Emirates;United Kingdom;United States"),
+   "rule": {"status": "eta", "max_stay_days": 30, "stay_rule": "Up to 30 days (tourism or business)",
+            "authorization": {"name": "Mozambique eTA", "url": "https://mnzonline.vfsevisa.com/moz/en/login"}}},
+  {"passports": L("Pakistan;Bangladesh;Ethiopia;Nigeria;Nepal;Somalia"),
+   "rule": visa("Mozambique visa", "Apply at the nearest Mozambican embassy (not available on the e-Visa portal)")},
+ ]})
 
-# ---------------- Zimbabwe (secondary: Wikipedia, Visa policy of Zimbabwe)
-zw_free, zw_voa = nodup(
-  L("Angola;Antigua and Barbuda;Bahamas;Barbados;Belize;Botswana;Cyprus;DR Congo;Eswatini;Fiji;Ghana;Grenada;Hong Kong;Jamaica;Kenya;Kiribati;Lesotho;Madagascar;Malawi;"
-    "Malaysia;Maldives;Malta;Mauritius;Mozambique;Namibia;Nauru;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Samoa;Seychelles;Singapore;"
-    "Solomon Islands;South Africa;Tanzania;Tonga;Trinidad and Tobago;Tuvalu;Uganda;Vanuatu;Zambia"),
-  minus(EU27, "Cyprus;Malta") + L("Albania;Algeria;Andorra;Argentina;Armenia;Australia;Azerbaijan;Bahrain;Belarus;Bhutan;Bosnia and Herzegovina;Brazil;Brunei;Burundi;"
-    "Canada;Cape Verde;Chile;China;Comoros;Costa Rica;Cuba;Dominican Republic;Ecuador;Egypt;El Salvador;Equatorial Guinea;Ethiopia;Georgia;Guatemala;Guyana;Haiti;Honduras;"
-    "Iceland;India;Indonesia;Iran;Israel;Japan;Kazakhstan;Kuwait;Kyrgyzstan;Liechtenstein;Macao;Marshall Islands;Mexico;Micronesia;Moldova;Monaco;New Zealand;Nicaragua;"
-    "Norway;Palau;Palestine;Panama;Papua New Guinea;Paraguay;Peru;Russia;Rwanda;San Marino;Sao Tome and Principe;Senegal;Serbia;South Korea;Suriname;Switzerland;"
-    "Tajikistan;Turkey;Turkmenistan;Ukraine;United Arab Emirates;United Kingdom;United States;Uruguay;Uzbekistan;Vatican;Venezuela"))
-wiki("ZW", "Visa_policy_of_Zimbabwe",
- "Citizens of most southern African and Commonwealth neighbours visit visa-free (usually 3 months). The EU (except Cyprus and Malta, which are visa-free), UK, US, Canada, Australia, China, India, Japan and about 70 others get a 30-day visa on arrival (extendable to 90), and many can use the KAZA visa covering Zambia too. Others apply for an e-Visa.",
- [
-  {"passports": zw_free, "rule": free(90, "Up to 3 months (6 months or 30 days for some)")},
-  {"passports": zw_voa, "rule": {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "30 days, extendable up to 90 for tourism",
-       "authorization": {"name": "Zimbabwe visa on arrival / e-Visa"},
-       "notes": "Many nationalities can buy the KAZA visa (Zimbabwe + Zambia, 30 days) at Victoria Falls, Kazungula and Harare airport."}},
- ],
- default={"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the e-Visa", "authorization": {"name": "Zimbabwe e-Visa"}})
+# ---------------- Zimbabwe (official: Zimbabwe eVisa — FAQs, "Category A / B / C" lists, read 4 Dec 2026). Zambia is on none of the
+# three lists and keeps its unverified row.
+ZW_URL = "https://www.evisa.gov.zw/faq.html"
+save("ZW", {
+ "source_name": "Department of Immigration Control, Zimbabwe — eVisa FAQs (visa categories A, B and C)",
+ "source_url": ZW_URL,
+ "summary": "Category A (about 40 mostly SADC and Commonwealth countries, including South Africa, Botswana, Kenya, Malaysia and Singapore) need no visa. Category B, including the EU, UK, US, Canada, Australia, China, India, Japan and Russia, get a visa on arrival (single entry for 3 months; multiple entry only for the UK, US and Canada). Category C, including Nigeria, Pakistan, the Philippines and Thailand, must get a visa before travelling (apply at least 3 weeks ahead).",
+ "default": None,
+ "groups": [
+  {"passports": L("Angola;Antigua and Barbuda;Bahamas;Barbados;Belize;Botswana;Cyprus;Fiji;DR Congo;Ghana;Grenada;Hong Kong;Kenya;Kiribati;Jamaica;Lesotho;"
+                  "Madagascar;Malawi;Malaysia;Maldives;Malta;Mauritius;Mozambique;Namibia;Nauru;Saint Lucia;Saint Vincent and the Grenadines;Samoa;Seychelles;"
+                  "Singapore;Solomon Islands;South Africa;Saint Kitts and Nevis;Eswatini;Tonga;Trinidad and Tobago;Tuvalu;Uganda;Tanzania;Vanuatu"),
+   "rule": free(None, "No visa needed", notes="The entry declaration can be submitted online before travelling.")},
+  {"passports": L("Albania;Algeria;Andorra;Argentina;Armenia;Australia;Austria;Azerbaijan;Bahrain;Belarus;Belgium;Bhutan;Bosnia and Herzegovina;Brazil;Brunei;"
+                  "Bulgaria;Burundi;Canada;Cape Verde;Chile;China;Dominica;Comoros;Costa Rica;Croatia;Cuba;Czech Republic;Denmark;Dominican Republic;Ecuador;"
+                  "Egypt;El Salvador;Equatorial Guinea;Estonia;Ethiopia;Finland;France;Georgia;Germany;Greece;Guatemala;Guyana;Haiti;Honduras;Hungary;Iceland;"
+                  "India;Indonesia;Iran;Ireland;Israel;Italy;Japan;Kazakhstan;South Korea;Kuwait;Kyrgyzstan;Latvia;Liechtenstein;Lithuania;Luxembourg;Macao;"
+                  "Marshall Islands;Mexico;Micronesia;Moldova;Monaco;Netherlands;New Zealand;Nicaragua;Norway;Palau;Palestine;Panama;Papua New Guinea;Paraguay;"
+                  "Peru;Poland;Portugal;Romania;Russia;Rwanda;San Marino;Sao Tome and Principe;Senegal;Serbia;Slovakia;Slovenia;Spain;Suriname;Sweden;"
+                  "Switzerland;Tajikistan;North Macedonia;Turkey;Turkmenistan;Ukraine;United Arab Emirates;United Kingdom;United States;Uruguay;Uzbekistan;"
+                  "Vatican;Venezuela"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 90, "stay_rule": "Single entry, valid 3 months (double or multiple entry valid 6 months)",
+            "authorization": {"name": "Zimbabwe visa on arrival (or eVisa)", "url": "https://www.evisa.gov.zw/", "where": "On arrival, or apply online before travelling"},
+            "notes": "Multiple-entry visas on arrival are only for UK, US and Canadian citizens."}},
+  {"passports": L("Afghanistan;Bangladesh;Benin;Bolivia;Burkina Faso;Cambodia;Cameroon;Ivory Coast;Central African Republic;Chad;Colombia;Republic of the Congo;"
+                  "North Korea;Djibouti;Eritrea;Gabon;Gambia;Guinea-Bissau;Guinea;Iraq;Jordan;Kosovo;Laos;Lebanon;Liberia;Libya;Mali;Mauritania;Mongolia;"
+                  "Montenegro;Morocco;Myanmar;Nepal;Niger;Nigeria;Oman;Pakistan;Philippines;Qatar;Saudi Arabia;Sierra Leone;Somalia;South Sudan;Sri Lanka;"
+                  "Sudan;Syria;Taiwan;Thailand;Togo;Tunisia;Vietnam;Yemen;Timor-Leste"),
+   "rule": {"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the visa (single entry used within 3 months)",
+            "authorization": {"name": "Zimbabwe eVisa", "url": "https://www.evisa.gov.zw/", "processing": "Apply at least 3 weeks before travelling; the fee is stated in the approval"}}},
+ ]})
 
 # ---------------- Lesotho (secondary: Wikipedia, Visa policy of Lesotho)
 wiki("LS", "Visa_policy_of_Lesotho",
@@ -2526,21 +2544,20 @@ wiki("NG", "Visa_policy_of_Nigeria",
           "fee": "From about USD 50 (African passports) to USD 300 (Western passports)", "processing": "About 48 hours"}},
  forms_all=[{"name": "Nigeria landing card", "notes": "Every visitor must obtain it before departure."}])
 
-# ---------------- Senegal (secondary: Wikipedia, Visa policy of Senegal). Only the visa-free and visa-on-arrival lists are used;
-# the visa-required list was cut off.
-wiki("SN", "Visa_policy_of_Senegal",
- "ECOWAS citizens, the EU, UK, US, Canada, Brazil, China, India, Japan, South Korea, Malaysia, the UAE and some African neighbours visit visa-free for 90 days. Many others (most of Africa, Australia, New Zealand, Russia, Turkey, Ukraine and others) can get a one-month visa on arrival at Dakar airport.",
- [
-  {"passports": L(ECOWAS + ";" + EU27 + ";Brazil;Canada;Central African Republic;China;Republic of the Congo;Djibouti;India;Japan;Malaysia;Mauritania;Mauritius;Morocco;"
-                  "Rwanda;Singapore;South Korea;Switzerland;Tunisia;United Arab Emirates;United Kingdom;United States"), "rule": free(90, conditions=[PASS6])},
-  {"passports": minus(AU, ECOWAS + ";Mozambique;Sao Tome and Principe;Somalia;South Sudan;Sudan;Central African Republic;Republic of the Congo;Djibouti;Mauritania;"
-                  "Mauritius;Morocco;Rwanda;Tunisia") + L("Andorra;Argentina;Armenia;Australia;Bahamas;Bahrain;Barbados;Brunei;Hong Kong;Macao;Costa Rica;"
-                  "Dominican Republic;El Salvador;Fiji;Grenada;Guatemala;Haiti;Honduras;Iceland;Indonesia;Israel;Jamaica;Kiribati;Kuwait;Liechtenstein;Marshall Islands;"
-                  "Micronesia;Monaco;Nepal;New Zealand;Norway;Oman;Palau;Palestine;Papua New Guinea;Philippines;Russia;Samoa;Saint Kitts and Nevis;Saint Lucia;"
-                  "Saint Vincent and the Grenadines;San Marino;Solomon Islands;Suriname;Thailand;Trinidad and Tobago;Turkey;Tuvalu;Ukraine;Vanuatu;Vatican"),
-   "rule": {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "Up to 1 month (Dakar airport only)", "authorization": {"name": "Senegal visa on arrival"},
-            "conditions": [PASS6, "Return air ticket", "Proof of accommodation"]}},
- ])
+# ---------------- Senegal (official: Ministry of Foreign Affairs — "Visiter le Sénégal", read 4 Dec 2026). Listed nationals need no
+# visa for stays under 3 months; everyone else needs a visa.
+SN_URL = "https://www.diplomatie.gouv.sn/visiter-le-senegal"
+save("SN", {
+ "source_name": "Ministry of Foreign Affairs, Senegal — visiting Senegal",
+ "source_url": SN_URL,
+ "summary": "Citizens of most of West Africa, Kenya, Morocco, Tunisia, the EU states listed, the UK, the US, Canada, Brazil, China, India, Japan, South Korea, Malaysia, Singapore, Mauritius, Djibouti and the UAE need no visa for stays under 3 months. Everyone else needs a visa.",
+ "default": {"status": "visa_required", "stay_rule": "As granted on the visa", "authorization": {"name": "Senegal visa", "where": "Apply at a Senegalese embassy or consulate"}},
+ "groups": [{"passports": L("Benin;Burkina Faso;Cape Verde;Republic of the Congo;Ivory Coast;Gambia;Ghana;Guinea-Bissau;Guinea;Kenya;Liberia;Mali;Morocco;"
+                            "Mauritania;Niger;Nigeria;Central African Republic;Sierra Leone;Togo;Tunisia;France;Germany;Austria;Belgium;Bulgaria;Cyprus;Croatia;"
+                            "Denmark;Spain;Estonia;Finland;Greece;Hungary;Italy;Latvia;Lithuania;Luxembourg;Malta;Netherlands;Poland;Portugal;Czech Republic;"
+                            "Romania;United Kingdom;Slovakia;Slovenia;Sweden;Brazil;Canada;China;South Korea;Djibouti;United Arab Emirates;United States;"
+                            "Mauritius;India;Japan;Malaysia;Singapore"),
+             "rule": free(90, "Under 3 months", conditions=["Passport valid at least 6 months"])}]})
 
 COMMONWEALTH = ("Antigua and Barbuda;Australia;Bahamas;Bangladesh;Barbados;Belize;Botswana;Brunei;Cameroon;Canada;Cyprus;Dominica;Eswatini;Fiji;Gabon;Gambia;"
                 "Ghana;Grenada;Guyana;India;Jamaica;Kenya;Kiribati;Lesotho;Malawi;Malaysia;Maldives;Malta;Mauritius;Mozambique;Namibia;Nauru;New Zealand;Nigeria;"
@@ -2583,22 +2600,24 @@ wiki("CM", "Visa_policy_of_Cameroon",
  [{"passports": L("Central African Republic;Chad;Republic of the Congo;Equatorial Guinea;Gabon;Mali;Nigeria"), "rule": free(90)}],
  default=EVISA("Cameroon e-Visa"))
 
-# ---------------- Cape Verde (secondary: Wikipedia, Visa policy of Cape Verde)
-CV_EASE = "Pre-register on the EASE portal (ideally 5 days before arrival) and pay the airport security fee (CVE 4,400) online or on arrival."
-wiki("CV", "Visa_policy_of_Cape_Verde",
- "ECOWAS citizens and a few others visit visa-free for 90 days, Russia 60, and the EU, UK, US, Canada, Brazil and other European states 30 days. About 40 nationalities, including China, India, Japan, Australia and Turkey, get a visa on arrival at the international airports. All must pre-register on the EASE portal and pay the airport security fee (CVE 4,400). Others need a visa in advance.",
- [
-  {"passports": L(ECOWAS + ";Hong Kong;Macao;Mauritania;Morocco;Mozambique;Singapore"), "rule": free(90, notes=CV_EASE)},
-  {"passports": L("Russia"), "rule": free(60, notes=CV_EASE)},
-  {"passports": L(EU27 + ";Andorra;Angola;Brazil;Canada;Iceland;Liechtenstein;Monaco;Norway;San Marino;Switzerland;Timor-Leste;Vatican;United Kingdom;United States"),
-   "rule": free(30, "Up to 30 days (some limited to 90 days a year)", notes=CV_EASE)},
-  {"passports": L("Albania;Argentina;Australia;Bahamas;Barbados;Belize;Bosnia and Herzegovina;Cameroon;China;Cuba;Equatorial Guinea;Fiji;Grenada;India;Israel;Japan;"
-                  "Kenya;Kuwait;Malaysia;Maldives;Marshall Islands;Mauritius;Micronesia;Moldova;Montenegro;New Zealand;North Macedonia;Qatar;Rwanda;"
-                  "Sao Tome and Principe;Saudi Arabia;Serbia;Seychelles;Solomon Islands;South Korea;Taiwan;Thailand;Turkey;Ukraine;United Arab Emirates;Uruguay"),
-   "rule": {"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted on arrival",
-            "authorization": {"name": "Cape Verde visa on arrival", "where": "Sal, Boa Vista, São Vicente or Santiago international airports"}, "notes": CV_EASE}},
- ],
- default=visa("Cape Verde visa", "Apply at a Cape Verdean embassy or consulate"))
+# ---------------- Cape Verde (official, in part: EASE portal — list of countries whose nationals need an entry visa before arrival,
+# from 1 Jan 2026, read 4 Dec 2026). Only the visa-required list is covered; everyone else keeps their unverified row.
+CV_URL = "https://www.ease.gov.cv/assets/lista_de_paises.pdf"
+save("CV", {
+ "source_name": "EASE, Cabo Verde — countries whose nationals need an entry visa (from 1 Jan 2026)",
+ "source_url": CV_URL,
+ "summary": "From 1 January 2026, citizens of 91 countries, including Bangladesh, Egypt, Indonesia, Mexico, Pakistan, the Philippines, Peru and Vietnam, must get a visa from a Cabo Verdean embassy before travelling, or face refusal of entry or transit. Holders of a valid residence permit of the EU, Iceland, Liechtenstein, the UK, San Marino, Switzerland, the Vatican, Brazil, Canada or the US are exempt. Other nationalities are not covered here.",
+ "default": None,
+ "groups": [{"passports": L("Afghanistan;Algeria;Armenia;Azerbaijan;Bahrain;Bangladesh;Belarus;Bolivia;Botswana;Brunei;Burundi;Bhutan;Cambodia;Kazakhstan;Chad;Chile;"
+                            "Colombia;Comoros;Republic of the Congo;North Korea;Costa Rica;Djibouti;Dominica;Egypt;El Salvador;Ecuador;Eritrea;Eswatini;Ethiopia;"
+                            "Philippines;Gabon;Guatemala;Guyana;Haiti;Honduras;Yemen;Indonesia;Iran;Iraq;Jamaica;Jordan;Kiribati;Laos;Lesotho;Lebanon;Libya;"
+                            "Madagascar;Malawi;Mauritania;Mexico;Mongolia;Myanmar;Namibia;Nauru;Nepal;Nicaragua;Oman;Palestine;Palau;Panama;Papua New Guinea;"
+                            "Pakistan;Paraguay;Peru;Kyrgyzstan;Central African Republic;DR Congo;Dominican Republic;Samoa;Syria;Somalia;Sri Lanka;Sudan;"
+                            "South Sudan;Suriname;Tajikistan;Tanzania;Tonga;Trinidad and Tobago;Tunisia;Turkmenistan;Tuvalu;Uganda;Uzbekistan;Vanuatu;Venezuela;"
+                            "Vietnam;Zambia;Zimbabwe"),
+             "rule": {"status": "visa_required", "stay_rule": "As granted on the visa",
+                      "authorization": {"name": "Cabo Verde entry visa", "where": "Apply at the nearest Cabo Verdean embassy before travelling"},
+                      "exceptions": ["Not needed with a valid residence permit of an EU state, Iceland, Liechtenstein, the UK, San Marino, Switzerland, the Vatican, Brazil, Canada or the US"]}}]})
 
 # ---------------- Gabon (secondary: Wikipedia, Visa policy of Gabon)
 wiki("GA", "Visa_policy_of_Gabon",

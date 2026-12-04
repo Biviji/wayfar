@@ -2,22 +2,10 @@
  "destination": "MZ",
  "last_checked": "2026-12-01",
  "next_check_due": "2027-03-01",
- "secondary": true,
- "source_name": "Wikipedia — Visa policy of Mozambique (secondary source; the official pages couldn't be read)",
- "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Mozambique",
- "summary": "Botswana, Kenya, Rwanda and Tanzania visit visa-free for 3 months, and most southern African neighbours for 30 days. Citizens of about 30 countries (EU core, UK, US, Canada, China, Japan, Russia and others) get an ETA for 30 days (USD 48 tax). Everyone else can get a 30-day visa on arrival.",
- "default": {
-  "status": "visa_on_arrival",
-  "max_stay_days": 30,
-  "stay_rule": "Up to 30 days",
-  "authorization": {
-   "name": "Mozambique visa on arrival"
-  },
-  "conditions": [
-   "Passport valid 6+ months",
-   "Return or onward ticket"
-  ]
- },
+ "source_name": "National Migration Service (SENAMI), Mozambique — e-Visa & eTA eligibility",
+ "source_url": "https://evisa.gov.mz/",
+ "summary": "Botswana, Kenya, Rwanda and Tanzania need no visa for 90 days; Angola, Cabo Verde, Eswatini, Lesotho, Malawi, Mauritius, Namibia, São Tomé and Príncipe, Seychelles, South Africa, Uganda, Zambia and Zimbabwe for 30 days. Citizens of 29 countries including the US, UK, Canada, China, Japan, Russia and much of Western Europe can stay up to 30 days on an eTA. Pakistan, Bangladesh, Ethiopia, Nigeria, Nepal and Somalia must apply at an embassy.",
+ "default": null,
  "groups": [
   {
    "passports": [
@@ -29,14 +17,13 @@
    "rule": {
     "status": "visa_free",
     "max_stay_days": 90,
-    "stay_rule": "Up to 3 months"
+    "stay_rule": "Up to 90 days"
    }
   },
   {
    "passports": [
     "AO",
     "CV",
-    "SZ",
     "LS",
     "MW",
     "MU",
@@ -44,9 +31,10 @@
     "ST",
     "SC",
     "ZA",
+    "SZ",
+    "UG",
     "ZM",
-    "ZW",
-    "UG"
+    "ZW"
    ],
    "rule": {
     "status": "visa_free",
@@ -77,8 +65,8 @@
     "SA",
     "SN",
     "SG",
-    "KR",
     "ES",
+    "KR",
     "SE",
     "CH",
     "UA",
@@ -89,10 +77,28 @@
    "rule": {
     "status": "eta",
     "max_stay_days": 30,
-    "stay_rule": "30 days, extendable by 30",
+    "stay_rule": "Up to 30 days (tourism or business)",
     "authorization": {
-     "name": "Mozambique Electronic Travel Authorisation",
-     "fee": "USD 48 tax"
+     "name": "Mozambique eTA",
+     "url": "https://mnzonline.vfsevisa.com/moz/en/login"
+    }
+   }
+  },
+  {
+   "passports": [
+    "PK",
+    "BD",
+    "ET",
+    "NG",
+    "NP",
+    "SO"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Mozambique visa",
+     "where": "Apply at the nearest Mozambican embassy (not available on the e-Visa portal)"
     }
    }
   }
