@@ -1466,6 +1466,105 @@ save("BA", {
                               "where": "Apply at an embassy or consulate of Bosnia and Herzegovina before travelling"}}},
  ]})
 
+# ---------------- Pakistan, in part (Pakistan Online Visa System, NADRA / Ministry of Interior — tourist visa page and the list of
+# countries eligible for the online visa, read 4 Dec 2026). GCC citizens need no visa; the listed nationalities apply online;
+# passports not on the list (India among them) keep the dataset value.
+PK_URL = "https://visa.nadra.gov.pk/tourist-visa/"
+PK_GCC = L("Saudi Arabia;United Arab Emirates;Qatar;Kuwait;Bahrain;Oman")
+PK_LIST = L("Albania;Andorra;Angola;Antigua and Barbuda;Argentina;Australia;Austria;Azerbaijan;Bahamas;Bangladesh;Barbados;Belarus;Belgium;Belize;Benin;"
+            "Bolivia;Bosnia and Herzegovina;Botswana;Brazil;Brunei;Bulgaria;Burkina Faso;Burundi;Cambodia;Cameroon;Canada;Cape Verde;Central African Republic;"
+            "Chile;China;Colombia;Comoros;Republic of the Congo;Costa Rica;Ivory Coast;Croatia;Cuba;Cyprus;Czech Republic;Denmark;Djibouti;Dominica;"
+            "Dominican Republic;Ecuador;Egypt;El Salvador;Equatorial Guinea;Eritrea;Estonia;Ethiopia;Fiji;Finland;France;Gabon;Gambia;Georgia;Germany;Ghana;"
+            "Greece;Grenada;Guatemala;Guinea;Guinea-Bissau;Guyana;Haiti;Vatican;Honduras;Hungary;Iceland;Indonesia;Iran;Ireland;Italy;Jamaica;Japan;Jordan;"
+            "Kazakhstan;Kenya;Kiribati;South Korea;Kyrgyzstan;Laos;Latvia;Lebanon;Lesotho;Liberia;Liechtenstein;Lithuania;Luxembourg;North Macedonia;"
+            "Madagascar;Malawi;Malaysia;Maldives;Mali;Malta;Marshall Islands;Mauritius;Mexico;Micronesia;Moldova;Monaco;Mongolia;Montenegro;Morocco;"
+            "Mozambique;Myanmar;Namibia;Nauru;Nepal;Netherlands;New Zealand;Nicaragua;Niger;Kosovo;Norway;Palau;Panama;Papua New Guinea;Paraguay;Peru;"
+            "Philippines;Poland;Portugal;Romania;Russia;Rwanda;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;San Marino;"
+            "Sao Tome and Principe;Senegal;Serbia;Seychelles;Sierra Leone;Singapore;Slovakia;Slovenia;Solomon Islands;South Africa;Spain;Sri Lanka;"
+            "Suriname;Sweden;Switzerland;Tajikistan;Tanzania;Thailand;Timor-Leste;Togo;Tonga;Trinidad and Tobago;Tunisia;Turkey;Turkmenistan;Tuvalu;"
+            "United Kingdom;United States;Uganda;Ukraine;Uruguay;Uzbekistan;Vanuatu;Venezuela;Vietnam;Samoa;Zambia;Zimbabwe;Algeria;South Sudan;Nigeria;"
+            "Sudan;Libya;Eswatini;DR Congo;Iraq;Syria;Yemen;Palestine;North Korea;Afghanistan;Bhutan;Mauritania;Chad;Somalia")
+PK_EV = {"status": "evisa", "max_stay_days": 90, "stay_rule": "Single entry, up to 3 months",
+         "authorization": {"name": "Pakistan tourist visa (online)", "url": PK_URL,
+                           "documents": ["Passport", "Photograph", "Hotel booking details"],
+                           "steps": ["Apply online on the Pakistan Online Visa System (visa.nadra.gov.pk): category Tourist/Visit, individual, less than 3 months",
+                                     "Upload the documents and submit; if the application is sent back for review, resubmit within 7 days",
+                                     "Travel with the visa grant once approved"],
+                           "processing": "7–10 working days (4 weeks for Afghan and Somali passports)"}}
+save("PK", {
+ "source_name": "Pakistan Online Visa System (NADRA, Ministry of Interior) — tourist visa and countries eligible for the online visa",
+ "source_url": PK_URL,
+ "summary": "Citizens of GCC countries need no visa. Citizens of about 190 other countries apply online for a tourist visa (single entry, up to 3 months, 7–10 working days) with a passport, photo and hotel booking. Indian citizens are not on the online list.",
+ "default": None,
+ "groups": [
+  {"passports": PK_GCC, "rule": {"status": "visa_free", "max_stay_days": None, "stay_rule": "No visa needed for GCC citizens"}},
+  {"passports": [p for p in PK_LIST if p not in PK_GCC], "rule": PK_EV},
+ ]})
+
+# ---------------- Barbados (Ministry of Foreign Affairs and Foreign Trade — visa requirements table, Consular Section, revised
+# 5 Aug 2022; the ministry's visa page links it as the list of visitors who need a visa, read 4 Dec 2026).
+# Value per country: V = visa required; a number = the stated maximum stay in days; 0 = no visa, stay not stated.
+BB_URL = "https://www.foreign.gov.bb/visa-information/"
+BB_EU = "EU"  # EU short-stay waiver of 28 May 2009: up to 3 months in any 6-month period
+BB_TABLE = {
+ "Afghanistan": "V", "Albania": 28, "Algeria": 90, "Andorra": 0, "Angola": 90, "Antigua and Barbuda": 0, "Argentina": 0, "Armenia": 28,
+ "Australia": 180, "Austria": BB_EU, "Azerbaijan": 28, "Bahamas": 0, "Bahrain": 0, "Bangladesh": 180, "Belarus": 28, "Belgium": BB_EU,
+ "Belize": 180, "Benin": 90, "Bhutan": 90, "Bolivia": 90, "Bosnia and Herzegovina": "V", "Botswana": 60, "Brazil": 180, "Brunei": 180,
+ "Bulgaria": BB_EU, "Burkina Faso": 0, "Burundi": 0, "Cambodia": 90, "Cameroon": 0, "Canada": 180, "Cape Verde": 90,
+ "Central African Republic": 90, "Chad": 90, "Chile": 90, "China": 0, "Hong Kong": 0, "Macao": 0, "Colombia": 90, "Comoros": 90,
+ "Republic of the Congo": 90, "DR Congo": 90, "Costa Rica": 30, "Ivory Coast": 90, "Croatia": 28, "Cuba": 28, "Cyprus": BB_EU,
+ "Czech Republic": BB_EU, "Denmark": BB_EU, "Djibouti": 90, "Dominica": 0, "Dominican Republic": "V", "Ecuador": 90, "Egypt": 90,
+ "El Salvador": 0, "Equatorial Guinea": 90, "Eritrea": "V", "Estonia": BB_EU, "Ethiopia": 0, "Fiji": 180, "Finland": BB_EU,
+ "France": 180, "Gabon": 90, "Gambia": 180, "Georgia": 28, "Germany": BB_EU, "Ghana": 180, "Greece": BB_EU, "Grenada": 180,
+ "Guatemala": 0, "Guinea": 90, "Guinea-Bissau": 90, "Guyana": 0, "Haiti": "VH", "Honduras": 90, "Hungary": BB_EU, "Iceland": 180,
+ "India": 0, "Indonesia": 0, "Iran": "V", "Iraq": "V", "Ireland": 180, "Israel": 180, "Italy": BB_EU, "Vatican": BB_EU, "Jamaica": 180,
+ "Japan": 90, "Jordan": 0, "Kazakhstan": 28, "Kenya": 0, "Kiribati": 180, "North Korea": "V", "South Korea": 0, "Kuwait": 90,
+ "Kyrgyzstan": 28, "Laos": "V", "Latvia": BB_EU, "Lebanon": 90, "Lesotho": 180, "Liberia": 0, "Libya": "V", "Liechtenstein": 180,
+ "Lithuania": BB_EU, "Luxembourg": BB_EU, "North Macedonia": 90, "Madagascar": 90, "Malawi": 180, "Malaysia": 180, "Mali": 180,
+ "Malta": BB_EU, "Marshall Islands": 90, "Mauritania": 180, "Mauritius": 180, "Mexico": 28, "Micronesia": 90, "Moldova": 28,
+ "Monaco": 0, "Mongolia": 90, "Montenegro": 90, "Morocco": 0, "Mozambique": 0, "Myanmar": "V", "Namibia": 0, "Nauru": 90, "Nepal": 90,
+ "Netherlands": BB_EU, "New Zealand": 180, "Nicaragua": 28, "Niger": 90, "Nigeria": 180, "Norway": 180, "Oman": 0, "Pakistan": 90,
+ "Palau": 90, "Panama": 90, "Papua New Guinea": "V", "Paraguay": 90, "Peru": 28, "Philippines": 0, "Poland": BB_EU, "Portugal": BB_EU,
+ "Qatar": 0, "Romania": BB_EU, "Russia": 28, "Rwanda": 0, "Samoa": 180, "San Marino": 0, "Sao Tome and Principe": 90, "Saudi Arabia": 0,
+ "Senegal": 0, "Serbia": 0, "Seychelles": 180, "Sierra Leone": 180, "Singapore": 180, "Slovakia": BB_EU, "Slovenia": BB_EU,
+ "Solomon Islands": 180, "Somalia": "V", "South Africa": 180, "Spain": BB_EU, "Sri Lanka": 180, "Saint Kitts and Nevis": 180,
+ "Saint Lucia": 180, "Saint Vincent and the Grenadines": 180, "South Sudan": 90, "Sudan": 90, "Suriname": 180, "Eswatini": 180,
+ "Sweden": BB_EU, "Switzerland": 180, "Syria": "V", "Taiwan": "V", "Tajikistan": 0, "Tanzania": 180, "Thailand": 0, "Togo": 90,
+ "Tonga": 180, "Trinidad and Tobago": 180, "Tunisia": 180, "Turkey": 180, "Turkmenistan": 28, "Tuvalu": 180, "Uganda": 180,
+ "Ukraine": 28, "United Arab Emirates": 0, "United Kingdom": 0, "United States": 180, "Uruguay": 180, "Uzbekistan": 28, "Vanuatu": 180,
+ "Venezuela": 28, "Vietnam": 0, "Yemen": "V", "Zambia": 180, "Zimbabwe": 180,
+}
+BB_VISA = {"status": "visa_required", "stay_rule": "As granted on the visa",
+           "authorization": {"name": "Barbados entry visa", "url": "https://immigration.gov.bb/pages/Visa_Requirements.aspx",
+                             "fee": "US$107 single entry (one entry within 3 months); US$211 multiple entry (within 6 months)",
+                             "documents": ["Application form, completed in full and signed", "One passport-size photograph",
+                                           "Copies of the passport's outer cover and bio page", "Birth certificate (and marriage certificate if applicable)",
+                                           "Cover letter to the Chief Immigration Officer: purpose, entry date and length of visit",
+                                           "Employment letter or letter from your school", "Proof of status if you live outside your country of birth",
+                                           "Banker's draft or money order for the fee"],
+                             "steps": ["Apply online on the Barbados Immigration Department portal (apps.immigration.gov.bb), or at a Barbados mission abroad",
+                                       "Apply before booking travel; the visa is issued as a letter accepted at check-in and at the border"],
+                             "processing": "3 weeks"}}
+BB_GROUPS = {}
+for name, v in BB_TABLE.items():
+    if v == "V":
+        rule = BB_VISA
+    elif v == "VH":
+        rule = BB_VISA | {"notes": "Exempt if you are a permanent resident of the UK, US (green card), Canada or a Schengen country."}
+    elif v == 0:
+        rule = {"status": "visa_free", "max_stay_days": None, "stay_rule": "No visa needed; stay as granted on arrival"}
+    elif v == BB_EU:
+        rule = {"status": "visa_free", "max_stay_days": 90, "stay_rule": "Up to 3 months in any 6-month period (EU–Barbados visa waiver)"}
+    else:
+        rule = {"status": "visa_free", "max_stay_days": v, "stay_rule": f"Up to {v} days" if v < 180 else "Up to 6 months"}
+    BB_GROUPS.setdefault(json.dumps(rule, sort_keys=True), (rule, []))[1].extend(L(name))
+save("BB", {
+ "source_name": "Ministry of Foreign Affairs and Foreign Trade, Barbados — visa requirements table (Consular Section, revised 5 Aug 2022)",
+ "source_url": BB_URL,
+ "summary": "Most nationalities visit Barbados without a visa, for 28 days to 6 months depending on nationality (EU citizens 3 months in 6). Citizens of 16 countries, including Afghanistan, Iran, Iraq, Syria, Taiwan, the Dominican Republic and Bosnia and Herzegovina, need an entry visa first (US$107 single entry, about 3 weeks). Haitian citizens need one unless they live in the UK, US, Canada or Schengen area.",
+ "default": None,
+ "groups": [{"passports": ps, "rule": r} for r, ps in BB_GROUPS.values()]})
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))

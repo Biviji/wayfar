@@ -1,0 +1,325 @@
+{
+ "destination": "BB",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Foreign Affairs and Foreign Trade, Barbados — visa requirements table (Consular Section, revised 5 Aug 2022)",
+ "source_url": "https://www.foreign.gov.bb/visa-information/",
+ "summary": "Most nationalities visit Barbados without a visa, for 28 days to 6 months depending on nationality (EU citizens 3 months in 6). Citizens of 16 countries, including Afghanistan, Iran, Iraq, Syria, Taiwan, the Dominican Republic and Bosnia and Herzegovina, need an entry visa first (US$107 single entry, about 3 weeks). Haitian citizens need one unless they live in the UK, US, Canada or Schengen area.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "AF",
+    "BA",
+    "DO",
+    "ER",
+    "IR",
+    "IQ",
+    "KP",
+    "LA",
+    "LY",
+    "MM",
+    "PG",
+    "SO",
+    "SY",
+    "TW",
+    "YE"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Barbados entry visa",
+     "url": "https://immigration.gov.bb/pages/Visa_Requirements.aspx",
+     "fee": "US$107 single entry (one entry within 3 months); US$211 multiple entry (within 6 months)",
+     "documents": [
+      "Application form, completed in full and signed",
+      "One passport-size photograph",
+      "Copies of the passport's outer cover and bio page",
+      "Birth certificate (and marriage certificate if applicable)",
+      "Cover letter to the Chief Immigration Officer: purpose, entry date and length of visit",
+      "Employment letter or letter from your school",
+      "Proof of status if you live outside your country of birth",
+      "Banker's draft or money order for the fee"
+     ],
+     "steps": [
+      "Apply online on the Barbados Immigration Department portal (apps.immigration.gov.bb), or at a Barbados mission abroad",
+      "Apply before booking travel; the visa is issued as a letter accepted at check-in and at the border"
+     ],
+     "processing": "3 weeks"
+    }
+   }
+  },
+  {
+   "passports": [
+    "AL",
+    "AM",
+    "AZ",
+    "BY",
+    "HR",
+    "CU",
+    "GE",
+    "KZ",
+    "KG",
+    "MX",
+    "MD",
+    "NI",
+    "PE",
+    "RU",
+    "TM",
+    "UA",
+    "UZ",
+    "VE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 28,
+    "stay_rule": "Up to 28 days"
+   }
+  },
+  {
+   "passports": [
+    "DZ",
+    "AO",
+    "BJ",
+    "BT",
+    "BO",
+    "KH",
+    "CV",
+    "CF",
+    "TD",
+    "CL",
+    "CO",
+    "KM",
+    "CG",
+    "CD",
+    "CI",
+    "DJ",
+    "EC",
+    "EG",
+    "GQ",
+    "GA",
+    "GN",
+    "GW",
+    "HN",
+    "JP",
+    "KW",
+    "LB",
+    "MK",
+    "MG",
+    "MH",
+    "FM",
+    "MN",
+    "ME",
+    "NR",
+    "NP",
+    "NE",
+    "PK",
+    "PW",
+    "PA",
+    "PY",
+    "ST",
+    "SS",
+    "SD",
+    "TG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "AD",
+    "AG",
+    "AR",
+    "BS",
+    "BH",
+    "BF",
+    "BI",
+    "CM",
+    "CN",
+    "HK",
+    "MO",
+    "DM",
+    "SV",
+    "ET",
+    "GT",
+    "GY",
+    "IN",
+    "ID",
+    "JO",
+    "KE",
+    "KR",
+    "LR",
+    "MC",
+    "MA",
+    "MZ",
+    "NA",
+    "OM",
+    "PH",
+    "QA",
+    "RW",
+    "SM",
+    "SA",
+    "SN",
+    "RS",
+    "TJ",
+    "TH",
+    "AE",
+    "GB",
+    "VN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed; stay as granted on arrival"
+   }
+  },
+  {
+   "passports": [
+    "AU",
+    "BD",
+    "BZ",
+    "BR",
+    "BN",
+    "CA",
+    "FJ",
+    "FR",
+    "GM",
+    "GH",
+    "GD",
+    "IS",
+    "IE",
+    "IL",
+    "JM",
+    "KI",
+    "LS",
+    "LI",
+    "MW",
+    "MY",
+    "ML",
+    "MR",
+    "MU",
+    "NZ",
+    "NG",
+    "NO",
+    "WS",
+    "SC",
+    "SL",
+    "SG",
+    "SB",
+    "ZA",
+    "LK",
+    "KN",
+    "LC",
+    "VC",
+    "SR",
+    "SZ",
+    "CH",
+    "TZ",
+    "TO",
+    "TT",
+    "TN",
+    "TR",
+    "TV",
+    "UG",
+    "US",
+    "UY",
+    "VU",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 6 months"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "DE",
+    "GR",
+    "HU",
+    "IT",
+    "VA",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 3 months in any 6-month period (EU–Barbados visa waiver)"
+   }
+  },
+  {
+   "passports": [
+    "BW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days"
+   }
+  },
+  {
+   "passports": [
+    "CR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "HT"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Barbados entry visa",
+     "url": "https://immigration.gov.bb/pages/Visa_Requirements.aspx",
+     "fee": "US$107 single entry (one entry within 3 months); US$211 multiple entry (within 6 months)",
+     "documents": [
+      "Application form, completed in full and signed",
+      "One passport-size photograph",
+      "Copies of the passport's outer cover and bio page",
+      "Birth certificate (and marriage certificate if applicable)",
+      "Cover letter to the Chief Immigration Officer: purpose, entry date and length of visit",
+      "Employment letter or letter from your school",
+      "Proof of status if you live outside your country of birth",
+      "Banker's draft or money order for the fee"
+     ],
+     "steps": [
+      "Apply online on the Barbados Immigration Department portal (apps.immigration.gov.bb), or at a Barbados mission abroad",
+      "Apply before booking travel; the visa is issued as a letter accepted at check-in and at the border"
+     ],
+     "processing": "3 weeks"
+    },
+    "notes": "Exempt if you are a permanent resident of the UK, US (green card), Canada or a Schengen country."
+   }
+  }
+ ]
+}
