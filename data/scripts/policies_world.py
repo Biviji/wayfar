@@ -3164,5 +3164,30 @@ save("AD", {
      "notes": "The visa must allow at least two entries: leaving Andorra means entering the Schengen area again."}},
  ]})
 
+# ---------------- Ethiopia (official: Immigration and Citizenship Service e-Visa — "Tourist visa on arrival" country list and visa
+# exemptions, read 4 Dec 2026). Kenya and Djibouti are on the arrival list too but are exempt.
+ET_URL = "https://www.evisa.gov.et/information/touristOnArrivalVisa"
+ET_EVISA = {"name": "Ethiopia e-Visa (tourist, single entry)", "url": "https://www.evisa.gov.et/", "notes": "Fees are non-refundable; the visa is valid from the intended arrival date."}
+save("ET", {
+ "source_name": "Immigration and Citizenship Service, Ethiopia — e-Visa: tourist visa on arrival and exemptions",
+ "source_url": ET_URL,
+ "summary": "Citizens of Kenya and Djibouti need no visa. Citizens of about 115 countries, including the EU, UK, US, Canada, Australia, China, India, Japan, Russia, Turkey, the Gulf states and most of Africa, can get a tourist visa on arrival at Addis Ababa Bole International Airport, or apply for the e-Visa online. Everyone else applies for the e-Visa before travelling. Passports must be valid at least 6 months.",
+ "default": {"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the e-Visa", "authorization": ET_EVISA,
+             "conditions": ["Passport valid at least 6 months after arrival"]},
+ "groups": [
+  {"passports": L("Kenya;Djibouti"), "rule": free(None, "No visa needed (valid passport)")},
+  {"passports": [x for x in L("Algeria;Angola;Argentina;Austria;Australia;Bahrain;Belarus;Belgium;Benin;Bosnia and Herzegovina;Botswana;Brazil;Bulgaria;Burkina Faso;"
+                  "Burundi;Cameroon;Canada;Cape Verde;Central African Republic;Chad;China;Comoros;Ivory Coast;Croatia;Cyprus;Czech Republic;DR Congo;Denmark;"
+                  "Equatorial Guinea;Estonia;Finland;France;Gabon;Georgia;Germany;Ghana;Greece;Guinea;Guinea-Bissau;Hong Kong;Hungary;Iceland;India;Indonesia;"
+                  "Ireland;Israel;Italy;Japan;Jordan;Kosovo;Kuwait;Latvia;Lebanon;Lesotho;Liberia;Liechtenstein;Lithuania;Luxembourg;Madagascar;Malawi;"
+                  "Malaysia;Mali;Malta;Mauritania;Mauritius;Mexico;Monaco;Montenegro;Morocco;Mozambique;Namibia;New Zealand;Niger;North Korea;North Macedonia;"
+                  "Norway;Oman;Philippines;Poland;Portugal;Qatar;Republic of the Congo;Romania;Russia;Rwanda;Sao Tome and Principe;Saudi Arabia;Senegal;Serbia;"
+                  "Seychelles;Sierra Leone;Singapore;Slovakia;Slovenia;Somalia;South Africa;South Korea;South Sudan;Spain;Eswatini;Sweden;Switzerland;Taiwan;"
+                  "Tanzania;Thailand;Gambia;Netherlands;Togo;Tunisia;Turkey;United Arab Emirates;Uganda;Ukraine;United Kingdom;United States;Zambia;Zimbabwe")],
+   "rule": {"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted on arrival",
+            "authorization": {"name": "Ethiopia tourist visa on arrival", "where": "Addis Ababa Bole International Airport"},
+            "conditions": ["Passport valid at least 6 months after arrival"], "notes": "The e-Visa can also be obtained online before travelling."}},
+ ]})
+
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
