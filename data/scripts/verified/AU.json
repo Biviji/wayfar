@@ -1,0 +1,111 @@
+{
+ "destination": "AU",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Department of Home Affairs, Australia — eVisitor (651), Electronic Travel Authority (601) and Visitor (600) visa pages",
+ "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing",
+ "summary": "Everyone except New Zealanders needs a visa before travelling. EU and other European citizens get a free eVisitor; Canada, the US, Japan, Korea, Singapore, Malaysia, Brunei, Hong Kong and Taiwan use the ETA app (AUD 20). Both allow 3 months per visit over 12 months. Everyone else applies online for a Visitor visa (subclass 600), from AUD 250.",
+ "default": {
+  "status": "evisa",
+  "stay_rule": "3, 6 or 12 months as granted",
+  "authorization": {
+   "name": "Visitor visa (subclass 600), Tourist stream",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600",
+   "fee": "From AUD 250 (lower for eligible Pacific Island and Timor-Leste citizens from 1 Jul 2026)",
+   "steps": [
+    "Apply online through ImmiAccount from outside Australia",
+    "Stay outside Australia until the visa is decided"
+   ]
+  },
+  "notes": "From 28 Nov 2026 new visitor visas carry condition 8503 (No Further Stay): you can't apply for most other visas while in Australia."
+ },
+ "keep_dataset": [
+  "NZ"
+ ],
+ "groups": [
+  {
+   "passports": [
+    "AD",
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IS",
+    "IE",
+    "IT",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MT",
+    "MC",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RO",
+    "SM",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "CH",
+    "GB",
+    "VA"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 90,
+    "stay_rule": "Multiple visits in 12 months, up to 3 months each time",
+    "authorization": {
+     "name": "eVisitor (subclass 651)",
+     "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651",
+     "fee": "Free",
+     "steps": [
+      "Apply online through ImmiAccount from outside Australia",
+      "Wait for the grant before travelling"
+     ]
+    },
+    "notes": "UK: British citizens only. From 28 Nov 2026 new visitor visas carry condition 8503 (No Further Stay): you can't apply for most other visas while in Australia."
+   }
+  },
+  {
+   "passports": [
+    "BN",
+    "CA",
+    "HK",
+    "JP",
+    "MY",
+    "SG",
+    "KR",
+    "TW",
+    "US"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 90,
+    "stay_rule": "Multiple visits in 12 months, up to 3 months each time",
+    "authorization": {
+     "name": "Electronic Travel Authority (subclass 601)",
+     "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601",
+     "fee": "AUD 20 service charge in the Australian ETA app",
+     "processing": "Usually immediate",
+     "steps": [
+      "Apply in the Australian ETA app with your passport (not a travel document)",
+      "Declare any other passports you hold"
+     ]
+    },
+    "notes": "Taiwan: not official or diplomatic passports. From 28 Nov 2026 new visitor visas carry condition 8503 (No Further Stay): you can't apply for most other visas while in Australia."
+   }
+  }
+ ]
+}

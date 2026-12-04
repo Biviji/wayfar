@@ -1,0 +1,462 @@
+{
+ "destination": "CR",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Dirección General de Migración y Extranjería, Costa Rica — Directrices Generales de Visas (AJ-484-11-2025, La Gaceta 17 Nov 2025)",
+ "source_url": "https://migracion.go.cr/visas/",
+ "summary": "Group 1 (Europe, North America, much of South America, Japan, Korea and others) enters without a visa for up to 180 days. Group 2 enters without a visa for up to 30 days, extendable to 90. Group 3 needs a consular visa and group 4 (and every country not listed) a restricted visa, both for up to 30 days, unless the traveller holds a US or Canadian visa or residence, a UK/EU/EEA residence, or a multiple-entry Schengen visa. Everyone shows funds of USD 100 a month and a return ticket.",
+ "default": {
+  "status": "visa_required",
+  "max_stay_days": 30,
+  "stay_rule": "Up to 30 days, extendable to 90 in total",
+  "conditions": [
+   "Passport valid at least 180 days",
+   "Proof of funds: at least USD 100 per month (or part of a month) of stay",
+   "Return or onward ticket",
+   "Machine-readable or biometric passport"
+  ],
+  "authorization": {
+   "name": "Costa Rican restricted visa",
+   "url": "https://migracion.go.cr/visas/",
+   "where": "Apply at a Costa Rican consulate; the Restricted Visa Commission in San José decides",
+   "steps": [
+    "Apply at the consulate with the documents in the visa regulation (Decree 36626-G)",
+    "Once approved, have it stamped in the passport within 3 months",
+    "Enter within 60 days of the stamp; single entry"
+   ]
+  },
+  "notes": "Not listed in the guidelines, so in the restricted-visa group. No visa is needed with a multiple-entry visa or residence of the USA or Canada (any category, valid at least 1 day; not C1/C2/C3 transit visas), a residence of the UK, Iceland, Norway, Switzerland or an EU state valid at least 90 days, or a multiple-entry Schengen C or D visa. The stay then can't exceed that document's validity."
+ },
+ "groups": [
+  {
+   "passports": [
+    "DE",
+    "AD",
+    "AR",
+    "AU",
+    "AT",
+    "BS",
+    "BB",
+    "BE",
+    "BR",
+    "BG",
+    "CA",
+    "HR",
+    "CL",
+    "CY",
+    "DK",
+    "AE",
+    "SK",
+    "SI",
+    "ES",
+    "QA",
+    "US",
+    "EE",
+    "FI",
+    "FR",
+    "HU",
+    "IE",
+    "IS",
+    "IL",
+    "IT",
+    "JP",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MT",
+    "MX",
+    "ME",
+    "NO",
+    "NZ",
+    "NL",
+    "PA",
+    "PY",
+    "PL",
+    "PT",
+    "MC",
+    "SM",
+    "PE",
+    "RS",
+    "ZA",
+    "GB",
+    "CZ",
+    "KR",
+    "GR",
+    "RO",
+    "VA",
+    "SG",
+    "SE",
+    "CH",
+    "TT",
+    "UA",
+    "UY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 180 days as set by the border officer, not extendable (under 90 days granted: extendable to 90)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Proof of funds: at least USD 100 per month (or part of a month) of stay",
+     "Return or onward ticket",
+     "Machine-readable or biometric passport"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "SV"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, extendable to 90 in total",
+    "conditions": [
+     "Passport valid on the day of entry (the stay can't exceed its validity)",
+     "Proof of funds: at least USD 100 per month (or part of a month) of stay",
+     "Return or onward ticket",
+     "Machine-readable or biometric passport"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "RU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days (Costa Rica–Russia visa waiver agreement, 2019)",
+    "conditions": [
+     "Passport valid at least 90 days",
+     "Proof of funds: at least USD 100 per month (or part of a month) of stay",
+     "Return or onward ticket",
+     "Machine-readable or biometric passport"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "HN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, extendable to 90 in total",
+    "conditions": [
+     "Passport valid at least 90 days",
+     "Police clearance certificate from Honduras (age 18 and over), no apostille needed",
+     "Proof of funds: at least USD 100 per month (or part of a month) of stay",
+     "Return or onward ticket",
+     "Machine-readable or biometric passport"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AG",
+    "BZ",
+    "BO",
+    "DM",
+    "BN",
+    "PH",
+    "FJ",
+    "GD",
+    "GT",
+    "GY",
+    "MH",
+    "SB",
+    "KI",
+    "MY",
+    "MV",
+    "MU",
+    "FM",
+    "NR",
+    "PW",
+    "TO",
+    "WS",
+    "KN",
+    "VC",
+    "LC",
+    "ST",
+    "SC",
+    "SR",
+    "TW",
+    "TV",
+    "TR",
+    "VU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, extendable to 90 in total",
+    "conditions": [
+     "Passport valid at least 90 days",
+     "Proof of funds: at least USD 100 per month (or part of a month) of stay",
+     "Return or onward ticket",
+     "Machine-readable or biometric passport"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "CO"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days",
+    "conditions": [
+     "Passport valid at least 90 days",
+     "Proof of funds: at least USD 100 per month (or part of a month) of stay",
+     "Return or onward ticket",
+     "Machine-readable or biometric passport"
+    ],
+    "authorization": {
+     "name": "Costa Rican consular visa",
+     "url": "https://migracion.go.cr/visas/",
+     "where": "Apply at a Costa Rican consulate",
+     "steps": [
+      "Apply at the consulate with the documents in the visa regulation (Decree 36626-G)",
+      "Once approved, have it stamped in the passport within 3 months",
+      "Enter within 60 days of the stamp; single entry"
+     ]
+    },
+    "notes": "No visa is needed with a multiple-entry visa or residence of the USA or Canada (any category, valid at least 1 day; not C1/C2/C3 transit visas), a residence of the UK, Iceland, Norway, Switzerland or an EU state valid at least 90 days, or a multiple-entry Schengen C or D visa. The stay then can't exceed that document's validity."
+   }
+  },
+  {
+   "passports": [
+    "NI"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days",
+    "conditions": [
+     "Passport valid at least 90 days",
+     "Proof of funds: at least USD 100 per month (or part of a month) of stay",
+     "Return or onward ticket",
+     "Machine-readable or biometric passport"
+    ],
+    "authorization": {
+     "name": "Costa Rican consular visa",
+     "url": "https://migracion.go.cr/visas/",
+     "where": "Apply at a Costa Rican consulate",
+     "steps": [
+      "Apply at the consulate with the documents in the visa regulation (Decree 36626-G)",
+      "Once approved, have it stamped in the passport within 3 months",
+      "Enter within 60 days of the stamp; single entry"
+     ]
+    },
+    "notes": "No visa is needed with a multiple-entry visa or residence of the USA or Canada (any category, valid at least 1 day; not C1/C2/C3 transit visas), a residence of the UK, Iceland, Norway, Switzerland or an EU state valid at least 90 days, or a multiple-entry Schengen C or D visa. The stay then can't exceed that document's validity."
+   }
+  },
+  {
+   "passports": [
+    "CN",
+    "HK",
+    "MO"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, extendable to 90 in total",
+    "conditions": [
+     "Passport valid at least 180 days",
+     "Proof of funds: at least USD 100 per month (or part of a month) of stay",
+     "Return or onward ticket",
+     "Machine-readable or biometric passport"
+    ],
+    "authorization": {
+     "name": "Costa Rican consular visa",
+     "url": "https://migracion.go.cr/visas/",
+     "where": "Apply at a Costa Rican consulate",
+     "steps": [
+      "Apply at the consulate with the documents in the visa regulation (Decree 36626-G)",
+      "Once approved, have it stamped in the passport within 3 months",
+      "Enter within 60 days of the stamp; single entry"
+     ]
+    },
+    "notes": "Hong Kong and Macao residents holding a valid British or Portuguese passport enter as group 1; minors' visas go to the Restricted Visa Commission. No visa is needed with a multiple-entry visa or residence of the USA or Canada (any category, valid at least 1 day; not C1/C2/C3 transit visas), a residence of the UK, Iceland, Norway, Switzerland or an EU state valid at least 90 days, or a multiple-entry Schengen C or D visa. The stay then can't exceed that document's validity."
+   }
+  },
+  {
+   "passports": [
+    "VE"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, extendable to 90 in total",
+    "conditions": [
+     "Passport valid at least 180 days",
+     "Proof of funds: at least USD 100 per month (or part of a month) of stay",
+     "Return or onward ticket",
+     "Machine-readable or biometric passport"
+    ],
+    "authorization": {
+     "name": "Costa Rican consular visa",
+     "url": "https://migracion.go.cr/visas/",
+     "where": "Apply at a Costa Rican consulate",
+     "steps": [
+      "Apply at the consulate with the documents in the visa regulation (Decree 36626-G)",
+      "Once approved, have it stamped in the passport within 3 months",
+      "Enter within 60 days of the stamp; single entry"
+     ]
+    },
+    "notes": "Venezuelans apply for the tourist visa at a Costa Rican consulate in a third country. No visa is needed with a multiple-entry visa or residence of the USA or Canada (any category, valid at least 1 day; not C1/C2/C3 transit visas), a residence of the UK, Iceland, Norway, Switzerland or an EU state valid at least 90 days, or a multiple-entry Schengen C or D visa. The stay then can't exceed that document's validity."
+   }
+  },
+  {
+   "passports": [
+    "AL",
+    "AO",
+    "SA",
+    "DZ",
+    "AM",
+    "BH",
+    "BJ",
+    "BY",
+    "BA",
+    "BW",
+    "BF",
+    "BI",
+    "BT",
+    "CV",
+    "KH",
+    "CM",
+    "CI",
+    "KM",
+    "TD",
+    "EC",
+    "EG",
+    "SZ",
+    "GA",
+    "GM",
+    "GE",
+    "GH",
+    "GN",
+    "GW",
+    "GQ",
+    "IN",
+    "ID",
+    "JO",
+    "KE",
+    "XK",
+    "KW",
+    "LS",
+    "LR",
+    "LY",
+    "LB",
+    "MG",
+    "MW",
+    "ML",
+    "MA",
+    "MD",
+    "MN",
+    "MZ",
+    "NA",
+    "NP",
+    "NE",
+    "NG",
+    "OM",
+    "PG",
+    "CF",
+    "MK",
+    "CG",
+    "CD",
+    "LA",
+    "DO",
+    "RW",
+    "SN",
+    "SL",
+    "SD",
+    "SS",
+    "TH",
+    "TZ",
+    "TL",
+    "TG",
+    "TN",
+    "UG",
+    "VN",
+    "YE",
+    "DJ",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, extendable to 90 in total",
+    "conditions": [
+     "Passport valid at least 180 days",
+     "Proof of funds: at least USD 100 per month (or part of a month) of stay",
+     "Return or onward ticket",
+     "Machine-readable or biometric passport"
+    ],
+    "authorization": {
+     "name": "Costa Rican consular visa",
+     "url": "https://migracion.go.cr/visas/",
+     "where": "Apply at a Costa Rican consulate",
+     "steps": [
+      "Apply at the consulate with the documents in the visa regulation (Decree 36626-G)",
+      "Once approved, have it stamped in the passport within 3 months",
+      "Enter within 60 days of the stamp; single entry"
+     ]
+    },
+    "notes": "No visa is needed with a multiple-entry visa or residence of the USA or Canada (any category, valid at least 1 day; not C1/C2/C3 transit visas), a residence of the UK, Iceland, Norway, Switzerland or an EU state valid at least 90 days, or a multiple-entry Schengen C or D visa. The stay then can't exceed that document's validity."
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "AZ",
+    "BD",
+    "CU",
+    "ER",
+    "ET",
+    "HT",
+    "KZ",
+    "KG",
+    "IR",
+    "IQ",
+    "JM",
+    "MR",
+    "MM",
+    "PK",
+    "PS",
+    "SY",
+    "KP",
+    "SO",
+    "LK",
+    "TJ",
+    "TM",
+    "UZ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, extendable to 90 in total",
+    "conditions": [
+     "Passport valid at least 180 days",
+     "Proof of funds: at least USD 100 per month (or part of a month) of stay",
+     "Return or onward ticket",
+     "Machine-readable or biometric passport"
+    ],
+    "authorization": {
+     "name": "Costa Rican restricted visa",
+     "url": "https://migracion.go.cr/visas/",
+     "where": "Apply at a Costa Rican consulate; the Restricted Visa Commission in San José decides",
+     "steps": [
+      "Apply at the consulate with the documents in the visa regulation (Decree 36626-G)",
+      "Once approved, have it stamped in the passport within 3 months",
+      "Enter within 60 days of the stamp; single entry"
+     ]
+    },
+    "notes": "No visa is needed with a multiple-entry visa or residence of the USA or Canada (any category, valid at least 1 day; not C1/C2/C3 transit visas), a residence of the UK, Iceland, Norway, Switzerland or an EU state valid at least 90 days, or a multiple-entry Schengen C or D visa. The stay then can't exceed that document's validity."
+   }
+  }
+ ]
+}

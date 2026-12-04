@@ -873,6 +873,111 @@ save("SA", {
             "notes": "Covers tourism, events, family visits and Umrah (not Hajj, study or work)."}},
  ]})
 
+# ---------------- Costa Rica (Dirección General de Migración y Extranjería — Directrices Generales de Visas AJ-484-11-2025,
+# Alcance 148 a La Gaceta 216, 17 Nov 2025): four entry groups; countries not listed are in the restricted-visa group
+CR_URL = "https://migracion.go.cr/visas/"
+CR_COND = ["Proof of funds: at least USD 100 per month (or part of a month) of stay", "Return or onward ticket",
+           "Machine-readable or biometric passport"]
+CR_EXEMPT = ("No visa is needed with a multiple-entry visa or residence of the USA or Canada (any category, valid at least 1 day; "
+             "not C1/C2/C3 transit visas), a residence of the UK, Iceland, Norway, Switzerland or an EU state valid at least "
+             "90 days, or a multiple-entry Schengen C or D visa. The stay then can't exceed that document's validity.")
+def cr_visa(kind, cond_extra=None, notes=None):
+    restricted = kind == "restricted"
+    return {"status": "visa_required", "max_stay_days": 30, "stay_rule": "Up to 30 days, extendable to 90 in total",
+            "conditions": ["Passport valid at least 180 days"] + CR_COND + (cond_extra or []),
+            "authorization": {"name": "Costa Rican restricted visa" if restricted else "Costa Rican consular visa",
+                              "url": CR_URL,
+                              "where": ("Apply at a Costa Rican consulate; the Restricted Visa Commission in San José decides"
+                                        if restricted else "Apply at a Costa Rican consulate"),
+                              "steps": ["Apply at the consulate with the documents in the visa regulation (Decree 36626-G)",
+                                        "Once approved, have it stamped in the passport within 3 months",
+                                        "Enter within 60 days of the stamp; single entry"]},
+            "notes": (notes + " " if notes else "") + CR_EXEMPT}
+save("CR", {
+ "source_name": "Dirección General de Migración y Extranjería, Costa Rica — Directrices Generales de Visas (AJ-484-11-2025, La Gaceta 17 Nov 2025)",
+ "source_url": CR_URL,
+ "summary": "Group 1 (Europe, North America, much of South America, Japan, Korea and others) enters without a visa for up to 180 days. Group 2 enters without a visa for up to 30 days, extendable to 90. Group 3 needs a consular visa and group 4 (and every country not listed) a restricted visa, both for up to 30 days, unless the traveller holds a US or Canadian visa or residence, a UK/EU/EEA residence, or a multiple-entry Schengen visa. Everyone shows funds of USD 100 a month and a return ticket.",
+ "default": cr_visa("restricted", notes="Not listed in the guidelines, so in the restricted-visa group."),
+ "groups": [
+  {"passports": L("Germany;Andorra;Argentina;Australia;Austria;Bahamas;Barbados;Belgium;Brazil;Bulgaria;Canada;Croatia;Chile;Cyprus;Denmark;United Arab Emirates;Slovakia;Slovenia;Spain;Qatar;United States;Estonia;Finland;France;Hungary;Ireland;Iceland;Israel;Italy;Japan;Latvia;Liechtenstein;Lithuania;Luxembourg;Malta;Mexico;Montenegro;Norway;New Zealand;Netherlands;Panama;Paraguay;Poland;Portugal;Monaco;San Marino;Peru;Serbia;South Africa;United Kingdom;Czech Republic;South Korea;Greece;Romania;Vatican;Singapore;Sweden;Switzerland;Trinidad and Tobago;Ukraine;Uruguay"),
+   "rule": {"status": "visa_free", "max_stay_days": 180, "stay_rule": "Up to 180 days as set by the border officer, not extendable (under 90 days granted: extendable to 90)",
+            "conditions": ["Passport valid for the whole stay"] + CR_COND}},
+  {"passports": L("El Salvador"),
+   "rule": {"status": "visa_free", "max_stay_days": 30, "stay_rule": "Up to 30 days, extendable to 90 in total",
+            "conditions": ["Passport valid on the day of entry (the stay can't exceed its validity)"] + CR_COND}},
+  {"passports": L("Russia"),
+   "rule": {"status": "visa_free", "max_stay_days": 90, "stay_rule": "Up to 90 days (Costa Rica–Russia visa waiver agreement, 2019)",
+            "conditions": ["Passport valid at least 90 days"] + CR_COND}},
+  {"passports": L("Honduras"),
+   "rule": {"status": "visa_free", "max_stay_days": 30, "stay_rule": "Up to 30 days, extendable to 90 in total",
+            "conditions": ["Passport valid at least 90 days", "Police clearance certificate from Honduras (age 18 and over), no apostille needed"] + CR_COND}},
+  {"passports": L("Antigua and Barbuda;Belize;Bolivia;Dominica;Brunei;Philippines;Fiji;Grenada;Guatemala;Guyana;Marshall Islands;Solomon Islands;Kiribati;Malaysia;Maldives;Mauritius;Micronesia;Nauru;Palau;Tonga;Samoa;Saint Kitts and Nevis;Saint Vincent and the Grenadines;Saint Lucia;Sao Tome and Principe;Seychelles;Suriname;Taiwan;Tuvalu;Turkey;Vanuatu"),
+   "rule": {"status": "visa_free", "max_stay_days": 30, "stay_rule": "Up to 30 days, extendable to 90 in total",
+            "conditions": ["Passport valid at least 90 days"] + CR_COND}},
+  {"passports": L("Colombia"),
+   "rule": cr_visa("consular") | {"max_stay_days": 90, "stay_rule": "Up to 90 days",
+                                  "conditions": ["Passport valid at least 90 days"] + CR_COND}},
+  {"passports": L("Nicaragua"),
+   "rule": cr_visa("consular") | {"max_stay_days": 90, "stay_rule": "Up to 90 days",
+                                  "conditions": ["Passport valid at least 90 days"] + CR_COND}},
+  {"passports": L("China;Hong Kong;Macao"),
+   "rule": cr_visa("consular", notes="Hong Kong and Macao residents holding a valid British or Portuguese passport enter as group 1; minors' visas go to the Restricted Visa Commission.")},
+  {"passports": L("Venezuela"),
+   "rule": cr_visa("consular", notes="Venezuelans apply for the tourist visa at a Costa Rican consulate in a third country.")},
+  {"passports": L("Albania;Angola;Saudi Arabia;Algeria;Armenia;Bahrain;Benin;Belarus;Bosnia and Herzegovina;Botswana;Burkina Faso;Burundi;Bhutan;Cape Verde;Cambodia;Cameroon;Ivory Coast;Comoros;Chad;Ecuador;Egypt;Eswatini;Gabon;Gambia;Georgia;Ghana;Guinea;Guinea-Bissau;Equatorial Guinea;India;Indonesia;Jordan;Kenya;Kosovo;Kuwait;Lesotho;Liberia;Libya;Lebanon;Madagascar;Malawi;Mali;Morocco;Moldova;Mongolia;Mozambique;Namibia;Nepal;Niger;Nigeria;Oman;Papua New Guinea;Central African Republic;North Macedonia;Congo;DR Congo;Laos;Dominican Republic;Rwanda;Senegal;Sierra Leone;Sudan;South Sudan;Thailand;Tanzania;Timor-Leste;Togo;Tunisia;Uganda;Vietnam;Yemen;Djibouti;Zambia;Zimbabwe"),
+   "rule": cr_visa("consular")},
+  {"passports": L("Afghanistan;Azerbaijan;Bangladesh;Cuba;Eritrea;Ethiopia;Haiti;Kazakhstan;Kyrgyzstan;Iran;Iraq;Jamaica;Mauritania;Myanmar;Pakistan;Palestine;Syria;North Korea;Somalia;Sri Lanka;Tajikistan;Turkmenistan;Uzbekistan"),
+   "rule": cr_visa("restricted")},
+ ]})
+
+# ---------------- Australia (Department of Home Affairs — eVisitor 651 and ETA 601 eligible passports, Visitor 600, read 4 Dec 2026).
+# New Zealand citizens (Special Category visa on arrival) keep the dataset value.
+AU_NOTE = "From 28 Nov 2026 new visitor visas carry condition 8503 (No Further Stay): you can't apply for most other visas while in Australia."
+AU_EVISITOR = {"name": "eVisitor (subclass 651)", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651",
+               "fee": "Free", "steps": ["Apply online through ImmiAccount from outside Australia", "Wait for the grant before travelling"]}
+AU_ETA = {"name": "Electronic Travel Authority (subclass 601)", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601",
+          "fee": "AUD 20 service charge in the Australian ETA app", "processing": "Usually immediate",
+          "steps": ["Apply in the Australian ETA app with your passport (not a travel document)", "Declare any other passports you hold"]}
+AU_600 = {"name": "Visitor visa (subclass 600), Tourist stream", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600",
+          "fee": "From AUD 250 (lower for eligible Pacific Island and Timor-Leste citizens from 1 Jul 2026)",
+          "steps": ["Apply online through ImmiAccount from outside Australia", "Stay outside Australia until the visa is decided"]}
+AU_MULTI = "Multiple visits in 12 months, up to 3 months each time"
+save("AU", {
+ "source_name": "Department of Home Affairs, Australia — eVisitor (651), Electronic Travel Authority (601) and Visitor (600) visa pages",
+ "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing",
+ "summary": "Everyone except New Zealanders needs a visa before travelling. EU and other European citizens get a free eVisitor; Canada, the US, Japan, Korea, Singapore, Malaysia, Brunei, Hong Kong and Taiwan use the ETA app (AUD 20). Both allow 3 months per visit over 12 months. Everyone else applies online for a Visitor visa (subclass 600), from AUD 250.",
+ "default": {"status": "evisa", "stay_rule": "3, 6 or 12 months as granted", "authorization": AU_600, "notes": AU_NOTE},
+ "keep_dataset": L("New Zealand"),
+ "groups": [
+  {"passports": L("Andorra;Austria;Belgium;Bulgaria;Croatia;Cyprus;Czech Republic;Denmark;Estonia;Finland;France;Germany;Greece;Hungary;Iceland;Ireland;Italy;Latvia;Liechtenstein;Lithuania;Luxembourg;Malta;Monaco;Netherlands;Norway;Poland;Portugal;Romania;San Marino;Slovakia;Slovenia;Spain;Sweden;Switzerland;United Kingdom;Vatican"),
+   "rule": {"status": "eta", "max_stay_days": 90, "stay_rule": AU_MULTI, "authorization": AU_EVISITOR,
+            "notes": "UK: British citizens only. " + AU_NOTE}},
+  {"passports": L("Brunei;Canada;Hong Kong;Japan;Malaysia;Singapore;South Korea;Taiwan;United States"),
+   "rule": {"status": "eta", "max_stay_days": 90, "stay_rule": AU_MULTI, "authorization": AU_ETA,
+            "notes": "Taiwan: not official or diplomatic passports. " + AU_NOTE}},
+ ]})
+
+# ---------------- Israel (Population and Immigration Authority — ETA-IL site and its eligibility data, read 4 Dec 2026):
+# visa-exempt nationalities need an ETA-IL; every other nationality in the authority's country table needs a visa
+IL_ETA = {"name": "ETA-IL (electronic travel authorization)", "url": "https://israel-entry.piba.gov.il/", "fee": "NIS 25 (not refundable)",
+          "processing": "Up to 72 hours",
+          "steps": ["Apply on israel-entry.piba.gov.il before the flight", "Valid 2 years or until the passport expires; a new passport needs a new ETA-IL"]}
+save("IL", {
+ "source_name": "Population and Immigration Authority, Israel — ETA-IL (electronic travel authorization) and its nationality eligibility table",
+ "source_url": "https://israel-entry.piba.gov.il/learn-about",
+ "summary": "Citizens of about 110 visa-exempt countries apply online for an ETA-IL (NIS 25, valid 2 years, up to 90 days a visit) before travelling. Moldovans qualify with a biometric passport. Everyone else needs a visitor (B2) visa from an Israeli mission.",
+ "default": {"status": "visa_required", "stay_rule": "As granted on the visa",
+             "authorization": {"name": "Israeli visitor visa (B2)", "url": "https://israel-entry.piba.gov.il/",
+                               "where": "Apply at the Israeli embassy or consulate for your country"}},
+ "groups": [
+  {"passports": L("Albania;Andorra;Argentina;Australia;Austria;Bahamas;Barbados;Belarus;Belgium;Belize;Botswana;Brazil;Bulgaria;Canada;Chile;Colombia;Costa Rica;Croatia;Cyprus;Czech Republic;Denmark;Dominica;Dominican Republic;Ecuador;El Salvador;Estonia;Eswatini;Fiji;Finland;France;Georgia;Germany;Greece;Grenada;Guatemala;Haiti;Honduras;Hong Kong;Hungary;Iceland;Ireland;Italy;Jamaica;Japan;Kosovo;Latvia;Lesotho;Liechtenstein;Lithuania;Luxembourg;Macao;Malawi;Malta;Marshall Islands;Mauritius;Mexico;Micronesia;Monaco;Mongolia;Montenegro;Nauru;Netherlands;New Zealand;North Macedonia;Norway;Palau;Panama;Papua New Guinea;Paraguay;Peru;Philippines;Poland;Portugal;Romania;Russia;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Samoa;San Marino;Serbia;Singapore;Slovakia;Slovenia;Solomon Islands;South Africa;South Korea;Spain;Suriname;Sweden;Switzerland;Taiwan;Tonga;Trinidad and Tobago;Tuvalu;Ukraine;United Arab Emirates;United Kingdom;United States;Uruguay;Vanuatu"),
+   "rule": {"status": "eta", "max_stay_days": 90, "stay_rule": "Up to 90 days per visit, ETA-IL valid 2 years",
+            "authorization": IL_ETA, "notes": "Tourism, business and other non-work, non-medical visits."}},
+  {"passports": L("Moldova"),
+   "rule": {"status": "eta", "max_stay_days": 90, "stay_rule": "Up to 90 days per visit, ETA-IL valid 2 years",
+            "authorization": IL_ETA, "notes": "Biometric passports only; other Moldovan passports need a visa."}},
+ ]})
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
