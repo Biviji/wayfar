@@ -1,0 +1,18 @@
+{
+ "destination": "KP",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of North Korea (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_North_Korea",
+ "summary": "Every visitor needs a visa from a North Korean mission arranged in advance; tourism requires prior authorization through a registered travel agency. Chinese tour groups may visit Tongrim County or Sinuiju briefly without a visa.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "North Korea visa",
+   "where": "Arranged in advance through a registered travel agency and a North Korean mission"
+  }
+ },
+ "groups": []
+}

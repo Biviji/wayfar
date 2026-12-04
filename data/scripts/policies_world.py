@@ -2845,6 +2845,64 @@ wiki("WS", "Visa_policy_of_Samoa",
  default=VOA("Samoa visitor's permit on arrival", fee="Free"),
  conditions=[PASS6, "Return or onward ticket", "Copy of a bank statement"])
 
+wiki("AF", "Visa_policy_of_Afghanistan",
+ "Most nationalities can get a single-entry tourist e-Visa (since March 2026; up to 30 days, arrival via Kabul airport only). Citizens of Iran, Israel, Pakistan, Kazakhstan, Tajikistan, Turkmenistan and Uzbekistan are ineligible and need a visa from an Afghan mission; residents of several other countries are also ineligible.",
+ [{"passports": L("Iran;Pakistan;Kazakhstan;Tajikistan;Turkmenistan;Uzbekistan"), "rule": visa("Afghanistan visa", "Apply at an Afghan diplomatic mission (not eligible for the e-Visa)")},
+  {"passports": L("Israel"), "rule": {"status": "no_admission", "max_stay_days": None, "stay_rule": "Admission refused"}}],
+ default={"status": "evisa", "max_stay_days": 30, "stay_rule": "Up to 30 days (single entry; e-Visa valid 90 days from issue)",
+          "authorization": {"name": "Afghanistan tourist e-Visa", "where": "Online; arrival through Kabul International Airport only"},
+          "notes": "Residents of some countries (including China, India, Russia, Turkey and Saudi Arabia) can't use the e-Visa regardless of citizenship."})
+
+wiki("IQ", "Visa_policy_of_Iraq",
+ "Citizens of Iran, Lebanon and Malaysia visit visa-free for 30 days (Turkey only under 15 or over 50). Everyone else applies for an Iraqi e-Visa, which is also valid for the Kurdistan Region (which has its own e-Visa and visa on arrival for many Western nationalities).",
+ [{"passports": L("Iran;Lebanon;Malaysia"), "rule": free(30)},
+  {"passports": L("Turkey"), "rule": EVISA("Iraq e-Visa") | {"notes": "Visa-free for 30 days if under 15 or over 50."}}],
+ default=EVISA("Iraq e-Visa", notes="Also valid for the Kurdistan Region."))
+
+wiki("IR", "Visa_policy_of_Iran",
+ "Turkey visits visa-free for 90 days; Armenia, Oman and Syria 90 in 6 months; Georgia 45; Iraq 30; China, Hong Kong and Macao 21; Egypt 20; the Gulf states (except Oman), Japan, Brazil, Indonesia, Mexico, Singapore and about 20 others 15 days in 6 months; Azerbaijan, Kazakhstan, Malaysia and Russia 14 days. Most others need an e-Visa; US, UK, Canadian, Colombian, Afghan, Bangladeshi, Jordanian, Pakistani and Somali citizens must apply at an embassy (Americans, Britons and Canadians only on a guided tour).",
+ [{"passports": L("Turkey"), "rule": free(90)},
+  {"passports": L("Armenia;Oman;Syria"), "rule": free(90, "Up to 90 days within any 6 months")},
+  {"passports": L("Georgia"), "rule": free(45)},
+  {"passports": L("Iraq"), "rule": free(30)},
+  {"passports": L("Tajikistan"), "rule": free(30, "Up to 30 days within any 90 days")},
+  {"passports": L("China;Hong Kong;Macao"), "rule": free(21)},
+  {"passports": L("Egypt"), "rule": free(20)},
+  {"passports": L("Venezuela"), "rule": free(15)},
+  {"passports": L("Bahrain;Kuwait;Qatar;Saudi Arabia;United Arab Emirates;Belarus;Bosnia and Herzegovina;Brazil;Brunei;Cambodia;Croatia;Cuba;Indonesia;Japan;Kyrgyzstan;"
+                  "Mauritania;Mauritius;Mexico;Peru;Serbia;Seychelles;Singapore;Tanzania;Tunisia;Uzbekistan;Vietnam;Zimbabwe"), "rule": free(15, "Up to 15 days within any 6 months")},
+  {"passports": L("Azerbaijan;Kazakhstan;Malaysia;Russia"), "rule": free(14)},
+  {"passports": L("Afghanistan;Bangladesh;Colombia;Jordan;Pakistan;Somalia"), "rule": visa("Iran visa", "Apply in advance at an Iranian embassy or consulate (not eligible for the e-Visa)")},
+  {"passports": L("Canada;United Kingdom;United States"), "rule": visa("Iran visa", "Apply in advance at an Iranian mission; tourists must travel on a guided tour (about 8 weeks)")}],
+ default=EVISA("Iran e-Visa", notes="Passport must be valid 6 months beyond the stay."), keep_dataset=L("Lebanon;India"))
+
+wiki("KP", "Visa_policy_of_North_Korea",
+ "Every visitor needs a visa from a North Korean mission arranged in advance; tourism requires prior authorization through a registered travel agency. Chinese tour groups may visit Tongrim County or Sinuiju briefly without a visa.",
+ [], default=visa("North Korea visa", "Arranged in advance through a registered travel agency and a North Korean mission"))
+
+wiki("TM", "Visa_policy_of_Turkmenistan",
+ "Every visitor needs a visa. Since 1 October 2026 tourist, business and humanitarian e-Visas are available only through an event organiser or licensed tour agency acting as sponsor; independent travel isn't allowed, and some areas need a special permit.",
+ [], default=EVISA("Turkmenistan e-Visa (through a tour agency or event organiser)", processing="24 hours to 7 business days",
+                   notes="Independent travel is not allowed; some regions need a special permit from the Ministry of Foreign Affairs."))
+
+wiki("XK", "Visa_policy_of_Kosovo",
+ "Citizens of the EU, UK, US, Canada, Australia, Japan, Turkey, the Gulf states and about 70 others visit visa-free for 90 days within 6 months. Others need a visa from a Kosovar mission, unless they hold a multiple-entry Schengen visa or residence permit (then 15 days visa-free).",
+ [{"passports": L(EU27 + ";Albania;Andorra;Antigua and Barbuda;Argentina;Australia;Bahamas;Bahrain;Barbados;Bosnia and Herzegovina;Brazil;Brunei;Canada;Chile;Colombia;"
+                  "Costa Rica;Dominica;El Salvador;Eswatini;Grenada;Guatemala;Guyana;Honduras;Hong Kong;Iceland;Israel;Japan;Jordan;Kiribati;Kuwait;Lesotho;Liechtenstein;"
+                  "Macao;Malawi;Malaysia;Maldives;Marshall Islands;Mauritius;Mexico;Micronesia;Monaco;Montenegro;Nauru;New Zealand;Nicaragua;North Macedonia;Norway;Oman;"
+                  "Palau;Panama;Papua New Guinea;Paraguay;Qatar;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Samoa;San Marino;Sao Tome and Principe;"
+                  "Saudi Arabia;Serbia;Seychelles;Singapore;Solomon Islands;South Korea;Switzerland;Taiwan;Timor-Leste;Tonga;Trinidad and Tobago;Turkey;Tuvalu;Ukraine;"
+                  "United Arab Emirates;United Kingdom;United States;Uruguay;Vanuatu;Vatican;Venezuela"), "rule": free(90, "Up to 90 days within any 6 months")}],
+ default=visa("Kosovo visa", "Apply at a Kosovar diplomatic mission",
+              notes="Visa-free for up to 15 days if you hold a multiple-entry Schengen visa or a Schengen residence permit."))
+
+wiki("YE", "Visa_policy_of_Yemen",
+ "Hong Kong passport holders visit visa-free for 30 days. Citizens of Algeria (1 month), Bahrain, Egypt, Jordan, Kuwait, Malaysia, Oman, Qatar, Saudi Arabia, Syria and the UAE can get a visa on arrival (3 months). Everyone else needs a visa from a Yemeni mission; several nationalities face admission restrictions.",
+ [{"passports": L("Hong Kong"), "rule": free(30)},
+  {"passports": L("Algeria"), "rule": VOA("Yemen visa on arrival", 30, "1 month")},
+  {"passports": L("Bahrain;Egypt;Jordan;Kuwait;Malaysia;Oman;Qatar;Saudi Arabia;Syria;United Arab Emirates"), "rule": VOA("Yemen visa on arrival", 90, "Up to 3 months")}],
+ default=visa("Yemen visa", "Apply at a Yemeni diplomatic mission"))
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))

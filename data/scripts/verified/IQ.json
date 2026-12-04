@@ -1,0 +1,46 @@
+{
+ "destination": "IQ",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Iraq (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Iraq",
+ "summary": "Citizens of Iran, Lebanon and Malaysia visit visa-free for 30 days (Turkey only under 15 or over 50). Everyone else applies for an Iraqi e-Visa, which is also valid for the Kurdistan Region (which has its own e-Visa and visa on arrival for many Western nationalities).",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the e-Visa",
+  "authorization": {
+   "name": "Iraq e-Visa",
+   "notes": "Also valid for the Kurdistan Region."
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "IR",
+    "LB",
+    "MY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "TR"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": null,
+    "stay_rule": "As granted on the e-Visa",
+    "authorization": {
+     "name": "Iraq e-Visa"
+    },
+    "notes": "Visa-free for 30 days if under 15 or over 50."
+   }
+  }
+ ]
+}

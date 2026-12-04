@@ -1,0 +1,49 @@
+{
+ "destination": "AF",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Afghanistan (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Afghanistan",
+ "summary": "Most nationalities can get a single-entry tourist e-Visa (since March 2026; up to 30 days, arrival via Kabul airport only). Citizens of Iran, Israel, Pakistan, Kazakhstan, Tajikistan, Turkmenistan and Uzbekistan are ineligible and need a visa from an Afghan mission; residents of several other countries are also ineligible.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": 30,
+  "stay_rule": "Up to 30 days (single entry; e-Visa valid 90 days from issue)",
+  "authorization": {
+   "name": "Afghanistan tourist e-Visa",
+   "where": "Online; arrival through Kabul International Airport only"
+  },
+  "notes": "Residents of some countries (including China, India, Russia, Turkey and Saudi Arabia) can't use the e-Visa regardless of citizenship."
+ },
+ "groups": [
+  {
+   "passports": [
+    "IR",
+    "PK",
+    "KZ",
+    "TJ",
+    "TM",
+    "UZ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Afghanistan visa",
+     "where": "Apply at an Afghan diplomatic mission (not eligible for the e-Visa)"
+    }
+   }
+  },
+  {
+   "passports": [
+    "IL"
+   ],
+   "rule": {
+    "status": "no_admission",
+    "max_stay_days": null,
+    "stay_rule": "Admission refused"
+   }
+  }
+ ]
+}

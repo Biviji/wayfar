@@ -1,0 +1,64 @@
+{
+ "destination": "YE",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Yemen (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Yemen",
+ "summary": "Hong Kong passport holders visit visa-free for 30 days. Citizens of Algeria (1 month), Bahrain, Egypt, Jordan, Kuwait, Malaysia, Oman, Qatar, Saudi Arabia, Syria and the UAE can get a visa on arrival (3 months). Everyone else needs a visa from a Yemeni mission; several nationalities face admission restrictions.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Yemen visa",
+   "where": "Apply at a Yemeni diplomatic mission"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "DZ"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 30,
+    "stay_rule": "1 month",
+    "authorization": {
+     "name": "Yemen visa on arrival"
+    }
+   }
+  },
+  {
+   "passports": [
+    "BH",
+    "EG",
+    "JO",
+    "KW",
+    "MY",
+    "OM",
+    "QA",
+    "SA",
+    "SY",
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 3 months",
+    "authorization": {
+     "name": "Yemen visa on arrival"
+    }
+   }
+  }
+ ]
+}
