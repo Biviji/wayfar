@@ -1,0 +1,58 @@
+{
+ "destination": "MN",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Immigration Agency of Mongolia — countries exempted from tourist visa requirements (up to 30 days) in 2026",
+ "source_url": "https://immigration.gov.mn/en/articles/537/",
+ "summary": "In 2026 citizens of 34 countries (most of Europe, the UK, Australia and New Zealand) may visit for tourism for up to 30 days without a visa. Other nationalities are not confirmed here: many have bilateral visa-free agreements or can use the e-visa.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "HU",
+    "GR",
+    "DK",
+    "ES",
+    "IT",
+    "LV",
+    "LT",
+    "LI",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "SK",
+    "SI",
+    "FI",
+    "FR",
+    "HR",
+    "CZ",
+    "SE",
+    "EE",
+    "NO",
+    "IS",
+    "CH",
+    "BG",
+    "IE",
+    "CY",
+    "RO",
+    "MC",
+    "GB",
+    "AU",
+    "NZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days for tourism, under the 2026 exemption (to 31 Dec 2026)",
+    "conditions": [
+     "Tourism only, no work"
+    ],
+    "notes": "The exemption was decided for 2026; check whether it is renewed for 2027."
+   }
+  }
+ ]
+}

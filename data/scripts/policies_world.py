@@ -1122,6 +1122,19 @@ save("NP", {
             "notes": "Not eligible for a visa on arrival."}},
  ]})
 
+# ---------------- Mongolia, in part (Immigration Agency — countries exempted from tourist visas for up to 30 days in 2026):
+# visa-free agreements (consul.mn, unreachable on 4 Dec 2026) and e-visa nationalities keep the dataset value
+save("MN", {
+ "source_name": "Immigration Agency of Mongolia — countries exempted from tourist visa requirements (up to 30 days) in 2026",
+ "source_url": "https://immigration.gov.mn/en/articles/537/",
+ "summary": "In 2026 citizens of 34 countries (most of Europe, the UK, Australia and New Zealand) may visit for tourism for up to 30 days without a visa. Other nationalities are not confirmed here: many have bilateral visa-free agreements or can use the e-visa.",
+ "default": None,
+ "groups": [
+  {"passports": L("Austria;Belgium;Hungary;Greece;Denmark;Spain;Italy;Latvia;Lithuania;Liechtenstein;Luxembourg;Malta;Netherlands;Poland;Portugal;Slovakia;Slovenia;Finland;France;Croatia;Czech Republic;Sweden;Estonia;Norway;Iceland;Switzerland;Bulgaria;Ireland;Cyprus;Romania;Monaco;United Kingdom;Australia;New Zealand"),
+   "rule": {"status": "visa_free", "max_stay_days": 30, "stay_rule": "Up to 30 days for tourism, under the 2026 exemption (to 31 Dec 2026)",
+            "conditions": ["Tourism only, no work"], "notes": "The exemption was decided for 2026; check whether it is renewed for 2027."}},
+ ]})
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
