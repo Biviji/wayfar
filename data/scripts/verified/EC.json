@@ -1,0 +1,88 @@
+{
+ "destination": "EC",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Foreign Affairs and Human Mobility, Ecuador — list of countries whose citizens must present a visa to enter Ecuador",
+ "source_url": "https://www.cancilleria.gob.ec/2020/06/30/lista-de-paises-que-deben-presentar-visa-al-ingresar-al-ecuador/",
+ "summary": "Citizens of 45 countries (including China, India, Cuba, Venezuela and much of Africa and South Asia) need a visa before travelling to Ecuador. Everyone else enters as a tourist without a visa.",
+ "default": {
+  "status": "visa_free",
+  "max_stay_days": null,
+  "stay_rule": "Tourist stay as granted at entry",
+  "notes": "The ministry's list doesn't state the stay; ask the border officer or an Ecuadorian consulate how long you may stay."
+ },
+ "groups": [
+  {
+   "passports": [
+    "AF",
+    "AO",
+    "BD",
+    "CM",
+    "CU",
+    "EG",
+    "ER",
+    "ET",
+    "PH",
+    "GM",
+    "GH",
+    "GN",
+    "KE",
+    "IN",
+    "IQ",
+    "IR",
+    "LY",
+    "NG",
+    "PK",
+    "NP",
+    "CD",
+    "KP",
+    "SN",
+    "SY",
+    "LK",
+    "SO",
+    "VE",
+    "VN",
+    "YE",
+    "CG",
+    "ML",
+    "CI",
+    "MM",
+    "UZ",
+    "TJ",
+    "AL",
+    "TD",
+    "GW",
+    "KG",
+    "MR",
+    "SL",
+    "SD",
+    "SS",
+    "CN"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Ecuador tourist visa",
+     "url": "https://www.cancilleria.gob.ec/2020/06/30/lista-de-paises-que-deben-presentar-visa-al-ingresar-al-ecuador/",
+     "where": "Apply to an Ecuadorian consulate (Ministry of Foreign Affairs and Human Mobility) before travelling"
+    }
+   }
+  },
+  {
+   "passports": [
+    "HT"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Ecuador tourist visa",
+     "url": "https://www.cancilleria.gob.ec/2020/06/30/lista-de-paises-que-deben-presentar-visa-al-ingresar-al-ecuador/",
+     "where": "Apply to an Ecuadorian consulate (Ministry of Foreign Affairs and Human Mobility) before travelling"
+    },
+    "notes": "Haitian citizens must also complete a tourist registration before travelling."
+   }
+  }
+ ]
+}

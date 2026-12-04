@@ -1,0 +1,152 @@
+{
+ "destination": "MA",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Foreign Affairs of Morocco (consular portal) — countries whose citizens are exempt from the entry visa",
+ "source_url": "https://www.consulat.ma/fr/liste-des-pays-dont-les-ressortissants-sont-dispenses-du-visa-dentree-au-maroc",
+ "summary": "Citizens of about 70 countries, including the EU, UK, US, Canada, Australia, Japan, China, Russia, Brazil and the Gulf states, enter Morocco without a visa. Malian, Congolese (Brazzaville) and Guinean citizens need an AEVM online first. Other nationalities are not confirmed here: many can apply for Morocco's e-visa at acces-maroc.ma.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "DZ",
+    "LI",
+    "DE",
+    "LT",
+    "AT",
+    "LU",
+    "AU",
+    "MO",
+    "SA",
+    "AR",
+    "BE",
+    "BH",
+    "MT",
+    "BR",
+    "MX",
+    "BG",
+    "NE",
+    "BF",
+    "NO",
+    "CI",
+    "NZ",
+    "CA",
+    "OM",
+    "CL",
+    "PT",
+    "CN",
+    "NL",
+    "CY",
+    "PH",
+    "CO",
+    "PE",
+    "PL",
+    "KR",
+    "HR",
+    "QA",
+    "DK",
+    "RO",
+    "RU",
+    "AE",
+    "SM",
+    "ES",
+    "AD",
+    "SN",
+    "EE",
+    "SG",
+    "US",
+    "CH",
+    "FI",
+    "SI",
+    "FR",
+    "MC",
+    "SK",
+    "GA",
+    "SE",
+    "GB",
+    "CZ",
+    "GR",
+    "TN",
+    "TR",
+    "IS",
+    "TG",
+    "IT",
+    "IE",
+    "ID",
+    "JP",
+    "KW",
+    "LV"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "Visa-exempt; stay as granted at entry",
+    "conditions": [
+     "Passport valid longer than the stay"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "MY",
+    "HU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days",
+    "conditions": [
+     "Passport valid longer than the stay"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "MV",
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days",
+    "conditions": [
+     "Passport valid longer than the stay"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "DO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "60 days, renewable once for the same period within a year",
+    "conditions": [
+     "Passport valid longer than the stay"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "ML",
+    "CG",
+    "GN"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": null,
+    "stay_rule": "As granted with the AEVM",
+    "authorization": {
+     "name": "Electronic Travel Authorisation for Morocco (AEVM)",
+     "url": "https://www.acces-maroc.ma/",
+     "steps": [
+      "Apply online at acces-maroc.ma before travelling",
+      "Travel with the authorisation and your passport"
+     ]
+    },
+    "notes": "Visa-exempt, but an AEVM is required before travel."
+   }
+  }
+ ]
+}

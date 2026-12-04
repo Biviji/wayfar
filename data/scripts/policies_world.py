@@ -1135,6 +1135,337 @@ save("MN", {
             "conditions": ["Tourism only, no work"], "notes": "The exemption was decided for 2026; check whether it is renewed for 2027."}},
  ]})
 
+# ---------------- Chile (Ministry of Foreign Affairs — Cuadro de aranceles de visas de permanencia transitoria simple y múltiple,
+# corrected 6 Mar 2026, 202 rows read in full). Columns: visa? | single-entry fee USD | single stay | multiple fee | multiple stay
+CL_URL = "https://www.consulado.gob.cl/cuadro-de-visas-y-aranceles-de-chile"
+CL_TABLE = """Afghanistan|SI|30|30|68|60
+Albania|NO|0|90|0|90
+Germany|NO|0|90|0|90
+Andorra|NO|0|90|0|90
+Angola|SI|80|30|108|90
+Antigua and Barbuda|NO|0|90|0|90
+Saudi Arabia|SI|28|30|93|90
+Algeria|SI|40|90|48|90
+Argentina|NO|0|90|0|90
+Armenia|SI|37|21|58|90
+Australia|NO|0|90|0|90
+Austria|NO|0|90|0|90
+Azerbaijan|SI|40|30|88|90
+Bahamas|NO|0|90|0|90
+Bahrain|SI|15|30|75|30
+Bangladesh|SI|10|90|18|90
+Barbados|NO|0|90|0|90
+Belarus|SI|60|30|128|90
+Belgium|NO|0|90|0|90
+Belize|NO|0|30|0|90
+Benin|SI|54|30|68|60
+Bhutan|SI|50|30|108|90
+Bolivia|NO|0|90|0|90
+Bosnia and Herzegovina|NO|0|90|0|90
+Botswana|SI|92|90|146|90
+Brazil|NO|0|90|0|90
+Brunei|SI|16|90|33|90
+Bulgaria|NO|0|90|0|90
+Burkina Faso|SI|50|30|108|90
+Burundi|SI|90|30|128|90
+Cape Verde|SI|50|30|108|90
+Cambodia|SI|30|30|44|30
+Cameroon|SI|25|30|58|60
+Canada|NO|0|90|0|90
+Qatar|SI|27|30|35|30
+Chad|SI|50|30|108|90
+China|SI|0|90|0|90
+Cyprus|NO|0|90|0|90
+Colombia|NO|0|90|0|90
+DR Congo|SI|70|90|78|90
+Republic of the Congo|SI|25|30|50|60
+North Korea|SI|40|90|48|90
+South Korea|NO|0|90|0|90
+Costa Rica|NO|0|90|0|90
+Ivory Coast|SI|66|90|-|-
+Croatia|NO|0|90|0|90
+Cuba|SI|15|30|108|30
+Denmark|NO|0|90|0|90
+Djibouti|SI|50|30|-|-
+Dominica|SI|74|90|82|90
+Ecuador|NO|0|90|0|90
+Egypt|SI|30|30|58|30
+El Salvador|NO|0|90|0|90
+United Arab Emirates|NO|0|90|0|90
+Eritrea|SI|30|30|68|90
+Slovakia|NO|0|90|0|90
+Slovenia|NO|0|90|0|90
+Spain|NO|0|90|0|90
+United States|NO|0|90|0|90
+Estonia|NO|0|90|0|90
+Eswatini|SI|6|90|27|90
+Ethiopia|SI|20|30|58|60
+Russia|NO|0|90|0|90
+Fiji|NO|0|90|0|90
+Philippines|SI|40|60|88|90
+Finland|NO|0|90|0|90
+France|NO|0|90|0|90
+Gabon|SI|60|90|68|90
+Gambia|SI|50|30|-|-
+Georgia|NO|0|90|0|90
+Ghana|SI|22|90|51|90
+Grenada|NO|0|90|0|90
+Greece|NO|0|90|0|90
+Guatemala|NO|0|90|0|90
+Guinea|SI|4|60|12|60
+Guinea-Bissau|SI|50|30|-|-
+Equatorial Guinea|SI|25|30|58|60
+Guyana|NO|0|90|0|90
+Haiti|SI|0|30|-|-
+Honduras|NO|0|90|0|90
+Hong Kong|NO|0|90|0|90
+Hungary|NO|0|90|0|90
+India|SI|42|90|76|90
+Indonesia|NO|0|60|123|90
+Iraq|SI|40|30|-|-
+Iran|SI|100|30|154|90
+Ireland|NO|0|90|0|90
+Iceland|NO|0|90|0|90
+Comoros|SI|50|30|-|-
+Marshall Islands|SI|35|90|43|90
+Solomon Islands|SI|40|30|-|-
+Israel|NO|0|90|0|90
+Italy|NO|0|90|0|90
+Jamaica|NO|0|90|0|90
+Japan|NO|0|90|0|90
+Jordan|SI|56|90|178|90
+Kazakhstan|SI|0|30|0|90
+Kenya|SI|51|90|108|90
+Kyrgyzstan|SI|36|90|68|90
+Kiribati|SI|23|30|48|90
+Kosovo|SI|0|90|0|90
+Kuwait|SI|55|30|63|30
+Laos|SI|30|30|-|-
+Lesotho|SI|150|90|258|90
+Latvia|NO|0|90|0|90
+Lebanon|SI|84|30|125|90
+Liberia|SI|25|30|58|60
+Libya|SI|63|90|-|-
+Liechtenstein|NO|0|90|0|90
+Lithuania|NO|0|90|0|90
+Luxembourg|NO|0|90|0|90
+Macao|NO|0|30|0|30
+North Macedonia|NO|0|90|0|90
+Madagascar|SI|25|30|58|60
+Malaysia|NO|0|30|0|30
+Malawi|SI|75|90|83|90
+Maldives|SI|15|30|38|90
+Mali|SI|25|30|58|60
+Malta|NO|0|90|0|90
+Morocco|SI|0|90|0|90
+Mauritius|NO|0|90|0|90
+Mauritania|SI|25|90|33|90
+Mexico|NO|0|90|0|90
+Micronesia|SI|25|30|58|60
+Moldova|NO|0|90|0|90
+Monaco|NO|0|90|0|90
+Mongolia|NO|0|90|0|90
+Montenegro|NO|0|90|0|90
+Mozambique|SI|128|30|246|90
+Myanmar|SI|29|30|61|90
+Namibia|SI|71|90|-|-
+Nauru|SI|0|30|-|-
+Nepal|SI|40|90|108|90
+Nicaragua|NO|0|90|0|90
+Niger|SI|50|30|-|-
+Nigeria|SI|200|30|208|60
+Norway|NO|0|90|0|90
+New Zealand|NO|0|90|0|90
+Oman|SI|14|30|138|60
+Netherlands|NO|0|90|0|90
+Pakistan|SI|122|30|202|90
+Palau|SI|0|90|0|90
+Palestine|SI|0|90|0|90
+Panama|NO|0|90|0|90
+Papua New Guinea|SI|0|60|0|60
+Paraguay|NO|0|90|0|90
+Peru|NO|0|90|0|90
+Poland|NO|0|90|0|90
+Portugal|NO|0|90|0|90
+United Kingdom|NO|0|90|0|90
+Central African Republic|SI|50|30|-|-
+Czech Republic|NO|0|90|0|90
+Dominican Republic|SI|10|30|18|30
+Romania|NO|0|90|0|90
+Rwanda|SI|50|30|68|90
+Samoa|SI|0|30|0|30
+Saint Kitts and Nevis|NO|0|90|0|90
+San Marino|NO|0|90|0|90
+Saint Vincent and the Grenadines|NO|0|90|0|90
+Saint Lucia|NO|0|90|0|90
+Vatican|NO|0|90|0|90
+Sao Tome and Principe|SI|25|30|58|60
+Senegal|SI|25|30|58|60
+Serbia|NO|0|90|0|90
+Seychelles|SI|0|90|0|90
+Sierra Leone|SI|50|30|-|-
+Singapore|NO|0|30|0|30
+Syria|SI|80|90|153|90
+Somalia|SI|50|30|-|-
+Sri Lanka|SI|30|90|30|90
+South Africa|NO|0|90|-|-
+Sudan|SI|35|90|78|90
+South Sudan|SI|35|90|78|90
+Sweden|NO|0|90|0|90
+Switzerland|NO|0|90|0|90
+Suriname|NO|0|90|0|90
+Thailand|NO|0|90|0|90
+Taiwan|NO|0|90|0|90
+Tanzania|SI|50|90|108|90
+Tajikistan|SI|50|30|68|30
+Timor-Leste|SI|35|30|43|60
+Togo|SI|50|30|-|-
+Tonga|NO|0|90|0|90
+Trinidad and Tobago|NO|0|90|0|90
+Tunisia|SI|0|90|0|90
+Turkmenistan|SI|5|30|159|90
+Turkey|NO|0|90|0|90
+Tuvalu|SI|0|90|0|90
+Ukraine|NO|0|90|0|90
+Uganda|SI|50|90|108|90
+Uruguay|NO|0|90|0|90
+Uzbekistan|SI|60|90|88|90
+Vanuatu|SI|23|30|31|30
+Venezuela|SI|50|90|-|-
+Vietnam|NO|0|90|0|90
+Yemen|SI|80|60|-|-
+Zambia|SI|50|90|88|90
+Zimbabwe|SI|16|90|32|90"""
+CL_PA = ("Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru).")
+CL_FOOT = {
+ **{n: CL_PA for n in ("Belarus;Botswana;Brunei;Burkina Faso;Cambodia;Ivory Coast;Cuba;Dominica;Gabon;Ghana;Marshall Islands;Solomon Islands;"
+                        "Kiribati;Laos;Madagascar;Malawi;Maldives;Micronesia;Nauru;Palau;Papua New Guinea;Samoa;Seychelles;Timor-Leste;"
+                        "Tuvalu;Vanuatu;Zambia;Zimbabwe").split(";")},
+ "China": "Exempt from the visa if you hold a US or Canadian visa (any type except C/transit) or a US Green Card, valid at least 6 more months.",
+ "India": "Exempt from the visa if you hold a US visa (except C) or a US Green Card, valid at least 6 more months.",
+ "Dominican Republic": "Exempt from the visa if you hold a US visa (except C) or a US Green Card, valid at least 6 more months.",
+}
+CL_FREE_C = ["Passport valid for the whole stay", "Tourism, business or visits only (permanencia transitoria); no paid work"]
+
+
+def cl_rule(name, visa, fs, ss, fm, sm):
+    if visa == "NO":
+        stay = int(ss)
+        r = {"status": "visa_free", "max_stay_days": stay, "stay_rule": f"Up to {stay} days as a visitor (permanencia transitoria)",
+             "conditions": CL_FREE_C}
+        if name == "Indonesia":
+            r["notes"] = "The exemption covers one entry of up to 60 days; a multiple-entry visa costs USD 123."
+        if name == "Australia":
+            r["notes"] = "No visa needed since 17 September 2025."
+        return r
+    fee = "Free" if fs == "0" else f"USD {fs}"
+    fee += f" single entry (up to {ss} days)"
+    if fm != "-":
+        fee += "; " + ("free" if fm == "0" else f"USD {fm}") + f" multiple entry (up to {sm} days)"
+    r = {"status": "visa_required", "max_stay_days": int(ss), "stay_rule": f"Up to {ss} days on a single-entry visa",
+         "authorization": {"name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+                           "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa", "fee": fee,
+                           "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+                           "steps": ["Apply on the Minrel consular services platform with your passport and the documents it asks for",
+                                     "Pay the fee for your nationality and wait for the consulate's decision",
+                                     "Enter Chile while the visa is valid; border officials may still refuse entry"]}}
+    if name in CL_FOOT:
+        r["notes"] = CL_FOOT[name]
+    return r
+
+
+CL_GROUPS = []
+for line in CL_TABLE.splitlines():
+    n, *cols = line.split("|")
+    p = L(n)
+    if p:
+        CL_GROUPS.append({"passports": p, "rule": cl_rule(n, *cols)})
+save("CL", {
+ "source_name": "Ministry of Foreign Affairs of Chile — table of visitor visa (permanencia transitoria) requirements and fees, corrected 6 Mar 2026",
+ "source_url": CL_URL,
+ "summary": "About 95 nationalities visit Chile without a visa, mostly for up to 90 days (30 for Malaysia, Singapore, Macao and Belize, 60 for Indonesia). Everyone else needs a visitor visa from a Chilean consulate, applied for online; fees run from free to USD 200 depending on nationality. Some nationalities are exempt with a US visa or Pacific Alliance residence.",
+ "default": None,
+ "groups": CL_GROUPS})
+
+# ---------------- Ecuador (Ministry of Foreign Affairs and Human Mobility — list of countries whose citizens need a visa to enter
+# Ecuador, read 4 Dec 2026): everyone else enters as a tourist without a visa. The stay length isn't stated on that page, and
+# the procedure pages at gob.ec were unreachable, so it's left out.
+EC_URL = "https://www.cancilleria.gob.ec/2020/06/30/lista-de-paises-que-deben-presentar-visa-al-ingresar-al-ecuador/"
+EC_VISA = L("Afghanistan;Angola;Bangladesh;Cameroon;Cuba;Egypt;Eritrea;Ethiopia;Philippines;Gambia;Ghana;Guinea;Kenya;India;Iraq;Iran;Libya;"
+            "Nigeria;Pakistan;Nepal;DR Congo;North Korea;Senegal;Syria;Sri Lanka;Somalia;Venezuela;Vietnam;Yemen;Haiti;Republic of the Congo;"
+            "Mali;Ivory Coast;Myanmar;Uzbekistan;Tajikistan;Albania;Chad;Guinea-Bissau;Kyrgyzstan;Mauritania;Sierra Leone;Sudan;South Sudan;China")
+EC_V = {"status": "visa_required", "stay_rule": "As granted on the visa",
+        "authorization": {"name": "Ecuador tourist visa", "url": EC_URL,
+                          "where": "Apply to an Ecuadorian consulate (Ministry of Foreign Affairs and Human Mobility) before travelling"}}
+save("EC", {
+ "source_name": "Ministry of Foreign Affairs and Human Mobility, Ecuador — list of countries whose citizens must present a visa to enter Ecuador",
+ "source_url": EC_URL,
+ "summary": "Citizens of 45 countries (including China, India, Cuba, Venezuela and much of Africa and South Asia) need a visa before travelling to Ecuador. Everyone else enters as a tourist without a visa.",
+ "default": {"status": "visa_free", "max_stay_days": None, "stay_rule": "Tourist stay as granted at entry",
+             "notes": "The ministry's list doesn't state the stay; ask the border officer or an Ecuadorian consulate how long you may stay."},
+ "groups": [
+  {"passports": [p for p in EC_VISA if p != "HT"], "rule": EC_V},
+  {"passports": L("Haiti"), "rule": EC_V | {"notes": "Haitian citizens must also complete a tourist registration before travelling."}},
+ ]})
+
+# ---------------- Morocco, in part (Ministry of Foreign Affairs — consular portal, list of countries whose citizens are exempt from
+# the entry visa, read 4 Dec 2026). Only the listed nationalities are set; the e-visa checker at acces-maroc.ma couldn't be read
+# in bulk, so everyone else keeps the dataset value.
+MA_URL = "https://www.consulat.ma/fr/liste-des-pays-dont-les-ressortissants-sont-dispenses-du-visa-dentree-au-maroc"
+MA_FREE = {"status": "visa_free", "max_stay_days": None, "stay_rule": "Visa-exempt; stay as granted at entry",
+           "conditions": ["Passport valid longer than the stay"]}
+MA_AEVM = {"status": "eta", "max_stay_days": None, "stay_rule": "As granted with the AEVM",
+           "authorization": {"name": "Electronic Travel Authorisation for Morocco (AEVM)", "url": "https://www.acces-maroc.ma/",
+                             "steps": ["Apply online at acces-maroc.ma before travelling", "Travel with the authorisation and your passport"]},
+           "notes": "Visa-exempt, but an AEVM is required before travel."}
+save("MA", {
+ "source_name": "Ministry of Foreign Affairs of Morocco (consular portal) — countries whose citizens are exempt from the entry visa",
+ "source_url": MA_URL,
+ "summary": "Citizens of about 70 countries, including the EU, UK, US, Canada, Australia, Japan, China, Russia, Brazil and the Gulf states, enter Morocco without a visa. Malian, Congolese (Brazzaville) and Guinean citizens need an AEVM online first. Other nationalities are not confirmed here: many can apply for Morocco's e-visa at acces-maroc.ma.",
+ "default": None,
+ "groups": [
+  {"passports": L("Algeria;Liechtenstein;Germany;Lithuania;Austria;Luxembourg;Australia;Macao;Saudi Arabia;Argentina;Belgium;Bahrain;Malta;Brazil;Mexico;"
+                  "Bulgaria;Niger;Burkina Faso;Norway;Ivory Coast;New Zealand;Canada;Oman;Chile;Portugal;China;Netherlands;Cyprus;Philippines;Colombia;Peru;"
+                  "Poland;South Korea;Croatia;Qatar;Denmark;Romania;Russia;United Arab Emirates;San Marino;Spain;Andorra;Senegal;Estonia;Singapore;United States;"
+                  "Switzerland;Finland;Slovenia;France;Monaco;Slovakia;Gabon;Sweden;United Kingdom;Czech Republic;Greece;Tunisia;Turkey;Iceland;Togo;Italy;"
+                  "Ireland;Indonesia;Japan;Kuwait;Latvia"), "rule": MA_FREE},
+  {"passports": L("Malaysia;Hungary"), "rule": MA_FREE | {"max_stay_days": 90, "stay_rule": "Up to 90 days"}},
+  {"passports": L("Maldives;Hong Kong"), "rule": MA_FREE | {"max_stay_days": 30, "stay_rule": "Up to 30 days"}},
+  {"passports": L("Dominican Republic"), "rule": MA_FREE | {"max_stay_days": 60, "stay_rule": "60 days, renewable once for the same period within a year"}},
+  {"passports": L("Mali;Republic of the Congo;Guinea"), "rule": MA_AEVM},
+ ]})
+
+# ---------------- Bosnia and Herzegovina (Ministry of Foreign Affairs — "Vize", one page per country, all 193 read 4 Dec 2026).
+# Pages that state no rule for ordinary passports (Russia, Georgia, Ukraine, Vanuatu; Turkey has no page) keep the dataset value.
+BA_URL = "https://www.mvp.gov.ba/bs/vize"
+BA_FREE = {"status": "visa_free", "max_stay_days": 90, "stay_rule": "Up to 90 days within 6 months (180 days) from the first entry",
+           "conditions": ["Valid passport"]}
+save("BA", {
+ "source_name": "Ministry of Foreign Affairs of Bosnia and Herzegovina — visa regime for foreign citizens, per country",
+ "source_url": BA_URL,
+ "summary": "Citizens of the EU, Schengen states, the UK, US, Canada, Australia, Japan, China, Israel, Qatar, Kuwait, the UAE and most of Latin America visit visa-free for up to 90 days in 6 months. About 100 nationalities, including India, Indonesia, Thailand, Saudi Arabia and most of Africa, need a visa from a Bosnian embassy.",
+ "default": None,
+ "groups": [
+  {"passports": L("Albania;Andorra;Antigua and Barbuda;Argentina;Australia;Austria;Azerbaijan;Barbados;Belgium;Brunei;Bulgaria;Montenegro;Czech Republic;Chile;"
+                  "Denmark;Dominica;Estonia;Finland;France;Greece;Grenada;Guatemala;Honduras;Croatia;Ireland;Iceland;Italy;Israel;Japan;Canada;Qatar;China;Cyprus;"
+                  "Kiribati;Colombia;South Korea;Costa Rica;Kuwait;Latvia;Liechtenstein;Lithuania;Luxembourg;Hungary;Malaysia;Malta;Marshall Islands;Mauritius;Mexico;"
+                  "Micronesia;Moldova;Monaco;Nicaragua;Netherlands;Norway;New Zealand;Germany;Palau;Panama;Paraguay;Peru;Poland;Portugal;Romania;El Salvador;Samoa;"
+                  "San Marino;Seychelles;Singapore;United States;North Macedonia;Slovakia;Slovenia;Solomon Islands;Serbia;Saint Lucia;Vatican;Saint Kitts and Nevis;"
+                  "Saint Vincent and the Grenadines;Spain;Switzerland;Sweden;Timor-Leste;Tonga;Trinidad and Tobago;Tuvalu;United Arab Emirates;United Kingdom;Uruguay;Venezuela"),
+   "rule": BA_FREE},
+  {"passports": L("Brazil"), "rule": BA_FREE | {"stay_rule": "Up to 90 days per stay, at most 180 days a year"}},
+  {"passports": L("Afghanistan;Algeria;Angola;Armenia;Bahamas;Bahrain;Bangladesh;Belize;Benin;Belarus;Botswana;Bolivia;Burkina Faso;Burundi;Bhutan;"
+                  "Central African Republic;Chad;Dominican Republic;Djibouti;Egypt;Ecuador;Equatorial Guinea;Eritrea;Ethiopia;Fiji;Philippines;Gabon;Gambia;Ghana;"
+                  "Guyana;Guinea;Guinea-Bissau;Haiti;India;Indonesia;Iraq;Iran;Jamaica;Yemen;Jordan;South Africa;Cambodia;Cameroon;Cape Verde;Kazakhstan;Kenya;"
+                  "Kyrgyzstan;Comoros;Republic of the Congo;DR Congo;North Korea;Cuba;Laos;Lesotho;Lebanon;Liberia;Libya;Madagascar;Malawi;Maldives;Mali;Morocco;"
+                  "Mauritania;Myanmar;Mongolia;Mozambique;Namibia;Nauru;Nepal;Niger;Nigeria;Ivory Coast;Oman;Pakistan;Palestine;Papua New Guinea;Rwanda;"
+                  "Sao Tome and Principe;Saudi Arabia;Senegal;Sierra Leone;Syria;Somalia;Sudan;Suriname;Eswatini;Sri Lanka;Tajikistan;Thailand;Tanzania;Togo;"
+                  "Tunisia;Turkmenistan;Uganda;Uzbekistan;Vietnam;Zambia;Zimbabwe"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visa",
+            "authorization": {"name": "Bosnia and Herzegovina visa", "url": BA_URL,
+                              "where": "Apply at an embassy or consulate of Bosnia and Herzegovina before travelling"}}},
+ ]})
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
