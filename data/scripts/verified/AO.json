@@ -1,0 +1,44 @@
+{
+ "destination": "AO",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Migration and Foreigners Service (SME), Angola — eVISA, visa waiver",
+ "source_url": "https://evisa.ao/",
+ "summary": "Citizens of South Africa, Botswana, Mauritius, Namibia, Mozambique, Portugal, France, Germany, the UK, Italy, Brazil, the US, Canada, Argentina, China, Japan, India and Australia, among others, need no visa for tourism: up to 30 days per entry and 90 days a year. Other nationalities are not covered here; the e-Visa is processed in 72 hours.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "ZA",
+    "BW",
+    "MU",
+    "NA",
+    "MZ",
+    "PT",
+    "FR",
+    "DE",
+    "GB",
+    "IT",
+    "BR",
+    "US",
+    "CA",
+    "AR",
+    "CN",
+    "JP",
+    "IN",
+    "AU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days per entry, 90 days a year (tourism)",
+    "conditions": [
+     "Passport valid at least 6 months with blank pages",
+     "Yellow fever vaccination certificate",
+     "Return ticket and accommodation booking",
+     "Proof of funds"
+    ]
+   }
+  }
+ ]
+}

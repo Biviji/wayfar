@@ -1,0 +1,59 @@
+{
+ "destination": "GN",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Guinea (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Guinea",
+ "summary": "ECOWAS citizens and those of Algeria, Egypt, Morocco, Namibia, Rwanda and Tunisia need no visa (Singapore 30 days). Everyone else applies for an e-Visa, or a visa at a Guinean mission.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the e-Visa",
+  "authorization": {
+   "name": "Guinea e-Visa"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BJ",
+    "BF",
+    "CV",
+    "CI",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "LR",
+    "ML",
+    "NE",
+    "NG",
+    "SN",
+    "SL",
+    "TG",
+    "DZ",
+    "EG",
+    "MA",
+    "NA",
+    "RW",
+    "TN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed"
+   }
+  },
+  {
+   "passports": [
+    "SG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  }
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "destination": "UY",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministerio del Interior, Uruguay — Régimen de visas de admisión (19 Aug 2025)",
+ "source_url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision",
+ "summary": "The Americas, Europe and many other states need no visa for up to 90 days. About 110 nationalities need a consular visa with prior authorisation; holders of some US, Canadian, UK or Schengen visas are exempt (China, India, the Dominican Republic).",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "DE",
+    "AD",
+    "AR",
+    "AM",
+    "AU",
+    "AT",
+    "BS",
+    "BB",
+    "BE",
+    "BZ",
+    "BO",
+    "BR",
+    "BG",
+    "CA",
+    "CZ",
+    "CL",
+    "CY",
+    "CO",
+    "CR",
+    "HR",
+    "DK",
+    "EC",
+    "SV",
+    "AE",
+    "SK",
+    "SI",
+    "ES",
+    "US",
+    "EE",
+    "FI",
+    "FR",
+    "GE",
+    "GR",
+    "GB",
+    "GD",
+    "GT",
+    "HN",
+    "HU",
+    "IE",
+    "IS",
+    "IL",
+    "IT",
+    "JM",
+    "JP",
+    "LI",
+    "LT",
+    "LU",
+    "MT",
+    "MX",
+    "MC",
+    "MN",
+    "ME",
+    "NI",
+    "NO",
+    "NZ",
+    "NL",
+    "PA",
+    "PY",
+    "PE",
+    "PL",
+    "PT",
+    "QA",
+    "RO",
+    "KN",
+    "SM",
+    "VA",
+    "RS",
+    "SC",
+    "SG",
+    "ZA",
+    "SE",
+    "CH",
+    "TT",
+    "TR",
+    "UA",
+    "VE",
+    "MY",
+    "MO",
+    "KR",
+    "DM",
+    "GY",
+    "LV",
+    "RU",
+    "VC"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "No visa needed for up to 90 days (longer stays or work need prior consultation)"
+   }
+  },
+  {
+   "passports": [
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "No visa needed for up to 90 days",
+    "notes": "Only on HKSAR passports (showing HKSAR or OVERSEAS); otherwise a visa is needed."
+   }
+  },
+  {
+   "passports": [
+    "CN"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Uruguayan consular visa (needs prior authorisation)",
+     "url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision",
+     "steps": [
+      "Apply at a Uruguayan consulate; the visa needs prior authorisation from Uruguay"
+     ]
+    },
+    "notes": "Not needed with a valid US, Canadian, UK or EU visa, if the first entry is through Carrasco airport, the port of Montevideo or Colonia, or Laguna del Sauce airport."
+   }
+  },
+  {
+   "passports": [
+    "IN"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Uruguayan consular visa (needs prior authorisation)",
+     "url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision",
+     "steps": [
+      "Apply at a Uruguayan consulate; the visa needs prior authorisation from Uruguay"
+     ]
+    },
+    "notes": "Not needed for chip passports with a valid US, Canadian, UK or Schengen visa, travelling for tourism, business or conferences, if the first entry is through Carrasco airport, the port of Montevideo or Colonia, or Laguna del Sauce airport."
+   }
+  },
+  {
+   "passports": [
+    "DO"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Uruguayan consular visa (needs prior authorisation)",
+     "url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision",
+     "steps": [
+      "Apply at a Uruguayan consulate; the visa needs prior authorisation from Uruguay"
+     ]
+    },
+    "notes": "Not needed with a US or UK visa valid at least 6 more months."
+   }
+  },
+  {
+   "passports": [
+    "TW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Uruguayan consular visa (needs prior authorisation)",
+     "url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision",
+     "steps": [
+      "Apply at a Uruguayan consulate; the visa needs prior authorisation from Uruguay"
+     ]
+    },
+    "notes": "A travel certificate is required (since 5 Dec 2018)."
+   }
+  },
+  {
+   "passports": [
+    "PS"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Uruguayan consular visa (needs prior authorisation)",
+     "url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision",
+     "steps": [
+      "Apply at a Uruguayan consulate; the visa needs prior authorisation from Uruguay"
+     ]
+    },
+    "notes": "Granted only after prior consultation."
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "AL",
+    "AG",
+    "SA",
+    "DZ",
+    "AZ",
+    "BH",
+    "BD",
+    "BY",
+    "BJ",
+    "BT",
+    "BA",
+    "BW",
+    "BN",
+    "BF",
+    "BI",
+    "CV",
+    "KH",
+    "CM",
+    "CF",
+    "TD",
+    "KM",
+    "CG",
+    "CD",
+    "KP",
+    "CI",
+    "CU",
+    "DJ",
+    "EG",
+    "ER",
+    "ET",
+    "FJ",
+    "PH",
+    "GA",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "GQ",
+    "HT",
+    "ID",
+    "IQ",
+    "IR",
+    "JO",
+    "KZ",
+    "KE",
+    "KI",
+    "KW",
+    "KG",
+    "LA",
+    "LS",
+    "LB",
+    "LR",
+    "LY",
+    "MK",
+    "MG",
+    "MW",
+    "MV",
+    "ML",
+    "MA",
+    "MH",
+    "MU",
+    "MR",
+    "FM",
+    "MD",
+    "MZ",
+    "MM",
+    "NA",
+    "NR",
+    "NP",
+    "NE",
+    "NG",
+    "OM",
+    "PW",
+    "PG",
+    "PK",
+    "RW",
+    "SB",
+    "WS",
+    "LC",
+    "ST",
+    "SN",
+    "SL",
+    "SY",
+    "SO",
+    "LK",
+    "SD",
+    "SR",
+    "SZ",
+    "TJ",
+    "TZ",
+    "TH",
+    "TG",
+    "TO",
+    "TN",
+    "TM",
+    "TV",
+    "UG",
+    "UZ",
+    "VU",
+    "VN",
+    "YE",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Uruguayan consular visa (needs prior authorisation)",
+     "url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision",
+     "steps": [
+      "Apply at a Uruguayan consulate; the visa needs prior authorisation from Uruguay"
+     ]
+    }
+   }
+  }
+ ]
+}

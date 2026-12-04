@@ -1,0 +1,106 @@
+{
+ "destination": "MZ",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "National Migration Service (SENAMI), Mozambique — e-Visa & eTA eligibility",
+ "source_url": "https://evisa.gov.mz/",
+ "summary": "Botswana, Kenya, Rwanda and Tanzania need no visa for 90 days; Angola, Cabo Verde, Eswatini, Lesotho, Malawi, Mauritius, Namibia, São Tomé and Príncipe, Seychelles, South Africa, Uganda, Zambia and Zimbabwe for 30 days. Citizens of 29 countries including the US, UK, Canada, China, Japan, Russia and much of Western Europe can stay up to 30 days on an eTA. Pakistan, Bangladesh, Ethiopia, Nigeria, Nepal and Somalia must apply at an embassy.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "BW",
+    "KE",
+    "RW",
+    "TZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "AO",
+    "CV",
+    "LS",
+    "MW",
+    "MU",
+    "NA",
+    "ST",
+    "SC",
+    "ZA",
+    "SZ",
+    "UG",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "BE",
+    "CA",
+    "CN",
+    "CI",
+    "DK",
+    "FI",
+    "FR",
+    "DE",
+    "GH",
+    "ID",
+    "IE",
+    "IL",
+    "IT",
+    "JP",
+    "NL",
+    "NO",
+    "PT",
+    "RU",
+    "SA",
+    "SN",
+    "SG",
+    "ES",
+    "KR",
+    "SE",
+    "CH",
+    "UA",
+    "AE",
+    "GB",
+    "US"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days (tourism or business)",
+    "authorization": {
+     "name": "Mozambique eTA",
+     "url": "https://mnzonline.vfsevisa.com/moz/en/login"
+    }
+   }
+  },
+  {
+   "passports": [
+    "PK",
+    "BD",
+    "ET",
+    "NG",
+    "NP",
+    "SO"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Mozambique visa",
+     "where": "Apply at the nearest Mozambican embassy (not available on the e-Visa portal)"
+    }
+   }
+  }
+ ]
+}

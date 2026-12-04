@@ -1,0 +1,79 @@
+{
+ "destination": "ML",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Mali (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Mali",
+ "summary": "ECOWAS citizens, Burkina Faso and Niger need no visa; Algeria, Chad, Mauritania, Morocco and Tunisia 3 months; the UAE 90 days; Indonesia and Macao 30 days; Hong Kong 14 days. Everyone else needs a visa from a Malian mission.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Mali visa",
+   "where": "Apply at a Malian diplomatic mission"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BJ",
+    "BF",
+    "CV",
+    "CI",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "LR",
+    "ML",
+    "NE",
+    "NG",
+    "SN",
+    "SL",
+    "TG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed"
+   }
+  },
+  {
+   "passports": [
+    "DZ",
+    "TD",
+    "MR",
+    "MA",
+    "TN",
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 3 months"
+   }
+  },
+  {
+   "passports": [
+    "ID",
+    "MO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days"
+   }
+  }
+ ]
+}

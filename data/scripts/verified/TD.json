@@ -1,0 +1,48 @@
+{
+ "destination": "TD",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Directorate of Immigration and Emigration, Chad — e-Visa portal (exempt countries; new visa rules of 11 May 2026)",
+ "source_url": "https://www.evisa.td/articles/8/nouvelles-tarifications-des-visas-en-republique-du-tchad",
+ "summary": "Citizens of 20 countries, mostly neighbours and West and Central African states (Benin, Burkina Faso, Cameroon, Congo, Côte d'Ivoire, Gabon, Equatorial Guinea, Mali, Mauritania, Niger, Nigeria, the Central African Republic, Rwanda, Senegal, Togo) plus Barbados, Dominica, Micronesia, Saint Vincent and the Grenadines and Suriname, need no visa. Everyone else applies for an e-Visa at evisa.td; since 21 May 2026 visas issued outside the platform are not valid for entry.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the e-Visa",
+  "authorization": {
+   "name": "Chad e-Visa",
+   "url": "https://www.evisa.td/"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BB",
+    "BJ",
+    "BF",
+    "CM",
+    "CG",
+    "CI",
+    "DM",
+    "GA",
+    "GQ",
+    "ML",
+    "MR",
+    "FM",
+    "NE",
+    "NG",
+    "CF",
+    "RW",
+    "VC",
+    "SN",
+    "SR",
+    "TG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed"
+   }
+  }
+ ]
+}

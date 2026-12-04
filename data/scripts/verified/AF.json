@@ -1,0 +1,23 @@
+{
+ "destination": "AF",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Foreign Affairs, Afghanistan — consular affairs: tourist visa",
+ "source_url": "https://mfa.gov.af/en/tourist-visa",
+ "summary": "Visitors need a tourist visa, issued on the purpose of travel with a valid passport and a hotel booking: USD 80, valid 3 months for a stay of one month.",
+ "default": {
+  "status": "visa_required",
+  "max_stay_days": 30,
+  "stay_rule": "One month (visa valid 3 months)",
+  "authorization": {
+   "name": "Afghanistan tourist visa",
+   "fee": "USD 80",
+   "where": "Apply at an Afghan mission",
+   "documents": [
+    "Valid passport",
+    "Hotel booking confirmation"
+   ]
+  }
+ },
+ "groups": []
+}

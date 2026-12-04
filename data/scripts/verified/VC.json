@@ -1,0 +1,101 @@
+{
+ "destination": "VC",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Saint Vincent and the Grenadines (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Saint_Vincent_and_the_Grenadines",
+ "summary": "OECS and nearby CARICOM neighbours move freely. The EU (except Ireland), EFTA, UK, US and several CARICOM states visit visa-free for 6 months; every other nationality for 3 months, except citizens of Afghanistan, Cameroon, China, the Dominican Republic, Haiti, Iran, Iraq, Lebanon, Nigeria, Palestine and Syria, who need a visa in advance (EC$200).",
+ "default": {
+  "status": "visa_free",
+  "max_stay_days": 90,
+  "stay_rule": "Up to 3 months (extendable for a fee)"
+ },
+ "groups": [
+  {
+   "passports": [
+    "AG",
+    "BB",
+    "BZ",
+    "DM",
+    "GD",
+    "KN",
+    "LC"
+   ],
+   "rule": {
+    "status": "free_movement",
+    "max_stay_days": null,
+    "stay_rule": "OECS/CARICOM freedom of movement"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "BS",
+    "GY",
+    "IS",
+    "JM",
+    "LI",
+    "NO",
+    "SR",
+    "CH",
+    "TT",
+    "GB",
+    "US"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 6 months"
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "CM",
+    "CN",
+    "DO",
+    "HT",
+    "IR",
+    "IQ",
+    "LB",
+    "NG",
+    "PS",
+    "SY"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Saint Vincent and the Grenadines visa",
+     "fee": "EC$200"
+    }
+   }
+  }
+ ]
+}

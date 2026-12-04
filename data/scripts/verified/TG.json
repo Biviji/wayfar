@@ -1,0 +1,100 @@
+{
+ "destination": "TG",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Togo (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Togo",
+ "summary": "Citizens of all African Union countries visit visa-free (ECOWAS and Morocco longer; others 30 days since 18 May 2026). Everyone else needs an e-Visa or a visa from a Togolese mission. All visitors complete an immigration form.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the e-Visa",
+  "authorization": {
+   "name": "Togo e-Visa"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BJ",
+    "BF",
+    "CV",
+    "CI",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "LR",
+    "ML",
+    "NE",
+    "NG",
+    "SN",
+    "SL",
+    "TG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "ECOWAS citizens: no visa needed"
+   }
+  },
+  {
+   "passports": [
+    "MA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "DZ",
+    "AO",
+    "BW",
+    "BI",
+    "CM",
+    "CF",
+    "TD",
+    "KM",
+    "CD",
+    "CG",
+    "DJ",
+    "EG",
+    "GQ",
+    "ER",
+    "SZ",
+    "ET",
+    "GA",
+    "KE",
+    "LS",
+    "LY",
+    "MG",
+    "MW",
+    "MR",
+    "MU",
+    "MZ",
+    "NA",
+    "RW",
+    "ST",
+    "SC",
+    "SO",
+    "ZA",
+    "SS",
+    "SD",
+    "TZ",
+    "TN",
+    "UG",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  }
+ ]
+}

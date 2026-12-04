@@ -1,0 +1,170 @@
+{
+ "destination": "KG",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Kyrgyzstan (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Kyrgyzstan",
+ "summary": "Gulf citizens visit visa-free for 180 days in 360; Russia, Kazakhstan, Belarus, Armenia, Ukraine, Turkey, Serbia and Mongolia 90 in 180; other CIS states 60 in 120; the EU, UK, US, Canada, Australia, Japan, South Korea and others 30 in 60. Everyone else can get an e-Visa; Kosovar citizens are refused entry.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": 60,
+  "stay_rule": "30 or 60 days",
+  "authorization": {
+   "name": "Kyrgyzstan e-Visa",
+   "notes": "Arrive via Manas or Osh airport or the designated land crossings."
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BH",
+    "KW",
+    "OM",
+    "QA",
+    "SA",
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 180 days within any 360 days"
+   }
+  },
+  {
+   "passports": [
+    "AM",
+    "BY",
+    "KZ",
+    "MN",
+    "RU",
+    "RS",
+    "TR",
+    "UA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within any 180 days"
+   }
+  },
+  {
+   "passports": [
+    "AZ",
+    "GE",
+    "MD",
+    "TJ",
+    "UZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days within any 120 days"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AL",
+    "AD",
+    "AR",
+    "AU",
+    "BA",
+    "BR",
+    "BN",
+    "CA",
+    "CL",
+    "IS",
+    "IL",
+    "JP",
+    "LI",
+    "MK",
+    "MX",
+    "MC",
+    "ME",
+    "NZ",
+    "NO",
+    "SM",
+    "SG",
+    "KR",
+    "CH",
+    "TH",
+    "GB",
+    "US",
+    "VA",
+    "VN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days within any 60 days"
+   }
+  },
+  {
+   "passports": [
+    "HK",
+    "MO",
+    "MY",
+    "MV"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "ID",
+    "PH",
+    "ZA",
+    "VE"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 30,
+    "stay_rule": "1 month",
+    "authorization": {
+     "name": "Visa on arrival at Manas airport"
+    },
+    "notes": "An e-Visa is also available."
+   }
+  },
+  {
+   "passports": [
+    "XK"
+   ],
+   "rule": {
+    "status": "no_admission",
+    "max_stay_days": null,
+    "stay_rule": "Entry and transit refused"
+   }
+  }
+ ]
+}

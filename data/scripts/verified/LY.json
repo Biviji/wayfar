@@ -1,0 +1,73 @@
+{
+ "destination": "LY",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Libya (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Libya",
+ "summary": "Algerian, Mauritanian and Tunisian citizens visit visa-free for 3 months and Malaysians for 30 days (landing at Mitiga or Misurata); some Egyptian and Turkish citizens by age and sex. Everyone else needs a tourist e-Visa (USD 63, 30 days) arranged through a sponsor, and tourists must travel with a tourist police escort. Several nationalities face admission restrictions.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": 30,
+  "stay_rule": "Up to 30 days (e-Visa valid 90 days)",
+  "authorization": {
+   "name": "Libya e-Visa (through a sponsor)",
+   "fee": "USD 63"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "DZ",
+    "MR",
+    "TN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 3 months"
+   }
+  },
+  {
+   "passports": [
+    "MY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days",
+    "notes": "Land only at Tripoli Mitiga or Misurata; a security letter may be needed."
+   }
+  },
+  {
+   "passports": [
+    "EG"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": null,
+    "stay_rule": "As granted on the e-Visa",
+    "authorization": {
+     "name": "Libya e-Visa (through a sponsor)",
+     "fee": "USD 63"
+    },
+    "notes": "Visa-free for 3 months for males under 18 or over 45 and all females."
+   }
+  },
+  {
+   "passports": [
+    "TR"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": null,
+    "stay_rule": "As granted on the e-Visa",
+    "authorization": {
+     "name": "Libya e-Visa (through a sponsor)",
+     "fee": "USD 63"
+    },
+    "notes": "Visa-free for 3 months if under 16 or over 55."
+   }
+  }
+ ]
+}

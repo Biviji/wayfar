@@ -1,0 +1,190 @@
+{
+ "destination": "IR",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Iran (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Iran",
+ "summary": "Turkey visits visa-free for 90 days; Armenia, Oman and Syria 90 in 6 months; Georgia 45; Iraq 30; China, Hong Kong and Macao 21; Egypt 20; the Gulf states (except Oman), Japan, Brazil, Indonesia, Mexico, Singapore and about 20 others 15 days in 6 months; Azerbaijan, Kazakhstan, Malaysia and Russia 14 days. Most others need an e-Visa; US, UK, Canadian, Colombian, Afghan, Bangladeshi, Jordanian, Pakistani and Somali citizens must apply at an embassy (Americans, Britons and Canadians only on a guided tour).",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the e-Visa",
+  "authorization": {
+   "name": "Iran e-Visa",
+   "notes": "Passport must be valid 6 months beyond the stay."
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "TR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "AM",
+    "OM",
+    "SY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within any 6 months"
+   }
+  },
+  {
+   "passports": [
+    "GE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 45,
+    "stay_rule": "Up to 45 days"
+   }
+  },
+  {
+   "passports": [
+    "IQ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "TJ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days within any 90 days"
+   }
+  },
+  {
+   "passports": [
+    "CN",
+    "HK",
+    "MO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 21,
+    "stay_rule": "Up to 21 days"
+   }
+  },
+  {
+   "passports": [
+    "EG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 20,
+    "stay_rule": "Up to 20 days"
+   }
+  },
+  {
+   "passports": [
+    "VE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 15,
+    "stay_rule": "Up to 15 days"
+   }
+  },
+  {
+   "passports": [
+    "BH",
+    "KW",
+    "QA",
+    "SA",
+    "AE",
+    "BY",
+    "BA",
+    "BR",
+    "BN",
+    "KH",
+    "HR",
+    "CU",
+    "ID",
+    "JP",
+    "KG",
+    "MR",
+    "MU",
+    "MX",
+    "PE",
+    "RS",
+    "SC",
+    "SG",
+    "TZ",
+    "TN",
+    "UZ",
+    "VN",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 15,
+    "stay_rule": "Up to 15 days within any 6 months"
+   }
+  },
+  {
+   "passports": [
+    "AZ",
+    "KZ",
+    "MY",
+    "RU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days"
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "BD",
+    "CO",
+    "JO",
+    "PK",
+    "SO"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Iran visa",
+     "where": "Apply in advance at an Iranian embassy or consulate (not eligible for the e-Visa)"
+    }
+   }
+  },
+  {
+   "passports": [
+    "CA",
+    "GB",
+    "US"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Iran visa",
+     "where": "Apply in advance at an Iranian mission; tourists must travel on a guided tour (about 8 weeks)"
+    }
+   }
+  }
+ ],
+ "keep_dataset": [
+  "LB",
+  "IN"
+ ]
+}

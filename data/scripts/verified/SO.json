@@ -1,0 +1,22 @@
+{
+ "destination": "SO",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Immigration and Citizenship Agency, Somalia — e-Visa / ETAS (from 1 Sep 2025)",
+ "source_url": "https://www.immigration.gov.so/news/somalia-launches-e-visa-etas-system",
+ "summary": "Since 1 September 2025 all foreign nationals must apply online for their entry authorisation (e-Visa / ETAS) at etas.gov.so before travelling, and show the approval on arrival. Passports must be valid at least 6 months.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the authorisation",
+  "authorization": {
+   "name": "Somalia e-Visa / ETAS",
+   "url": "https://etas.gov.so/",
+   "notes": "Apply only on the official portal; keep a copy of the approval for arrival."
+  },
+  "conditions": [
+   "Passport valid at least 6 months"
+  ]
+ },
+ "groups": []
+}

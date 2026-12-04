@@ -1,0 +1,18 @@
+{
+ "destination": "DO",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Foreign Affairs (MIREX), Dominican Republic — frequently asked questions (Embassy in the USA)",
+ "source_url": "https://usa.mirex.gob.do/preguntas-frecuentes/",
+ "summary": "Every traveller entering or leaving must fill in the free e-Ticket (migration and customs form). The tourist card is included in the air ticket; a return ticket is required. Holders of a valid US, Canadian, UK or Schengen visa or residence need no extra visa. Who else needs a visa is not confirmed here.",
+ "default": null,
+ "forms_all": [
+  {
+   "name": "Dominican Republic e-Ticket (migration and customs form)",
+   "url": "https://eticket.migracion.gob.do/",
+   "when": "Before passing migration on arrival and on departure; one person may file for up to 7 relatives",
+   "fee": "Free"
+  }
+ ],
+ "groups": []
+}

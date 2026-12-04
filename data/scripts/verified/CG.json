@@ -1,0 +1,59 @@
+{
+ "destination": "CG",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of the Republic of the Congo (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_the_Republic_of_the_Congo",
+ "summary": "CEMAC neighbours and São Tomé and Príncipe visit visa-free for 90 days (with a biometric passport); all African Union citizens are due to be visa-free from 1 January 2027. Benin, Burkina Faso, Côte d'Ivoire, Mauritania, Morocco, Niger, Rwanda, Senegal, Togo and the UAE can get a visa on arrival. Everyone else needs a visa from a Congolese mission.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Republic of the Congo visa",
+   "where": "Apply at a Congolese diplomatic mission (applications can be started online)"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "CM",
+    "CF",
+    "TD",
+    "GQ",
+    "GA",
+    "ST"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days",
+    "conditions": [
+     "Biometric passport"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BJ",
+    "BF",
+    "CI",
+    "MR",
+    "MA",
+    "NE",
+    "RW",
+    "SN",
+    "TG",
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": null,
+    "stay_rule": "As granted",
+    "authorization": {
+     "name": "Republic of the Congo visa on arrival"
+    }
+   }
+  }
+ ]
+}

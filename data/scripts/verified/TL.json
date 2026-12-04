@@ -1,0 +1,78 @@
+{
+ "destination": "TL",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Migration Service (Serviço de Migração), Timor-Leste — visa exemptions and tourist visa",
+ "source_url": "https://migracao.gov.tl/wp/visa-exemptions/",
+ "summary": "Citizens of the Schengen states need no visa for 90 days in any 180 (the UK and Ireland are not included); Indonesia, Malaysia, Singapore and Thailand for 30 days. Everyone else gets a 30-day single-entry tourist visa on arrival (USD 30 cash), extendable once for 30 days (USD 40).",
+ "default": {
+  "status": "visa_on_arrival",
+  "max_stay_days": 30,
+  "stay_rule": "30 days, single entry; extendable once by 30 days (USD 40, in Dili)",
+  "source_url": "https://migracao.gov.tl/wp/tourist-visa/",
+  "authorization": {
+   "name": "Timor-Leste tourist visa",
+   "fee": "USD 30, cash",
+   "where": "On arrival at official border posts"
+  },
+  "conditions": [
+   "USD 100 per entry plus USD 50 per day of stay (or a sponsorship letter)"
+  ]
+ },
+ "groups": [
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "IS",
+    "LI",
+    "NO",
+    "CH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days in any 180 (not for paid work)"
+   }
+  },
+  {
+   "passports": [
+    "ID",
+    "MY",
+    "SG",
+    "TH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days for tourism",
+    "conditions": [
+     "Passport valid 6 months beyond entry"
+    ]
+   }
+  }
+ ]
+}

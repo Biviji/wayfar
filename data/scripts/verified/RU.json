@@ -1,0 +1,358 @@
+{
+ "destination": "RU",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Consular Department of the Ministry of Foreign Affairs of Russia — conditions of entry for foreign citizens (Nov 2026) and the e-visa portal",
+ "source_url": "https://www.kdmid.ru/cons/visas/conditions-of-entry-foreign-citizens-in-russian-federation/",
+ "summary": "CIS neighbours, Georgia and Abkhazia enter without a visa; most of Latin America, Israel, the Gulf states and South Africa for up to 90 days; China, Vietnam, Thailand and others for 30 days. Citizens of 64 states, including the EU, Japan, India and Turkey, can get a 30-day e-visa online. The US, UK, Canada, Australia and many others need a visa from a Russian consulate.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "AZ",
+    "AM",
+    "BY",
+    "GE",
+    "KZ",
+    "KG",
+    "MD",
+    "TJ",
+    "UZ",
+    "UA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed; the consular table gives no stay limit"
+   }
+  },
+  {
+   "passports": [
+    "AD",
+    "AG",
+    "AR",
+    "BZ",
+    "BO",
+    "BR",
+    "VU",
+    "VE",
+    "GY",
+    "GT",
+    "HN",
+    "GD",
+    "DM",
+    "IL",
+    "QA",
+    "CO",
+    "CR",
+    "CU",
+    "NI",
+    "AE",
+    "PA",
+    "PY",
+    "PE",
+    "SV",
+    "SA",
+    "VC",
+    "KN",
+    "SR",
+    "UY",
+    "FJ",
+    "CL",
+    "EC",
+    "ZA",
+    "JM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days without a visa"
+   }
+  },
+  {
+   "passports": [
+    "MU",
+    "WS",
+    "KR",
+    "DJ",
+    "CV"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days without a visa"
+   }
+  },
+  {
+   "passports": [
+    "LA",
+    "MN",
+    "PW",
+    "SC",
+    "BW",
+    "TH",
+    "ME",
+    "JO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days without a visa"
+   }
+  },
+  {
+   "passports": [
+    "BA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days in any 60"
+   }
+  },
+  {
+   "passports": [
+    "RS"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days; biometric passports only"
+   }
+  },
+  {
+   "passports": [
+    "OM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days per visit, at most 90 days a calendar year",
+    "notes": "Can also enter on the e-visa for up to 30 days."
+   }
+  },
+  {
+   "passports": [
+    "MM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days without a visa",
+    "notes": "Can also enter on the e-visa for up to 30 days."
+   }
+  },
+  {
+   "passports": [
+    "CN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, until 31 Dec 2027",
+    "notes": "Can also enter on the e-visa for up to 30 days."
+   }
+  },
+  {
+   "passports": [
+    "VN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, until 15 Oct 2027",
+    "notes": "Can also enter on the e-visa for up to 30 days."
+   }
+  },
+  {
+   "passports": [
+    "BN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days without a visa"
+   }
+  },
+  {
+   "passports": [
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days for permanent residents with an HKSAR passport"
+   }
+  },
+  {
+   "passports": [
+    "MO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days for permanent residents with a Macao SAR passport"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BB",
+    "BH",
+    "BE",
+    "BG",
+    "BT",
+    "VA",
+    "HU",
+    "DE",
+    "GR",
+    "DK",
+    "ZW",
+    "IN",
+    "ID",
+    "IR",
+    "IE",
+    "IS",
+    "ES",
+    "IT",
+    "KH",
+    "KE",
+    "CY",
+    "TW",
+    "KP",
+    "KW",
+    "LV",
+    "LT",
+    "LI",
+    "LU",
+    "MK",
+    "MY",
+    "MT",
+    "MX",
+    "MC",
+    "NL",
+    "NO",
+    "PG",
+    "PL",
+    "PT",
+    "RO",
+    "SM",
+    "LC",
+    "SG",
+    "SK",
+    "SI",
+    "TO",
+    "TT",
+    "TR",
+    "TM",
+    "PH",
+    "FI",
+    "FR",
+    "HR",
+    "CZ",
+    "CH",
+    "SE",
+    "SZ",
+    "EE",
+    "JP"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 30,
+    "stay_rule": "Single entry, valid 120 days from issue, up to 30 days in Russia (since 23 Aug 2025)",
+    "authorization": {
+     "name": "Russian unified e-visa",
+     "url": "https://electronic-visa.kdmid.ru/",
+     "processing": "4 calendar days (not counting the day you apply)",
+     "steps": [
+      "Fill in the application on electronic-visa.kdmid.ru (no invitation needed)",
+      "Pay the consular fee with a card issued outside Russia",
+      "Print or download the grant notice and show it to the airline and the border officer"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "AU",
+    "AL",
+    "DZ",
+    "AO",
+    "AF",
+    "BS",
+    "BD",
+    "BJ",
+    "BF",
+    "BI",
+    "GB",
+    "TL",
+    "GA",
+    "HT",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "GQ",
+    "EG",
+    "ZM",
+    "IQ",
+    "YE",
+    "CM",
+    "CA",
+    "KI",
+    "KM",
+    "CG",
+    "CD",
+    "CI",
+    "LS",
+    "LR",
+    "LB",
+    "LY",
+    "MR",
+    "MG",
+    "MW",
+    "ML",
+    "MV",
+    "MA",
+    "MH",
+    "FM",
+    "MZ",
+    "NP",
+    "NE",
+    "NG",
+    "NZ",
+    "PK",
+    "PS",
+    "RW",
+    "ST",
+    "SN",
+    "SY",
+    "US",
+    "SB",
+    "SO",
+    "SD",
+    "SS",
+    "SL",
+    "TZ",
+    "TG",
+    "TV",
+    "TN",
+    "UG",
+    "CF",
+    "TD",
+    "LK",
+    "ER",
+    "ET"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Russian visa",
+     "url": "https://visa.kdmid.ru/",
+     "where": "Fill in the form on visa.kdmid.ru and apply at a Russian consulate or visa centre"
+    }
+   }
+  }
+ ]
+}

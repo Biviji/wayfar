@@ -1,0 +1,82 @@
+{
+ "destination": "JO",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Interior of Jordan — restricted and non-restricted nationalities (updated 29 Nov 2026)",
+ "source_url": "https://moi.gov.jo/En/Pages/Restricted_and_Non_Restricted_Countries_Nationalities",
+ "summary": "53 restricted nationalities need prior approval before travelling. Non-restricted nationalities can get a visa on arrival (JOD 40, one month) at Queen Alia airport and the Sheikh Hussein bridge; it is waived with a Jordan Pass bought before arrival for stays of at least 2 nights.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "AF",
+    "IR",
+    "PG",
+    "PK",
+    "LK",
+    "PH",
+    "KH",
+    "LA",
+    "MN",
+    "MM",
+    "NP",
+    "IQ",
+    "YE",
+    "BD",
+    "ET",
+    "ER",
+    "CF",
+    "AO",
+    "UG",
+    "BW",
+    "BJ",
+    "BF",
+    "BI",
+    "TD",
+    "TZ",
+    "TG",
+    "DJ",
+    "CD",
+    "ZM",
+    "CI",
+    "SN",
+    "SL",
+    "SO",
+    "GA",
+    "GM",
+    "GH",
+    "GN",
+    "GQ",
+    "GW",
+    "CM",
+    "CG",
+    "LR",
+    "ML",
+    "MG",
+    "KM",
+    "MR",
+    "MZ",
+    "NA",
+    "NE",
+    "NG",
+    "SD",
+    "BZ",
+    "CU"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Jordanian visa with prior approval (Ministry of Interior e-visa)",
+     "url": "https://eservices.moi.gov.jo/MOI_EVISA/faces/Pages/Runnables/login.jsf",
+     "fee": "JOD 2 service fee per invited person, plus a JOD 1,000 financial guarantee",
+     "steps": [
+      "A host in Jordan or the traveller applies on the Ministry of Interior e-visa portal, from outside Jordan",
+      "An interview may be held at the nearest Jordanian embassy"
+     ]
+    },
+    "notes": "Restricted nationals cannot use the visa fee waiver of the Jordan Pass."
+   }
+  }
+ ]
+}

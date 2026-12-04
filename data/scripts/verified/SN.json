@@ -1,0 +1,89 @@
+{
+ "destination": "SN",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Foreign Affairs, Senegal — visiting Senegal",
+ "source_url": "https://www.diplomatie.gouv.sn/visiter-le-senegal",
+ "summary": "Citizens of most of West Africa, Kenya, Morocco, Tunisia, the EU states listed, the UK, the US, Canada, Brazil, China, India, Japan, South Korea, Malaysia, Singapore, Mauritius, Djibouti and the UAE need no visa for stays under 3 months. Everyone else needs a visa.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Senegal visa",
+   "where": "Apply at a Senegalese embassy or consulate"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BJ",
+    "BF",
+    "CV",
+    "CG",
+    "CI",
+    "GM",
+    "GH",
+    "GW",
+    "GN",
+    "KE",
+    "LR",
+    "ML",
+    "MA",
+    "MR",
+    "NE",
+    "NG",
+    "CF",
+    "SL",
+    "TG",
+    "TN",
+    "FR",
+    "DE",
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "HR",
+    "DK",
+    "ES",
+    "EE",
+    "FI",
+    "GR",
+    "HU",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "CZ",
+    "RO",
+    "GB",
+    "SK",
+    "SI",
+    "SE",
+    "BR",
+    "CA",
+    "CN",
+    "KR",
+    "DJ",
+    "AE",
+    "US",
+    "MU",
+    "IN",
+    "JP",
+    "MY",
+    "SG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Under 3 months",
+    "conditions": [
+     "Passport valid at least 6 months"
+    ]
+   }
+  }
+ ]
+}

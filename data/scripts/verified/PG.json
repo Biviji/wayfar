@@ -1,0 +1,143 @@
+{
+ "destination": "PG",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Papua New Guinea (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Papua_New_Guinea",
+ "summary": "Citizens of the EU, UK, US, Canada, Japan, New Zealand, Singapore and about 40 others can get a 60-day Easy Visitor Permit online (USD 50); Australia, India, Russia, South Africa and others a 30-day one. Many Pacific states, the UK, Canada, Japan and others can also get a visa on arrival at Port Moresby. Everyone else applies for an e-Visa.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the e-Visa",
+  "authorization": {
+   "name": "Papua New Guinea e-Visa"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AD",
+    "AR",
+    "BR",
+    "BN",
+    "CA",
+    "CL",
+    "EC",
+    "FJ",
+    "HK",
+    "IS",
+    "ID",
+    "IL",
+    "JP",
+    "KI",
+    "LI",
+    "MO",
+    "MY",
+    "MV",
+    "MH",
+    "MX",
+    "FM",
+    "MC",
+    "NR",
+    "NZ",
+    "NO",
+    "PW",
+    "PE",
+    "PH",
+    "WS",
+    "SM",
+    "SG",
+    "SB",
+    "KR",
+    "CH",
+    "TW",
+    "TH",
+    "TO",
+    "TV",
+    "GB",
+    "US",
+    "UY",
+    "VU",
+    "VA"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days (Easy Visitor Permit, not extendable)",
+    "authorization": {
+     "name": "PNG Easy Visitor Permit",
+     "fee": "USD 50"
+    }
+   }
+  },
+  {
+   "passports": [
+    "AG",
+    "AU",
+    "BS",
+    "BB",
+    "BZ",
+    "BW",
+    "DM",
+    "GD",
+    "GY",
+    "IN",
+    "JM",
+    "KE",
+    "LS",
+    "MU",
+    "NA",
+    "RU",
+    "RW",
+    "KN",
+    "LC",
+    "VC",
+    "SC",
+    "ZA",
+    "TT",
+    "VN",
+    "ZM"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days (Easy Visitor Permit, not extendable)",
+    "authorization": {
+     "name": "PNG Easy Visitor Permit",
+     "fee": "USD 50"
+    }
+   }
+  }
+ ],
+ "conditions": [
+  "Passport valid at least 6 months from arrival"
+ ]
+}

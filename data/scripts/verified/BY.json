@@ -1,0 +1,253 @@
+{
+ "destination": "BY",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Foreign Affairs of Belarus — visa-free travel (agreements; visa-free entry for citizens of European countries)",
+ "source_url": "https://mfa.gov.by/en/visa/freemove/general/",
+ "summary": "CIS neighbours enter without a visa under agreements, and about 35 more states for 15 to 183 days. Citizens of 38 European states may enter visa-free by road or rail for 30 days (Poland, Lithuania, Latvia 90) until the end of 2027. Others may use the 30-day airport regime or need a visa.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "AM",
+    "AZ",
+    "GE",
+    "KZ",
+    "KG",
+    "MD",
+    "RU",
+    "TJ",
+    "UA",
+    "UZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed (bilateral agreement); the MFA list gives no stay limit"
+   }
+  },
+  {
+   "passports": [
+    "AG",
+    "CU",
+    "EC",
+    "ID",
+    "LA",
+    "MM",
+    "OM",
+    "MY",
+    "QA",
+    "FM",
+    "KN",
+    "VC",
+    "RS",
+    "TR",
+    "VU",
+    "VN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days without a visa"
+   }
+  },
+  {
+   "passports": [
+    "AL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days per entry, at most 90 days a calendar year"
+   }
+  },
+  {
+   "passports": [
+    "CN",
+    "MO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days per entry, at most 90 days a calendar year"
+   }
+  },
+  {
+   "passports": [
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days per stay"
+   }
+  },
+  {
+   "passports": [
+    "BB"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 28,
+    "stay_rule": "Up to 28 days without a visa"
+   }
+  },
+  {
+   "passports": [
+    "DM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 21,
+    "stay_rule": "Up to 21 days for tourism",
+    "notes": "A return air ticket is required."
+   }
+  },
+  {
+   "passports": [
+    "IR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 15,
+    "stay_rule": "Up to 15 days without a visa"
+   }
+  },
+  {
+   "passports": [
+    "BR",
+    "CO",
+    "MN",
+    "NI",
+    "VE",
+    "HT",
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days without a visa"
+   }
+  },
+  {
+   "passports": [
+    "AR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 consecutive days from the first entry in a calendar year"
+   }
+  },
+  {
+   "passports": [
+    "IL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days in any 180"
+   }
+  },
+  {
+   "passports": [
+    "SC"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days without a visa",
+    "notes": "A return ticket and proof of funds are required."
+   }
+  },
+  {
+   "passports": [
+    "PA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 180 days without a visa"
+   }
+  },
+  {
+   "passports": [
+    "MX"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 180 days without a visa",
+    "notes": "Conditions apply (e.g. a valid visa or residence of Canada, the US, Japan, the UK or a Schengen state); the border decides."
+   }
+  },
+  {
+   "passports": [
+    "PE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 183,
+    "stay_rule": "Up to 183 days for tourism"
+   }
+  },
+  {
+   "passports": [
+    "PL",
+    "LT",
+    "LV"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days from entry (European visa-free regime)",
+    "notes": "Under the unilateral regime for European citizens: enter at any international road or rail crossing, as many times as you like until 31 Dec 2027, at most 90 days a calendar year. You may also transit through Belarusian airports to third countries, except Russia."
+   }
+  },
+  {
+   "passports": [
+    "AD",
+    "AT",
+    "BE",
+    "BA",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IS",
+    "IE",
+    "IT",
+    "LI",
+    "LU",
+    "MT",
+    "MC",
+    "MK",
+    "NL",
+    "NO",
+    "PT",
+    "RO",
+    "SM",
+    "SK",
+    "SI",
+    "ES",
+    "CH",
+    "SE",
+    "GB",
+    "VA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days from entry (European visa-free regime)",
+    "notes": "Under the unilateral regime for European citizens: enter at any international road or rail crossing, as many times as you like until 31 Dec 2027, at most 90 days a calendar year. You may also transit through Belarusian airports to third countries, except Russia."
+   }
+  }
+ ]
+}

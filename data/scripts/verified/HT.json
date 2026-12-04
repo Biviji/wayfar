@@ -1,0 +1,40 @@
+{
+ "destination": "HT",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Haiti (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Haiti",
+ "summary": "Most visitors need no visa for up to 3 months. Citizens of Colombia, Cuba, the Dominican Republic, Iran, Libya, Panama, Syria, Vietnam and Yemen need a visa arranged in advance.",
+ "default": {
+  "status": "visa_free",
+  "max_stay_days": 90,
+  "stay_rule": "Up to 3 months"
+ },
+ "groups": [
+  {
+   "passports": [
+    "CO",
+    "CU",
+    "DO",
+    "IR",
+    "LY",
+    "PA",
+    "SY",
+    "VN",
+    "YE"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Haiti visa",
+     "where": "Arrange before travel at a Haitian embassy or consulate"
+    }
+   }
+  }
+ ],
+ "keep_dataset": [
+  "XK"
+ ]
+}

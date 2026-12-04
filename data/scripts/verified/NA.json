@@ -1,0 +1,194 @@
+{
+ "destination": "NA",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Home Affairs, Immigration, Safety and Security, Namibia — fact sheet on visa on arrival requirements (18 Mar 2025)",
+ "source_url": "https://namibiaembassyusa.org/wp-content/uploads/2025/03/Fact-Sheet-Visa-Requirements-to-Namibia_18.03.25.pdf",
+ "summary": "Since 1 April 2025 citizens of countries that don't exempt Namibians need a visa, available online or on arrival: N$1,200 (about USD 70) for African and N$1,600 (about USD 90) for other countries. Citizens of 21 countries, including Botswana, South Africa, Kenya, Brazil, Russia, Malaysia and Indonesia, need no visa.",
+ "default": null,
+ "keep_dataset": [
+  "SG"
+ ],
+ "groups": [
+  {
+   "passports": [
+    "BJ",
+    "BF",
+    "BI",
+    "CV",
+    "CM",
+    "CF",
+    "TD",
+    "KM",
+    "CI",
+    "DJ",
+    "GQ",
+    "ER",
+    "GA",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "LR",
+    "MG",
+    "MR",
+    "NE",
+    "RW",
+    "ST",
+    "SL",
+    "TG",
+    "TN",
+    "UG"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": null,
+    "stay_rule": "As granted on the visa",
+    "conditions": [
+     "Passport valid at least 6 months with 3 blank pages",
+     "Return or onward ticket (if required)",
+     "Health or travel insurance",
+     "Hotel booking, invitation or itinerary",
+     "Proof of funds",
+     "Arrival form"
+    ],
+    "authorization": {
+     "name": "Namibia visa on arrival / e-Visa",
+     "url": "https://eservices.mhaiss.gov.na",
+     "fee": "N$1,200 (about USD 70)",
+     "steps": [
+      "Apply online on the MHAISS e-services portal: register, choose Visa on Arrival Application, attach a scan of your passport, pay by card, then print the e-Visa",
+      "Or apply on arrival: fill in the form (given on the flight or at the counter), hand in the documents and pay by card"
+     ],
+     "where": "Online before travel, or at Hosea Kutako and Walvis Bay airports and the main land borders"
+    }
+   }
+  },
+  {
+   "passports": [
+    "AR",
+    "AM",
+    "AU",
+    "AT",
+    "AZ",
+    "BY",
+    "BE",
+    "BG",
+    "CA",
+    "KH",
+    "CL",
+    "HR",
+    "CZ",
+    "DK",
+    "EC",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IS",
+    "IN",
+    "IE",
+    "IL",
+    "IT",
+    "JP",
+    "KZ",
+    "KG",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MX",
+    "MD",
+    "NL",
+    "NZ",
+    "NI",
+    "NO",
+    "PY",
+    "PE",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "KR",
+    "ES",
+    "SE",
+    "CH",
+    "TJ",
+    "TR",
+    "TM",
+    "UA",
+    "AE",
+    "GB",
+    "US",
+    "UY",
+    "UZ",
+    "VA",
+    "VE",
+    "VN"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": null,
+    "stay_rule": "As granted on the visa",
+    "conditions": [
+     "Passport valid at least 6 months with 3 blank pages",
+     "Return or onward ticket (if required)",
+     "Health or travel insurance",
+     "Hotel booking, invitation or itinerary",
+     "Proof of funds",
+     "Arrival form"
+    ],
+    "authorization": {
+     "name": "Namibia visa on arrival / e-Visa",
+     "url": "https://eservices.mhaiss.gov.na",
+     "fee": "N$1,600 (about USD 90)",
+     "steps": [
+      "Apply online on the MHAISS e-services portal: register, choose Visa on Arrival Application, attach a scan of your passport, pay by card, then print the e-Visa",
+      "Or apply on arrival: fill in the form (given on the flight or at the counter), hand in the documents and pay by card"
+     ],
+     "where": "Online before travel, or at Hosea Kutako and Walvis Bay airports and the main land borders"
+    }
+   }
+  },
+  {
+   "passports": [
+    "AO",
+    "BW",
+    "BR",
+    "CU",
+    "SZ",
+    "HK",
+    "ID",
+    "JM",
+    "KE",
+    "LS",
+    "MO",
+    "MW",
+    "MY",
+    "MU",
+    "MZ",
+    "RU",
+    "SC",
+    "ZA",
+    "TZ",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed; stay as granted on arrival",
+    "conditions": [
+     "Passport valid at least 6 months with 3 blank pages",
+     "Return or onward ticket (if required)",
+     "Health or travel insurance",
+     "Hotel booking, invitation or itinerary",
+     "Proof of funds",
+     "Arrival form"
+    ]
+   }
+  }
+ ]
+}

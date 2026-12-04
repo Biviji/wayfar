@@ -1,0 +1,374 @@
+{
+ "destination": "JM",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Passport, Immigration & Citizenship Agency (PICA), Jamaica — visa requirements country listing (updated 13 Mar 2025)",
+ "source_url": "http://embwashington.mfaft.gov.jm/pdf/Country-Listing-March-3-2025.pdf",
+ "summary": "Most Commonwealth citizens, the Americas' larger states and Western Europe need no visa (30 or 90 days; the USA 6 months). Some Eastern European and Central Asian nationalities need a US, Canadian, UK or Schengen visa and vaccination proof. Others need a visa before arrival or at the port of entry.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "BE",
+    "BR",
+    "CL",
+    "DK",
+    "FI",
+    "DE",
+    "IS",
+    "IL",
+    "IT",
+    "KR",
+    "LI",
+    "LU",
+    "MX",
+    "NL",
+    "NO",
+    "RU",
+    "SM",
+    "ES",
+    "SE",
+    "CH",
+    "TR",
+    "IE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days for tourism or short business"
+   }
+  },
+  {
+   "passports": [
+    "US"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 6 months"
+   }
+  },
+  {
+   "passports": [
+    "DO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 180 days for tourism, business or transit"
+   }
+  },
+  {
+   "passports": [
+    "AR",
+    "AT",
+    "CO",
+    "CR",
+    "CZ",
+    "EC",
+    "FR",
+    "GR",
+    "HU",
+    "JP",
+    "MC",
+    "PA",
+    "PL",
+    "PT",
+    "SK",
+    "UA",
+    "UY",
+    "VE",
+    "SV",
+    "GT"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days without a visa"
+   }
+  },
+  {
+   "passports": [
+    "CN",
+    "HK",
+    "MO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, for tourism only"
+   }
+  },
+  {
+   "passports": [
+    "AL",
+    "BY",
+    "BA",
+    "BG",
+    "HR",
+    "KZ",
+    "MK",
+    "MD",
+    "ME",
+    "RO",
+    "RS"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days as a tourist",
+    "conditions": [
+     "A valid USA, Canada, UK or Schengen visa",
+     "Proof of vaccination against measles, rubella and polio"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "EE",
+    "LV",
+    "LT",
+    "SI"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days as a tourist",
+    "conditions": [
+     "Proof of vaccination against measles, rubella and polio"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BO",
+    "PY",
+    "PE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days as a tourist",
+    "conditions": [
+     "Proof of vaccination against yellow fever"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "HN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days as a tourist",
+    "conditions": [
+     "A valid USA, Canada, UK or Schengen visa"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AG",
+    "AU",
+    "BS",
+    "BD",
+    "BB",
+    "BZ",
+    "BW",
+    "BN",
+    "CA",
+    "CY",
+    "DM",
+    "FJ",
+    "GM",
+    "GH",
+    "GD",
+    "GY",
+    "IN",
+    "KE",
+    "KI",
+    "LS",
+    "MW",
+    "MY",
+    "MT",
+    "MU",
+    "MZ",
+    "NA",
+    "NR",
+    "NZ",
+    "PG",
+    "KN",
+    "LC",
+    "VC",
+    "WS",
+    "SC",
+    "SL",
+    "SG",
+    "SB",
+    "ZA",
+    "SR",
+    "SZ",
+    "TO",
+    "TT",
+    "TV",
+    "UG",
+    "GB",
+    "TZ",
+    "VU",
+    "ZM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed; the officer sets the stay"
+   }
+  },
+  {
+   "passports": [
+    "AD",
+    "AM",
+    "AZ",
+    "GE",
+    "KG",
+    "TJ",
+    "TM",
+    "UZ"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "stay_rule": "Visa issued at the port of entry",
+    "authorization": {
+     "name": "Jamaican visa (issued at the port of entry)",
+     "url": "https://www.pica.gov.jm/immigration/entry-visa-requirements",
+     "steps": [
+      "Get the visa on arrival at the airport or seaport"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 90,
+    "stay_rule": "Visa at the port of entry, up to 90 days",
+    "authorization": {
+     "name": "Jamaican visa (issued at the port of entry)",
+     "url": "https://www.pica.gov.jm/immigration/entry-visa-requirements",
+     "steps": [
+      "Get the visa on arrival at the airport or seaport"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "XK",
+    "PS",
+    "TW"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "stay_rule": "Visa issued at the port of entry",
+    "authorization": {
+     "name": "Jamaican visa (issued at the port of entry)",
+     "url": "https://www.pica.gov.jm/immigration/entry-visa-requirements",
+     "steps": [
+      "Get the visa on arrival at the airport or seaport"
+     ]
+    },
+    "conditions": [
+     "An Affidavit of Identity, completed before travelling"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "DZ",
+    "AO",
+    "BH",
+    "BJ",
+    "BT",
+    "BF",
+    "BI",
+    "CM",
+    "KH",
+    "CV",
+    "CF",
+    "TD",
+    "KM",
+    "CD",
+    "CI",
+    "CU",
+    "DJ",
+    "EG",
+    "GQ",
+    "ER",
+    "ET",
+    "GA",
+    "GN",
+    "GW",
+    "HT",
+    "ID",
+    "IR",
+    "IQ",
+    "JO",
+    "KP",
+    "KW",
+    "LA",
+    "LB",
+    "LR",
+    "LY",
+    "MG",
+    "MV",
+    "ML",
+    "FM",
+    "MH",
+    "MR",
+    "MN",
+    "MA",
+    "MM",
+    "NP",
+    "NI",
+    "NE",
+    "NG",
+    "OM",
+    "PK",
+    "PW",
+    "PH",
+    "QA",
+    "RW",
+    "ST",
+    "SA",
+    "SN",
+    "SO",
+    "LK",
+    "SD",
+    "SS",
+    "SY",
+    "TH",
+    "TL",
+    "TG",
+    "TN",
+    "VN",
+    "YE",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Jamaican visa (issued before arrival)",
+     "url": "https://www.pica.gov.jm/immigration/entry-visa-requirements",
+     "steps": [
+      "Apply to PICA or a Jamaican embassy, consulate or British High Commission acting for Jamaica before travelling"
+     ]
+    }
+   }
+  }
+ ]
+}

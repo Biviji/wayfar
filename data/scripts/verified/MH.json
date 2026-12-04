@@ -1,0 +1,169 @@
+{
+ "destination": "MH",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of the Marshall Islands (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_the_Marshall_Islands",
+ "summary": "Citizens of the US, Micronesia and Palau need no visa; Taiwan 90 days; the EU and UK 90 days within 180. About 80 other nationalities, including Australia, Canada, Japan, India and New Zealand, get a free 90-day visa on arrival. Others need a visa in advance. Passports must be valid 6 months.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Marshall Islands visa",
+   "where": "Apply before travel"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "FM",
+    "PW",
+    "US"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed; no time limit"
+   }
+  },
+  {
+   "passports": [
+    "TW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "GB"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within any 180 days"
+   }
+  },
+  {
+   "passports": [
+    "AD",
+    "DZ",
+    "AR",
+    "AU",
+    "AZ",
+    "BB",
+    "BZ",
+    "BA",
+    "BR",
+    "BN",
+    "KH",
+    "CA",
+    "CV",
+    "CL",
+    "CO",
+    "CR",
+    "CU",
+    "DO",
+    "EC",
+    "EG",
+    "SV",
+    "SZ",
+    "FJ",
+    "GE",
+    "GT",
+    "HN",
+    "IS",
+    "IN",
+    "ID",
+    "IL",
+    "JP",
+    "KZ",
+    "KI",
+    "XK",
+    "KW",
+    "KG",
+    "LB",
+    "LI",
+    "MY",
+    "MV",
+    "MU",
+    "MX",
+    "MC",
+    "MN",
+    "MA",
+    "MM",
+    "NR",
+    "NZ",
+    "NI",
+    "MK",
+    "PG",
+    "PY",
+    "PE",
+    "PH",
+    "RU",
+    "KN",
+    "LC",
+    "VC",
+    "WS",
+    "SC",
+    "SG",
+    "SB",
+    "ZA",
+    "KR",
+    "CH",
+    "TJ",
+    "TH",
+    "TL",
+    "TO",
+    "TR",
+    "TM",
+    "TV",
+    "UA",
+    "AE",
+    "UY",
+    "VU",
+    "VA",
+    "VN"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days",
+    "authorization": {
+     "name": "Marshall Islands visa on arrival",
+     "fee": "Free"
+    }
+   }
+  }
+ ]
+}

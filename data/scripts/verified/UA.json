@@ -1,0 +1,331 @@
+{
+ "destination": "UA",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Foreign Affairs of Ukraine — entry regime for foreign citizens (as of 8 Jun 2023) and the e-Visa portal",
+ "source_url": "https://mfa.gov.ua/en/consular-affairs/entry-and-stay-foreigners-ukraine/entry-regime-ukraine-foreign-citizens",
+ "summary": "Europeans, the Americas' main partners, Japan, Korea, Australia, the Gulf states and most CIS neighbours visit visa-free, usually 90 days in 180. About 45 nationalities may apply for an e-Visa online; the rest apply on visa.mfa.gov.ua. Refugees and stateless persons always need a visa.",
+ "default": null,
+ "keep_dataset": [
+  "GB"
+ ],
+ "groups": [
+  {
+   "passports": [
+    "AL",
+    "AD",
+    "AG",
+    "AR",
+    "AM",
+    "AU",
+    "AT",
+    "AZ",
+    "BH",
+    "BY",
+    "BE",
+    "BG",
+    "CA",
+    "CL",
+    "CO",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "DM",
+    "EC",
+    "EE",
+    "FI",
+    "FR",
+    "GE",
+    "DE",
+    "GR",
+    "GD",
+    "HU",
+    "IS",
+    "IE",
+    "IT",
+    "JP",
+    "KZ",
+    "KW",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MT",
+    "MH",
+    "MD",
+    "MC",
+    "ME",
+    "NL",
+    "NZ",
+    "NO",
+    "OM",
+    "PA",
+    "PE",
+    "PL",
+    "PT",
+    "QA",
+    "RO",
+    "VC",
+    "SM",
+    "SA",
+    "RS",
+    "SK",
+    "SI",
+    "KR",
+    "ES",
+    "KN",
+    "SE",
+    "CH",
+    "TJ",
+    "TR",
+    "AE",
+    "US",
+    "UY",
+    "UZ",
+    "VA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days in any 180",
+    "notes": "Valid only with a passport of your country of citizenship; private and tourist trips."
+   }
+  },
+  {
+   "passports": [
+    "MN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days in any 180; business, tourist or private trips with supporting documents",
+    "notes": "Valid only with a passport of your country of citizenship; private and tourist trips."
+   }
+  },
+  {
+   "passports": [
+    "MK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days in any 180; biometric passports only",
+    "notes": "Valid only with a passport of your country of citizenship; private and tourist trips."
+   }
+  },
+  {
+   "passports": [
+    "PY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within 6 months from entry",
+    "notes": "Valid only with a passport of your country of citizenship; private and tourist trips."
+   }
+  },
+  {
+   "passports": [
+    "BR",
+    "IL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days",
+    "notes": "Valid only with a passport of your country of citizenship; private and tourist trips."
+   }
+  },
+  {
+   "passports": [
+    "KG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days from crossing the border",
+    "notes": "Valid only with a passport of your country of citizenship; private and tourist trips."
+   }
+  },
+  {
+   "passports": [
+    "BA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days in any 60",
+    "notes": "Valid only with a passport of your country of citizenship; private and tourist trips."
+   }
+  },
+  {
+   "passports": [
+    "BN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days",
+    "notes": "Valid only with a passport of your country of citizenship; private and tourist trips."
+   }
+  },
+  {
+   "passports": [
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days (longer stays: e-Visa)",
+    "notes": "Valid only with a passport of your country of citizenship; private and tourist trips."
+   }
+  },
+  {
+   "passports": [
+    "BS",
+    "BB",
+    "BZ",
+    "BT",
+    "BO",
+    "KH",
+    "CN",
+    "CR",
+    "DO",
+    "TL",
+    "SV",
+    "FJ",
+    "GT",
+    "HT",
+    "HN",
+    "IN",
+    "ID",
+    "JM",
+    "KI",
+    "LA",
+    "MY",
+    "MV",
+    "MU",
+    "MX",
+    "FM",
+    "MM",
+    "NR",
+    "NP",
+    "NI",
+    "PW",
+    "PH",
+    "LC",
+    "WS",
+    "SC",
+    "SG",
+    "SB",
+    "ZA",
+    "SR",
+    "TH",
+    "TT",
+    "TV",
+    "VU",
+    "MO",
+    "TW"
+   ],
+   "rule": {
+    "status": "evisa",
+    "stay_rule": "As granted on the e-Visa",
+    "authorization": {
+     "name": "Ukrainian e-Visa",
+     "url": "https://evisa.mfa.gov.ua/",
+     "steps": [
+      "Register on evisa.mfa.gov.ua and fill in the application",
+      "Submit at least 3 working days before the trip (1 working day for urgent processing)",
+      "Print the e-Visa and carry it with your passport"
+     ],
+     "processing": "3 working days (1 urgent)"
+    },
+    "notes": "A visa from an embassy or visa centre (visa.mfa.gov.ua) is the alternative."
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "DZ",
+    "AO",
+    "BD",
+    "BJ",
+    "BW",
+    "BF",
+    "BI",
+    "CM",
+    "CV",
+    "CF",
+    "TD",
+    "CG",
+    "CD",
+    "CU",
+    "DJ",
+    "EG",
+    "GQ",
+    "ER",
+    "ET",
+    "GA",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "GY",
+    "IR",
+    "CI",
+    "JO",
+    "KE",
+    "LB",
+    "LS",
+    "LR",
+    "LY",
+    "MG",
+    "MW",
+    "ML",
+    "MR",
+    "MA",
+    "MZ",
+    "NA",
+    "NE",
+    "NG",
+    "KP",
+    "PK",
+    "PS",
+    "PG",
+    "RU",
+    "RW",
+    "ST",
+    "SN",
+    "SL",
+    "SO",
+    "SS",
+    "LK",
+    "SD",
+    "SZ",
+    "SY",
+    "TZ",
+    "TN",
+    "TM",
+    "UG",
+    "VE",
+    "VN",
+    "YE",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Ukrainian visa",
+     "url": "https://visa.mfa.gov.ua/",
+     "steps": [
+      "Apply on visa.mfa.gov.ua and choose the embassy or visa centre",
+      "Attend the appointment with your passport"
+     ]
+    }
+   }
+  }
+ ]
+}

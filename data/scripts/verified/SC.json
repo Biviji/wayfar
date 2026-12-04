@@ -1,0 +1,28 @@
+{
+ "destination": "SC",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Immigration and Civil Status Division, Seychelles — Visiting Seychelles and Visitor's Permit",
+ "source_url": "https://www.ics.gov.sc/permits/visitors-permit",
+ "summary": "No visa is needed. Every visitor needs a Seychelles Electronic Travel Authorisation before departure and gets a free visitor's permit for up to 3 months on arrival, extendable to 12 months.",
+ "default": {
+  "status": "eta",
+  "max_stay_days": 90,
+  "stay_rule": "Visitor's permit for up to 3 months, extendable by 3 months at a time to 12 months (SCR 5,000 per extension)",
+  "conditions": [
+   "Passport valid until you are back in your country of origin or residence",
+   "Return or onward ticket",
+   "Confirmed accommodation",
+   "Enough money for the stay (at least USD 150 a day)"
+  ],
+  "authorization": {
+   "name": "Seychelles Electronic Travel Authorisation (ETA)",
+   "url": "https://seychelles.govtas.com/",
+   "steps": [
+    "Apply on seychelles.govtas.com or in the Seychelles e-Border app before departing",
+    "Show the approval at check-in and on arrival"
+   ]
+  }
+ },
+ "groups": []
+}

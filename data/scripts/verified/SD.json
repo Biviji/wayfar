@@ -1,0 +1,80 @@
+{
+ "destination": "SD",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Sudan (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Sudan",
+ "summary": "Citizens of Egypt, Kuwait and the UAE need no visa, Yemen 30 days. Kenyans and Chinese, Eritrean, Malaysian, Qatari and Turkish citizens can get a visa on arrival (60 days). Everyone else needs a visa from a Sudanese mission. Passports must be valid 6 months.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Sudan visa",
+   "where": "Apply at a Sudanese diplomatic mission"
+  },
+  "conditions": [
+   "Passport valid at least 6 months from arrival"
+  ]
+ },
+ "groups": [
+  {
+   "passports": [
+    "EG",
+    "KW",
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed",
+    "conditions": [
+     "Passport valid at least 6 months from arrival"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "YE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days",
+    "conditions": [
+     "Passport valid at least 6 months from arrival"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "KE"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": null,
+    "stay_rule": "As granted",
+    "authorization": {
+     "name": "Sudan visa on arrival"
+    }
+   }
+  },
+  {
+   "passports": [
+    "CN",
+    "ER",
+    "MY",
+    "QA",
+    "TR"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days",
+    "authorization": {
+     "name": "Sudan visa on arrival"
+    }
+   }
+  }
+ ]
+}

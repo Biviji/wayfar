@@ -1,0 +1,81 @@
+{
+ "destination": "TO",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Tonga (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Tonga",
+ "summary": "The EU (except Ireland), EFTA and Israel visit visa-free for 90 days within 180; the UAE 60 days; China 30 days. Many others can get a free visa on arrival; the rest apply to the Principal Immigration Officer in Nuku'alofa.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "IS",
+    "LI",
+    "NO",
+    "CH",
+    "IL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within any 180 days",
+    "conditions": [
+     "Passport valid at least 6 months from arrival"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days",
+    "conditions": [
+     "Passport valid at least 6 months from arrival"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "CN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days",
+    "conditions": [
+     "Passport valid at least 6 months from arrival"
+    ]
+   }
+  }
+ ]
+}

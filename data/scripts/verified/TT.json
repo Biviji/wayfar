@@ -1,0 +1,64 @@
+{
+ "destination": "TT",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Immigration Division, Ministry of Homeland Security, Trinidad and Tobago — countries whose citizens do not require entry visas (Sept 2024)",
+ "source_url": "https://homelandsecurity.gov.tt/divisions/immigrationdivision/evisa-online/",
+ "summary": "Citizens of 42 listed countries (CARICOM, the UK, Canada and many Commonwealth states) need no visa. Other nationalities are not confirmed here: those who need a visa apply online for a multiple-entry eVisa (TTD 800).",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "AG",
+    "BS",
+    "BD",
+    "BB",
+    "BZ",
+    "BW",
+    "BN",
+    "CA",
+    "DM",
+    "SZ",
+    "GM",
+    "GH",
+    "GD",
+    "GY",
+    "HK",
+    "JM",
+    "KE",
+    "KI",
+    "LS",
+    "MW",
+    "MY",
+    "MV",
+    "MU",
+    "NA",
+    "NR",
+    "PK",
+    "KN",
+    "LC",
+    "VC",
+    "WS",
+    "SC",
+    "SL",
+    "SG",
+    "SB",
+    "SR",
+    "TO",
+    "TV",
+    "GB",
+    "VU",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed; stay as granted on arrival",
+    "conditions": [
+     "Passport valid at least 6 months"
+    ]
+   }
+  }
+ ]
+}

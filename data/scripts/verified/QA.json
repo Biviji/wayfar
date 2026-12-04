@@ -1,0 +1,375 @@
+{
+ "destination": "QA",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Qatar Tourism — visa information and the 'What visa do I need?' wizard (Hayya platform)",
+ "source_url": "https://visitqatar.com/intl-en/plan-your-trip/visas",
+ "summary": "About 100 nationalities enter visa-free (the former visa on arrival): 90 days for Europe and a few others, 30 days (extendable) for many more. India, Pakistan, Thailand and Iran need a hotel booked through Discover Qatar. Everyone else applies for the free Hayya Tourist Visa (A1) online with a return ticket and accommodation.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "DK",
+    "HR",
+    "AG",
+    "AT",
+    "AR",
+    "AM",
+    "FI",
+    "CY",
+    "GR",
+    "FR",
+    "EE",
+    "HU",
+    "BG",
+    "DE",
+    "IS",
+    "NO",
+    "LU",
+    "IT",
+    "RO",
+    "MT",
+    "LI",
+    "PT",
+    "RU",
+    "LV",
+    "ES",
+    "KR",
+    "SK",
+    "MY",
+    "SC",
+    "NL",
+    "SI",
+    "CH",
+    "LT",
+    "CZ",
+    "DO",
+    "BE",
+    "BS",
+    "PL",
+    "SE",
+    "TR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days, free of charge",
+    "conditions": [
+     "Passport valid at least 3 months",
+     "Return ticket"
+    ],
+    "notes": "Or apply in advance for the free Hayya Tourist Visa (A1) on hayya.qa."
+   }
+  },
+  {
+   "passports": [
+    "UA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days, free of charge",
+    "conditions": [
+     "Passport valid at least 3 months",
+     "Return ticket"
+    ],
+    "notes": "Or apply in advance for the free Hayya Tourist Visa (A1) on hayya.qa."
+   }
+  },
+  {
+   "passports": [
+    "US"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days",
+    "conditions": [
+     "Passport valid at least 3 months",
+     "Return ticket"
+    ],
+    "notes": "The wizard lists a fee of QAR 76 for this entry; any passport type is accepted."
+   }
+  },
+  {
+   "passports": [
+    "IE",
+    "AD",
+    "CA",
+    "CN",
+    "BY",
+    "BA",
+    "BN",
+    "CU",
+    "CR",
+    "CL",
+    "GY",
+    "HK",
+    "GE",
+    "LB",
+    "PE",
+    "JP",
+    "VE",
+    "KZ",
+    "RW",
+    "MV",
+    "NZ",
+    "PY",
+    "MK",
+    "SG",
+    "MO",
+    "SM",
+    "AZ",
+    "PA",
+    "MX",
+    "ZA",
+    "AU",
+    "BO",
+    "CO",
+    "EC",
+    "ID",
+    "VA",
+    "MC",
+    "GB",
+    "UZ",
+    "TJ",
+    "TM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, free, extendable once by a month",
+    "conditions": [
+     "Passport valid at least 3 months",
+     "Return ticket"
+    ],
+    "notes": "Or apply in advance for the free Hayya Tourist Visa (A1) on hayya.qa."
+   }
+  },
+  {
+   "passports": [
+    "NI"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, free, extendable by up to 2 months",
+    "conditions": [
+     "Passport valid at least 3 months",
+     "Return ticket"
+    ],
+    "notes": "Or apply in advance for the free Hayya Tourist Visa (A1) on hayya.qa."
+   }
+  },
+  {
+   "passports": [
+    "BR",
+    "MD"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, free",
+    "conditions": [
+     "Passport valid at least 3 months"
+    ],
+    "notes": "Or apply in advance for the free Hayya Tourist Visa (A1) on hayya.qa."
+   }
+  },
+  {
+   "passports": [
+    "UY",
+    "SR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, free",
+    "conditions": [
+     "Passport valid at least 3 months",
+     "Return ticket"
+    ],
+    "notes": "Or apply in advance for the free Hayya Tourist Visa (A1) on hayya.qa."
+   }
+  },
+  {
+   "passports": [
+    "MU",
+    "TW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, QAR 100, extendable by a month",
+    "conditions": [
+     "Passport valid at least 3 months",
+     "Return ticket"
+    ],
+    "notes": "Or apply in advance for the free Hayya Tourist Visa (A1) on hayya.qa."
+   }
+  },
+  {
+   "passports": [
+    "IN",
+    "PK",
+    "TH",
+    "IR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, free, extendable by a month",
+    "conditions": [
+     "Passport valid at least 3 months",
+     "Return ticket",
+     "Hotel booked through Discover Qatar"
+    ],
+    "notes": "Or apply in advance for the free Hayya Tourist Visa (A1) on hayya.qa."
+   }
+  },
+  {
+   "passports": [
+    "KN",
+    "ME",
+    "RS"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 30,
+    "stay_rule": "30 days on the Hayya Tourist Visa (A1)",
+    "authorization": {
+     "name": "Hayya Tourist Visa (A1)",
+     "url": "https://www.hayya.qa",
+     "fee": "Free of charge",
+     "documents": [
+      "Passport valid at least 3 months",
+      "Return ticket"
+     ],
+     "steps": [
+      "Apply on the Hayya platform (hayya.qa or the Hayya to Qatar app)",
+      "Travel with the approved visa"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "GD",
+    "GT",
+    "DZ",
+    "AO",
+    "BT",
+    "BZ",
+    "BF",
+    "CF",
+    "CI",
+    "CM",
+    "AL",
+    "ET",
+    "BI",
+    "CV",
+    "KH",
+    "TD",
+    "KM",
+    "CD",
+    "CG",
+    "DJ",
+    "BW",
+    "ER",
+    "GQ",
+    "SV",
+    "EG",
+    "GN",
+    "BD",
+    "FJ",
+    "GM",
+    "IQ",
+    "GH",
+    "GW",
+    "HN",
+    "IL",
+    "LY",
+    "NG",
+    "SS",
+    "LK",
+    "VC",
+    "VN",
+    "TO",
+    "MG",
+    "XK",
+    "NE",
+    "KE",
+    "KI",
+    "KG",
+    "KP",
+    "ML",
+    "MR",
+    "BB",
+    "LS",
+    "LR",
+    "PG",
+    "MH",
+    "LC",
+    "WS",
+    "PS",
+    "UG",
+    "TL",
+    "PH",
+    "ZM",
+    "ST",
+    "TT",
+    "TG",
+    "ZW",
+    "NA",
+    "SY",
+    "TN",
+    "TV",
+    "SO",
+    "VU",
+    "MZ",
+    "MM",
+    "PW",
+    "MA",
+    "MN",
+    "SL",
+    "SN",
+    "SB",
+    "SZ",
+    "SD",
+    "TZ",
+    "JM",
+    "BJ",
+    "DM",
+    "AF",
+    "GA",
+    "HT",
+    "JO",
+    "FM",
+    "NR",
+    "LA",
+    "NP",
+    "YE",
+    "MW"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 30,
+    "stay_rule": "30 days on the Hayya Tourist Visa (A1)",
+    "authorization": {
+     "name": "Hayya Tourist Visa (A1)",
+     "url": "https://www.hayya.qa",
+     "fee": "Free of charge",
+     "documents": [
+      "Passport valid at least 3 months",
+      "Return ticket",
+      "Hotel booking, or details of family or friends hosting you"
+     ],
+     "steps": [
+      "Apply on the Hayya platform (hayya.qa or the Hayya to Qatar app)",
+      "Travel with the approved visa"
+     ]
+    }
+   }
+  }
+ ]
+}

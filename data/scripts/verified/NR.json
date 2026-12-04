@@ -1,0 +1,52 @@
+{
+ "destination": "NR",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Nauru (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Nauru",
+ "summary": "UAE citizens visit visa-free for 90 days, Israelis 90 days within 6 months and Russians 14 days (bilateral agreements). Everyone else needs a visitor's visa applied for by email to Nauru Immigration before travel (no visa on arrival); several Pacific states and China are exempt from the fee.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Nauru visitor's visa",
+   "where": "Apply by email to Nauru Immigration before travel; no visa on arrival"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "IL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within any 6 months"
+   }
+  },
+  {
+   "passports": [
+    "RU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days"
+   }
+  }
+ ],
+ "conditions": [
+  "Passport valid at least 3 months"
+ ]
+}

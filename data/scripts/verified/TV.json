@@ -1,0 +1,72 @@
+{
+ "destination": "TV",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Tuvalu (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Tuvalu",
+ "summary": "Taiwan visits visa-free for 90 days, and the EU (except Ireland), EFTA and Serbia for 90 days within 180. Everyone else gets a visa on arrival (free for many nationalities).",
+ "default": {
+  "status": "visa_on_arrival",
+  "max_stay_days": null,
+  "stay_rule": "As granted",
+  "authorization": {
+   "name": "Tuvalu visa on arrival"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "TW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "IS",
+    "LI",
+    "NO",
+    "CH",
+    "RS"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within any 180 days"
+   }
+  }
+ ],
+ "conditions": [
+  "Passport valid at least 6 months from arrival"
+ ]
+}

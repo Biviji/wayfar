@@ -1,0 +1,39 @@
+{
+ "destination": "MR",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Mauritania (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Mauritania",
+ "summary": "Citizens of Algeria, Burkina Faso, Chad, Côte d'Ivoire, the Gambia, Libya, Mali, Niger, Senegal and Tunisia visit visa-free for 90 days. Everyone else must get an e-Visa before boarding (embassies no longer issue visas).",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the e-Visa",
+  "authorization": {
+   "name": "Mauritania e-Visa",
+   "notes": "Apply before boarding; Mauritanian embassies no longer issue visas."
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "DZ",
+    "BF",
+    "TD",
+    "CI",
+    "GM",
+    "LY",
+    "ML",
+    "NE",
+    "SN",
+    "TN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  }
+ ]
+}

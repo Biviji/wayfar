@@ -1,0 +1,108 @@
+{
+ "destination": "NP",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Department of Immigration, Nepal — Visa information (tourist visa, gratis visas, visa-on-arrival restrictions)",
+ "source_url": "https://immigration.gov.np/visa-information",
+ "summary": "Indian citizens need no visa. Most nationalities get a tourist visa on arrival at Tribhuvan airport and other entry points (USD 30 for 15 days, 50 for 30, 125 for 90) after filling in the online form. SAARC citizens (first 30 days in a visa year) and Chinese citizens get it free. Citizens of 12 countries must get a visa in advance.",
+ "default": {
+  "status": "visa_on_arrival",
+  "max_stay_days": 90,
+  "stay_rule": "15, 30 or 90 days as paid",
+  "authorization": {
+   "name": "Nepal tourist visa on arrival",
+   "url": "https://immigration.gov.np/visa-information",
+   "fee": "USD 30 (15 days), USD 50 (30 days), USD 125 (90 days)",
+   "steps": [
+    "Fill in the arrival card and the online tourist visa form before arrival (or at the airport kiosks); print the barcode receipt, valid 15 days",
+    "Pay the visa fee at the bank counter on arrival (carry some cash)",
+    "Show the form, receipt and passport at the immigration desk"
+   ]
+  },
+  "notes": "You can also get the visa in advance from a Nepalese mission; then enter within 6 months of issue."
+ },
+ "groups": [
+  {
+   "passports": [
+    "IN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed"
+   }
+  },
+  {
+   "passports": [
+    "BD",
+    "BT",
+    "MV",
+    "PK",
+    "LK"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 90,
+    "stay_rule": "15, 30 or 90 days as paid",
+    "authorization": {
+     "name": "Nepal tourist visa on arrival",
+     "url": "https://immigration.gov.np/visa-information",
+     "fee": "USD 30 (15 days), USD 50 (30 days), USD 125 (90 days)",
+     "steps": [
+      "Fill in the arrival card and the online tourist visa form before arrival (or at the airport kiosks); print the barcode receipt, valid 15 days",
+      "Pay the visa fee at the bank counter on arrival (carry some cash)",
+      "Show the form, receipt and passport at the immigration desk"
+     ]
+    },
+    "notes": "Free (gratis) for up to 30 days on the first visit in a visa year; longer stays pay the normal fee."
+   }
+  },
+  {
+   "passports": [
+    "CN"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 90,
+    "stay_rule": "15, 30 or 90 days as paid",
+    "authorization": {
+     "name": "Nepal tourist visa on arrival",
+     "url": "https://immigration.gov.np/visa-information",
+     "fee": "USD 30 (15 days), USD 50 (30 days), USD 125 (90 days)",
+     "steps": [
+      "Fill in the arrival card and the online tourist visa form before arrival (or at the airport kiosks); print the barcode receipt, valid 15 days",
+      "Pay the visa fee at the bank counter on arrival (carry some cash)",
+      "Show the form, receipt and passport at the immigration desk"
+     ]
+    },
+    "notes": "Free (gratis) for Chinese citizens; the online form is still required."
+   }
+  },
+  {
+   "passports": [
+    "NG",
+    "GH",
+    "ZW",
+    "SZ",
+    "CM",
+    "SO",
+    "LR",
+    "ET",
+    "IQ",
+    "PS",
+    "AF",
+    "SY"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Nepal tourist visa (in advance)",
+     "url": "https://immigration.gov.np/visa-information",
+     "where": "Apply at a Nepalese embassy or through the online mission portal before travelling"
+    },
+    "notes": "Not eligible for a visa on arrival."
+   }
+  }
+ ]
+}

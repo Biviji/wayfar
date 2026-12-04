@@ -1,0 +1,49 @@
+{
+ "destination": "CD",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of the Democratic Republic of the Congo (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_the_Democratic_Republic_of_the_Congo",
+ "summary": "Citizens of Burundi, the Republic of the Congo, Kenya, Rwanda, Tanzania, Uganda and Zimbabwe visit visa-free for 90 days; Mauritians get a 7-day visa on arrival. Everyone else needs a visa from a DR Congo embassy in their country of residence (an e-Visa needs an invitation letter and a local contact).",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "DR Congo visa",
+   "where": "Apply at the DR Congo embassy in your country of residence; e-Visa only with an invitation letter and local contact"
+  },
+  "notes": "Visas issued outside your country of residence may be refused unless there is no DR Congo embassy there."
+ },
+ "groups": [
+  {
+   "passports": [
+    "BI",
+    "CG",
+    "KE",
+    "RW",
+    "TZ",
+    "UG",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "MU"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 7,
+    "stay_rule": "Up to 7 days",
+    "authorization": {
+     "name": "DR Congo visa on arrival"
+    }
+   }
+  }
+ ]
+}

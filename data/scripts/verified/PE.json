@@ -1,0 +1,179 @@
+{
+ "destination": "PE",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Peru (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Peru",
+ "summary": "El Salvador, Mexico and Qatar visit visa-free for 183 days a year; the EU, UK, US, Canada, Australia, Japan, South Korea, Russia, most of Latin America and the Pacific up to 90 days (extendable to 180 for some); the Dominican Republic 60 days. Chinese and Indian citizens are exempt with a Schengen, Australian, Canadian, UK or US visa or residence. Others need a visa.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Peru visa",
+   "where": "Apply at a Peruvian consulate before travel"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "SV",
+    "MX",
+    "QA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 183,
+    "stay_rule": "Up to 183 days within any 365 days"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AD",
+    "AG",
+    "AR",
+    "AU",
+    "BS",
+    "BB",
+    "BY",
+    "BZ",
+    "BO",
+    "BR",
+    "BN",
+    "CA",
+    "CL",
+    "CO",
+    "CR",
+    "DM",
+    "EC",
+    "FJ",
+    "GE",
+    "GD",
+    "GT",
+    "GY",
+    "HN",
+    "HK",
+    "IS",
+    "ID",
+    "IL",
+    "JM",
+    "JP",
+    "KI",
+    "LI",
+    "MY",
+    "MH",
+    "FM",
+    "MD",
+    "MC",
+    "MN",
+    "ME",
+    "NR",
+    "NZ",
+    "MK",
+    "NO",
+    "PW",
+    "PA",
+    "PG",
+    "PY",
+    "PH",
+    "RU",
+    "KN",
+    "LC",
+    "VC",
+    "WS",
+    "SM",
+    "RS",
+    "SG",
+    "SB",
+    "ZA",
+    "KR",
+    "SR",
+    "CH",
+    "TW",
+    "TH",
+    "TO",
+    "TT",
+    "TR",
+    "TV",
+    "UA",
+    "AE",
+    "GB",
+    "US",
+    "UY",
+    "VU",
+    "VA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days (for some nationalities extendable to 180 days within a year)"
+   }
+  },
+  {
+   "passports": [
+    "DO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days within any 365 days"
+   }
+  },
+  {
+   "passports": [
+    "CN",
+    "IN"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Peru visa",
+     "where": "Apply at a Peruvian consulate"
+    },
+    "notes": "Visa-free for up to 180 days in a year if you hold a visa or residence permit from a Schengen state, Australia, Canada, the UK or the US, valid 6+ months."
+   }
+  },
+  {
+   "passports": [
+    "MA"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Peru visa",
+     "where": "Apply at a Peruvian consulate"
+    },
+    "notes": "Visa-free for up to 183 days in a year if you hold a valid Schengen or US visa (6+ months left)."
+   }
+  }
+ ]
+}

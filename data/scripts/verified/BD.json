@@ -1,0 +1,165 @@
+{
+ "destination": "BD",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Bangladesh (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Bangladesh",
+ "summary": "Citizens of 23 countries (mostly small Commonwealth and African states, plus Bhutan and the Maldives) visit visa-free for 90 days. The EU, UK, US, Canada, Australia, China, Japan, the Gulf states and a few others can get a 30-day visa on arrival (USD 51). Citizens of India, Pakistan's neighbours and about 30 others need a visa in advance; Israeli citizens are refused entry.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "BB",
+    "BT",
+    "BW",
+    "BF",
+    "FJ",
+    "GA",
+    "GM",
+    "GH",
+    "GD",
+    "GN",
+    "GW",
+    "JM",
+    "LS",
+    "MW",
+    "MV",
+    "PG",
+    "KN",
+    "WS",
+    "SC",
+    "SL",
+    "TZ",
+    "TO",
+    "ZM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AU",
+    "BH",
+    "BN",
+    "CA",
+    "CN",
+    "IS",
+    "ID",
+    "JP",
+    "KW",
+    "LI",
+    "MY",
+    "NZ",
+    "NO",
+    "OM",
+    "QA",
+    "RU",
+    "SA",
+    "SG",
+    "KR",
+    "CH",
+    "TR",
+    "AE",
+    "GB",
+    "US"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, extendable by 30",
+    "authorization": {
+     "name": "Bangladesh visa on arrival",
+     "fee": "USD 51 or EUR 51, cash",
+     "documents": [
+      "Passport valid 6+ months",
+      "Return or onward ticket",
+      "Hotel or tour booking, business invitation, or a vouching relative in Bangladesh"
+     ],
+     "where": "On arrival by air, sea or road (not by train), for tourism, business or investment"
+    }
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "DZ",
+    "BZ",
+    "BR",
+    "EG",
+    "HK",
+    "IN",
+    "IR",
+    "IQ",
+    "JO",
+    "KE",
+    "LB",
+    "LY",
+    "MO",
+    "MU",
+    "MX",
+    "MA",
+    "MM",
+    "NG",
+    "PY",
+    "PH",
+    "ZA",
+    "LK",
+    "SY",
+    "TH",
+    "TN",
+    "UZ",
+    "VN",
+    "YE"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Bangladesh visa",
+     "where": "Apply in advance at a Bangladeshi mission or online"
+    }
+   }
+  },
+  {
+   "passports": [
+    "IL"
+   ],
+   "rule": {
+    "status": "no_admission",
+    "max_stay_days": null,
+    "stay_rule": "Entry and transit refused"
+   }
+  }
+ ]
+}

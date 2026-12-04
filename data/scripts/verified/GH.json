@@ -1,0 +1,120 @@
+{
+ "destination": "GH",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ghana Immigration Service — visas and the Ghana visa regime",
+ "source_url": "https://gis.gov.gh/visas/",
+ "summary": "ECOWAS citizens need no visa. Singapore, Trinidad and Tobago, Mauritius, Botswana, Eswatini, Kenya, Lesotho, Malawi, Namibia, Tanzania, Uganda and Zimbabwe need no visa for 60 days. Other African Union citizens get a visa on arrival for 60 days (free for Egypt and Rwanda). Everyone else needs a visa before travelling.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Ghana visa",
+   "url": "https://evisa.immigration.gov.gh/",
+   "where": "Apply online (Ghana e-Visa portal) or at a Ghana mission"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BJ",
+    "BF",
+    "CV",
+    "CI",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "LR",
+    "ML",
+    "NE",
+    "NG",
+    "SN",
+    "SL",
+    "TG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed (ECOWAS)"
+   }
+  },
+  {
+   "passports": [
+    "SG",
+    "TT",
+    "MU",
+    "LS",
+    "BW",
+    "NA",
+    "MW",
+    "SZ",
+    "TZ",
+    "UG",
+    "ZW",
+    "KE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days"
+   }
+  },
+  {
+   "passports": [
+    "EG",
+    "RW"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days",
+    "authorization": {
+     "name": "Ghana visa (gratis)",
+     "fee": "Free",
+     "where": "On arrival or at a Ghana mission"
+    }
+   }
+  },
+  {
+   "passports": [
+    "DZ",
+    "AO",
+    "BI",
+    "CM",
+    "CF",
+    "TD",
+    "KM",
+    "CD",
+    "CG",
+    "DJ",
+    "GQ",
+    "ER",
+    "ET",
+    "GA",
+    "LY",
+    "MG",
+    "MR",
+    "MA",
+    "MZ",
+    "ST",
+    "SC",
+    "SO",
+    "ZA",
+    "SS",
+    "SD",
+    "TN",
+    "ZM"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days",
+    "authorization": {
+     "name": "Ghana visa",
+     "where": "On arrival or at a Ghana mission"
+    }
+   }
+  }
+ ]
+}

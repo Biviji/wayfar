@@ -1,0 +1,48 @@
+{
+ "destination": "SB",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Immigration Division, Solomon Islands — visa categories",
+ "source_url": "https://immigration.gov.sb/visas/",
+ "summary": "Citizens of China and the EU states get an exempted visa: single entry, 90 days, not extendable, no work rights. Other nationalities are not covered here.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "CN",
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Single entry, up to 90 days (not extendable, no work)"
+   }
+  }
+ ]
+}

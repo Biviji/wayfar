@@ -1,0 +1,99 @@
+{
+ "destination": "KN",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Foreign Affairs, Saint Kitts and Nevis — visa-required countries for entry",
+ "source_url": "https://www.mofa.gov.kn/visa-required-countries-for-entry-2/",
+ "summary": "Citizens of 67 countries and territories need a visa, applied for online (eVisa) before travelling: most of Africa, Central and South-East Asia, the Middle East, the Dominican Republic, Haiti, Andorra, Bosnia and Herzegovina, Micronesia, Palau and Samoa. Everyone else needs no visa. All visitors complete the online travel form (eTA or ED form) before travelling.",
+ "default": {
+  "status": "visa_free",
+  "max_stay_days": null,
+  "stay_rule": "No visa needed; stay as granted on arrival",
+  "conditions": [
+   "Complete the online travel form (eTA or immigration and customs ED form) at knatravelform.kn before travelling"
+  ]
+ },
+ "groups": [
+  {
+   "passports": [
+    "DZ",
+    "AO",
+    "BJ",
+    "BF",
+    "BI",
+    "CM",
+    "CV",
+    "CF",
+    "TD",
+    "KM",
+    "CD",
+    "CG",
+    "CI",
+    "DJ",
+    "GQ",
+    "ER",
+    "ET",
+    "GA",
+    "GN",
+    "GW",
+    "LR",
+    "LY",
+    "MG",
+    "ML",
+    "MR",
+    "MZ",
+    "NA",
+    "NE",
+    "ST",
+    "SN",
+    "SO",
+    "TN",
+    "AF",
+    "AM",
+    "AZ",
+    "BT",
+    "KH",
+    "IR",
+    "IQ",
+    "KZ",
+    "KP",
+    "KG",
+    "LA",
+    "LB",
+    "MN",
+    "MM",
+    "NP",
+    "PK",
+    "PS",
+    "PH",
+    "SY",
+    "TJ",
+    "TH",
+    "TL",
+    "TM",
+    "UZ",
+    "VN",
+    "YE",
+    "DO",
+    "HT",
+    "AD",
+    "BA",
+    "FM",
+    "PW",
+    "WS"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": null,
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Saint Kitts and Nevis eVisa",
+     "url": "https://evisa.stkittsnevisonline.com/kn-evics-entitlement-online-ui/"
+    },
+    "conditions": [
+     "Complete the online travel form (eTA or immigration and customs ED form) at knatravelform.kn before travelling"
+    ]
+   }
+  }
+ ]
+}

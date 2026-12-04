@@ -1,0 +1,51 @@
+{
+ "destination": "LR",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Liberia Immigration Service — Visa on Arrival",
+ "source_url": "https://visaonarrival.lis.gov.lr/",
+ "summary": "ECOWAS citizens need no visa. Everyone else needs a visa: from a Liberian embassy if there is one in their country, otherwise a visa on arrival pre-approved online (USD 102.50, 30 or 90 days, Roberts International Airport only).",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted (on arrival: 30 or 90 days, set by the officer)",
+  "authorization": {
+   "name": "Liberia visa",
+   "where": "Apply at a Liberian embassy; if there is none in your country, apply online for a visa on arrival",
+   "url": "https://visaonarrival.lis.gov.lr/",
+   "fee": "Visa on arrival USD 102.50 (non-refundable)",
+   "documents": [
+    "Passport valid at least 6 months",
+    "Passport scan",
+    "Portrait photo"
+   ],
+   "notes": "Apply 7 days to 3 months before the flight; the approval is valid for entry within 3 months, at Roberts International Airport only."
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BJ",
+    "BF",
+    "CV",
+    "CI",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "LR",
+    "ML",
+    "NE",
+    "NG",
+    "SN",
+    "SL",
+    "TG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed (ECOWAS passport)",
+    "source_url": "https://www.liberianembassyus.org/page/visa"
+   }
+  }
+ ]
+}

@@ -1,0 +1,335 @@
+{
+ "destination": "BN",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Foreign Affairs, Brunei Darussalam — visa information by category",
+ "source_url": "https://www.mfa.gov.bn/Pages/Visa-Information.aspx",
+ "summary": "The EU, UK, US, Canada, Switzerland and Norway need no visa for up to 90 days; Japan, South Korea, Malaysia, Singapore, New Zealand, Turkey, Ukraine, Oman, the UAE and Laos for 30 days; China, Russia, Indonesia, Thailand, the Philippines, Vietnam and a few others for 14 days. Australia and Kuwait get a 30-day visa on arrival, Saudi Arabia, Qatar and Bahrain 14 days. Everyone else applies for a visa (BND 20) at a Brunei mission: 3 working days, or 14 for 17 nationalities including Pakistan, Iran, Egypt, Brazil and Mexico.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "AF",
+    "DZ",
+    "BR",
+    "CU",
+    "EG",
+    "IQ",
+    "IR",
+    "JO",
+    "KP",
+    "LB",
+    "LY",
+    "MX",
+    "NG",
+    "PK",
+    "SD",
+    "SY",
+    "VA"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Brunei social visit visa",
+     "where": "Apply at a Brunei mission abroad",
+     "processing": "14 working days",
+     "fee": "BND 20",
+     "documents": [
+      "Passport valid at least 6 months",
+      "2 photos",
+      "Confirmed return ticket",
+      "Proof of accommodation",
+      "Completed visa form"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "AL",
+    "AD",
+    "AO",
+    "AG",
+    "AR",
+    "AM",
+    "AZ",
+    "BS",
+    "BD",
+    "BB",
+    "BY",
+    "BZ",
+    "BJ",
+    "BT",
+    "BA",
+    "BW",
+    "BF",
+    "BI",
+    "CV",
+    "CM",
+    "CF",
+    "TD",
+    "CL",
+    "CO",
+    "KM",
+    "CG",
+    "CD",
+    "CI",
+    "DJ",
+    "DM",
+    "DO",
+    "EC",
+    "SV",
+    "GQ",
+    "ER",
+    "ET",
+    "FJ",
+    "GA",
+    "GM",
+    "GE",
+    "GH",
+    "GD",
+    "GT",
+    "GN",
+    "GW",
+    "GY",
+    "HT",
+    "HN",
+    "IN",
+    "JM",
+    "KZ",
+    "KE",
+    "KI",
+    "KG",
+    "LS",
+    "LR",
+    "MK",
+    "MG",
+    "MW",
+    "ML",
+    "MH",
+    "MR",
+    "MU",
+    "FM",
+    "MD",
+    "MC",
+    "MN",
+    "ME",
+    "MA",
+    "MZ",
+    "NA",
+    "NR",
+    "NP",
+    "NI",
+    "NE",
+    "PW",
+    "PS",
+    "PA",
+    "PG",
+    "PY",
+    "RW",
+    "KN",
+    "LC",
+    "VC",
+    "WS",
+    "ST",
+    "SM",
+    "SN",
+    "RS",
+    "SC",
+    "SL",
+    "SB",
+    "SO",
+    "ZA",
+    "SS",
+    "LK",
+    "SR",
+    "SZ",
+    "TJ",
+    "TZ",
+    "TL",
+    "TG",
+    "TO",
+    "TT",
+    "TN",
+    "TM",
+    "TV",
+    "UG",
+    "UY",
+    "UZ",
+    "VU",
+    "VE",
+    "YE",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Brunei social visit visa",
+     "where": "Apply at a Brunei mission abroad",
+     "processing": "3 working days",
+     "fee": "BND 20",
+     "documents": [
+      "Passport valid at least 6 months",
+      "2 photos",
+      "Confirmed return ticket",
+      "Proof of accommodation",
+      "Completed visa form"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "AU",
+    "KW"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days",
+    "authorization": {
+     "name": "Brunei visa on arrival",
+     "fee": "BND 20 (single) / BND 30 (multiple)",
+     "where": "On arrival; fill in the visa form and arrival card given on incoming flights"
+    }
+   }
+  },
+  {
+   "passports": [
+    "SA"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days",
+    "authorization": {
+     "name": "Brunei visa on arrival",
+     "fee": "BND 20, single entry",
+     "where": "On arrival; fill in the visa form and arrival card given on incoming flights"
+    }
+   }
+  },
+  {
+   "passports": [
+    "QA"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days",
+    "authorization": {
+     "name": "Brunei visa on arrival",
+     "fee": "BND 20",
+     "where": "On arrival; fill in the visa form and arrival card given on incoming flights"
+    }
+   }
+  },
+  {
+   "passports": [
+    "BH"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days",
+    "authorization": {
+     "name": "Brunei visa on arrival",
+     "fee": "BND 20 (single) / BND 30 (multiple)",
+     "where": "On arrival; fill in the visa form and arrival card given on incoming flights"
+    }
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "CA",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IS",
+    "IE",
+    "IT",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "CH",
+    "GB",
+    "US"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days",
+    "notes": "A visa is needed for longer stays and for business visits."
+   }
+  },
+  {
+   "passports": [
+    "JP",
+    "KR",
+    "LA",
+    "MY",
+    "NZ",
+    "OM",
+    "SG",
+    "TR",
+    "UA",
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days",
+    "notes": "A visa is needed for longer stays and for business visits."
+   }
+  },
+  {
+   "passports": [
+    "KH",
+    "CN",
+    "CR",
+    "HK",
+    "ID",
+    "XK",
+    "MO",
+    "MV",
+    "MM",
+    "PE",
+    "PH",
+    "RU",
+    "TW",
+    "TH",
+    "VN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days",
+    "notes": "A visa is needed for longer stays and for business visits."
+   }
+  }
+ ]
+}

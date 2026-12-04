@@ -1,0 +1,46 @@
+{
+ "destination": "BI",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Burundi (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Burundi",
+ "summary": "Citizens of DR Congo, Kenya, Rwanda, South Sudan, Tanzania and Uganda visit visa-free for 3 months, Hong Kong for 14 days. Everyone else can get a visa on arrival or an online visa.",
+ "default": {
+  "status": "visa_on_arrival",
+  "max_stay_days": null,
+  "stay_rule": "As granted",
+  "authorization": {
+   "name": "Burundi visa on arrival / online visa",
+   "url": "https://migration.gov.bi/Services",
+   "fee": "USD 90 (1 month, multiple entry), USD 180 (2 months), USD 270 (3 months); free for EAC and CEPGL citizens"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "CD",
+    "KE",
+    "RW",
+    "SS",
+    "TZ",
+    "UG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 3 months"
+   }
+  },
+  {
+   "passports": [
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days"
+   }
+  }
+ ]
+}

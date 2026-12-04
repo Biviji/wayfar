@@ -1,0 +1,18 @@
+{
+ "destination": "KM",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of the Comoros (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_the_Comoros",
+ "summary": "Visitors of every nationality can get a visa on arrival.",
+ "default": {
+  "status": "visa_on_arrival",
+  "max_stay_days": null,
+  "stay_rule": "As granted",
+  "authorization": {
+   "name": "Comoros visa on arrival"
+  }
+ },
+ "groups": []
+}

@@ -1,0 +1,62 @@
+{
+ "destination": "CI",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Ivory Coast (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Ivory_Coast",
+ "summary": "ECOWAS citizens and those of Burkina Faso, the Central African Republic, Chad, Congo, Mali, Mauritania, Morocco, Niger, the Philippines, Rwanda, Seychelles, Singapore and Tunisia need no visa (90 days for some). Everyone else needs a visa, usually the e-Visa. Passports must be valid at least 6 months.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the e-Visa",
+  "authorization": {
+   "name": "Côte d'Ivoire e-Visa (VISAS CI)",
+   "url": "https://snedai.com/e-visa/",
+   "fee": "EUR 73 (3 months, multiple entry)",
+   "notes": "Pre-enrol and pay online (answer within 48 working hours), then complete biometric enrolment at Abidjan airport, where the visa is printed."
+  },
+  "conditions": [
+   "Passport valid at least 6 months from arrival"
+  ]
+ },
+ "groups": [
+  {
+   "passports": [
+    "BJ",
+    "BF",
+    "CV",
+    "CI",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "LR",
+    "ML",
+    "NE",
+    "NG",
+    "SN",
+    "SL",
+    "TG",
+    "CF",
+    "TD",
+    "CG",
+    "MR",
+    "MA",
+    "PH",
+    "RW",
+    "SC",
+    "SG",
+    "TN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed (some nationalities limited to 90 days)",
+    "conditions": [
+     "Passport valid at least 6 months from arrival"
+    ]
+   }
+  }
+ ]
+}

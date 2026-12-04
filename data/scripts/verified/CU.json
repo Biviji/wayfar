@@ -1,0 +1,129 @@
+{
+ "destination": "CU",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Cuba (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Cuba",
+ "summary": "China, Malaysia and the UAE visit visa-free for 90 days; Russia 90 in 180; Grenada and Saint Vincent 60; Antigua, Belarus, Saint Kitts, Saint Lucia and Singapore 30; Barbados and Dominica 28. Most other nationalities get an e-Visa (tourist card) for 90 days, extendable by 90. About 20, including Pakistan, Nigeria, the Philippines and Uzbekistan, need a visa in advance; Kosovar citizens are refused entry.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": 90,
+  "stay_rule": "90 days, extendable by 90",
+  "authorization": {
+   "name": "Cuba e-Visa (tourist card)"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "CN",
+    "MY",
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "RU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within any 180 days"
+   }
+  },
+  {
+   "passports": [
+    "GD",
+    "VC"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days"
+   }
+  },
+  {
+   "passports": [
+    "AG",
+    "BY",
+    "KN",
+    "LC",
+    "SG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "BB",
+    "DM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 28,
+    "stay_rule": "Up to 28 days"
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "BD",
+    "CM",
+    "ER",
+    "ET",
+    "GH",
+    "GN",
+    "HT",
+    "IQ",
+    "KE",
+    "NP",
+    "NG",
+    "PK",
+    "PH",
+    "SL",
+    "SO",
+    "LK",
+    "SY",
+    "UZ",
+    "YE"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Cuba visa",
+     "where": "Apply in advance at a Cuban consulate"
+    }
+   }
+  },
+  {
+   "passports": [
+    "XK"
+   ],
+   "rule": {
+    "status": "no_admission",
+    "max_stay_days": null,
+    "stay_rule": "Entry and transit refused"
+   }
+  }
+ ],
+ "keep_dataset": [
+  "BJ",
+  "BA",
+  "KE",
+  "MN",
+  "ME",
+  "NA",
+  "MK",
+  "RS"
+ ]
+}

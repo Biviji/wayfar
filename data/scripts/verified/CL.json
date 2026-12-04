@@ -1,0 +1,3544 @@
+{
+ "destination": "CL",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Foreign Affairs of Chile — table of visitor visa (permanencia transitoria) requirements and fees, corrected 6 Mar 2026",
+ "source_url": "https://www.consulado.gob.cl/cuadro-de-visas-y-aranceles-de-chile",
+ "summary": "About 95 nationalities visit Chile without a visa, mostly for up to 90 days (30 for Malaysia, Singapore, Macao and Belize, 60 for Indonesia). Everyone else needs a visitor visa from a Chilean consulate, applied for online; fees run from free to USD 200 depending on nationality. Some nationalities are exempt with a US visa or Pacific Alliance residence.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "AF"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 30 single entry (up to 30 days); USD 68 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "AL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "DE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AD"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AO"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 80 single entry (up to 30 days); USD 108 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "AG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "SA"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 28 single entry (up to 30 days); USD 93 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "DZ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 40 single entry (up to 90 days); USD 48 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "AR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AM"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 21,
+    "stay_rule": "Up to 21 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 37 single entry (up to 21 days); USD 58 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "AU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ],
+    "notes": "No visa needed since 17 September 2025."
+   }
+  },
+  {
+   "passports": [
+    "AT"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AZ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 40 single entry (up to 30 days); USD 88 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "BS"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BH"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 15 single entry (up to 30 days); USD 75 multiple entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "BD"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 10 single entry (up to 90 days); USD 18 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "BB"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BY"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 60 single entry (up to 30 days); USD 128 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "BE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BJ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 54 single entry (up to 30 days); USD 68 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "BT"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 30 days); USD 108 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "BO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 92 single entry (up to 90 days); USD 146 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "BR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BN"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 16 single entry (up to 90 days); USD 33 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "BG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "BF"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 30 days); USD 108 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "BI"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 90 single entry (up to 30 days); USD 128 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "CV"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 30 days); USD 108 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "KH"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 30 single entry (up to 30 days); USD 44 multiple entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "CM"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 25 single entry (up to 30 days); USD 58 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "CA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "QA"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 27 single entry (up to 30 days); USD 35 multiple entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "TD"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 30 days); USD 108 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "CN"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "Free single entry (up to 90 days); free multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold a US or Canadian visa (any type except C/transit) or a US Green Card, valid at least 6 more months."
+   }
+  },
+  {
+   "passports": [
+    "CY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "CO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "CD"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 70 single entry (up to 90 days); USD 78 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "CG"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 25 single entry (up to 30 days); USD 50 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "KP"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 40 single entry (up to 90 days); USD 48 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "KR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "CR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "CI"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 66 single entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "HR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "CU"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 15 single entry (up to 30 days); USD 108 multiple entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "DK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "DJ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "DM"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 74 single entry (up to 90 days); USD 82 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "EC"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "EG"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 30 single entry (up to 30 days); USD 58 multiple entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "SV"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "ER"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 30 single entry (up to 30 days); USD 68 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "SK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "SI"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "ES"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "US"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "EE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "SZ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 6 single entry (up to 90 days); USD 27 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "ET"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 20 single entry (up to 30 days); USD 58 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "RU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "FJ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "PH"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 40 single entry (up to 60 days); USD 88 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "FI"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "FR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "GA"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 60 single entry (up to 90 days); USD 68 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "GM"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "GE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "GH"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 22 single entry (up to 90 days); USD 51 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "GD"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "GR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "GT"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "GN"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 4 single entry (up to 60 days); USD 12 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "GW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "GQ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 25 single entry (up to 30 days); USD 58 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "GY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "HT"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "Free single entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "HN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "HU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "IN"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 42 single entry (up to 90 days); USD 76 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold a US visa (except C) or a US Green Card, valid at least 6 more months."
+   }
+  },
+  {
+   "passports": [
+    "ID"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ],
+    "notes": "The exemption covers one entry of up to 60 days; a multiple-entry visa costs USD 123."
+   }
+  },
+  {
+   "passports": [
+    "IQ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 40 single entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "IR"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 100 single entry (up to 30 days); USD 154 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "IE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "IS"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "KM"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "MH"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 35 single entry (up to 90 days); USD 43 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "SB"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 40 single entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "IL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "IT"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "JM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "JP"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "JO"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 56 single entry (up to 90 days); USD 178 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "KZ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "Free single entry (up to 30 days); free multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "KE"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 51 single entry (up to 90 days); USD 108 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "KG"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 36 single entry (up to 90 days); USD 68 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "KI"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 23 single entry (up to 30 days); USD 48 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "XK"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "Free single entry (up to 90 days); free multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "KW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 55 single entry (up to 30 days); USD 63 multiple entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "LA"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 30 single entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "LS"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 150 single entry (up to 90 days); USD 258 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "LV"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "LB"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 84 single entry (up to 30 days); USD 125 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "LR"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 25 single entry (up to 30 days); USD 58 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "LY"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 63 single entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "LI"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "LT"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "LU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "MO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "MK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "MG"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 25 single entry (up to 30 days); USD 58 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "MY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "MW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 75 single entry (up to 90 days); USD 83 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "MV"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 15 single entry (up to 30 days); USD 38 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "ML"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 25 single entry (up to 30 days); USD 58 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "MT"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "MA"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "Free single entry (up to 90 days); free multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "MU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "MR"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 25 single entry (up to 90 days); USD 33 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "MX"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "FM"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 25 single entry (up to 30 days); USD 58 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "MD"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "MC"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "MN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "ME"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "MZ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 128 single entry (up to 30 days); USD 246 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "MM"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 29 single entry (up to 30 days); USD 61 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "NA"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 71 single entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "NR"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "Free single entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "NP"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 40 single entry (up to 90 days); USD 108 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "NI"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "NE"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "NG"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 200 single entry (up to 30 days); USD 208 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "NO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "NZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "OM"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 14 single entry (up to 30 days); USD 138 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "NL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "PK"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 122 single entry (up to 30 days); USD 202 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "PW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "Free single entry (up to 90 days); free multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "PS"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "Free single entry (up to 90 days); free multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "PA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "PG"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "Free single entry (up to 60 days); free multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "PY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "PE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "PL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "PT"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "GB"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "CF"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "CZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "DO"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 10 single entry (up to 30 days); USD 18 multiple entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold a US visa (except C) or a US Green Card, valid at least 6 more months."
+   }
+  },
+  {
+   "passports": [
+    "RO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "RW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 30 days); USD 68 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "WS"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "Free single entry (up to 30 days); free multiple entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "KN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "SM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "VC"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "LC"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "VA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "ST"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 25 single entry (up to 30 days); USD 58 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "SN"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 25 single entry (up to 30 days); USD 58 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "RS"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "SC"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "Free single entry (up to 90 days); free multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "SL"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "SG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "SY"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 80 single entry (up to 90 days); USD 153 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "SO"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "LK"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 30 single entry (up to 90 days); USD 30 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "ZA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "SD"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 35 single entry (up to 90 days); USD 78 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "SS"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 35 single entry (up to 90 days); USD 78 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "SE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "CH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "SR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "TH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "TW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "TZ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 90 days); USD 108 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "TJ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 30 days); USD 68 multiple entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "TL"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 35 single entry (up to 30 days); USD 43 multiple entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "TG"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "TO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "TT"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "TN"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "Free single entry (up to 90 days); free multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "TM"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 5 single entry (up to 30 days); USD 159 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "TR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "TV"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "Free single entry (up to 90 days); free multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "UA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "UG"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 90 days); USD 108 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "UY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "UZ"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 60 single entry (up to 90 days); USD 88 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "VU"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 23 single entry (up to 30 days); USD 31 multiple entry (up to 30 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "VE"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "VN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days as a visitor (permanencia transitoria)",
+    "conditions": [
+     "Passport valid for the whole stay",
+     "Tourism, business or visits only (permanencia transitoria); no paid work"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "YE"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 80 single entry (up to 60 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    }
+   }
+  },
+  {
+   "passports": [
+    "ZM"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 50 single entry (up to 90 days); USD 88 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  },
+  {
+   "passports": [
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days on a single-entry visa",
+    "authorization": {
+     "name": "Chile visitor visa (autorización previa o visa de permanencia transitoria)",
+     "url": "https://www.chileatiende.gob.cl/fichas/115648-autorizacion-previa-o-visa",
+     "fee": "USD 16 single entry (up to 90 days); USD 32 multiple entry (up to 90 days)",
+     "where": "Apply online on the Ministry of Foreign Affairs consular services platform; a Chilean consulate issues it",
+     "steps": [
+      "Apply on the Minrel consular services platform with your passport and the documents it asks for",
+      "Pay the fee for your nationality and wait for the consulate's decision",
+      "Enter Chile while the visa is valid; border officials may still refuse entry"
+     ]
+    },
+    "notes": "Exempt from the visa if you hold permanent residence in a Pacific Alliance country (Colombia, Mexico or Peru)."
+   }
+  }
+ ]
+}

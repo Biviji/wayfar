@@ -1,0 +1,146 @@
+{
+ "destination": "NI",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Nicaragua (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Nicaragua",
+ "summary": "The EU, UK, US, Canada, Australia, Japan, South Korea, the Gulf states and much of Latin America visit visa-free for 90 days with a US$10 tourist card (Russia 90 in 180; Belarus 90 a year; Hong Kong 30; Kazakhstan 30 in 180). Since February 2026 many others, including Mexico, Taiwan, Ukraine, Iceland and much of the Caribbean, need an e-Visa, like every other nationality.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the e-Visa",
+  "authorization": {
+   "name": "Nicaragua e-Visa",
+   "notes": "Online portal launched in March 2026."
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AL",
+    "DZ",
+    "AO",
+    "AR",
+    "AU",
+    "BH",
+    "BZ",
+    "BO",
+    "BR",
+    "BN",
+    "CA",
+    "CL",
+    "CR",
+    "DM",
+    "DO",
+    "EC",
+    "SV",
+    "GT",
+    "HN",
+    "IL",
+    "JP",
+    "KW",
+    "MY",
+    "MD",
+    "NO",
+    "PS",
+    "PA",
+    "PY",
+    "PH",
+    "QA",
+    "SA",
+    "SG",
+    "SB",
+    "ZA",
+    "KR",
+    "CH",
+    "TR",
+    "GB",
+    "US",
+    "UY",
+    "VA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days, extendable (US$2 a day)",
+    "conditions": [
+     "Proof of funds",
+     "Documents for the next destination"
+    ],
+    "notes": "Buy a tourist card (US$10) on arrival (not needed for Salvadoran, Guatemalan or Honduran citizens)."
+   }
+  },
+  {
+   "passports": [
+    "RU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within any 180 days",
+    "notes": "Buy a tourist card (US$10) on arrival (not needed for Salvadoran, Guatemalan or Honduran citizens)."
+   }
+  },
+  {
+   "passports": [
+    "BY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within a calendar year",
+    "notes": "Buy a tourist card (US$10) on arrival (not needed for Salvadoran, Guatemalan or Honduran citizens)."
+   }
+  },
+  {
+   "passports": [
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days",
+    "notes": "Buy a tourist card (US$10) on arrival (not needed for Salvadoran, Guatemalan or Honduran citizens)."
+   }
+  },
+  {
+   "passports": [
+    "KZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days within any 180 days",
+    "notes": "Buy a tourist card (US$10) on arrival (not needed for Salvadoran, Guatemalan or Honduran citizens)."
+   }
+  }
+ ]
+}

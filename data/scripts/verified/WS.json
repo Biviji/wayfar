@@ -1,0 +1,63 @@
+{
+ "destination": "WS",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry of Foreign Affairs and Trade, Samoa — entry requirements and visa waiver agreements",
+ "source_url": "https://www.mfat.gov.ws/visas/",
+ "summary": "Visitors of every nationality need no entry permit or visa for stays under 60 days, with a passport valid 6 months, a return or onward ticket and a bank statement. EU citizens may stay up to 90 days in any 180 under the EU–Samoa agreement. Longer stays need a permit from a Samoan mission before travelling.",
+ "default": {
+  "status": "visa_free",
+  "max_stay_days": 60,
+  "stay_rule": "Under 60 days",
+  "conditions": [
+   "Passport valid at least 6 months on entry",
+   "Return or onward ticket",
+   "Copy of a bank statement"
+  ],
+  "source_url": "https://www.mfat.gov.ws/wp-content/uploads/2013/10/Entry-requirements-into-Samoa.pdf"
+ },
+ "groups": [
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days in any 180 (EU–Samoa visa waiver)",
+    "conditions": [
+     "Passport valid at least 6 months on entry",
+     "Return or onward ticket",
+     "Copy of a bank statement"
+    ],
+    "source_url": "https://www.mfat.gov.ws/wp-content/uploads/2013/10/List-of-Visa-waiver-Agreements.pdf"
+   }
+  }
+ ]
+}

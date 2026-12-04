@@ -1,0 +1,65 @@
+{
+ "destination": "KW",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Embassy of the State of Kuwait (Ottawa) — visit visa, on instructions of the Ministry of Interior",
+ "source_url": "https://kuwaitembassy.ca/index.php/consulate/visa-applications/visit-visa",
+ "summary": "Citizens of 34 countries, including the US, UK, Canada, Australia, most of Western Europe, China, Japan, South Korea, Malaysia and Singapore, get a one-month single-entry visa on arrival at Kuwait International Airport, with a return ticket and a passport valid more than 6 months. Rules may change without notice.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "US",
+    "GB",
+    "FR",
+    "IT",
+    "DE",
+    "CA",
+    "AU",
+    "NZ",
+    "JP",
+    "NL",
+    "BE",
+    "LU",
+    "CH",
+    "AT",
+    "SE",
+    "NO",
+    "DK",
+    "PT",
+    "IE",
+    "GR",
+    "FI",
+    "ES",
+    "MC",
+    "VA",
+    "IS",
+    "AD",
+    "SM",
+    "LI",
+    "BN",
+    "SG",
+    "MY",
+    "HK",
+    "KR",
+    "CN",
+    "PL"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 30,
+    "stay_rule": "1 month from entry, single entry",
+    "authorization": {
+     "name": "Kuwait visa on arrival",
+     "where": "Visa counter, Kuwait International Airport"
+    },
+    "conditions": [
+     "Return ticket",
+     "Passport valid more than 6 months from the date of travel",
+     "Register your residence address in Kuwait at the visa counter",
+     "Not blacklisted in Kuwait"
+    ]
+   }
+  }
+ ]
+}
