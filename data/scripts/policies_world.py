@@ -1701,6 +1701,38 @@ save("AG", {
   {"passports": L("China;Cuba"), "rule": AG_FREE | {"max_stay_days": 30, "stay_rule": "No visa for trips of up to 30 days"}},
  ]})
 
+# ---------------- Namibia, in part (Ministry of Home Affairs, Immigration, Safety and Security — fact sheet on the visa-on-arrival
+# requirements from 1 Apr 2025, dated 18 Mar 2025, as published by the Embassy of Namibia in the USA; read 4 Dec 2026). Countries
+# added to visa on arrival later aren't in this sheet, so unlisted passports keep the dataset value; Singapore is on both lists.
+NA_URL = "https://namibiaembassyusa.org/wp-content/uploads/2025/03/Fact-Sheet-Visa-Requirements-to-Namibia_18.03.25.pdf"
+NA_COND = ["Passport valid at least 6 months with 3 blank pages", "Return or onward ticket (if required)", "Health or travel insurance",
+           "Hotel booking, invitation or itinerary", "Proof of funds", "Arrival form"]
+def na_voa(fee):
+    return {"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted on the visa", "conditions": NA_COND,
+            "authorization": {"name": "Namibia visa on arrival / e-Visa", "url": "https://eservices.mhaiss.gov.na", "fee": fee,
+                              "steps": ["Apply online on the MHAISS e-services portal: register, choose Visa on Arrival Application, attach a scan of your passport, pay by card, then print the e-Visa",
+                                        "Or apply on arrival: fill in the form (given on the flight or at the counter), hand in the documents and pay by card"],
+                              "where": "Online before travel, or at Hosea Kutako and Walvis Bay airports and the main land borders"}}
+save("NA", {
+ "source_name": "Ministry of Home Affairs, Immigration, Safety and Security, Namibia — fact sheet on visa on arrival requirements (18 Mar 2025)",
+ "source_url": NA_URL,
+ "summary": "Since 1 April 2025 citizens of countries that don't exempt Namibians need a visa, available online or on arrival: N$1,200 (about USD 70) for African and N$1,600 (about USD 90) for other countries. Citizens of 21 countries, including Botswana, South Africa, Kenya, Brazil, Russia, Malaysia and Indonesia, need no visa.",
+ "default": None,
+ "keep_dataset": L("Singapore"),
+ "groups": [
+  {"passports": L("Benin;Burkina Faso;Burundi;Cape Verde;Cameroon;Central African Republic;Chad;Comoros;Ivory Coast;Djibouti;Equatorial Guinea;Eritrea;Gabon;"
+                  "Gambia;Ghana;Guinea;Guinea-Bissau;Liberia;Madagascar;Mauritania;Niger;Rwanda;Sao Tome and Principe;Sierra Leone;Togo;Tunisia;Uganda"),
+   "rule": na_voa("N$1,200 (about USD 70)")},
+  {"passports": L("Argentina;Armenia;Australia;Austria;Azerbaijan;Belarus;Belgium;Bulgaria;Canada;Cambodia;Chile;Croatia;Czech Republic;Denmark;Ecuador;Estonia;"
+                  "Finland;France;Germany;Greece;Hungary;Iceland;India;Ireland;Israel;Italy;Japan;Kazakhstan;Kyrgyzstan;Latvia;Liechtenstein;Lithuania;Luxembourg;"
+                  "Mexico;Moldova;Netherlands;New Zealand;Nicaragua;Norway;Paraguay;Peru;Poland;Portugal;Romania;Slovakia;South Korea;Spain;Sweden;Switzerland;"
+                  "Tajikistan;Turkey;Turkmenistan;Ukraine;United Arab Emirates;United Kingdom;United States;Uruguay;Uzbekistan;Vatican;Venezuela;Vietnam"),
+   "rule": na_voa("N$1,600 (about USD 90)")},
+  {"passports": L("Angola;Botswana;Brazil;Cuba;Eswatini;Hong Kong;Indonesia;Jamaica;Kenya;Lesotho;Macao;Malawi;Malaysia;Mauritius;Mozambique;Russia;Seychelles;"
+                  "South Africa;Tanzania;Zambia;Zimbabwe"),
+   "rule": {"status": "visa_free", "max_stay_days": None, "stay_rule": "No visa needed; stay as granted on arrival", "conditions": NA_COND}},
+ ]})
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
