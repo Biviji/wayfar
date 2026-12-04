@@ -12,7 +12,8 @@
   "stay_rule": "As granted on the e-Visa",
   "authorization": {
    "name": "Iraq e-Visa",
-   "notes": "Also valid for the Kurdistan Region."
+   "notes": "Also valid for the Kurdistan Region. The Ministry of Interior's e-visa is valid 30 days, single or multiple entry; apply at eservice.evisa.iq.",
+   "url": "https://evisa.iq/"
   }
  },
  "groups": [

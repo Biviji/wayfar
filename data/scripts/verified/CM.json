@@ -11,7 +11,10 @@
   "max_stay_days": null,
   "stay_rule": "As granted on the e-Visa",
   "authorization": {
-   "name": "Cameroon e-Visa"
+   "name": "Cameroon e-Visa",
+   "url": "https://www.diplocam.cm/e-visa/",
+   "fee": "FCFA 100,000 (short stay, up to 6 months); FCFA 150,000 express",
+   "processing": "72 hours (24 hours express)"
   }
  },
  "groups": [

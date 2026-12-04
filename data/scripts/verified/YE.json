@@ -11,7 +11,8 @@
   "stay_rule": "As granted on the visa",
   "authorization": {
    "name": "Yemen visa",
-   "where": "Apply at a Yemeni diplomatic mission"
+   "where": "Apply at a Yemeni diplomatic mission",
+   "notes": "The Embassy of Yemen in Washington says it is not issuing tourist visas at this time; visas need an invitation letter from Yemen's Department of Immigration."
   }
  },
  "groups": [

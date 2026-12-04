@@ -12,7 +12,9 @@
   "stay_rule": "As granted on the visa",
   "authorization": {
    "name": "Malawi e-Visa",
-   "url": "https://evisa.gov.mw/"
+   "url": "https://evisa.gov.mw/",
+   "fee": "USD 75 single entry; USD 150 multiple entry (6 months); USD 250 multiple entry (12 months); transit USD 50",
+   "notes": "Official notice of 24 Feb 2026: nationals of 'Category Two' countries can get a visa on arrival at all designated ports; 'Category One' nationals need a visa or prior authorisation before departure. Tourist visas are single entry, valid 3 months."
   },
   "notes": "Many nationalities can also get a visa on arrival; check the e-Visa portal for your category."
  },

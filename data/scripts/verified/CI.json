@@ -11,7 +11,10 @@
   "max_stay_days": null,
   "stay_rule": "As granted on the e-Visa",
   "authorization": {
-   "name": "Côte d'Ivoire e-Visa (VISAS CI)"
+   "name": "Côte d'Ivoire e-Visa (VISAS CI)",
+   "url": "https://snedai.com/e-visa/",
+   "fee": "EUR 73 (3 months, multiple entry)",
+   "notes": "Pre-enrol and pay online (answer within 48 working hours), then complete biometric enrolment at Abidjan airport, where the visa is printed."
   },
   "conditions": [
    "Passport valid at least 6 months from arrival"

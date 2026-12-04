@@ -11,7 +11,9 @@
   "max_stay_days": null,
   "stay_rule": "As granted on the e-Visa",
   "authorization": {
-   "name": "Benin e-Visa"
+   "name": "Benin e-Visa",
+   "url": "https://evisa.bj/",
+   "fee": "EUR 50 (30 days, single entry), EUR 75 (30 days, multiple), EUR 100 (90 days, multiple); EUR 10 more when applying at an embassy"
   }
  },
  "groups": [

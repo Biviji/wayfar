@@ -13,7 +13,8 @@
   "authorization": {
    "name": "Turkmenistan e-Visa (through a tour agency or event organiser)",
    "processing": "24 hours to 7 business days",
-   "notes": "Independent travel is not allowed; some regions need a special permit from the Ministry of Foreign Affairs."
+   "notes": "Independent travel is not allowed; some regions need a special permit from the Ministry of Foreign Affairs.",
+   "fee": "Consular fee USD 20 (10 days) to USD 40 (1 month) single entry; USD 50 extra if issued at Ashgabat airport (Ministry of Foreign Affairs tariff)"
   }
  },
  "groups": []

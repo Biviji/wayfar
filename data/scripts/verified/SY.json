@@ -1,0 +1,142 @@
+{
+ "destination": "SY",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Syria (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Syria",
+ "summary": "Citizens of Algeria, Jordan, Mauritania, Morocco, Sudan, Tunisia, Turkey and Yemen need no visa when arriving at Damascus or Aleppo airport. Citizens of the EU, EFTA, UK, US and Canada get a 30-day visa on arrival; several former Soviet states and Malaysia 15 days; GCC citizens a visa on arrival; Russians 15 days with an OK-to-board approval. Iranians need a prior visa, and Israelis are refused entry. Rules at land borders change often.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "DZ",
+    "JO",
+    "MR",
+    "MA",
+    "SD",
+    "TN",
+    "TR",
+    "YE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed (arriving at Damascus or Aleppo airport)"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "IS",
+    "LI",
+    "NO",
+    "CH",
+    "CA",
+    "GB",
+    "US"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days",
+    "authorization": {
+     "name": "Syria visa on arrival",
+     "where": "Damascus or Aleppo International Airport"
+    }
+   }
+  },
+  {
+   "passports": [
+    "AZ",
+    "BY",
+    "GE",
+    "KZ",
+    "KG",
+    "MY",
+    "MD",
+    "TJ",
+    "TM",
+    "UZ"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 15,
+    "stay_rule": "Up to 15 days",
+    "authorization": {
+     "name": "Syria visa on arrival",
+     "where": "Damascus or Aleppo International Airport"
+    }
+   }
+  },
+  {
+   "passports": [
+    "BH",
+    "KW",
+    "OM",
+    "QA",
+    "SA",
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": null,
+    "stay_rule": "As granted on arrival",
+    "authorization": {
+     "name": "Syria visa on arrival",
+     "where": "Damascus or Aleppo International Airport"
+    }
+   }
+  },
+  {
+   "passports": [
+    "IR"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Syria visa (prior authorisation)",
+     "where": "Obtain before travelling"
+    }
+   }
+  },
+  {
+   "passports": [
+    "IL"
+   ],
+   "rule": {
+    "status": "no_admission",
+    "max_stay_days": null,
+    "stay_rule": "Entry and transit refused"
+   }
+  }
+ ],
+ "notes": "Travellers with evidence of a visit to Israel may be refused entry."
+}

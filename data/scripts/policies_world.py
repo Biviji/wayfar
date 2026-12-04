@@ -1743,11 +1743,48 @@ EU27 = ("Austria;Belgium;Bulgaria;Croatia;Cyprus;Czech Republic;Denmark;Estonia;
         "Lithuania;Luxembourg;Malta;Netherlands;Poland;Portugal;Romania;Slovakia;Slovenia;Spain;Sweden")
 
 
+# Facts read on official pages (fees, procedures, notices) that don't classify nationalities themselves: added to the default rule of
+# the matching secondary destination, which stays unverified.
+SEC_FACTS = {
+ "MW": {"url": "https://evisa.gov.mw/", "fee": "USD 75 single entry; USD 150 multiple entry (6 months); USD 250 multiple entry (12 months); transit USD 50",
+        "notes": "Official notice of 24 Feb 2026: nationals of 'Category Two' countries can get a visa on arrival at all designated ports; 'Category One' nationals need a visa or prior authorisation before departure. Tourist visas are single entry, valid 3 months."},
+ "BJ": {"url": "https://evisa.bj/", "fee": "EUR 50 (30 days, single entry), EUR 75 (30 days, multiple), EUR 100 (90 days, multiple); EUR 10 more when applying at an embassy"},
+ "CI": {"url": "https://snedai.com/e-visa/", "fee": "EUR 73 (3 months, multiple entry)",
+        "notes": "Pre-enrol and pay online (answer within 48 working hours), then complete biometric enrolment at Abidjan airport, where the visa is printed."},
+ "CM": {"url": "https://www.diplocam.cm/e-visa/", "fee": "FCFA 100,000 (short stay, up to 6 months); FCFA 150,000 express", "processing": "72 hours (24 hours express)"},
+ "TM": {"fee": "Consular fee USD 20 (10 days) to USD 40 (1 month) single entry; USD 50 extra if issued at Ashgabat airport (Ministry of Foreign Affairs tariff)"},
+ "YE": {"notes": "The Embassy of Yemen in Washington says it is not issuing tourist visas at this time; visas need an invitation letter from Yemen's Department of Immigration."},
+ "IQ": {"url": "https://evisa.iq/", "notes": "The Ministry of Interior's e-visa is valid 30 days, single or multiple entry; apply at eservice.evisa.iq."},
+ "BI": {"url": "https://migration.gov.bi/Services", "fee": "USD 90 (1 month, multiple entry), USD 180 (2 months), USD 270 (3 months); free for EAC and CEPGL citizens"},
+}
+
+
+# Second, independent sources the Wikipedia rules were compared with (4 Dec 2026).
+CROSS = {
+ "SZ": "; matches all 92 visa-free countries on the Eswatini Tourism Authority's visa guide",
+ "BW": "; Botswana Tourism's visa-required list (2021) predates later waivers for the EU, Gulf states, Russia and Turkey",
+}
+
+
+def _add_facts(code, default):
+    f = SEC_FACTS.get(code)
+    if not f or not default or not default.get("authorization"):
+        return default
+    auth = dict(default["authorization"])
+    for k in ("url", "fee", "processing"):
+        if k in f:
+            auth[k] = f[k]
+    if "notes" in f:
+        auth["notes"] = (auth.get("notes", "") + " " + f["notes"]).strip()
+    return default | {"authorization": auth}
+
+
 def wiki(code, article, summary, groups, default=None, **extra):
     groups = [g | {"passports": list(dict.fromkeys(g["passports"]))} for g in groups]  # a passport named twice in one list
+    default = _add_facts(code, default)
     save(code, {
      "secondary": True,
-     "source_name": f"Wikipedia — {article.replace('_', ' ')} (secondary source; the official pages couldn't be read)",
+     "source_name": f"Wikipedia — {article.replace('_', ' ')} (secondary source; the official pages couldn't be read)" + CROSS.get(code, ""),
      "source_url": "https://en.wikipedia.org/wiki/" + article,
      "summary": summary, "default": default, "groups": groups, **extra})
 
@@ -3188,6 +3225,58 @@ save("ET", {
             "authorization": {"name": "Ethiopia tourist visa on arrival", "where": "Addis Ababa Bole International Airport"},
             "conditions": ["Passport valid at least 6 months after arrival"], "notes": "The e-Visa can also be obtained online before travelling."}},
  ]})
+
+# ---------------- Secondary sources for destinations with no official page at all
+def _by_status(dest):
+    import sqlite3
+    con = sqlite3.connect(os.path.join(os.path.dirname(os.path.dirname(OUT)), "wayfar-visa.sqlite"))
+    rows = con.execute("SELECT passport, status, authorization FROM visa_rules WHERE destination=? AND verified=1", (dest,)).fetchall()
+    con.close()
+    by = {}
+    for p, st, auth in rows:
+        by.setdefault(st, []).append(p)
+    return by, next((json.loads(a) for p, st, a in rows if st == "eta" and a), None)
+
+# Syria (secondary: Wikipedia, Visa policy of Syria — itself flagged as needing an update; the land-border situation is unclear and the
+# e-visa platform isn't operating). Nationalities the article doesn't place keep their dataset rows.
+SY_VOA = lambda days: {"status": "visa_on_arrival", "max_stay_days": days, "stay_rule": f"Up to {days} days" if days else "As granted on arrival",
+                       "authorization": {"name": "Syria visa on arrival", "where": "Damascus or Aleppo International Airport"}}
+wiki("SY", "Visa_policy_of_Syria",
+ "Citizens of Algeria, Jordan, Mauritania, Morocco, Sudan, Tunisia, Turkey and Yemen need no visa when arriving at Damascus or Aleppo airport. Citizens of the EU, EFTA, UK, US and Canada get a 30-day visa on arrival; several former Soviet states and Malaysia 15 days; GCC citizens a visa on arrival; Russians 15 days with an OK-to-board approval. Iranians need a prior visa, and Israelis are refused entry. Rules at land borders change often.",
+ [
+  {"passports": L("Algeria;Jordan;Mauritania;Morocco;Sudan;Tunisia;Turkey;Yemen"), "rule": free(None, "No visa needed (arriving at Damascus or Aleppo airport)")},
+  {"passports": L(EU27 + ";" + EFTA + ";Canada;United Kingdom;United States"), "rule": SY_VOA(30)},
+  {"passports": L("Azerbaijan;Belarus;Georgia;Kazakhstan;Kyrgyzstan;Malaysia;Moldova;Tajikistan;Turkmenistan;Uzbekistan"), "rule": SY_VOA(15)},
+  {"passports": L(GCC), "rule": SY_VOA(None)},
+  {"passports": L("Iran"), "rule": visa("Syria visa (prior authorisation)", "Obtain before travelling")},
+  {"passports": L("Israel"), "rule": {"status": "no_admission", "max_stay_days": None, "stay_rule": "Entry and transit refused"}},
+ ],
+ notes="Travellers with evidence of a visit to Israel may be refused entry.")
+
+# Palestine (secondary: Wikipedia, Visa policy of Palestine — "no visa conditions other than those imposed by the visa policy of
+# Israel"; the West Bank is reached through Israel or the Allenby Bridge, Gaza only with Israeli or Egyptian permission). Each
+# passport gets the requirement of Israel's verified rules.
+_IL, _IL_ETA = _by_status("IL")
+PS_NOTE = "Entry to the West Bank is controlled by Israel (or via the Allenby Bridge from Jordan); Gaza can only be entered with Israeli or Egyptian permission, and the Rafah crossing is often closed."
+wiki("PS", "Visa_policy_of_Palestine",
+ "Palestine imposes no visa conditions of its own: visitors to the West Bank need what Israel requires for their passport (an ETA-IL for visa-exempt nationalities, otherwise an Israeli visa), entering through Israel or the Allenby Bridge from Jordan. Gaza can only be entered with Israeli or Egyptian permission.",
+ [
+  {"passports": _IL.get("eta", []), "rule": {"status": "eta", "max_stay_days": None, "stay_rule": "As granted by Israel", "authorization": _IL_ETA, "notes": PS_NOTE}},
+  {"passports": _IL.get("visa_required", []), "rule": {"status": "visa_required", "stay_rule": "As granted on the Israeli visa",
+     "authorization": {"name": "Israeli visa", "where": "Apply at an Israeli embassy or consulate"}, "notes": PS_NOTE}},
+ ])
+
+# Vatican City (secondary: Wikipedia, Vatican City — "a de facto member of the Schengen Area", with "no passport controls for visitors
+# entering Vatican City from the surrounding Italian territory"). Each passport gets the Schengen requirement of Italy's verified rules.
+_IT, _ = _by_status("IT")
+wiki("VA", "Vatican_City",
+ "Vatican City has no border controls of its own: it can only be entered from Italy, with no passport checks, so the Schengen rules for Italy apply. EU and EEA citizens need only an ID card; nationals who need a Schengen visa need one to reach it.",
+ [
+  {"passports": _IT.get("free_movement", []), "rule": free(None, "No visa needed (reached through Italy, Schengen area)")},
+  {"passports": _IT.get("visa_free", []), "rule": free(90, "Up to 90 days in any 180 within the Schengen area (reached through Italy)")},
+  {"passports": _IT.get("visa_required", []), "rule": {"status": "visa_required", "stay_rule": "As granted on the Schengen visa",
+     "authorization": {"name": "Schengen visa", "where": "Apply to the Italian consulate (Vatican City is reached through Italy)"}}},
+ ])
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
