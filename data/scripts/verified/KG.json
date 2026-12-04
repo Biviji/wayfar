@@ -12,7 +12,6 @@
   "stay_rule": "30 or 60 days",
   "authorization": {
    "name": "Kyrgyzstan e-Visa",
-   "url": "https://www.evisa.e-gov.kg/",
    "notes": "Arrive via Manas or Osh airport or the designated land crossings."
   }
  },

@@ -196,7 +196,6 @@
     "stay_rule": "Up to 30 days",
     "authorization": {
      "name": "Uzbekistan e-Visa",
-     "url": "https://e-visa.gov.uz/",
      "fee": "USD 20",
      "notes": "Apply at least 3 days before the trip."
     }

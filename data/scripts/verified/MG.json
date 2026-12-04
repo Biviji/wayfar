@@ -1,0 +1,30 @@
+{
+ "destination": "MG",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Madagascar (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Madagascar",
+ "summary": "All visitors can get a visa on arrival at international airports for stays up to 90 days, or an e-Visa beforehand; fees rose in 2026 (15 days now about EUR 30). Palestinian citizens are refused entry.",
+ "default": {
+  "status": "visa_on_arrival",
+  "max_stay_days": 90,
+  "stay_rule": "15, 30, 60 or 90 days as paid",
+  "authorization": {
+   "name": "Madagascar visa on arrival / e-Visa",
+   "fee": "About EUR 30 for 15 days (2026); higher for 30–90 days"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "PS"
+   ],
+   "rule": {
+    "status": "no_admission",
+    "max_stay_days": null,
+    "stay_rule": "Entry and transit refused"
+   }
+  }
+ ]
+}

@@ -146,7 +146,6 @@
     "stay_rule": "Up to 28 days (tourist e-Visa)",
     "authorization": {
      "name": "Myanmar e-Visa",
-     "url": "https://evisa.moip.gov.mm/",
      "fee": "USD 50 (tourist), USD 70 (business, 70 days)",
      "processing": "About 3 working days",
      "notes": "Enter via Yangon, Nay Pyi Taw or Mandalay airport, or the Kawthaung land border."

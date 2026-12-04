@@ -1,0 +1,100 @@
+{
+ "destination": "MZ",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Mozambique (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Mozambique",
+ "summary": "Botswana, Kenya, Rwanda and Tanzania visit visa-free for 3 months, and most southern African neighbours for 30 days. Citizens of about 30 countries (EU core, UK, US, Canada, China, Japan, Russia and others) get an ETA for 30 days (USD 48 tax). Everyone else can get a 30-day visa on arrival.",
+ "default": {
+  "status": "visa_on_arrival",
+  "max_stay_days": 30,
+  "stay_rule": "Up to 30 days",
+  "authorization": {
+   "name": "Mozambique visa on arrival"
+  },
+  "conditions": [
+   "Passport valid 6+ months",
+   "Return or onward ticket"
+  ]
+ },
+ "groups": [
+  {
+   "passports": [
+    "BW",
+    "KE",
+    "RW",
+    "TZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 3 months"
+   }
+  },
+  {
+   "passports": [
+    "AO",
+    "CV",
+    "SZ",
+    "LS",
+    "MW",
+    "MU",
+    "NA",
+    "ST",
+    "SC",
+    "ZA",
+    "ZM",
+    "ZW",
+    "UG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "BE",
+    "CA",
+    "CN",
+    "CI",
+    "DK",
+    "FI",
+    "FR",
+    "DE",
+    "GH",
+    "ID",
+    "IE",
+    "IL",
+    "IT",
+    "JP",
+    "NL",
+    "NO",
+    "PT",
+    "RU",
+    "SA",
+    "SN",
+    "SG",
+    "KR",
+    "ES",
+    "SE",
+    "CH",
+    "UA",
+    "AE",
+    "GB",
+    "US"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 30,
+    "stay_rule": "30 days, extendable by 30",
+    "authorization": {
+     "name": "Mozambique Electronic Travel Authorisation",
+     "fee": "USD 48 tax"
+    }
+   }
+  }
+ ]
+}

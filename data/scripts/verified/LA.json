@@ -12,7 +12,6 @@
   "stay_rule": "30 days, extendable up to 180 days at a provincial immigration office",
   "authorization": {
    "name": "Laos visa on arrival / e-Visa",
-   "url": "https://laoevisa.gov.la/",
    "notes": "The e-Visa is valid 180 days from issue for a 30-day stay; only some airports and land crossings accept it."
   }
  },

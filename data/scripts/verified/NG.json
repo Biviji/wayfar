@@ -1,0 +1,55 @@
+{
+ "destination": "NG",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Nigeria (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Nigeria",
+ "summary": "ECOWAS citizens, Cameroon, Chad, Saint Kitts and Nevis and Seychelles visit visa-free for 90 days. Everyone else applies for an e-Visa (since May 2025; about USD 50 for African and up to USD 300 for Western passports, 48 hours). All visitors need a landing card before departure.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "Short-term, non-renewable",
+  "authorization": {
+   "name": "Nigeria e-Visa",
+   "fee": "From about USD 50 (African passports) to USD 300 (Western passports)",
+   "processing": "About 48 hours"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BJ",
+    "BF",
+    "CV",
+    "CI",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "LR",
+    "ML",
+    "NE",
+    "NG",
+    "SN",
+    "SL",
+    "TG",
+    "CM",
+    "TD",
+    "KN",
+    "SC"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  }
+ ],
+ "forms_all": [
+  {
+   "name": "Nigeria landing card",
+   "notes": "Every visitor must obtain it before departure."
+  }
+ ]
+}

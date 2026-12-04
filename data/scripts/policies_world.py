@@ -1911,7 +1911,7 @@ wiki("ME", "Visa_policy_of_Montenegro",
 
 # ---------------- Kyrgyzstan (secondary: Wikipedia, Visa policy of Kyrgyzstan; the official site returned 502)
 KG_EV = {"status": "evisa", "max_stay_days": 60, "stay_rule": "30 or 60 days",
-         "authorization": {"name": "Kyrgyzstan e-Visa", "url": "https://www.evisa.e-gov.kg/",
+         "authorization": {"name": "Kyrgyzstan e-Visa",
                            "notes": "Arrive via Manas or Osh airport or the designated land crossings."}}
 wiki("KG", "Visa_policy_of_Kyrgyzstan",
  "Gulf citizens visit visa-free for 180 days in 360; Russia, Kazakhstan, Belarus, Armenia, Ukraine, Turkey, Serbia and Mongolia 90 in 180; other CIS states 60 in 120; the EU, UK, US, Canada, Australia, Japan, South Korea and others 30 in 60. Everyone else can get an e-Visa; Kosovar citizens are refused entry.",
@@ -2254,7 +2254,7 @@ wiki("KH", "Visa_policy_of_Cambodia",
 
 # ---------------- Laos (secondary: Wikipedia, Visa policy of Laos; the e-visa list mixes in visa-exempt countries)
 LA_VOA = {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "30 days, extendable up to 180 days at a provincial immigration office",
-          "authorization": {"name": "Laos visa on arrival / e-Visa", "url": "https://laoevisa.gov.la/",
+          "authorization": {"name": "Laos visa on arrival / e-Visa",
                             "notes": "The e-Visa is valid 180 days from issue for a 30-day stay; only some airports and land crossings accept it."}}
 wiki("LA", "Visa_policy_of_Laos",
  "ASEAN citizens (except Myanmar), Belarus, Japan, Mongolia, Russia and South Korea visit visa-free for 30 days; Luxembourg and Switzerland 15; Myanmar 14. Most others get a 30-day visa on arrival or e-Visa. About 30 nationalities, including Pakistan, Bangladesh, Nigeria and Iran, need a visa in advance.",
@@ -2270,7 +2270,7 @@ wiki("LA", "Visa_policy_of_Laos",
 
 # ---------------- Myanmar (secondary: Wikipedia, Visa policy of Myanmar)
 MM_EV = {"status": "evisa", "max_stay_days": 28, "stay_rule": "Up to 28 days (tourist e-Visa)",
-         "authorization": {"name": "Myanmar e-Visa", "url": "https://evisa.moip.gov.mm/", "fee": "USD 50 (tourist), USD 70 (business, 70 days)",
+         "authorization": {"name": "Myanmar e-Visa", "fee": "USD 50 (tourist), USD 70 (business, 70 days)",
                            "processing": "About 3 working days", "notes": "Enter via Yangon, Nay Pyi Taw or Mandalay airport, or the Kawthaung land border."}}
 mm_free30, mm_free14, mm_ev = nodup(L("Singapore;Russia;Belarus;Vietnam"), L("Brunei;Cambodia;Indonesia;Laos;Malaysia;Philippines;Thailand"),
     L(ASEAN + ";" + EU27 + ";Albania;Algeria;Argentina;Australia;Bangladesh;Bhutan;Bolivia;Bosnia and Herzegovina;Brazil;Cameroon;Canada;Chile;China;Colombia;Costa Rica;"
@@ -2316,7 +2316,7 @@ wiki("UZ", "Visa_policy_of_Uzbekistan",
   {"passports": uz_30, "rule": free(30)},
   {"passports": uz_10, "rule": free(10)},
   {"passports": uz_ev, "rule": {"status": "evisa", "max_stay_days": 30, "stay_rule": "Up to 30 days",
-                                "authorization": {"name": "Uzbekistan e-Visa", "url": "https://e-visa.gov.uz/", "fee": "USD 20", "notes": "Apply at least 3 days before the trip."}}},
+                                "authorization": {"name": "Uzbekistan e-Visa", "fee": "USD 20", "notes": "Apply at least 3 days before the trip."}}},
   {"passports": L("India"), "rule": visa("Uzbekistan visa", "Apply at an Uzbek mission or online",
         notes="Visa-free for 30 days if you hold a valid multiple-entry visa from Australia, Canada, Japan, New Zealand, South Korea, the UK, the US or a Schengen country (since 1 Sep 2026); conditional exemptions also apply to some tour groups.")},
  ],
@@ -2350,6 +2350,142 @@ wiki("TJ", "Visa_policy_of_Tajikistan",
   {"passports": tj_ev, "rule": TJ_EV},
  ],
  default=visa("Tajikistan visa", "Apply at a Tajik embassy or consulate"))
+
+# ---------------- Ethiopia (secondary: Wikipedia, Visa policy of Ethiopia)
+et_free, et_voa = nodup(L("Djibouti;Kenya"),
+    minus(AU, "Egypt;Eritrea;Libya;Nigeria;Sudan") + L(EU27 + ";Argentina;Australia;Bahrain;Belarus;Bosnia and Herzegovina;Brazil;Canada;China;Georgia;Hong Kong;"
+    "Iceland;India;Indonesia;Israel;Japan;Jordan;Kosovo;Kuwait;Lebanon;Liechtenstein;Malaysia;Mexico;Monaco;Montenegro;New Zealand;North Korea;North Macedonia;"
+    "Norway;Oman;Philippines;Qatar;Russia;Saudi Arabia;Serbia;Singapore;South Korea;Switzerland;Taiwan;Thailand;Turkey;Ukraine;United Arab Emirates;United Kingdom;United States"))
+ET_EV = {"name": "Ethiopia e-Visa", "url": "https://www.evisa.gov.et/", "notes": "Enter via Addis Ababa Bole International Airport."}
+wiki("ET", "Visa_policy_of_Ethiopia",
+ "Djiboutian (3 months) and Kenyan (1 year) citizens need no visa. Citizens of most African Union countries and about 70 others (EU, UK, US, Canada, China, India, Japan, Russia, the Gulf states) can get a tourist visa on arrival at Addis Ababa airport. Everyone can apply for a tourist e-Visa.",
+ [
+  {"passports": L("Djibouti"), "rule": free(90, "Up to 3 months")},
+  {"passports": L("Kenya"), "rule": free(365, "Up to 1 year")},
+  {"passports": et_voa, "rule": {"status": "visa_on_arrival", "max_stay_days": 90, "stay_rule": "Tourist visa valid up to 3 months",
+       "authorization": {"name": "Ethiopia visa on arrival (Addis Ababa Bole airport)"}, "notes": "The e-Visa is also available online."}},
+ ],
+ default={"status": "evisa", "max_stay_days": 90, "stay_rule": "As granted on the e-Visa (up to 90 days)", "authorization": ET_EV})
+
+# ---------------- Rwanda (secondary: Wikipedia, Visa policy of Rwanda; migration.gov.rw didn't load)
+wiki("RW", "Visa_policy_of_Rwanda",
+ "East African neighbours visit free for 6 months; about 20 countries (including Ghana, Indonesia, Qatar, Singapore and the Philippines) for 90 days; citizens of most other African, Commonwealth and many European countries, plus Australia, Canada, India and the UK, for 30 days. Everyone else can get a visa on arrival or e-Visa.",
+ [
+  {"passports": L("Burundi;Kenya;South Sudan;Tanzania;Uganda"), "rule": free(180, "Up to 6 months")},
+  {"passports": L("Angola;Benin;Central African Republic;Chad;DR Congo;Ivory Coast;Ghana;Guinea;Haiti;Indonesia;Jordan;Mauritius;Philippines;Qatar;Saint Kitts and Nevis;"
+                  "Sao Tome and Principe;Senegal;Seychelles;Sierra Leone;Singapore"), "rule": free(90)},
+  {"passports": L("Albania;Algeria;Andorra;Antigua and Barbuda;Armenia;Australia;Bahamas;Bangladesh;Barbados;Belgium;Belize;Botswana;Brunei;Bulgaria;Burkina Faso;"
+                  "Cambodia;Cameroon;Canada;Cape Verde;Comoros;Republic of the Congo;Cyprus;Djibouti;Dominica;Egypt;Equatorial Guinea;Eritrea;Eswatini;Ethiopia;Fiji;"
+                  "France;Gabon;Gambia;Greece;Grenada;Guinea-Bissau;Guyana;India;Jamaica;Kiribati;Laos;Lebanon;Lesotho;Liberia;Libya;Luxembourg;Madagascar;Malawi;"
+                  "Malaysia;Maldives;Mali;Malta;Mauritania;Moldova;Monaco;Morocco;Mozambique;Namibia;Nauru;New Zealand;Niger;Nigeria;North Macedonia;Pakistan;"
+                  "Papua New Guinea;Romania;Saint Lucia;Saint Vincent and the Grenadines;Samoa;Solomon Islands;Somalia;South Africa;Sri Lanka;Sudan;Switzerland;Togo;"
+                  "Tonga;Trinidad and Tobago;Tunisia;Tuvalu;United Kingdom;Vanuatu;Vietnam;Zambia;Zimbabwe"), "rule": free(30)},
+ ],
+ default={"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted", "authorization": {"name": "Rwanda visa on arrival / e-Visa"}})
+
+# ---------------- Malawi (secondary: Wikipedia, Visa policy of Malawi; visa exemptions for the EU, UK, US and others were withdrawn
+# on 3 Jan 2026)
+wiki("MW", "Visa_policy_of_Malawi",
+ "Citizens of about 40 countries (mostly African and Caribbean Commonwealth states, plus Hong Kong, Israel, Malaysia, the Philippines and Singapore) visit visa-free for 30 days, extendable to 90. Since 3 January 2026 the UK, US, Canada, Australia, most of the EU and others need a visa again; many can get one on arrival or as an e-Visa.",
+ [
+  {"passports": L("Angola;Antigua and Barbuda;Bahamas;Barbados;Belize;Benin;Botswana;Dominica;Dominican Republic;Ecuador;Eswatini;Fiji;Gambia;Ghana;Grenada;Haiti;"
+                  "Hong Kong;Israel;Jamaica;Kenya;Kiribati;Lesotho;Malaysia;Mauritius;Mozambique;Namibia;Nauru;Philippines;Rwanda;Saint Kitts and Nevis;Saint Lucia;"
+                  "Saint Vincent and the Grenadines;Seychelles;Singapore;South Africa;Tanzania;Trinidad and Tobago;Tuvalu;Uganda;Vanuatu;Zambia;Zimbabwe"),
+   "rule": free(30, "Up to 30 days, extendable to 90")},
+ ],
+ default={"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the visa", "authorization": {"name": "Malawi e-Visa", "url": "https://evisa.gov.mw/"},
+          "notes": "Many nationalities can also get a visa on arrival; check the e-Visa portal for your category."})
+
+# ---------------- Mozambique (secondary: Wikipedia, Visa policy of Mozambique)
+wiki("MZ", "Visa_policy_of_Mozambique",
+ "Botswana, Kenya, Rwanda and Tanzania visit visa-free for 3 months, and most southern African neighbours for 30 days. Citizens of about 30 countries (EU core, UK, US, Canada, China, Japan, Russia and others) get an ETA for 30 days (USD 48 tax). Everyone else can get a 30-day visa on arrival.",
+ [
+  {"passports": L("Botswana;Kenya;Rwanda;Tanzania"), "rule": free(90, "Up to 3 months")},
+  {"passports": L("Angola;Cape Verde;Eswatini;Lesotho;Malawi;Mauritius;Namibia;Sao Tome and Principe;Seychelles;South Africa;Zambia;Zimbabwe;Uganda"), "rule": free(30)},
+  {"passports": L("Belgium;Canada;China;Ivory Coast;Denmark;Finland;France;Germany;Ghana;Indonesia;Ireland;Israel;Italy;Japan;Netherlands;Norway;Portugal;Russia;"
+                  "Saudi Arabia;Senegal;Singapore;South Korea;Spain;Sweden;Switzerland;Ukraine;United Arab Emirates;United Kingdom;United States"),
+   "rule": {"status": "eta", "max_stay_days": 30, "stay_rule": "30 days, extendable by 30",
+            "authorization": {"name": "Mozambique Electronic Travel Authorisation", "fee": "USD 48 tax"}}},
+ ],
+ default={"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "Up to 30 days", "authorization": {"name": "Mozambique visa on arrival"},
+          "conditions": ["Passport valid 6+ months", "Return or onward ticket"]})
+
+# ---------------- Zimbabwe (secondary: Wikipedia, Visa policy of Zimbabwe)
+zw_free, zw_voa = nodup(
+  L("Angola;Antigua and Barbuda;Bahamas;Barbados;Belize;Botswana;Cyprus;DR Congo;Eswatini;Fiji;Ghana;Grenada;Hong Kong;Jamaica;Kenya;Kiribati;Lesotho;Madagascar;Malawi;"
+    "Malaysia;Maldives;Malta;Mauritius;Mozambique;Namibia;Nauru;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Samoa;Seychelles;Singapore;"
+    "Solomon Islands;South Africa;Tanzania;Tonga;Trinidad and Tobago;Tuvalu;Uganda;Vanuatu;Zambia"),
+  minus(EU27, "Cyprus;Malta") + L("Albania;Algeria;Andorra;Argentina;Armenia;Australia;Azerbaijan;Bahrain;Belarus;Bhutan;Bosnia and Herzegovina;Brazil;Brunei;Burundi;"
+    "Canada;Cape Verde;Chile;China;Comoros;Costa Rica;Cuba;Dominican Republic;Ecuador;Egypt;El Salvador;Equatorial Guinea;Ethiopia;Georgia;Guatemala;Guyana;Haiti;Honduras;"
+    "Iceland;India;Indonesia;Iran;Israel;Japan;Kazakhstan;Kuwait;Kyrgyzstan;Liechtenstein;Macao;Marshall Islands;Mexico;Micronesia;Moldova;Monaco;New Zealand;Nicaragua;"
+    "Norway;Palau;Palestine;Panama;Papua New Guinea;Paraguay;Peru;Russia;Rwanda;San Marino;Sao Tome and Principe;Senegal;Serbia;South Korea;Suriname;Switzerland;"
+    "Tajikistan;Turkey;Turkmenistan;Ukraine;United Arab Emirates;United Kingdom;United States;Uruguay;Uzbekistan;Vatican;Venezuela"))
+wiki("ZW", "Visa_policy_of_Zimbabwe",
+ "Citizens of most southern African and Commonwealth neighbours visit visa-free (usually 3 months). The EU (except Cyprus and Malta, which are visa-free), UK, US, Canada, Australia, China, India, Japan and about 70 others get a 30-day visa on arrival (extendable to 90), and many can use the KAZA visa covering Zambia too. Others apply for an e-Visa.",
+ [
+  {"passports": zw_free, "rule": free(90, "Up to 3 months (6 months or 30 days for some)")},
+  {"passports": zw_voa, "rule": {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "30 days, extendable up to 90 for tourism",
+       "authorization": {"name": "Zimbabwe visa on arrival / e-Visa"},
+       "notes": "Many nationalities can buy the KAZA visa (Zimbabwe + Zambia, 30 days) at Victoria Falls, Kazungula and Harare airport."}},
+ ],
+ default={"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the e-Visa", "authorization": {"name": "Zimbabwe e-Visa"}})
+
+# ---------------- Lesotho (secondary: Wikipedia, Visa policy of Lesotho)
+wiki("LS", "Visa_policy_of_Lesotho",
+ "Citizens of the UK, US, Canada, Australia, Japan, South Korea and most Commonwealth countries visit visa-free for 90 days; the EU, EFTA and New Zealand for 14 days. Others need a visa from a Lesotho mission (the e-Visa is suspended).",
+ [
+  {"passports": L("Antigua and Barbuda;Australia;Bahamas;Barbados;Belize;Brunei;Botswana;Canada;Dominica;Eswatini;Gambia;Grenada;Guyana;Hong Kong;Israel;Jamaica;Japan;"
+                  "Kenya;Kiribati;Malawi;Malaysia;Maldives;Mauritius;Namibia;Nauru;Papua New Guinea;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;"
+                  "Samoa;San Marino;Sierra Leone;Singapore;Solomon Islands;South Africa;South Korea;Sri Lanka;Tanzania;Tonga;Trinidad and Tobago;Tuvalu;Uganda;"
+                  "United Kingdom;United States;Vanuatu;Zambia;Zimbabwe"), "rule": free(90)},
+  {"passports": L(EU27 + ";Iceland;New Zealand;Norway;Switzerland"), "rule": free(14)},
+ ],
+ default=visa("Lesotho visa", "Apply at a Lesotho diplomatic mission (the e-Visa system is suspended)"))
+
+# ---------------- Eswatini (secondary: Wikipedia, Visa policy of Eswatini)
+wiki("SZ", "Visa_policy_of_Eswatini",
+ "Taiwan visits visa-free for 90 days; the EU, UK, US, Canada, Australia, Japan, Russia, South Africa and about 70 others for 30 days. Everyone else needs a visa from a diplomatic mission.",
+ [
+  {"passports": L("Taiwan"), "rule": free(90)},
+  {"passports": L(EU27 + ";Andorra;Antigua and Barbuda;Argentina;Australia;Azerbaijan;Bahamas;Barbados;Belize;Bosnia and Herzegovina;Botswana;Brazil;Brunei;Canada;Chile;"
+                  "Dominica;Timor-Leste;Gambia;Ghana;Grenada;Guyana;Israel;Jamaica;Japan;Kenya;Kuwait;Lesotho;Liechtenstein;Madagascar;Malawi;Malaysia;Maldives;"
+                  "Mauritius;Monaco;Montenegro;Mozambique;Namibia;Nauru;New Zealand;Norway;Palestine;Papua New Guinea;Qatar;Russia;Saint Lucia;Samoa;San Marino;"
+                  "Serbia;Seychelles;Sierra Leone;Singapore;Solomon Islands;South Africa;South Korea;Switzerland;Tanzania;Tonga;Trinidad and Tobago;Turkey;Tuvalu;"
+                  "Uganda;Ukraine;United Arab Emirates;United Kingdom;United States;Uruguay;Vanuatu;Vatican;Zambia;Zimbabwe"), "rule": free(30)},
+ ],
+ default=visa("Eswatini visa", "Apply at an Eswatini diplomatic mission"))
+
+# ---------------- Madagascar (secondary: Wikipedia, Visa policy of Madagascar)
+wiki("MG", "Visa_policy_of_Madagascar",
+ "All visitors can get a visa on arrival at international airports for stays up to 90 days, or an e-Visa beforehand; fees rose in 2026 (15 days now about EUR 30). Palestinian citizens are refused entry.",
+ [{"passports": L("Palestine"), "rule": {"status": "no_admission", "max_stay_days": None, "stay_rule": "Entry and transit refused"}}],
+ default={"status": "visa_on_arrival", "max_stay_days": 90, "stay_rule": "15, 30, 60 or 90 days as paid",
+          "authorization": {"name": "Madagascar visa on arrival / e-Visa",
+                            "fee": "About EUR 30 for 15 days (2026); higher for 30–90 days"}})
+
+# ---------------- Nigeria (secondary: Wikipedia, Visa policy of Nigeria)
+wiki("NG", "Visa_policy_of_Nigeria",
+ "ECOWAS citizens, Cameroon, Chad, Saint Kitts and Nevis and Seychelles visit visa-free for 90 days. Everyone else applies for an e-Visa (since May 2025; about USD 50 for African and up to USD 300 for Western passports, 48 hours). All visitors need a landing card before departure.",
+ [{"passports": L(ECOWAS + ";Cameroon;Chad;Saint Kitts and Nevis;Seychelles"), "rule": free(90)}],
+ default={"status": "evisa", "max_stay_days": None, "stay_rule": "Short-term, non-renewable", "authorization": {"name": "Nigeria e-Visa",
+          "fee": "From about USD 50 (African passports) to USD 300 (Western passports)", "processing": "About 48 hours"}},
+ forms_all=[{"name": "Nigeria landing card", "notes": "Every visitor must obtain it before departure."}])
+
+# ---------------- Senegal (secondary: Wikipedia, Visa policy of Senegal). Only the visa-free and visa-on-arrival lists are used;
+# the visa-required list was cut off.
+wiki("SN", "Visa_policy_of_Senegal",
+ "ECOWAS citizens, the EU, UK, US, Canada, Brazil, China, India, Japan, South Korea, Malaysia, the UAE and some African neighbours visit visa-free for 90 days. Many others (most of Africa, Australia, New Zealand, Russia, Turkey, Ukraine and others) can get a one-month visa on arrival at Dakar airport.",
+ [
+  {"passports": L(ECOWAS + ";" + EU27 + ";Brazil;Canada;Central African Republic;China;Republic of the Congo;Djibouti;India;Japan;Malaysia;Mauritania;Mauritius;Morocco;"
+                  "Rwanda;Singapore;South Korea;Switzerland;Tunisia;United Arab Emirates;United Kingdom;United States"), "rule": free(90, conditions=[PASS6])},
+  {"passports": minus(AU, ECOWAS + ";Mozambique;Sao Tome and Principe;Somalia;South Sudan;Sudan;Central African Republic;Republic of the Congo;Djibouti;Mauritania;"
+                  "Mauritius;Morocco;Rwanda;Tunisia") + L("Andorra;Argentina;Armenia;Australia;Bahamas;Bahrain;Barbados;Brunei;Hong Kong;Macao;Costa Rica;"
+                  "Dominican Republic;El Salvador;Fiji;Grenada;Guatemala;Haiti;Honduras;Iceland;Indonesia;Israel;Jamaica;Kiribati;Kuwait;Liechtenstein;Marshall Islands;"
+                  "Micronesia;Monaco;Nepal;New Zealand;Norway;Oman;Palau;Palestine;Papua New Guinea;Philippines;Russia;Samoa;Saint Kitts and Nevis;Saint Lucia;"
+                  "Saint Vincent and the Grenadines;San Marino;Solomon Islands;Suriname;Thailand;Trinidad and Tobago;Turkey;Tuvalu;Ukraine;Vanuatu;Vatican"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "Up to 1 month (Dakar airport only)", "authorization": {"name": "Senegal visa on arrival"},
+            "conditions": [PASS6, "Return air ticket", "Proof of accommodation"]}},
+ ])
 
 
 if __name__ == "__main__":

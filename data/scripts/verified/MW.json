@@ -1,0 +1,72 @@
+{
+ "destination": "MW",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Malawi (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Malawi",
+ "summary": "Citizens of about 40 countries (mostly African and Caribbean Commonwealth states, plus Hong Kong, Israel, Malaysia, the Philippines and Singapore) visit visa-free for 30 days, extendable to 90. Since 3 January 2026 the UK, US, Canada, Australia, most of the EU and others need a visa again; many can get one on arrival or as an e-Visa.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Malawi e-Visa",
+   "url": "https://evisa.gov.mw/"
+  },
+  "notes": "Many nationalities can also get a visa on arrival; check the e-Visa portal for your category."
+ },
+ "groups": [
+  {
+   "passports": [
+    "AO",
+    "AG",
+    "BS",
+    "BB",
+    "BZ",
+    "BJ",
+    "BW",
+    "DM",
+    "DO",
+    "EC",
+    "SZ",
+    "FJ",
+    "GM",
+    "GH",
+    "GD",
+    "HT",
+    "HK",
+    "IL",
+    "JM",
+    "KE",
+    "KI",
+    "LS",
+    "MY",
+    "MU",
+    "MZ",
+    "NA",
+    "NR",
+    "PH",
+    "RW",
+    "KN",
+    "LC",
+    "VC",
+    "SC",
+    "SG",
+    "ZA",
+    "TZ",
+    "TT",
+    "TV",
+    "UG",
+    "VU",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, extendable to 90"
+   }
+  }
+ ]
+}
