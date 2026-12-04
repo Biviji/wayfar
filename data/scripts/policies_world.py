@@ -1813,44 +1813,26 @@ wiki("KW", "Visa_policy_of_Kuwait",
  default=visa("Kuwait visa", "Apply through a Kuwaiti mission or sponsor",
               notes="With a valid Schengen, UK or US tourist visa, or a GCC, Schengen, UK or US residence permit (6+ months left), apply for the simplified Kuwait e-Visa (up to 30 days per stay)."))
 
-# ---------------- Bahrain (secondary: Wikipedia, Visa policy of Bahrain; the e-Visa site's own on-arrival list marks every country
-# "conditions apply")
-BH_EV = {"name": "Bahrain e-Visa", "url": "https://www.evisa.gov.bh/",
-         "fee": "BHD 9 (2 weeks, single), 16 (3 months, multiple, 1 month per stay), 44 (1 year), 64 (5 years)",
-         "documents": ["Passport scan", "Confirmed return ticket", "Hotel booking (or host's ID)", "Bank statement for the last 3 months, balance of at least USD 1,000"],
-         "processing": "About 3–5 working days"}
-wiki("BH", "Visa_policy_of_Bahrain",
- "GCC citizens enter with an ID card. About 70 nationalities (EU, UK, US, Canada, Australia, China, Japan, Russia and others) can get a visa on arrival (BHD 5 for 2 weeks). Everyone else except Iranian, Kosovar and North Korean citizens can apply for an e-Visa online.",
- [
-  {"passports": minus(GCC, "Bahrain"), "rule": GCC_FM},
-  {"passports": L(EU27 + ";Andorra;Argentina;Australia;Bolivia;Brazil;Brunei;Canada;Chile;China;Colombia;Ecuador;Georgia;Guyana;Hong Kong;Iceland;Japan;"
-                  "Kazakhstan;Liechtenstein;Macao;Malaysia;Mexico;Monaco;New Zealand;Norway;Paraguay;Peru;Russia;San Marino;Singapore;South Korea;Suriname;"
-                  "Switzerland;Thailand;Ukraine;United Kingdom;United States;Uruguay;Vatican;Venezuela"),
-   "rule": {"status": "visa_on_arrival", "max_stay_days": 14, "stay_rule": "2 weeks (BHD 5), or 1 month per stay on a 3-month multiple-entry visa (BHD 12)",
-            "authorization": {"name": "Bahrain visa on arrival", "url": "https://www.evisa.gov.bh/", "fee": "BHD 5 (2 weeks) or BHD 12 (3 months, multiple)"},
-            "notes": "An e-Visa can also be obtained online before travel."}},
-  {"passports": L("Iran;Kosovo;North Korea"), "rule": visa("Bahrain visa (with a Bahraini guarantor)", "Needs a Bahraini company or individual as guarantor")},
- ],
- default={"status": "evisa", "max_stay_days": 14, "stay_rule": "2 weeks to 90 days per stay, depending on the e-Visa", "authorization": BH_EV})
+# Bahrain: see the official block below (the e-Visa site's lists).
 
-# ---------------- United Arab Emirates (secondary: Wikipedia, Visa policy of the United Arab Emirates; the official lists were removed)
-wiki("AE", "Visa_policy_of_the_United_Arab_Emirates",
- "GCC citizens move freely. Albania and Mexico get 180 days; the EU (except Ireland), UK, US, Canada, Australia, China, Japan, Russia and about 50 others 90 days within 180; Ireland, Malaysia, Hong Kong, Ukraine and a few others 30 days. Indian citizens with a US, UK or EU visa or residence can get a visa on arrival. Everyone else needs a visa arranged through a sponsor, airline or hotel.",
- [
-  {"passports": minus(GCC, "United Arab Emirates"), "rule": GCC_FM},
-  {"passports": L("Albania;Mexico"), "rule": free(180)},
-  {"passports": minus(EU27, "Ireland") + L("Argentina;Armenia;Australia;Azerbaijan;Bahamas;Barbados;Belarus;Bosnia and Herzegovina;Brazil;Canada;Chile;China;"
-        "Colombia;Costa Rica;Ecuador;El Salvador;Fiji;Georgia;Guyana;Honduras;Iceland;Israel;Japan;Kiribati;Kosovo;Liechtenstein;Maldives;Moldova;Montenegro;"
-        "Nauru;New Zealand;Norway;North Macedonia;Papua New Guinea;Paraguay;Peru;Russia;Saint Vincent and the Grenadines;San Marino;South Korea;Serbia;"
-        "Seychelles;Singapore;Solomon Islands;Switzerland;United Kingdom;United States;Uruguay"),
-   "rule": free(90, "Up to 90 days within any 180 days")},
-  {"passports": L("Andorra;Brunei;Hong Kong;Ireland;Kazakhstan;Macao;Malaysia;Mauritius;Monaco;Mongolia;Ukraine;Uzbekistan;Vatican"), "rule": free(30)},
-  {"passports": L("India"), "rule": visa("UAE visit visa", "Through a UAE sponsor, airline or hotel",
-        notes="Visa on arrival (14 days, extendable once; or 60 days) if you hold a valid US, UK, EU or Canadian visa, or a residence permit from the EU, Australia, Canada, Japan, New Zealand, Singapore, South Korea, the UK or the US.")},
-  {"passports": L("Indonesia;Kenya;Philippines"), "rule": visa("UAE visit visa", "Through a UAE sponsor, airline or hotel",
-        notes="Visa on arrival (14 or 60 days) if you hold a residence permit from the EU, Australia, Canada, Japan, New Zealand, Singapore, South Korea, the UK or the US.")},
- ],
- default=visa("UAE visit visa", "Arranged through a UAE sponsor, airline, hotel or tour operator before travel"))
+# ---------------- United Arab Emirates (official: Ministry of Foreign Affairs — "Visa information to enter the country", read
+# 4 Dec 2026). The page lists every nationality as "Visa Free" or "Visa Required", without stay lengths or conditions.
+AE_URL = "https://www.mofa.gov.ae/en/Visa-Exemptions-For-Non-Citizen"
+AE_FREE = L("Albania;Andorra;Argentina;Armenia;Australia;Austria;Azerbaijan;Bahamas;Bahrain;Barbados;Belarus;Belgium;Bosnia and Herzegovina;Brazil;Brunei;"
+            "Bulgaria;Canada;Chile;China;Colombia;Costa Rica;Croatia;Cyprus;Czech Republic;Denmark;Ecuador;El Salvador;Estonia;Fiji;Finland;France;Georgia;"
+            "Germany;Greece;Guyana;Honduras;Hong Kong;Hungary;Iceland;Ireland;Israel;Italy;Japan;Kazakhstan;Kiribati;South Korea;Kosovo;Kuwait;Latvia;"
+            "Liechtenstein;Lithuania;Luxembourg;Malaysia;Maldives;Malta;Mauritius;Mexico;Monaco;Mongolia;Montenegro;Nauru;Netherlands;New Zealand;Norway;"
+            "Oman;Paraguay;Peru;Poland;Portugal;Qatar;Romania;Russia;San Marino;Saudi Arabia;Serbia;Seychelles;Singapore;Slovakia;Slovenia;Solomon Islands;"
+            "Spain;Saint Vincent and the Grenadines;Sweden;Switzerland;Ukraine;United Kingdom;United States;Uruguay;Uzbekistan;Vatican")
+assert len(AE_FREE) == 90, len(AE_FREE)
+save("AE", {
+ "source_name": "Ministry of Foreign Affairs, UAE — visa information to enter the country",
+ "source_url": AE_URL,
+ "summary": "Citizens of 90 countries, including the GCC states, the EU, UK, US, Canada, Australia, China, Japan and Russia, need no visa; the length of stay is set on arrival. Everyone else, including India, Pakistan, Egypt, Turkey and Thailand, needs a visa before travelling, issued through ICP or a UAE sponsor, airline or hotel.",
+ "default": {"status": "visa_required", "stay_rule": "As granted on the visa",
+             "authorization": {"name": "UAE entry permit / visit visa", "url": "https://icp.gov.ae/en/",
+                               "where": "Federal Authority for Identity, Citizenship, Customs and Port Security (ICP), or through a UAE sponsor, airline or hotel"}},
+ "groups": [{"passports": AE_FREE, "rule": free(None, "No visa needed; the length of stay is set on arrival")}]})
 
 # ---------------- Brunei (secondary: Wikipedia, Visa policy of Brunei; immigration.gov.bn returned "Service unavailable")
 wiki("BN", "Visa_policy_of_Brunei",
@@ -2903,6 +2885,36 @@ wiki("YE", "Visa_policy_of_Yemen",
   {"passports": L("Bahrain;Egypt;Jordan;Kuwait;Malaysia;Oman;Qatar;Saudi Arabia;Syria;United Arab Emirates"), "rule": VOA("Yemen visa on arrival", 90, "Up to 3 months")}],
  default=visa("Yemen visa", "Apply at a Yemeni diplomatic mission"))
 
+
+# ---------------- Bahrain (official: NPRA e-Visa site — "Countries Eligible to Get Visa on-Arrival" and "Countries Eligible to Get
+# Visa Online", read 4 Dec 2026). Every country on both lists is marked "Conditions apply"; the conditions, stay and fee are shown only
+# by the site's eligibility check (behind a captcha), so the rules say so. GCC citizens and nationalities on neither list (Iran,
+# North Korea, Kosovo, ...) aren't covered by these pages and keep their unverified rows.
+def FIXN(s):
+    fix = {"Hong Kong, China": "Hong Kong", "Macao, China": "Macao", "Taiwan, China": "Taiwan", "Lichtenstein": "Liechtenstein",
+           "Luxemburg": "Luxembourg", "UK": "United Kingdom", "US": "United States", "Myanmar (formerly Burma)": "Myanmar",
+           "R.o. Macedonia": "North Macedonia", "Swaziland": "Eswatini", "Congo (Congo-Brazzaville)": "Republic of the Congo",
+           "Palestine State": "Palestine", "Cabo Verde": "Cape Verde", "Timor Leste": "Timor-Leste", "Guinea Bissau": "Guinea-Bissau",
+           "Cote d'Ivoire": "Ivory Coast", "Vatican City": "Vatican", "Democratic Republic of the Congo": "DR Congo"}
+    return ";".join(fix.get(x.strip(), x.strip()) for x in s.split(";"))
+BH_URL = "https://www.evisa.gov.bh/list-of-onarrival-visa-country.html"
+BH_ONLINE_URL = "https://www.evisa.gov.bh/list-of-online-visa-country.html"
+BH_ARR = L(FIXN("Denmark;Australia;Austria;Belgium;Brunei;Andorra;Canada;Finland;France;Germany;Greece;Hong Kong, China;Iceland;Ireland;Italy;Japan;Lichtenstein;Luxemburg;Malaysia;Monaco;Netherlands;New Zealand;Norway;Portugal;San Marino;Singapore;Spain;Sweden;Switzerland;UK;US;Vatican City;Russia;South Korea;Kazakhstan;China;Thailand;Macao, China;Cyprus;Poland;Croatia;Czech Republic;Latvia;Lithuania;Hungary;Bulgaria;Malta;Romania;Slovakia;Slovenia;Estonia;Venezuela;Uruguay;Suriname;Peru;Paraguay;Guyana;Ecuador;Colombia;Chile;Brazil;Bolivia;Argentina;Mexico;Georgia;Ukraine;India;Antigua and Barbuda;Azerbaijan;Bahamas;Barbados;Cameroon;Costa Rica;Ivory Coast;Cuba;Dominica;Dominican Republic;Egypt;Gabon;Ghana;Grenada;Haiti;Honduras;Indonesia;Israel;Jamaica;Jordan;Kenya;Mauritius;Montenegro;Morocco;Mozambique;Pakistan;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Senegal;Serbia;Seychelles;South Africa;Taiwan, China;Trinidad and Tobago;Turkey;Afghanistan;Albania;Algeria;Angola;Armenia;Belize;Benin;Bhutan;Bosnia and Herzegovina;Botswana;Burkina Faso;Burundi;Cabo Verde;Cambodia;Central African Republic;Chad;Comoros;Congo (Congo-Brazzaville);Democratic Republic of the Congo;Djibouti;El Salvador;Equatorial Guinea;Eritrea;Ethiopia;Fiji;Gambia;Guatemala;Guinea;Guinea-Bissau;Kiribati;Kyrgyzstan;Laos;Lesotho;Liberia;Libya;Madagascar;Malawi;Maldives;Mali;Marshall Islands;Mauritania;Micronesia;Moldova;Mongolia;Myanmar (formerly Burma);Namibia;Nauru;Nepal;Nicaragua;Niger;Palau;Palestine State;Panama;Papua New Guinea;Philippines;R.o. Macedonia;Rwanda;Samoa;Sao Tome and Principe;Sierra Leone;Solomon Islands;Somalia;South Sudan;Sri Lanka;Sudan;Swaziland;Tajikistan;Tanzania;Timor-Leste;Togo;Tonga;Tunisia;Turkmenistan;Tuvalu;Uganda;Uzbekistan;Vanuatu;Vietnam;Zambia;Zimbabwe"))
+BH_ONL = L(FIXN("Denmark;Australia;Austria;Belgium;Brunei;Andorra;Canada;Finland;France;Germany;Greece;Hong Kong, China;Iceland;Ireland;Italy;Japan;Lichtenstein;Luxemburg;Malaysia;Monaco;Netherlands;New Zealand;Norway;Portugal;San Marino;Singapore;Spain;Sweden;Switzerland;UK;US;Vatican City;Russia;South Korea;Turkey;Kazakhstan;China;Thailand;Macao, China;Cyprus;Poland;Croatia;Czech Republic;Latvia;Lithuania;Hungary;Bulgaria;Malta;Romania;Slovakia;Slovenia;Estonia;Venezuela;Uruguay;Suriname;Peru;Paraguay;Guyana;Ecuador;Colombia;Chile;Brazil;Bolivia;Argentina;Mexico;Cuba;Haiti;Dominican Republic;Jamaica;Trinidad and Tobago;Bahamas;Barbados;Saint Lucia;Grenada;Saint Vincent and the Grenadines;Antigua and Barbuda;Dominica;Saint Kitts and Nevis;Egypt;Morocco;Kenya;Ghana;Cote d'Ivoire;Cameroon;Gabon;Mozambique;Senegal;Mauritius;Seychelles;Taiwan, China;Jordan;Indonesia;South Africa;India;Pakistan;Azerbaijan;Georgia;Afghanistan;Albania;Algeria;Angola;Armenia;Bangladesh;Belarus;Belize;Benin;Bhutan;Bosnia and Herzegovina;Botswana;Burkina Faso;Burundi;Cabo Verde;Cambodia;Central African Republic;Chad;Comoros;Congo (Congo-Brazzaville);Costa Rica;Democratic Republic of the Congo;Djibouti;El Salvador;Equatorial Guinea;Eritrea;Ethiopia;Fiji;Gambia;Guatemala;Guinea;Guinea Bissau;Honduras;Iraq;Kiribati;Kyrgyzstan;Laos;Lebanon;Lesotho;Liberia;Libya;Madagascar;Malawi;Maldives;Mali;Marshall Islands;Mauritania;Micronesia;Moldova;Mongolia;Montenegro;Myanmar (formerly Burma);Namibia;Nauru;Nepal;Nicaragua;Niger;Nigeria;Palau;Palestine State;Panama;Papua New Guinea;Philippines;R.o. Macedonia;Rwanda;Samoa;Sao Tome and Principe;Serbia;Sierra Leone;Solomon Islands;Somalia;South Sudan;Sri Lanka;Sudan;Swaziland;Syria;Tajikistan;Tanzania;Timor Leste;Togo;Tonga;Tunisia;Turkmenistan;Tuvalu;Uganda;Ukraine;Uzbekistan;Vanuatu;Vietnam;Yemen;Zambia;Zimbabwe;Israel"))
+BH_EVISA = {"name": "Bahrain e-Visa", "url": "https://www.evisa.gov.bh/", "processing": "About 3–5 working days"}
+BH_CHECK = "Conditions apply: check your eligibility, the stay and the fee on the Bahrain e-Visa site before travelling"
+save("BH", {
+ "source_name": "Nationality, Passports & Residence Affairs (NPRA), Bahrain — e-Visa and visa-on-arrival eligibility lists",
+ "source_url": BH_URL,
+ "summary": "Most nationalities can get a visa on arrival or apply for an e-Visa online, but every nationality is subject to conditions that the e-Visa site's eligibility check shows. Some, including Bangladesh, Iraq, Lebanon, Nigeria, Syria and Yemen, can apply only online. GCC citizens and nationalities on neither list are not covered here.",
+ "default": None,
+ "groups": [
+  {"passports": BH_ARR, "rule": {"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted (depends on the visa type)",
+     "authorization": {"name": "Bahrain visa on arrival (or e-Visa online)", "url": BH_URL}, "conditions": [BH_CHECK]}},
+  {"passports": [p for p in BH_ONL if p not in BH_ARR], "rule": {"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the e-Visa",
+     "authorization": BH_EVISA | {"url": BH_ONLINE_URL}, "conditions": [BH_CHECK],
+     "notes": "Not on the visa-on-arrival list: apply online before travelling."}},
+ ]})
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
