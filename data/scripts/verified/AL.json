@@ -1,0 +1,745 @@
+{
+ "destination": "AL",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "Ministry for Europe and Foreign Affairs of Albania — visa regime for foreign citizens (Law 79/2021, DCM 858/2021) and its per-country table",
+ "source_url": "https://punetejashtme.gov.al/en/informacione-mbi-regjimin-e-vizave-te-shtetasve-te-huaj/",
+ "summary": "About 90 nationalities, including everyone visa-free in Schengen, enter without a visa. Others apply online at e-visa.al for a type C visa (90 days in 180), unless they hold a used multiple-entry Schengen, EU, US or UK visa or residence permit. Saudi and Qatari citizens are visa-free for tourism until 31 Dec 2026.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Albanian visa (type C)",
+   "url": "https://e-visa.al/",
+   "where": "Apply online, or at the Albanian mission nearest to you"
+  },
+  "notes": "Not in the ministry's table, which means a visa is needed. No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+ },
+ "groups": [
+  {
+   "passports": [
+    "AD",
+    "AG",
+    "AR",
+    "AM",
+    "AU",
+    "AT",
+    "AZ",
+    "BS",
+    "BB",
+    "BE",
+    "BA",
+    "BR",
+    "BN",
+    "BG",
+    "DK",
+    "AE",
+    "EE",
+    "FI",
+    "FR",
+    "GR",
+    "GT",
+    "GE",
+    "DE",
+    "NL",
+    "HN",
+    "HU",
+    "IE",
+    "IS",
+    "IT",
+    "IL",
+    "JP",
+    "CA",
+    "KZ",
+    "CL",
+    "CN",
+    "CO",
+    "KR",
+    "XK",
+    "CR",
+    "HR",
+    "KW",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MY",
+    "ME",
+    "MT",
+    "MK",
+    "MU",
+    "GB",
+    "MX",
+    "MD",
+    "MC",
+    "NI",
+    "NO",
+    "PA",
+    "PY",
+    "PE",
+    "PL",
+    "PT",
+    "CY",
+    "CZ",
+    "RO",
+    "KN",
+    "SV",
+    "SM",
+    "SC",
+    "RS",
+    "SG",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "US",
+    "TT",
+    "TR",
+    "UA",
+    "UY",
+    "VA",
+    "VE",
+    "NZ",
+    "CH",
+    "HK",
+    "MO",
+    "TW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Short stay, up to 90 days in any 180",
+    "conditions": [
+     "Passport valid at least 3 months beyond departure and issued within the last 10 years",
+     "Border police may ask for: return ticket, accommodation, invitation from a host, and funds (about ALL 5,000 a day per adult)"
+    ]
+   }
+  },
+  {
+   "passports": [
+    "SA",
+    "QA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Visa-free for tourism only, 15 Apr to 31 Dec 2026",
+    "conditions": [
+     "Passport valid at least 3 months beyond departure and issued within the last 10 years",
+     "Border police may ask for: return ticket, accommodation, invitation from a host, and funds (about ALL 5,000 a day per adult)"
+    ],
+    "notes": "After 31 Dec 2026 a visa is needed again unless the regime is renewed."
+   }
+  },
+  {
+   "passports": [
+    "IR"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 35",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "Iranian citizens always need a visa, even with a US, UK or Schengen visa or residence permit."
+   }
+  },
+  {
+   "passports": [
+    "ZA",
+    "BD",
+    "BZ",
+    "BJ",
+    "BW",
+    "CI",
+    "BF",
+    "ER",
+    "CM",
+    "CG",
+    "LB",
+    "LR",
+    "LY",
+    "MG",
+    "MW",
+    "ML",
+    "MR",
+    "MZ",
+    "NA",
+    "NP",
+    "NG",
+    "SN",
+    "SO",
+    "TH",
+    "TZ",
+    "TG",
+    "UG",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 25",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "BO",
+    "ET",
+    "PH",
+    "GA",
+    "GH",
+    "GN",
+    "HT",
+    "CU",
+    "MV",
+    "MN",
+    "OM",
+    "RU",
+    "TM",
+    "UZ"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 30",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "EG",
+    "FJ",
+    "KE",
+    "KP",
+    "RW",
+    "SL"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 35",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "KH",
+    "KG",
+    "DO",
+    "SY",
+    "TJ",
+    "VN",
+    "JM"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 40",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "YE",
+    "LS",
+    "PK",
+    "ST",
+    "SR"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 20",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "MA",
+    "TN"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 11",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "AF"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 45",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "AO"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 50",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "BH"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 60",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "BY"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 100",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "EC"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 10",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "IN"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 15",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "ID"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 33",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "IQ"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 71",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "JO"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 23",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "LK"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 6",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "SD"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "EUR 62",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  },
+  {
+   "passports": [
+    "DZ",
+    "GY",
+    "PS"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 90,
+    "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+    "conditions": [
+     "Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"
+    ],
+    "authorization": {
+     "name": "Albanian visa (type C)",
+     "url": "https://e-visa.al/",
+     "fee": "Free",
+     "steps": [
+      "Apply online at e-visa.al and upload the documents it lists",
+      "Submit at the Albanian embassy or consulate it names, if asked"
+     ],
+     "documents": [
+      "Passport",
+      "Return ticket",
+      "Accommodation booking or host invitation",
+      "Proof of funds"
+     ]
+    },
+    "notes": "No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least 3 days before it expires."
+   }
+  }
+ ]
+}

@@ -709,6 +709,155 @@ save("LB", {
    "rule": {"status": "visa_on_arrival", "max_stay_days": 90, "stay_rule": "Free visa at the border for 3 months, extendable free to one year"}},
  ]})
 
+# ---------------- Ukraine (MFA — entry regime for foreign citizens, as of 8 Jun 2023; e-Visa eligibility from the
+# e-Visa portal's own country list, read 4 Dec 2026). The UK row's footnote ran only to 30 Jan 2025, so the UK keeps
+# the dataset value.
+UA_URL = "https://mfa.gov.ua/en/consular-affairs/entry-and-stay-foreigners-ukraine/entry-regime-ukraine-foreign-citizens"
+UA_VISA = {"name": "Ukrainian visa", "url": "https://visa.mfa.gov.ua/",
+           "steps": ["Apply on visa.mfa.gov.ua and choose the embassy or visa centre", "Attend the appointment with your passport"]}
+UA_EVISA = {"name": "Ukrainian e-Visa", "url": "https://evisa.mfa.gov.ua/",
+            "steps": ["Register on evisa.mfa.gov.ua and fill in the application",
+                      "Submit at least 3 working days before the trip (1 working day for urgent processing)",
+                      "Print the e-Visa and carry it with your passport"],
+            "processing": "3 working days (1 urgent)"}
+def ua(days, stay):
+    return {"status": "visa_free", "max_stay_days": days, "stay_rule": stay,
+            "notes": "Valid only with a passport of your country of citizenship; private and tourist trips."}
+UA_9018 = "Up to 90 days in any 180"
+save("UA", {
+ "source_name": "Ministry of Foreign Affairs of Ukraine — entry regime for foreign citizens (as of 8 Jun 2023) and the e-Visa portal",
+ "source_url": UA_URL,
+ "summary": "Europeans, the Americas' main partners, Japan, Korea, Australia, the Gulf states and most CIS neighbours visit visa-free, usually 90 days in 180. About 45 nationalities may apply for an e-Visa online; the rest apply on visa.mfa.gov.ua. Refugees and stateless persons always need a visa.",
+ "default": None,
+ "keep_dataset": L("United Kingdom"),
+ "groups": [
+  {"passports": L("Albania;Andorra;Antigua and Barbuda;Argentina;Armenia;Australia;Austria;Azerbaijan;Bahrain;Belarus;Belgium;Bulgaria;Canada;Chile;Colombia;Croatia;Cyprus;Czech Republic;Denmark;Dominica;Ecuador;Estonia;Finland;France;Georgia;Germany;Greece;Grenada;Hungary;Iceland;Ireland;Italy;Japan;Kazakhstan;Kuwait;Latvia;Liechtenstein;Lithuania;Luxembourg;Malta;Marshall Islands;Moldova;Monaco;Montenegro;Netherlands;New Zealand;Norway;Oman;Panama;Peru;Poland;Portugal;Qatar;Romania;Saint Vincent and the Grenadines;San Marino;Saudi Arabia;Serbia;Slovakia;Slovenia;South Korea;Spain;Saint Kitts and Nevis;Sweden;Switzerland;Tajikistan;Turkey;United Arab Emirates;United States;Uruguay;Uzbekistan;Vatican"),
+   "rule": ua(90, UA_9018)},
+  {"passports": L("Mongolia"), "rule": ua(90, UA_9018 + "; business, tourist or private trips with supporting documents")},
+  {"passports": L("North Macedonia"), "rule": ua(90, UA_9018 + "; biometric passports only")},
+  {"passports": L("Paraguay"), "rule": ua(90, "Up to 90 days within 6 months from entry")},
+  {"passports": L("Brazil;Israel"), "rule": ua(90, "Up to 90 days")},
+  {"passports": L("Kyrgyzstan"), "rule": ua(90, "Up to 90 days from crossing the border")},
+  {"passports": L("Bosnia and Herzegovina"), "rule": ua(30, "Up to 30 days in any 60")},
+  {"passports": L("Brunei"), "rule": ua(30, "Up to 30 days")},
+  {"passports": L("Hong Kong"), "rule": ua(14, "Up to 14 days (longer stays: e-Visa)")},
+  {"passports": L("Bahamas;Barbados;Belize;Bhutan;Bolivia;Cambodia;China;Costa Rica;Dominican Republic;Timor-Leste;El Salvador;Fiji;Guatemala;Haiti;Honduras;India;Indonesia;Jamaica;Kiribati;Laos;Malaysia;Maldives;Mauritius;Mexico;Micronesia;Myanmar;Nauru;Nepal;Nicaragua;Palau;Philippines;Saint Lucia;Samoa;Seychelles;Singapore;Solomon Islands;South Africa;Suriname;Thailand;Trinidad and Tobago;Tuvalu;Vanuatu;Macao;Taiwan"),
+   "rule": {"status": "evisa", "stay_rule": "As granted on the e-Visa", "authorization": UA_EVISA,
+            "notes": "A visa from an embassy or visa centre (visa.mfa.gov.ua) is the alternative."}},
+  {"passports": L("Afghanistan;Algeria;Angola;Bangladesh;Benin;Botswana;Burkina Faso;Burundi;Cameroon;Cape Verde;Central African Republic;Chad;Congo;DR Congo;Cuba;Djibouti;Egypt;Equatorial Guinea;Eritrea;Ethiopia;Gabon;Gambia;Ghana;Guinea;Guinea-Bissau;Guyana;Iran;Ivory Coast;Jordan;Kenya;Lebanon;Lesotho;Liberia;Libya;Madagascar;Malawi;Mali;Mauritania;Morocco;Mozambique;Namibia;Niger;Nigeria;North Korea;Pakistan;Palestine;Papua New Guinea;Russia;Rwanda;Sao Tome and Principe;Senegal;Sierra Leone;Somalia;South Sudan;Sri Lanka;Sudan;Eswatini;Syria;Tanzania;Tunisia;Turkmenistan;Uganda;Venezuela;Vietnam;Yemen;Zambia;Zimbabwe"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visa", "authorization": UA_VISA}},
+ ]})
+
+# ---------------- Albania (Ministry for Europe and Foreign Affairs — visa regime for foreign citizens, and its per-country
+# table "check whether you require a visa", read 4 Dec 2026)
+AL_URL = "https://punetejashtme.gov.al/en/informacione-mbi-regjimin-e-vizave-te-shtetasve-te-huaj/"
+AL_RULES = "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/"
+AL_COND = ["Passport valid at least 3 months beyond departure and issued within the last 10 years",
+           "Border police may ask for: return ticket, accommodation, invitation from a host, and funds (about ALL 5,000 a day per adult)"]
+AL_EXEMPT = ("No visa is needed if you hold a valid multiple-entry Schengen, EU, US or UK visa already used in the issuing country, "
+             "or a residence permit from one of them, or a UAE 10-year residence permit with a year left; leave Albania at least "
+             "3 days before it expires.")
+def al_visa(fee):
+    return {"status": "evisa", "max_stay_days": 90, "stay_rule": "Type C visa: up to 90 days in any 180 from first entry",
+            "conditions": ["Passport valid at least 3 months beyond the visa's expiry, with 2 blank pages"],
+            "authorization": {"name": "Albanian visa (type C)", "url": "https://e-visa.al/", "fee": fee,
+                              "steps": ["Apply online at e-visa.al and upload the documents it lists",
+                                        "Submit at the Albanian embassy or consulate it names, if asked"],
+                              "documents": ["Passport", "Return ticket", "Accommodation booking or host invitation", "Proof of funds"]},
+            "notes": AL_EXEMPT}
+AL_FEES = {
+ "EUR 25": "South Africa;Bangladesh;Belize;Benin;Botswana;Ivory Coast;Burkina Faso;Eritrea;Cameroon;Congo;Lebanon;Liberia;Libya;Madagascar;Malawi;Mali;Mauritania;Mozambique;Namibia;Nepal;Nigeria;Senegal;Somalia;Thailand;Tanzania;Togo;Uganda;Zambia;Zimbabwe",
+ "EUR 30": "Bolivia;Ethiopia;Philippines;Gabon;Ghana;Guinea;Haiti;Cuba;Maldives;Mongolia;Oman;Russia;Turkmenistan;Uzbekistan",
+ "EUR 35": "Egypt;Fiji;Kenya;North Korea;Rwanda;Sierra Leone",
+ "EUR 40": "Cambodia;Kyrgyzstan;Dominican Republic;Syria;Tajikistan;Vietnam;Jamaica",
+ "EUR 20": "Yemen;Lesotho;Pakistan;Sao Tome and Principe;Suriname",
+ "EUR 11": "Morocco;Tunisia", "EUR 45": "Afghanistan", "EUR 50": "Angola", "EUR 60": "Bahrain", "EUR 100": "Belarus",
+ "EUR 10": "Ecuador", "EUR 15": "India", "EUR 33": "Indonesia", "EUR 71": "Iraq", "EUR 23": "Jordan", "EUR 6": "Sri Lanka",
+ "EUR 62": "Sudan", "Free": "Algeria;Guyana;Palestine",
+}
+AL_FREE = {"status": "visa_free", "max_stay_days": 90, "stay_rule": "Short stay, up to 90 days in any 180", "conditions": AL_COND}
+save("AL", {
+ "source_name": "Ministry for Europe and Foreign Affairs of Albania — visa regime for foreign citizens (Law 79/2021, DCM 858/2021) and its per-country table",
+ "source_url": AL_URL,
+ "summary": "About 90 nationalities, including everyone visa-free in Schengen, enter without a visa. Others apply online at e-visa.al for a type C visa (90 days in 180), unless they hold a used multiple-entry Schengen, EU, US or UK visa or residence permit. Saudi and Qatari citizens are visa-free for tourism until 31 Dec 2026.",
+ "default": {"status": "visa_required", "stay_rule": "As granted on the visa",
+             "authorization": {"name": "Albanian visa (type C)", "url": "https://e-visa.al/",
+                               "where": "Apply online, or at the Albanian mission nearest to you"},
+             "notes": "Not in the ministry's table, which means a visa is needed. " + AL_EXEMPT},
+ "groups": [
+  {"passports": L("Andorra;Antigua and Barbuda;Argentina;Armenia;Australia;Austria;Azerbaijan;Bahamas;Barbados;Belgium;Bosnia and Herzegovina;Brazil;Brunei;Bulgaria;Denmark;United Arab Emirates;Estonia;Finland;France;Greece;Guatemala;Georgia;Germany;Netherlands;Honduras;Hungary;Ireland;Iceland;Italy;Israel;Japan;Canada;Kazakhstan;Chile;China;Colombia;South Korea;Kosovo;Costa Rica;Croatia;Kuwait;Latvia;Liechtenstein;Lithuania;Luxembourg;Malaysia;Montenegro;Malta;North Macedonia;Mauritius;United Kingdom;Mexico;Moldova;Monaco;Nicaragua;Norway;Panama;Paraguay;Peru;Poland;Portugal;Cyprus;Czech Republic;Romania;Saint Kitts and Nevis;El Salvador;San Marino;Seychelles;Serbia;Singapore;Slovakia;Slovenia;Spain;Sweden;United States;Trinidad and Tobago;Turkey;Ukraine;Uruguay;Vatican;Venezuela;New Zealand;Switzerland;Hong Kong;Macao;Taiwan"),
+   "rule": AL_FREE},
+  {"passports": L("Saudi Arabia;Qatar"),
+   "rule": AL_FREE | {"stay_rule": "Visa-free for tourism only, 15 Apr to 31 Dec 2026", "notes": "After 31 Dec 2026 a visa is needed again unless the regime is renewed."}},
+  {"passports": L("Iran"),
+   "rule": al_visa("EUR 35") | {"notes": "Iranian citizens always need a visa, even with a US, UK or Schengen visa or residence permit."}},
+  *[{"passports": L(names), "rule": al_visa(fee)} for fee, names in AL_FEES.items()],
+ ]})
+
+# ---------------- North Macedonia (Ministry of Foreign Affairs and Foreign Trade — "Do you need a visa?" per country, and
+# visa requirements for entering, read 4 Dec 2026). Hong Kong and Macao are not in the tool, so they keep the dataset value.
+MK_URL = "https://mfa.gov.mk/en-GB/konzularni-uslugi/dali-ti-e-potrebna-viza"
+MK_EXEMPT = ("Without a visa for up to 15 days per entry (at most 90 in 180): holders of a temporary or permanent residence "
+             "permit of an EU or Schengen state, or a multiple-entry Schengen visa valid 5 days beyond the stay; and, from "
+             "1 Jan to 31 Dec 2026, holders of a multiple-entry UK, US or Canadian visa in the passport, valid 5 days beyond the stay.")
+save("MK", {
+ "source_name": "Ministry of Foreign Affairs and Foreign Trade of North Macedonia — Do you need a visa? and visa requirements for entering",
+ "source_url": MK_URL,
+ "summary": "EU and Schengen citizens (with an ID card too), most of the Americas, Japan, Korea, Singapore, Malaysia, Israel, the UAE, Australia and New Zealand need no visa. Others need a type C visa, unless they hold an EU/Schengen residence permit or multiple-entry Schengen visa, or (in 2026) a multiple-entry UK, US or Canadian visa: then up to 15 days per entry.",
+ "default": None,
+ "groups": [
+  {"passports": L("Brunei;Israel;Japan;Malaysia;South Korea;Singapore;United Arab Emirates;Australia;New Zealand;Canada;Mexico;Nicaragua;United States;Antigua and Barbuda;Argentina;Bahamas;Barbados;Brazil;Chile;Colombia;Costa Rica;El Salvador;Guatemala;Honduras;Panama;Paraguay;Peru;Saint Kitts and Nevis;Uruguay;Venezuela;Albania;Andorra;Austria;Belgium;Bosnia and Herzegovina;Bulgaria;Croatia;Cyprus;Czech Republic;Denmark;Estonia;Finland;France;Georgia;Germany;Greece;Hungary;Iceland;Ireland;Italy;Netherlands;Kosovo;Latvia;Liechtenstein;Lithuania;Luxembourg;Malta;Moldova;Monaco;Montenegro;Norway;Poland;Portugal;Romania;San Marino;Serbia;Slovakia;Slovenia;Spain;Sweden;Switzerland;Turkey;Ukraine;United Kingdom;Vatican;Mauritius;Seychelles"),
+   "rule": {"status": "visa_free", "max_stay_days": None,
+            "stay_rule": "No visa needed; the ministry's tool does not state the stay limit, so check it before a long stay",
+            "notes": "EU and Schengen citizens may also enter with a national ID card."}},
+  {"passports": L("Taiwan"),
+   "rule": {"status": "visa_free", "max_stay_days": 90, "stay_rule": "Up to 90 days in any 180; passports with the ID card number only; decision in force until 31 Mar 2030"}},
+  {"passports": L("Afghanistan;Azerbaijan;Bahrain;Bangladesh;Bhutan;Cambodia;China;India;Indonesia;Iran;Iraq;Jordan;Kazakhstan;Kuwait;Kyrgyzstan;Laos;Lebanon;Maldives;Mongolia;Myanmar;Nepal;North Korea;Oman;Pakistan;Philippines;Qatar;Saudi Arabia;Sri Lanka;Syria;Tajikistan;Thailand;Timor-Leste;Turkmenistan;Uzbekistan;Vietnam;Yemen;Fiji;Kiribati;Marshall Islands;Micronesia;Nauru;Palau;Papua New Guinea;Samoa;Solomon Islands;Tonga;Tuvalu;Vanuatu;Belize;Bolivia;Cuba;Dominica;Dominican Republic;Ecuador;Grenada;Haiti;Jamaica;Saint Lucia;Saint Vincent and the Grenadines;Suriname;Trinidad and Tobago;Armenia;Belarus;Russia;Algeria;Angola;Benin;Botswana;Burkina Faso;Burundi;Cape Verde;Cameroon;Central African Republic;Chad;Comoros;Congo;Ivory Coast;Djibouti;DR Congo;Egypt;Equatorial Guinea;Eritrea;Eswatini;Ethiopia;Gabon;Gambia;Ghana;Guinea;Guinea-Bissau;Guyana;Kenya;Lesotho;Liberia;Libya;Madagascar;Malawi;Mali;Mauritania;Morocco;Mozambique;Namibia;Niger;Nigeria;Rwanda;Sao Tome and Principe;Senegal;Sierra Leone;Somalia;South Africa;South Sudan;Sudan;Togo;Tunisia;Uganda;Tanzania;Zambia;Zimbabwe"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visa",
+            "authorization": {"name": "North Macedonian short-stay visa (type C)", "url": "https://mfa.gov.mk/en-GB/konzularni-uslugi/postapka-za-izdavanje-na-viza",
+                              "where": "Apply at the North Macedonian embassy or consulate responsible for your country"},
+            "notes": MK_EXEMPT}},
+ ]})
+
+# ---------------- Qatar (Qatar Tourism — "What visa do I need?" wizard, per nationality, read 4 Dec 2026). Qatar now calls
+# the old "visa on arrival" visa-free entry. GCC citizens get no answer from the wizard and keep the dataset value.
+QA_URL = "https://visitqatar.com/intl-en/plan-your-trip/visas"
+QA_A1 = {"name": "Hayya Tourist Visa (A1)", "url": "https://www.hayya.qa", "fee": "Free of charge",
+         "documents": ["Passport valid at least 3 months", "Return ticket", "Hotel booking, or details of family or friends hosting you"],
+         "steps": ["Apply on the Hayya platform (hayya.qa or the Hayya to Qatar app)", "Travel with the approved visa"]}
+QA_COND = ["Passport valid at least 3 months", "Return ticket"]
+def qa(days, stay, cond=QA_COND, notes=None):
+    r = {"status": "visa_free", "max_stay_days": days, "stay_rule": stay, "conditions": cond}
+    if notes: r["notes"] = notes
+    return r
+QA_ALT = "Or apply in advance for the free Hayya Tourist Visa (A1) on hayya.qa."
+save("QA", {
+ "source_name": "Qatar Tourism — visa information and the 'What visa do I need?' wizard (Hayya platform)",
+ "source_url": QA_URL,
+ "summary": "About 100 nationalities enter visa-free (the former visa on arrival): 90 days for Europe and a few others, 30 days (extendable) for many more. India, Pakistan, Thailand and Iran need a hotel booked through Discover Qatar. Everyone else applies for the free Hayya Tourist Visa (A1) online with a return ticket and accommodation.",
+ "default": None,
+ "groups": [
+  {"passports": L("Denmark;Croatia;Antigua and Barbuda;Austria;Argentina;Armenia;Finland;Cyprus;Greece;France;Estonia;Hungary;Bulgaria;Germany;Iceland;Norway;Luxembourg;Italy;Romania;Malta;Liechtenstein;Portugal;Russia;Latvia;Spain;South Korea;Slovakia;Malaysia;Seychelles;Netherlands;Slovenia;Switzerland;Lithuania;Czech Republic;Dominican Republic;Belgium;Bahamas;Poland;Sweden;Turkey"),
+   "rule": qa(90, "Up to 90 days, free of charge", notes=QA_ALT)},
+  {"passports": L("Ukraine"), "rule": qa(90, "Up to 90 days, free of charge", notes=QA_ALT)},
+  {"passports": L("United States"),
+   "rule": qa(90, "Up to 90 days", notes="The wizard lists a fee of QAR 76 for this entry; any passport type is accepted.")},
+  {"passports": L("Ireland;Andorra;Canada;China;Belarus;Bosnia and Herzegovina;Brunei;Cuba;Costa Rica;Chile;Guyana;Hong Kong;Georgia;Lebanon;Peru;Japan;Venezuela;Kazakhstan;Rwanda;Maldives;New Zealand;Paraguay;North Macedonia;Singapore;Macao;San Marino;Azerbaijan;Panama;Mexico;South Africa;Australia;Bolivia;Colombia;Ecuador;Indonesia;Vatican;Monaco;United Kingdom;Uzbekistan;Tajikistan;Turkmenistan"),
+   "rule": qa(30, "Up to 30 days, free, extendable once by a month", notes=QA_ALT)},
+  {"passports": L("Nicaragua"), "rule": qa(30, "Up to 30 days, free, extendable by up to 2 months", notes=QA_ALT)},
+  {"passports": L("Brazil;Moldova"), "rule": qa(30, "Up to 30 days, free", ["Passport valid at least 3 months"], QA_ALT)},
+  {"passports": L("Uruguay;Suriname"), "rule": qa(30, "Up to 30 days, free", notes=QA_ALT)},
+  {"passports": L("Mauritius;Taiwan"), "rule": qa(30, "Up to 30 days, QAR 100, extendable by a month", notes=QA_ALT)},
+  {"passports": L("India;Pakistan;Thailand;Iran"),
+   "rule": qa(30, "Up to 30 days, free, extendable by a month",
+              QA_COND + ["Hotel booked through Discover Qatar"], QA_ALT)},
+  {"passports": L("Saint Kitts and Nevis;Montenegro;Serbia"),
+   "rule": {"status": "evisa", "max_stay_days": 30, "stay_rule": "30 days on the Hayya Tourist Visa (A1)",
+            "authorization": QA_A1 | {"documents": ["Passport valid at least 3 months", "Return ticket"]}}},
+  {"passports": L("Grenada;Guatemala;Algeria;Angola;Bhutan;Belize;Burkina Faso;Central African Republic;Ivory Coast;Cameroon;Albania;Ethiopia;Burundi;Cape Verde;Cambodia;Chad;Comoros;DR Congo;Congo;Djibouti;Botswana;Eritrea;Equatorial Guinea;El Salvador;Egypt;Guinea;Bangladesh;Fiji;Gambia;Iraq;Ghana;Guinea-Bissau;Honduras;Israel;Libya;Nigeria;South Sudan;Sri Lanka;Saint Vincent and the Grenadines;Vietnam;Tonga;Madagascar;Kosovo;Niger;Kenya;Kiribati;Kyrgyzstan;North Korea;Mali;Mauritania;Barbados;Lesotho;Liberia;Papua New Guinea;Marshall Islands;Saint Lucia;Samoa;Palestine;Uganda;Timor-Leste;Philippines;Zambia;Sao Tome and Principe;Trinidad and Tobago;Togo;Zimbabwe;Namibia;Syria;Tunisia;Tuvalu;Somalia;Vanuatu;Mozambique;Myanmar;Palau;Morocco;Mongolia;Sierra Leone;Senegal;Solomon Islands;Eswatini;Sudan;Tanzania;Jamaica;Benin;Dominica;Afghanistan;Gabon;Haiti;Jordan;Micronesia;Nauru;Laos;Nepal;Yemen;Malawi"),
+   "rule": {"status": "evisa", "max_stay_days": 30, "stay_rule": "30 days on the Hayya Tourist Visa (A1)", "authorization": QA_A1}},
+ ]})
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
