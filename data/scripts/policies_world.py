@@ -1744,6 +1744,7 @@ EU27 = ("Austria;Belgium;Bulgaria;Croatia;Cyprus;Czech Republic;Denmark;Estonia;
 
 
 def wiki(code, article, summary, groups, default=None, **extra):
+    groups = [g | {"passports": list(dict.fromkeys(g["passports"]))} for g in groups]  # a passport named twice in one list
     save(code, {
      "secondary": True,
      "source_name": f"Wikipedia — {article.replace('_', ' ')} (secondary source; the official pages couldn't be read)",
@@ -2486,6 +2487,110 @@ wiki("SN", "Visa_policy_of_Senegal",
    "rule": {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "Up to 1 month (Dakar airport only)", "authorization": {"name": "Senegal visa on arrival"},
             "conditions": [PASS6, "Return air ticket", "Proof of accommodation"]}},
  ])
+
+COMMONWEALTH = ("Antigua and Barbuda;Australia;Bahamas;Bangladesh;Barbados;Belize;Botswana;Brunei;Cameroon;Canada;Cyprus;Dominica;Eswatini;Fiji;Gabon;Gambia;"
+                "Ghana;Grenada;Guyana;India;Jamaica;Kenya;Kiribati;Lesotho;Malawi;Malaysia;Maldives;Malta;Mauritius;Mozambique;Namibia;Nauru;New Zealand;Nigeria;"
+                "Pakistan;Papua New Guinea;Rwanda;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Samoa;Seychelles;Sierra Leone;Singapore;"
+                "Solomon Islands;South Africa;Sri Lanka;Tanzania;Togo;Tonga;Trinidad and Tobago;Tuvalu;Uganda;United Kingdom;Vanuatu;Zambia")
+EVISA = lambda name, **kw: {"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the e-Visa", "authorization": {"name": name, **kw}}
+
+# ---------------- Benin (secondary: Wikipedia, Visa policy of Benin)
+wiki("BJ", "Visa_policy_of_Benin",
+ "Citizens of all African Union countries, several Caribbean states and the UAE visit visa-free for 90 days (Grenada 90 in 180); China, Malaysia and the Philippines 30 days; Hong Kong and Singapore 14 days. Everyone else applies for an e-Visa.",
+ [
+  {"passports": L(AU + ";Antigua and Barbuda;Bahamas;Belize;Dominica;Haiti;United Arab Emirates"), "rule": free(90)},
+  {"passports": L("Grenada"), "rule": free(90, "Up to 90 days within any 180 days")},
+  {"passports": L("China;Malaysia;Philippines"), "rule": free(30)},
+  {"passports": L("Hong Kong;Singapore"), "rule": free(14)},
+ ],
+ default=EVISA("Benin e-Visa"))
+
+# ---------------- Burkina Faso (secondary: Wikipedia, Visa policy of Burkina Faso)
+wiki("BF", "Visa_policy_of_Burkina_Faso",
+ "ECOWAS citizens, Mali, Niger and a few others (Central African Republic, Mauritania and Morocco 90 days; Singapore 30; Hong Kong 14; the UAE) need no visa. Everyone else applies for an e-Visa; visas on arrival are now issued only exceptionally.",
+ [
+  {"passports": L(ECOWAS + ";United Arab Emirates"), "rule": free(None, "No visa needed")},
+  {"passports": L("Central African Republic;Mauritania;Morocco"), "rule": free(90)},
+  {"passports": L("Singapore"), "rule": free(30)},
+  {"passports": L("Hong Kong"), "rule": free(14)},
+ ],
+ default=EVISA("Burkina Faso e-Visa"))
+
+# ---------------- Ivory Coast (secondary: Wikipedia, Visa policy of Ivory Coast)
+wiki("CI", "Visa_policy_of_Ivory_Coast",
+ "ECOWAS citizens and those of Burkina Faso, the Central African Republic, Chad, Congo, Mali, Mauritania, Morocco, Niger, the Philippines, Rwanda, Seychelles, Singapore and Tunisia need no visa (90 days for some). Everyone else needs a visa, usually the e-Visa. Passports must be valid at least 6 months.",
+ [{"passports": L(ECOWAS + ";Central African Republic;Chad;Republic of the Congo;Mauritania;Morocco;Philippines;Rwanda;Seychelles;Singapore;Tunisia"),
+   "rule": free(None, "No visa needed (some nationalities limited to 90 days)", conditions=[PASS6])}],
+ default=EVISA("Côte d'Ivoire e-Visa (VISAS CI)") | {"conditions": [PASS6]})
+
+# ---------------- Cameroon (secondary: Wikipedia, Visa policy of Cameroon)
+wiki("CM", "Visa_policy_of_Cameroon",
+ "Citizens of the Central African Republic, Chad, the Republic of the Congo, Equatorial Guinea, Gabon, Mali and Nigeria visit visa-free for 90 days. Everyone else needs an e-Visa.",
+ [{"passports": L("Central African Republic;Chad;Republic of the Congo;Equatorial Guinea;Gabon;Mali;Nigeria"), "rule": free(90)}],
+ default=EVISA("Cameroon e-Visa"))
+
+# ---------------- Cape Verde (secondary: Wikipedia, Visa policy of Cape Verde)
+CV_EASE = "Pre-register on the EASE portal (ideally 5 days before arrival) and pay the airport security fee (CVE 4,400) online or on arrival."
+wiki("CV", "Visa_policy_of_Cape_Verde",
+ "ECOWAS citizens and a few others visit visa-free for 90 days, Russia 60, and the EU, UK, US, Canada, Brazil and other European states 30 days. About 40 nationalities, including China, India, Japan, Australia and Turkey, get a visa on arrival at the international airports. All must pre-register on the EASE portal and pay the airport security fee (CVE 4,400). Others need a visa in advance.",
+ [
+  {"passports": L(ECOWAS + ";Hong Kong;Macao;Mauritania;Morocco;Mozambique;Singapore"), "rule": free(90, notes=CV_EASE)},
+  {"passports": L("Russia"), "rule": free(60, notes=CV_EASE)},
+  {"passports": L(EU27 + ";Andorra;Angola;Brazil;Canada;Iceland;Liechtenstein;Monaco;Norway;San Marino;Switzerland;Timor-Leste;Vatican;United Kingdom;United States"),
+   "rule": free(30, "Up to 30 days (some limited to 90 days a year)", notes=CV_EASE)},
+  {"passports": L("Albania;Argentina;Australia;Bahamas;Barbados;Belize;Bosnia and Herzegovina;Cameroon;China;Cuba;Equatorial Guinea;Fiji;Grenada;India;Israel;Japan;"
+                  "Kenya;Kuwait;Malaysia;Maldives;Marshall Islands;Mauritius;Micronesia;Moldova;Montenegro;New Zealand;North Macedonia;Qatar;Rwanda;"
+                  "Sao Tome and Principe;Saudi Arabia;Serbia;Seychelles;Solomon Islands;South Korea;Taiwan;Thailand;Turkey;Ukraine;United Arab Emirates;Uruguay"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted on arrival",
+            "authorization": {"name": "Cape Verde visa on arrival", "where": "Sal, Boa Vista, São Vicente or Santiago international airports"}, "notes": CV_EASE}},
+ ],
+ default=visa("Cape Verde visa", "Apply at a Cape Verdean embassy or consulate"))
+
+# ---------------- Gabon (secondary: Wikipedia, Visa policy of Gabon)
+wiki("GA", "Visa_policy_of_Gabon",
+ "Citizens of Cameroon, the Central African Republic, the Republic of the Congo, Chad, Equatorial Guinea and Morocco visit visa-free for 90 days; Mauritius and South Africa for 30 days. Everyone else applies for an e-Visa (issued within 72 hours, valid only for arrival at Libreville airport).",
+ [
+  {"passports": L("Cameroon;Central African Republic;Republic of the Congo;Chad;Equatorial Guinea;Morocco"), "rule": free(90)},
+  {"passports": L("Mauritius;South Africa"), "rule": free(30, "Up to 30 days, extendable to 90")},
+ ],
+ default=EVISA("Gabon e-Visa", notes="Issued 72 hours after applying; valid only for arrival at Léon Mba International Airport, Libreville."))
+
+# ---------------- The Gambia (secondary: Wikipedia, Visa policy of the Gambia)
+wiki("GM", "Visa_policy_of_the_Gambia",
+ "Citizens of all African Union, Commonwealth, EU and EFTA countries, plus several Balkan states, Indonesia, Turkey, the UAE and the Vatican, visit visa-free for 90 days. Others need a visa from a Gambian mission, or on arrival at Banjul airport if there is no Gambian embassy in their country.",
+ [{"passports": L(AU + ";" + COMMONWEALTH + ";" + EU27 + ";" + EFTA + ";Albania;Andorra;Bosnia and Herzegovina;Indonesia;Monaco;Montenegro;North Macedonia;San Marino;"
+                  "Serbia;Turkey;United Arab Emirates;Vatican"), "rule": free(90)}],
+ default=visa("Gambia visa", "Apply at a Gambian mission; if your country has none, at Banjul International Airport"))
+
+# ---------------- Guinea (secondary: Wikipedia, Visa policy of Guinea)
+wiki("GN", "Visa_policy_of_Guinea",
+ "ECOWAS citizens and those of Algeria, Egypt, Morocco, Namibia, Rwanda and Tunisia need no visa (Singapore 30 days). Everyone else applies for an e-Visa, or a visa at a Guinean mission.",
+ [
+  {"passports": L(ECOWAS + ";Algeria;Egypt;Morocco;Namibia;Rwanda;Tunisia"), "rule": free(None, "No visa needed")},
+  {"passports": L("Singapore"), "rule": free(30)},
+ ],
+ default=EVISA("Guinea e-Visa"))
+
+# ---------------- Togo (secondary: Wikipedia, Visa policy of Togo; all other African Union states visa-free since 18 May 2026)
+wiki("TG", "Visa_policy_of_Togo",
+ "Citizens of all African Union countries visit visa-free (ECOWAS and Morocco longer; others 30 days since 18 May 2026). Everyone else needs an e-Visa or a visa from a Togolese mission. All visitors complete an immigration form.",
+ [
+  {"passports": L(ECOWAS), "rule": free(None, "ECOWAS citizens: no visa needed")},
+  {"passports": L("Morocco"), "rule": free(90)},
+  {"passports": minus(AU, ECOWAS + ";Morocco"), "rule": free(30)},
+ ],
+ default=EVISA("Togo e-Visa"))
+
+# ---------------- Mali (secondary: Wikipedia, Visa policy of Mali)
+wiki("ML", "Visa_policy_of_Mali",
+ "ECOWAS citizens, Burkina Faso and Niger need no visa; Algeria, Chad, Mauritania, Morocco and Tunisia 3 months; the UAE 90 days; Indonesia and Macao 30 days; Hong Kong 14 days. Everyone else needs a visa from a Malian mission.",
+ [
+  {"passports": L(ECOWAS), "rule": free(None, "No visa needed")},
+  {"passports": L("Algeria;Chad;Mauritania;Morocco;Tunisia;United Arab Emirates"), "rule": free(90, "Up to 3 months")},
+  {"passports": L("Indonesia;Macao"), "rule": free(30)},
+  {"passports": L("Hong Kong"), "rule": free(14)},
+ ],
+ default=visa("Mali visa", "Apply at a Malian diplomatic mission"))
 
 
 if __name__ == "__main__":
