@@ -1565,6 +1565,95 @@ save("BB", {
  "default": None,
  "groups": [{"passports": ps, "rule": r} for r, ps in BB_GROUPS.values()]})
 
+# ---------------- Bahamas (Department of Immigration — Before Your Arrival: visa-exempt countries, visa required, special notes,
+# read 4 Dec 2026; visas are issued by the Ministry of Foreign Affairs)
+BS_URL = "https://www.immigration.gov.bs/entry-requirements/before-your-arrival/"
+BS_COND = ["Passport valid at least 6 months", "Return or onward ticket", "Proof of funds for the stay, or a local sponsor",
+           "Completed Bahamas Immigration Disembarkation/Embarkation Card", "No work"]
+BS_FREE = {"status": "visa_free", "conditions": BS_COND, "notes": "The period granted is set by the immigration officer and stamped in your passport; extensions are possible at the Department of Immigration."}
+BS_VISA_AUTH = {"name": "Bahamas visa (eVisa)", "url": "https://mofa.gov.bs/evisa-online-services/",
+                "where": "Apply online through the Ministry of Foreign Affairs eVisa service, or at a designated Bahamian consulate or embassy, before travelling",
+                "notes": "Travellers who need a visa and arrive without one are refused entry."}
+BS_VISA = {"status": "visa_required", "stay_rule": "As granted on the visa", "authorization": BS_VISA_AUTH, "conditions": BS_COND}
+BS_COND_VISA = "Exempt for up to 3 months if you hold a valid visa (with 6+ months left) for Canada, the UK, the US or a Schengen state"
+save("BS", {
+ "source_name": "Department of Immigration, The Bahamas — Before Your Arrival: visa requirements by nationality",
+ "source_url": BS_URL,
+ "summary": "Citizens of the US, UK, Canada, Türkiye and 11 European countries may stay up to 8 months without a visa; about 110 other nationalities up to 3 months. About 65 nationalities, including Ukraine, Thailand, the Philippines and much of Africa and Central Asia, must get a visa from the Ministry of Foreign Affairs before travel. Indian and Saudi citizens are exempt only with a US, UK, Canadian or Schengen visa.",
+ "default": None,
+ "groups": [
+  {"passports": L("Antigua and Barbuda;Belgium;Canada;Denmark;Greece;Iceland;Italy;Liechtenstein;Luxembourg;Norway;San Marino;Switzerland;Turkey;United Kingdom;United States"),
+   "rule": BS_FREE | {"max_stay_days": 240, "stay_rule": "Up to 8 months"}},
+  {"passports": L("Argentina;Armenia;Australia;Austria;Azerbaijan;Bahrain;Bangladesh;Barbados;Belize;Benin;Bolivia;Botswana;Brazil;Brunei;Bulgaria;Cape Verde;Chile;"
+                  "China;Colombia;Costa Rica;Croatia;Cyprus;Czech Republic;Dominica;Ecuador;El Salvador;Estonia;Eswatini;Fiji;Finland;France;Gambia;Georgia;Germany;"
+                  "Ghana;Grenada;Guatemala;Guyana;Vatican;Honduras;Hungary;Ireland;Israel;Jamaica;Japan;Kenya;Kiribati;South Korea;Kosovo;Kuwait;Latvia;Lesotho;"
+                  "Lithuania;Malawi;Malaysia;Maldives;Mali;Malta;Marshall Islands;Mauritius;Mexico;Micronesia;Moldova;Monaco;Namibia;Nauru;Netherlands;New Zealand;"
+                  "Nicaragua;North Macedonia;Oman;Panama;Papua New Guinea;Paraguay;Peru;Poland;Portugal;Qatar;Romania;Russia;Rwanda;Saint Kitts and Nevis;Saint Lucia;"
+                  "Saint Vincent and the Grenadines;Samoa;Sao Tome and Principe;Seychelles;Sierra Leone;Singapore;Slovakia;Slovenia;Solomon Islands;South Africa;"
+                  "Spain;Sri Lanka;Suriname;Sweden;Tanzania;Tonga;Trinidad and Tobago;Tuvalu;Uganda;United Arab Emirates;Uruguay;Vanuatu;Venezuela;Zambia;Zimbabwe;Hong Kong"),
+   "rule": BS_FREE | {"max_stay_days": 90, "stay_rule": "Up to 3 months"}},
+  {"passports": L("Afghanistan;Albania;Algeria;Angola;Belarus;Bhutan;Bosnia and Herzegovina;Burkina Faso;Burundi;Cambodia;Cameroon;Central African Republic;Chad;"
+                  "DR Congo;Republic of the Congo;Ivory Coast;Djibouti;Egypt;Eritrea;Ethiopia;Gabon;Guinea;Guinea-Bissau;Indonesia;Iran;Iraq;Jordan;Kazakhstan;"
+                  "North Korea;Kyrgyzstan;Laos;Lebanon;Liberia;Libya;Madagascar;Mauritania;Mongolia;Montenegro;Morocco;Mozambique;Myanmar;Nepal;Niger;Nigeria;"
+                  "Pakistan;Palau;Palestine;Philippines;Senegal;Serbia;Somalia;South Sudan;Sudan;Syria;Tajikistan;Thailand;Timor-Leste;Togo;Turkmenistan;Ukraine;"
+                  "Uzbekistan;Vietnam;Yemen;Cuba;Equatorial Guinea;Macao;Taiwan"),
+   "rule": BS_VISA},
+  {"passports": L("India;Saudi Arabia"), "rule": BS_VISA | {"notes": BS_COND_VISA + "."}},
+  {"passports": L("Dominican Republic;Haiti"),
+   "rule": BS_VISA | {"notes": "Exempt for up to 3 months if you hold a valid permanent residence card or visa (with 6+ months left) for Canada, the UK, the US or a Schengen state."}},
+ ]})
+
+# ---------------- Trinidad and Tobago, in part (Ministry of Homeland Security, Immigration Division — list of countries whose
+# citizens do not require entry visas, Sept 2024, linked from the e-Visa page; read 4 Dec 2026). The list leaves out the EU and the
+# US, which the foreign ministry describes elsewhere as visa-free, so it isn't treated as complete: unlisted passports keep the
+# dataset value.
+save("TT", {
+ "source_name": "Immigration Division, Ministry of Homeland Security, Trinidad and Tobago — countries whose citizens do not require entry visas (Sept 2024)",
+ "source_url": "https://homelandsecurity.gov.tt/divisions/immigrationdivision/evisa-online/",
+ "summary": "Citizens of 42 listed countries (CARICOM, the UK, Canada and many Commonwealth states) need no visa. Other nationalities are not confirmed here: those who need a visa apply online for a multiple-entry eVisa (TTD 800).",
+ "default": None,
+ "groups": [
+  {"passports": L("Antigua and Barbuda;Bahamas;Bangladesh;Barbados;Belize;Botswana;Brunei;Canada;Dominica;Eswatini;Gambia;Ghana;Grenada;Guyana;Hong Kong;Jamaica;"
+                  "Kenya;Kiribati;Lesotho;Malawi;Malaysia;Maldives;Mauritius;Namibia;Nauru;Pakistan;Saint Kitts and Nevis;Saint Lucia;"
+                  "Saint Vincent and the Grenadines;Samoa;Seychelles;Sierra Leone;Singapore;Solomon Islands;Suriname;Tonga;Tuvalu;United Kingdom;Vanuatu;Zambia;Zimbabwe"),
+   "rule": {"status": "visa_free", "max_stay_days": None, "stay_rule": "No visa needed; stay as granted on arrival",
+            "conditions": ["Passport valid at least 6 months"]}},
+ ]})
+
+# ---------------- Belize (Immigration and Nationality Department — "Visa: who qualify" table, 236 rows read 4 Dec 2026). Third
+# column: a visa is needed only for stays longer than the days shown; where it's empty the stay isn't stated.
+BZ_URL = "https://immigration.gov.bz/visa/visa-who-qualify/"
+BZ_STAYS = {"Argentina": 90, "Bolivia": 30, "Brazil": 90, "Chile": 90, "Colombia": 30, "Costa Rica": 30, "El Salvador": 30, "Guatemala": 30,
+            "Honduras": 30, "Israel": 90, "Japan": 90, "Mexico": 30, "Morocco": 30, "Nicaragua": 30, "Panama": 30, "Paraguay": 30, "Peru": 30,
+            "San Marino": 90, "Switzerland": 30, "Taiwan": 30, "Turkey": 90, "United States": 180}
+BZ_NO = ("Andorra;Antigua and Barbuda;Australia;Austria;Bahamas;Barbados;Belgium;Botswana;Brunei;Bulgaria;Canada;Croatia;Cyprus;Czech Republic;Denmark;"
+         "Dominica;Estonia;Fiji;Finland;France;Gambia;Germany;Ghana;Greece;Grenada;Guyana;Vatican;Hong Kong;Hungary;Iceland;Ireland;Italy;Jamaica;Kiribati;"
+         "Latvia;Lesotho;Liechtenstein;Lithuania;Luxembourg;Malawi;Malaysia;Maldives;Malta;Marshall Islands;Mauritius;Micronesia;Monaco;Namibia;Nauru;"
+         "Netherlands;New Zealand;Norway;Palau;Papua New Guinea;Poland;Portugal;Romania;Russia;Saint Lucia;Saint Vincent and the Grenadines;Samoa;Seychelles;"
+         "Sierra Leone;Singapore;Solomon Islands;South Africa;South Korea;Spain;Saint Kitts and Nevis;Suriname;Eswatini;Sweden;Tanzania;Tonga;"
+         "Trinidad and Tobago;Tunisia;Tuvalu;Uganda;United Kingdom;Uruguay;Vanuatu;Zambia")
+BZ_YES = ("Afghanistan;Albania;Algeria;Angola;Armenia;Azerbaijan;Bahrain;Bangladesh;Belarus;Benin;Bhutan;Bosnia and Herzegovina;Burkina Faso;Burundi;Cambodia;"
+          "Cameroon;Cape Verde;Central African Republic;Chad;China;Comoros;Republic of the Congo;DR Congo;Ivory Coast;Cuba;Djibouti;Dominican Republic;Ecuador;"
+          "Egypt;Equatorial Guinea;Eritrea;Ethiopia;Gabon;Georgia;Guinea;Guinea-Bissau;Haiti;India;Indonesia;Iran;Iraq;Jordan;Kazakhstan;Kenya;North Korea;"
+          "Kosovo;Kuwait;Kyrgyzstan;Laos;Lebanon;Liberia;Libya;Macao;North Macedonia;Madagascar;Mali;Mauritania;Moldova;Mongolia;Montenegro;Mozambique;"
+          "Myanmar;Nepal;Niger;Nigeria;Oman;Pakistan;Palestine;Philippines;Qatar;Rwanda;Sao Tome and Principe;Saudi Arabia;Senegal;Serbia;Somalia;Sri Lanka;"
+          "Sudan;Syria;Tajikistan;Thailand;Togo;Turkmenistan;Ukraine;United Arab Emirates;Uzbekistan;Venezuela;Vietnam;Yemen;Zimbabwe")
+BZ_FREE = {"status": "visa_free", "max_stay_days": None, "stay_rule": "No visa needed; stay as granted on arrival",
+           "notes": "To stay longer than the period granted, apply for an extension at an Immigration Office."}
+BZ_GROUPS = [{"passports": L(BZ_NO), "rule": BZ_FREE}]
+for days in sorted(set(BZ_STAYS.values())):
+    BZ_GROUPS.append({"passports": L(";".join(n for n, d in BZ_STAYS.items() if d == days)),
+                      "rule": BZ_FREE | {"max_stay_days": days, "stay_rule": f"No visa for up to {days} days; longer stays need a visa"}})
+BZ_GROUPS.append({"passports": L(BZ_YES), "rule": {"status": "visa_required", "stay_rule": "As granted on the visa",
+    "authorization": {"name": "Belize visitor visa", "url": BZ_URL,
+                      "where": "Apply to the Belize Immigration and Nationality Department or a Belizean embassy or consulate before travelling"}}})
+save("BZ", {
+ "source_name": "Immigration and Nationality Department, Belize — visa requirements by nationality",
+ "source_url": BZ_URL,
+ "summary": "Citizens of the US (up to 180 days), the EU, UK, Commonwealth, CARICOM and most of Latin America (30 or 90 days for some) need no visa. About 90 nationalities, including China, India, the Gulf states, Ukraine, Ecuador and Venezuela, need a visa before travelling.",
+ "default": None,
+ "groups": BZ_GROUPS})
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
