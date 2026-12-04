@@ -1,0 +1,44 @@
+{
+ "destination": "GW",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Guinea-Bissau (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Guinea-Bissau",
+ "summary": "ECOWAS citizens need no visa. Everyone else needs a visa, available on arrival at Bissau airport and four land borders, or in advance from a Guinea-Bissau mission.",
+ "default": {
+  "status": "visa_on_arrival",
+  "max_stay_days": null,
+  "stay_rule": "As granted",
+  "authorization": {
+   "name": "Guinea-Bissau visa on arrival",
+   "where": "Osvaldo Vieira airport (Bissau) or the land borders at São Domingos, Bafatá, Pirada and Bruntuma"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BJ",
+    "BF",
+    "CV",
+    "CI",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "LR",
+    "ML",
+    "NE",
+    "NG",
+    "SN",
+    "SL",
+    "TG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed"
+   }
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "destination": "LR",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Liberia (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Liberia",
+ "summary": "ECOWAS citizens visit visa-free for 90 days. Others apply for an electronic visa on arrival (e-VOA, a QR code by email, for arrival at Monrovia airport), unless there is a Liberian embassy in their country, in which case they apply there. Yellow fever vaccination is required.",
+ "default": {
+  "status": "visa_on_arrival",
+  "max_stay_days": null,
+  "stay_rule": "As granted",
+  "authorization": {
+   "name": "Liberia e-VOA (electronic visa on arrival)",
+   "processing": "About 3 days",
+   "notes": "If Liberia has an embassy in your country, apply there instead. Issued only at Monrovia international airport."
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BJ",
+    "BF",
+    "CV",
+    "CI",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "LR",
+    "ML",
+    "NE",
+    "NG",
+    "SN",
+    "SL",
+    "TG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  }
+ ],
+ "conditions": [
+  "Yellow fever vaccination certificate"
+ ]
+}

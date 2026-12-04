@@ -1,0 +1,41 @@
+{
+ "destination": "DJ",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Djibouti (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Djibouti",
+ "summary": "Singaporean citizens and a few others need no visa; Hong Kong 14 days. Citizens of any other country can get a visa on arrival or an e-Visa.",
+ "default": {
+  "status": "visa_on_arrival",
+  "max_stay_days": null,
+  "stay_rule": "As granted",
+  "authorization": {
+   "name": "Djibouti visa on arrival / e-Visa"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days"
+   }
+  }
+ ],
+ "keep_dataset": [
+  "SG",
+  "BJ",
+  "CN",
+  "EG",
+  "KE",
+  "IN",
+  "LY",
+  "MA",
+  "RU",
+  "TR"
+ ]
+}

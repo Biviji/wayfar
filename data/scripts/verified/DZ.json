@@ -1,0 +1,45 @@
+{
+ "destination": "DZ",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Algeria (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Algeria",
+ "summary": "Citizens of Libya, Malaysia, Mali, Mauritania, Seychelles and Tunisia visit visa-free for 3 months; Hong Kong 14 days. Everyone else needs a visa from an Algerian consulate; travellers on an approved agency tour to the southern provinces can get a 30-day visa on arrival.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Algeria visa",
+   "where": "Apply at an Algerian consulate"
+  },
+  "notes": "On a tour organised by an approved travel agency that includes the southern provinces, a 30-day visa can be issued on arrival."
+ },
+ "groups": [
+  {
+   "passports": [
+    "LY",
+    "MY",
+    "ML",
+    "MR",
+    "SC",
+    "TN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 3 months"
+   }
+  },
+  {
+   "passports": [
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days"
+   }
+  }
+ ]
+}

@@ -2592,6 +2592,74 @@ wiki("ML", "Visa_policy_of_Mali",
  ],
  default=visa("Mali visa", "Apply at a Malian diplomatic mission"))
 
+CEMAC = "Cameroon;Central African Republic;Chad;Republic of the Congo;Equatorial Guinea;Gabon"
+
+wiki("BI", "Visa_policy_of_Burundi",
+ "Citizens of DR Congo, Kenya, Rwanda, South Sudan, Tanzania and Uganda visit visa-free for 3 months, Hong Kong for 14 days. Everyone else can get a visa on arrival or an online visa.",
+ [{"passports": L("DR Congo;Kenya;Rwanda;South Sudan;Tanzania;Uganda"), "rule": free(90, "Up to 3 months")},
+  {"passports": L("Hong Kong"), "rule": free(14)}],
+ default={"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted", "authorization": {"name": "Burundi visa on arrival / online visa"}})
+
+wiki("CD", "Visa_policy_of_the_Democratic_Republic_of_the_Congo",
+ "Citizens of Burundi, the Republic of the Congo, Kenya, Rwanda, Tanzania, Uganda and Zimbabwe visit visa-free for 90 days; Mauritians get a 7-day visa on arrival. Everyone else needs a visa from a DR Congo embassy in their country of residence (an e-Visa needs an invitation letter and a local contact).",
+ [{"passports": L("Burundi;Republic of the Congo;Kenya;Rwanda;Tanzania;Uganda;Zimbabwe"), "rule": free(90)},
+  {"passports": L("Mauritius"), "rule": {"status": "visa_on_arrival", "max_stay_days": 7, "stay_rule": "Up to 7 days", "authorization": {"name": "DR Congo visa on arrival"}}}],
+ default=visa("DR Congo visa", "Apply at the DR Congo embassy in your country of residence; e-Visa only with an invitation letter and local contact",
+              notes="Visas issued outside your country of residence may be refused unless there is no DR Congo embassy there."))
+
+wiki("CF", "Visa_policy_of_the_Central_African_Republic",
+ "Citizens of 14 countries (CEMAC neighbours, Benin, Burkina Faso, Burundi, Côte d'Ivoire, Israel, Liberia, Niger, Rwanda and Senegal) visit visa-free for 90 days; UAE citizens can get a visa on arrival. Everyone else needs a visa from a Central African or French diplomatic mission.",
+ [{"passports": L("Benin;Burkina Faso;Burundi;Cameroon;Chad;Republic of the Congo;Ivory Coast;Equatorial Guinea;Gabon;Israel;Liberia;Niger;Rwanda;Senegal"), "rule": free(90)},
+  {"passports": L("United Arab Emirates"), "rule": {"status": "visa_on_arrival", "max_stay_days": 90, "stay_rule": "Up to 90 days", "authorization": {"name": "CAR visa on arrival"}}}],
+ default=visa("Central African Republic visa", "Apply at a Central African or French diplomatic mission"))
+
+wiki("CG", "Visa_policy_of_the_Republic_of_the_Congo",
+ "CEMAC neighbours and São Tomé and Príncipe visit visa-free for 90 days (with a biometric passport); all African Union citizens are due to be visa-free from 1 January 2027. Benin, Burkina Faso, Côte d'Ivoire, Mauritania, Morocco, Niger, Rwanda, Senegal, Togo and the UAE can get a visa on arrival. Everyone else needs a visa from a Congolese mission.",
+ [{"passports": minus(CEMAC, "Republic of the Congo") + L("Sao Tome and Principe"), "rule": free(90, conditions=["Biometric passport"])},
+  {"passports": L("Benin;Burkina Faso;Ivory Coast;Mauritania;Morocco;Niger;Rwanda;Senegal;Togo;United Arab Emirates"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted", "authorization": {"name": "Republic of the Congo visa on arrival"}}}],
+ default=visa("Republic of the Congo visa", "Apply at a Congolese diplomatic mission (applications can be started online)"))
+
+wiki("DJ", "Visa_policy_of_Djibouti",
+ "Singaporean citizens and a few others need no visa; Hong Kong 14 days. Citizens of any other country can get a visa on arrival or an e-Visa.",
+ [{"passports": L("Hong Kong"), "rule": free(14)}],
+ default={"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted", "authorization": {"name": "Djibouti visa on arrival / e-Visa"}},
+ keep_dataset=L("Singapore;Benin;China;Egypt;Kenya;India;Libya;Morocco;Russia;Turkey"))
+
+wiki("DZ", "Visa_policy_of_Algeria",
+ "Citizens of Libya, Malaysia, Mali, Mauritania, Seychelles and Tunisia visit visa-free for 3 months; Hong Kong 14 days. Everyone else needs a visa from an Algerian consulate; travellers on an approved agency tour to the southern provinces can get a 30-day visa on arrival.",
+ [{"passports": L("Libya;Malaysia;Mali;Mauritania;Seychelles;Tunisia"), "rule": free(90, "Up to 3 months")},
+  {"passports": L("Hong Kong"), "rule": free(14)}],
+ default=visa("Algeria visa", "Apply at an Algerian consulate",
+              notes="On a tour organised by an approved travel agency that includes the southern provinces, a 30-day visa can be issued on arrival."))
+
+wiki("ER", "Visa_policy_of_Eritrea",
+ "Kenyan and Ugandan citizens need no visa. Citizens of other African Union countries can get a visa on arrival. Everyone else needs a visa from an Eritrean mission (or a pre-arranged visa confirmation from a sponsor in Eritrea).",
+ [{"passports": L("Kenya;Uganda"), "rule": free(None, "No visa needed")},
+  {"passports": minus(AU, "Kenya;Uganda;Eritrea"), "rule": {"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted", "authorization": {"name": "Eritrea visa on arrival"}}}],
+ default=visa("Eritrea visa", "Apply at an Eritrean mission, or get a pre-arranged visa confirmation through a sponsor in Eritrea"))
+
+wiki("GQ", "Visa_policy_of_Equatorial_Guinea",
+ "CEMAC neighbours enter with an ID card or biometric passport; Barbados needs no visa; Turkey and the UAE 90 days; Tunisia 30 days. Everyone else needs a visa (e-Visa), even for transit.",
+ [{"passports": minus(CEMAC, "Equatorial Guinea") + L("Barbados"), "rule": free(None, "No visa needed")},
+  {"passports": L("Turkey;United Arab Emirates"), "rule": free(90)},
+  {"passports": L("Tunisia"), "rule": free(30)}],
+ default=EVISA("Equatorial Guinea e-Visa", notes="A visa is needed for all purposes, including transit."))
+
+wiki("GW", "Visa_policy_of_Guinea-Bissau",
+ "ECOWAS citizens need no visa. Everyone else needs a visa, available on arrival at Bissau airport and four land borders, or in advance from a Guinea-Bissau mission.",
+ [{"passports": L(ECOWAS), "rule": free(None, "No visa needed")}],
+ default={"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted",
+          "authorization": {"name": "Guinea-Bissau visa on arrival", "where": "Osvaldo Vieira airport (Bissau) or the land borders at São Domingos, Bafatá, Pirada and Bruntuma"}})
+
+wiki("LR", "Visa_policy_of_Liberia",
+ "ECOWAS citizens visit visa-free for 90 days. Others apply for an electronic visa on arrival (e-VOA, a QR code by email, for arrival at Monrovia airport), unless there is a Liberian embassy in their country, in which case they apply there. Yellow fever vaccination is required.",
+ [{"passports": L(ECOWAS), "rule": free(90)}],
+ default={"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted",
+          "authorization": {"name": "Liberia e-VOA (electronic visa on arrival)", "processing": "About 3 days",
+                            "notes": "If Liberia has an embassy in your country, apply there instead. Issued only at Monrovia international airport."}},
+ conditions=["Yellow fever vaccination certificate"])
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))

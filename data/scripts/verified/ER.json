@@ -1,0 +1,93 @@
+{
+ "destination": "ER",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Eritrea (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Eritrea",
+ "summary": "Kenyan and Ugandan citizens need no visa. Citizens of other African Union countries can get a visa on arrival. Everyone else needs a visa from an Eritrean mission (or a pre-arranged visa confirmation from a sponsor in Eritrea).",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Eritrea visa",
+   "where": "Apply at an Eritrean mission, or get a pre-arranged visa confirmation through a sponsor in Eritrea"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "KE",
+    "UG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed"
+   }
+  },
+  {
+   "passports": [
+    "DZ",
+    "AO",
+    "BJ",
+    "BW",
+    "BF",
+    "BI",
+    "CM",
+    "CV",
+    "CF",
+    "TD",
+    "KM",
+    "CD",
+    "CG",
+    "CI",
+    "DJ",
+    "EG",
+    "GQ",
+    "SZ",
+    "ET",
+    "GA",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "LS",
+    "LR",
+    "LY",
+    "MG",
+    "MW",
+    "ML",
+    "MR",
+    "MU",
+    "MA",
+    "MZ",
+    "NA",
+    "NE",
+    "NG",
+    "RW",
+    "ST",
+    "SN",
+    "SC",
+    "SL",
+    "SO",
+    "ZA",
+    "SS",
+    "SD",
+    "TZ",
+    "TG",
+    "TN",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": null,
+    "stay_rule": "As granted",
+    "authorization": {
+     "name": "Eritrea visa on arrival"
+    }
+   }
+  }
+ ]
+}

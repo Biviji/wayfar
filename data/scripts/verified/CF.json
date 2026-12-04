@@ -1,0 +1,55 @@
+{
+ "destination": "CF",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of the Central African Republic (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_the_Central_African_Republic",
+ "summary": "Citizens of 14 countries (CEMAC neighbours, Benin, Burkina Faso, Burundi, Côte d'Ivoire, Israel, Liberia, Niger, Rwanda and Senegal) visit visa-free for 90 days; UAE citizens can get a visa on arrival. Everyone else needs a visa from a Central African or French diplomatic mission.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Central African Republic visa",
+   "where": "Apply at a Central African or French diplomatic mission"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BJ",
+    "BF",
+    "BI",
+    "CM",
+    "TD",
+    "CG",
+    "CI",
+    "GQ",
+    "GA",
+    "IL",
+    "LR",
+    "NE",
+    "RW",
+    "SN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days",
+    "authorization": {
+     "name": "CAR visa on arrival"
+    }
+   }
+  }
+ ]
+}

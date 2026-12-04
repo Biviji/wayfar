@@ -1,0 +1,56 @@
+{
+ "destination": "GQ",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Equatorial Guinea (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Equatorial_Guinea",
+ "summary": "CEMAC neighbours enter with an ID card or biometric passport; Barbados needs no visa; Turkey and the UAE 90 days; Tunisia 30 days. Everyone else needs a visa (e-Visa), even for transit.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the e-Visa",
+  "authorization": {
+   "name": "Equatorial Guinea e-Visa",
+   "notes": "A visa is needed for all purposes, including transit."
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "CM",
+    "CF",
+    "TD",
+    "CG",
+    "GA",
+    "BB"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed"
+   }
+  },
+  {
+   "passports": [
+    "TR",
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "TN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  }
+ ]
+}
