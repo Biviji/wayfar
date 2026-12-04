@@ -2163,28 +2163,24 @@ wiki("LC", "Visa_policy_of_Saint_Lucia",
  ],
  default=visa("Saint Lucia visa", "Apply before travel"))
 
-# ---------------- Saint Kitts and Nevis (secondary: Wikipedia, Visa policy of Saint Kitts and Nevis; eTA required since 26 May 2025)
-KN_ETA = {"name": "Saint Kitts and Nevis eTA", "url": "https://knatravelform.kn/", "fee": "USD 17 (single entry, valid 90 days)",
-          "notes": "Apply before starting the journey; cruise passengers visiting for a day are exempt."}
-def kn_eta(days, stay=None):
-    return {"status": "eta", "max_stay_days": days, "stay_rule": stay or f"Up to {days} days", "authorization": KN_ETA}
-wiki("KN", "Visa_policy_of_Saint_Kitts_and_Nevis",
- "OECS citizens move freely (they file only the online ED form). Since 26 May 2025 every other visitor needs an eTA (USD 17) before travel: 6 months for the UK, US, Canada and CARICOM neighbours; 90 days for the EU, Australia, Japan, India, Russia and about 80 others; 3 months for Hong Kong and Taiwan; 30 days for China, Belarus, Indonesia and Kosovo. Others need an e-Visa.",
- [
-  {"passports": L("Antigua and Barbuda;Dominica;Grenada;Saint Lucia;Saint Vincent and the Grenadines"), "rule": OECS_FM},
-  {"passports": L("Bahamas;Barbados;Belize;Canada;Guyana;Jamaica;Suriname;Trinidad and Tobago;United Kingdom;United States"), "rule": kn_eta(180, "Up to 6 months")},
-  {"passports": L(EU27 + ";Albania;Argentina;Australia;Bahrain;Bangladesh;Bolivia;Botswana;Brazil;Brunei;Chile;Colombia;Costa Rica;Cuba;Ecuador;Egypt;El Salvador;"
-                  "Eswatini;Fiji;Gambia;Georgia;Ghana;Guatemala;Honduras;Iceland;India;Israel;Japan;Jordan;Kazakhstan;Kenya;Kiribati;Kuwait;Lesotho;Liechtenstein;"
-                  "Malawi;Malaysia;Maldives;Mauritius;Mexico;Moldova;Monaco;Nauru;New Zealand;Nicaragua;Nigeria;North Macedonia;Norway;Panama;Papua New Guinea;"
-                  "Paraguay;Peru;Qatar;Russia;Rwanda;San Marino;Saudi Arabia;Serbia;Seychelles;Sierra Leone;Singapore;Solomon Islands;South Africa;South Korea;"
-                  "Sri Lanka;Switzerland;Tanzania;Tonga;Turkey;Tuvalu;Uganda;Ukraine;United Arab Emirates;Uruguay;Vanuatu;Vatican;Venezuela;Zambia;Zimbabwe"),
-   "rule": kn_eta(90)},
-  {"passports": L("Hong Kong;Taiwan"), "rule": kn_eta(90, "Up to 3 months")},
-  {"passports": L("Belarus;China;Indonesia;Kosovo;Macao"), "rule": kn_eta(30)},
- ],
- default={"status": "evisa", "max_stay_days": None, "stay_rule": "As granted", "authorization": {"name": "Saint Kitts and Nevis e-Visa",
-          "notes": "With the printed approval, the visa is issued on arrival for a fee."}},
- keep_dataset=L("Marshall Islands;Montenegro;Morocco;Oman;South Sudan;Sudan;Togo"))
+# ---------------- Saint Kitts and Nevis (official: Ministry of Foreign Affairs — "Visa-Required Countries for Entry", 67 countries and
+# territories, read 4 Dec 2026). Nationalities not on the list need no visa; the stay isn't stated there. Everyone files the online
+# travel form (eTA or ED form) on the Electronic Border Management System before travelling.
+KN_URL = "https://www.mofa.gov.kn/visa-required-countries-for-entry-2/"
+KN_FORM = "Complete the online travel form (eTA or immigration and customs ED form) at knatravelform.kn before travelling"
+save("KN", {
+ "source_name": "Ministry of Foreign Affairs, Saint Kitts and Nevis — visa-required countries for entry",
+ "source_url": KN_URL,
+ "summary": "Citizens of 67 countries and territories need a visa, applied for online (eVisa) before travelling: most of Africa, Central and South-East Asia, the Middle East, the Dominican Republic, Haiti, Andorra, Bosnia and Herzegovina, Micronesia, Palau and Samoa. Everyone else needs no visa. All visitors complete the online travel form (eTA or ED form) before travelling.",
+ "default": free(None, "No visa needed; stay as granted on arrival", conditions=[KN_FORM]),
+ "groups": [{"passports": L("Algeria;Angola;Benin;Burkina Faso;Burundi;Cameroon;Cape Verde;Central African Republic;Chad;Comoros;DR Congo;Republic of the Congo;"
+                            "Ivory Coast;Djibouti;Equatorial Guinea;Eritrea;Ethiopia;Gabon;Guinea;Guinea-Bissau;Liberia;Libya;Madagascar;Mali;Mauritania;"
+                            "Mozambique;Namibia;Niger;Sao Tome and Principe;Senegal;Somalia;Tunisia;Afghanistan;Armenia;Azerbaijan;Bhutan;Cambodia;Iran;Iraq;"
+                            "Kazakhstan;North Korea;Kyrgyzstan;Laos;Lebanon;Mongolia;Myanmar;Nepal;Pakistan;Palestine;Philippines;Syria;Tajikistan;Thailand;"
+                            "Timor-Leste;Turkmenistan;Uzbekistan;Vietnam;Yemen;Dominican Republic;Haiti;Andorra;Bosnia and Herzegovina;Micronesia;Palau;Samoa"),
+             "rule": {"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the visa",
+                      "authorization": {"name": "Saint Kitts and Nevis eVisa", "url": "https://evisa.stkittsnevisonline.com/kn-evics-entitlement-online-ui/"},
+                      "conditions": [KN_FORM]}}]})
 
 # ---------------- Saint Vincent and the Grenadines (secondary: Wikipedia, Visa policy of Saint Vincent and the Grenadines)
 wiki("VC", "Visa_policy_of_Saint_Vincent_and_the_Grenadines",
@@ -2348,30 +2344,41 @@ save("TL", {
   {"passports": L("Indonesia;Malaysia;Singapore;Thailand"), "rule": free(30, "Up to 30 days for tourism", conditions=["Passport valid 6 months beyond entry"])},
  ]})
 
-# ---------------- Uzbekistan (secondary: Wikipedia, Visa policy of Uzbekistan; the e-visa portal's status codes couldn't be confirmed)
-uz_unl, uz_60, uz_30, uz_10, uz_ev = nodup(
-  L("Armenia;Azerbaijan;Belarus;Georgia;Kazakhstan;Moldova;Russia;Ukraine"), L("Kyrgyzstan"),
-  L(EU27 + ";Andorra;Antigua and Barbuda;Argentina;Australia;Bahamas;Bahrain;Barbados;Belize;Bosnia and Herzegovina;Brazil;Brunei;Canada;Chile;China;Costa Rica;"
-    "Cuba;Dominica;Dominican Republic;El Salvador;Grenada;Guatemala;Honduras;Iceland;Indonesia;Israel;Jamaica;Japan;Jordan;Kuwait;Liechtenstein;Malaysia;Mexico;"
-    "Monaco;Mongolia;Montenegro;New Zealand;Nicaragua;Norway;Oman;Panama;Qatar;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;San Marino;"
-    "Saudi Arabia;Serbia;Singapore;South Korea;Switzerland;Tajikistan;Trinidad and Tobago;Turkey;United Arab Emirates;United Kingdom;United States;Vatican"),
-  L("Hong Kong;Macao"),
-  L("Albania;Algeria;Angola;Bhutan;Bolivia;Cambodia;Colombia;Ecuador;Egypt;Fiji;Guinea-Bissau;Guyana;Iran;Kiribati;Laos;Lebanon;Maldives;Marshall Islands;Mauritius;"
-    "Micronesia;Morocco;Nauru;Nepal;North Korea;North Macedonia;Palau;Paraguay;Peru;Philippines;Samoa;Seychelles;Solomon Islands;Sri Lanka;Suriname;Thailand;"
-    "Tonga;Tunisia;Uruguay;Vanuatu;Venezuela;Vietnam"))
-wiki("UZ", "Visa_policy_of_Uzbekistan",
- "CIS neighbours need no visa; Kyrgyzstan 60 days; the EU, UK, US, Canada, Australia, China, Japan, South Korea, Turkey, the Gulf states and about 50 others 30 days; Hong Kong and Macao 10 days. About 40 nationalities (including Vietnam, the Philippines, Thailand and Morocco) can get a 30-day e-Visa (USD 20). Indian citizens are visa-free for 30 days only with a multiple-entry visa from a Western country; others need a visa.",
- [
-  {"passports": uz_unl, "rule": free(None, "No visa needed; no time limit stated")},
-  {"passports": uz_60, "rule": free(60)},
-  {"passports": uz_30, "rule": free(30)},
-  {"passports": uz_10, "rule": free(10)},
-  {"passports": uz_ev, "rule": {"status": "evisa", "max_stay_days": 30, "stay_rule": "Up to 30 days",
-                                "authorization": {"name": "Uzbekistan e-Visa", "fee": "USD 20", "notes": "Apply at least 3 days before the trip."}}},
-  {"passports": L("India"), "rule": visa("Uzbekistan visa", "Apply at an Uzbek mission or online",
-        notes="Visa-free for 30 days if you hold a valid multiple-entry visa from Australia, Canada, Japan, New Zealand, South Korea, the UK, the US or a Schengen country (since 1 Sep 2026); conditional exemptions also apply to some tour groups.")},
- ],
- default=visa("Uzbekistan visa", "Apply at an Uzbek embassy or consulate"))
+# ---------------- Uzbekistan (official: Ministry of Foreign Affairs — "Visa to the Republic of Uzbekistan", the visa-free list,
+# notes and Annex 1 (e-visa countries), latest update 6 Nov 2026, read 4 Dec 2026). Everyone else needs a visa from an Uzbek mission
+# on an invitation. Where a country is both visa-free and in Annex 1 (China, the Gulf states), visa-free applies.
+UZ_URL = "https://gov.uz/en/mfa/pages/o-zbekiston-respublikasi-vizasi"
+UZ_EVISA = {"status": "evisa", "max_stay_days": 30, "stay_rule": "Up to 30 days on the e-visa",
+            "authorization": {"name": "Uzbekistan e-visa", "url": "https://e-visa.gov.uz/", "fee": "USD 20 single entry; USD 35 double; USD 50 multiple (up to 30 days)"}}
+UZ_30 = L("Australia;Austria;Argentina;Bosnia and Herzegovina;Vatican;Luxembourg;Hungary;Brunei;Israel;Greece;Ireland;Iceland;Italy;Canada;Andorra;Liechtenstein;"
+          "Monaco;Belgium;Denmark;Spain;Netherlands;Norway;Sweden;Latvia;Lithuania;Malaysia;Mongolia;New Zealand;United Arab Emirates;Portugal;Bulgaria;"
+          "Indonesia;Cyprus;South Korea;Malta;Poland;San Marino;Serbia;Slovenia;Croatia;Chile;Romania;Singapore;Slovakia;United Kingdom;Turkey;Brazil;"
+          "Germany;Finland;France;Montenegro;Czech Republic;Switzerland;Estonia;Japan;Antigua and Barbuda;Barbados;Belize;Grenada;Dominican Republic;Mexico;"
+          "Guatemala;Honduras;Costa Rica;Cuba;Nicaragua;Panama;Trinidad and Tobago;El Salvador;Saint Vincent and the Grenadines;Saint Lucia;Bahamas;"
+          "Dominica;Saint Kitts and Nevis;Jamaica;Qatar;United States;China")
+UZ_EV = L("Algeria;Egypt;Venezuela;Uruguay;Gabon;Sri Lanka;Jordan;Iran;Guyana;North Korea;Bhutan;Cambodia;Morocco;Saudi Arabia;Thailand;Tonga;Laos;Lebanon;"
+          "Maldives;Bolivia;Bangladesh;Samoa;Albania;Angola;Vanuatu;Ghana;India;Cape Verde;Cameroon;Kiribati;Colombia;Ivory Coast;Mauritius;North Macedonia;"
+          "Marshall Islands;Nauru;Palau;Paraguay;Peru;Seychelles;Senegal;Suriname;Fiji;Philippines;Ecuador;Solomon Islands;Vietnam;Tunisia;Nepal;Micronesia")
+UZ_INDIA = ("Visa-free for up to 30 days (from 1 Sep 2026) with a valid multiple-entry business or tourist visa of Australia, the US, the UK, Canada, "
+            "South Korea, a Schengen state, New Zealand or Japan, and an air ticket to India or a third country")
+save("UZ", {
+ "source_name": "Ministry of Foreign Affairs, Uzbekistan — visa to the Republic of Uzbekistan (updated 6 Nov 2026)",
+ "source_url": UZ_URL,
+ "summary": "Citizens of Azerbaijan, Armenia, Belarus, Georgia, Kazakhstan, Moldova, Russia and Ukraine need no visa without a time limit; Kyrgyzstan 60 days; Tajikistan and about 80 countries including the EU, UK, US, Canada, Japan, South Korea, Turkey, China and much of Latin America and the Caribbean 30 days; Hong Kong and Macao 10 days; Bahrain, Kuwait and Oman 30 days with an onward ticket. About 50 more, including India, Vietnam, Thailand and Egypt, can get an e-visa. Everyone else needs a visa from an Uzbek mission on an invitation.",
+ "default": {"status": "visa_required", "stay_rule": "As granted on the visa",
+             "authorization": {"name": "Uzbekistan visa", "where": "Apply at an Uzbek embassy or consulate, on an invitation approved by the Ministry of Foreign Affairs",
+                               "fee": "From USD 40 (tourist, 30 days)"}},
+ "groups": [
+  {"passports": L("Azerbaijan;Georgia;Armenia;Belarus;Kazakhstan;Moldova;Russia;Ukraine"), "rule": free(None, "No visa needed, no time limit")},
+  {"passports": L("Kyrgyzstan"), "rule": free(60)},
+  {"passports": L("Tajikistan"), "rule": free(30)},
+  {"passports": UZ_30, "rule": free(30, "Up to 30 days from entry; a visa is needed to stay longer")},
+  {"passports": L("Hong Kong;Macao"), "rule": free(10)},
+  {"passports": L("Bahrain;Kuwait;Oman"), "rule": free(30, conditions=["Air ticket to your own or a third country"])},
+  {"passports": L("India"), "rule": UZ_EVISA | {"exceptions": [UZ_INDIA]}},
+  {"passports": L("Vietnam"), "rule": UZ_EVISA | {"exceptions": ["Citizens aged 55 or over: visa-free for up to 30 days for tourism"]}},
+  {"passports": [x for x in UZ_EV if x not in L("India;Vietnam;Bahrain;Kuwait;Oman;Qatar;China")], "rule": UZ_EVISA},
+ ]})
 
 # ---------------- Tajikistan (secondary: Wikipedia, Visa policy of Tajikistan; evisa.tj publishes no eligibility list)
 tj_unl, tj_90, tj_90b, tj_30, tj_30b, tj_voa60, tj_voa45, tj_ev = nodup(
