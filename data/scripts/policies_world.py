@@ -1071,6 +1071,57 @@ save("RU", {
                               "where": "Fill in the form on visa.kdmid.ru and apply at a Russian consulate or visa centre"}}},
  ]})
 
+# ---------------- Azerbaijan, in part (ASAN Visa portal — countries eligible for e-visa, temporary visa-free footnotes and
+# conditions, read 4 Dec 2026): visa-free agreement countries (CIS, Turkey and others) keep the dataset value
+AZ_EVISA = {"name": "Azerbaijan e-visa (ASAN Visa)", "url": "https://evisa.gov.az/",
+            "processing": "3 working days (standard) or 3 hours (urgent)",
+            "steps": ["Apply on evisa.gov.az at least 3 working days (urgent: 3 hours) before arrival, with the passport you will travel on",
+                      "Pay online and download the e-visa"],
+            "documents": ["Passport valid 3 months beyond the e-visa's expiry"]}
+AZ_EV = {"status": "evisa", "max_stay_days": 30, "stay_rule": "Single entry, valid 90 days, up to 30 days in the country", "authorization": AZ_EVISA}
+def az_tmp(window):
+    return {"status": "visa_free", "max_stay_days": 30,
+            "stay_rule": f"Visa-free {window}: up to 3 entries a year, 30 days each",
+            "notes": "A 4th entry, or travel after this window, needs a visa (the e-visa is available)."}
+save("AZ", {
+ "source_name": "ASAN Visa — Republic of Azerbaijan Official Electronic Visa Portal (eligible countries and conditions)",
+ "source_url": "https://evisa.gov.az/en/countries",
+ "summary": "Citizens of about 90 listed countries can get a single-entry e-visa online (30 days' stay, valid 90 days; 3 working days, or 3 hours urgent). Saudi Arabia, Oman, Kuwait, Bahrain, Japan, Korea, Bosnia and Singapore have temporary visa-free entry (3 entries a year, 30 days each). Visa-free stays may not exceed 90 days unless an agreement says otherwise.",
+ "default": None,
+ "groups": [
+  {"passports": L("Saudi Arabia;Oman;Kuwait;Bahrain"), "rule": az_tmp("15 Feb 2026 to 15 Feb 2027")},
+  {"passports": L("Japan;South Korea"), "rule": az_tmp("1 Jul 2026 to 1 Jul 2027")},
+  {"passports": L("Bosnia and Herzegovina;Singapore"), "rule": az_tmp("1 Aug 2026 to 1 Aug 2027")},
+  {"passports": L("Algeria;Andorra;Argentina;Australia;Austria;Bahamas;Barbados;Belgium;Bolivia;Brazil;Brunei;Bulgaria;Canada;Chile;Colombia;Costa Rica;Croatia;Cuba;Cyprus;Czech Republic;Denmark;Djibouti;Ecuador;Estonia;Finland;France;Germany;Greece;Guatemala;Vatican;Honduras;Hungary;Iceland;India;Indonesia;Iran;Ireland;Israel;Italy;Jamaica;Latvia;Liechtenstein;Lithuania;Luxembourg;Malaysia;Malta;Mauritius;Mexico;Monaco;Mongolia;Montenegro;Nepal;Netherlands;New Zealand;North Macedonia;Norway;Pakistan;Panama;Paraguay;Peru;Poland;Portugal;Romania;San Marino;Seychelles;Slovakia;Slovenia;South Africa;Spain;Sri Lanka;Sweden;Switzerland;Thailand;Trinidad and Tobago;Turkmenistan;United Kingdom;United States;Vietnam"),
+   "rule": AZ_EV},
+ ]})
+
+# ---------------- Nepal (Department of Immigration — Visa information: tourist visa, and the visa-on-arrival restrictions, read
+# 4 Dec 2026)
+NP_VOA = {"name": "Nepal tourist visa on arrival", "url": "https://immigration.gov.np/visa-information",
+          "fee": "USD 30 (15 days), USD 50 (30 days), USD 125 (90 days)",
+          "steps": ["Fill in the arrival card and the online tourist visa form before arrival (or at the airport kiosks); print the barcode receipt, valid 15 days",
+                    "Pay the visa fee at the bank counter on arrival (carry some cash)",
+                    "Show the form, receipt and passport at the immigration desk"]}
+NP_ARR = {"status": "visa_on_arrival", "max_stay_days": 90, "stay_rule": "15, 30 or 90 days as paid", "authorization": NP_VOA,
+          "notes": "You can also get the visa in advance from a Nepalese mission; then enter within 6 months of issue."}
+save("NP", {
+ "source_name": "Department of Immigration, Nepal — Visa information (tourist visa, gratis visas, visa-on-arrival restrictions)",
+ "source_url": "https://immigration.gov.np/visa-information",
+ "summary": "Indian citizens need no visa. Most nationalities get a tourist visa on arrival at Tribhuvan airport and other entry points (USD 30 for 15 days, 50 for 30, 125 for 90) after filling in the online form. SAARC citizens (first 30 days in a visa year) and Chinese citizens get it free. Citizens of 12 countries must get a visa in advance.",
+ "default": NP_ARR,
+ "groups": [
+  {"passports": L("India"), "rule": {"status": "visa_free", "max_stay_days": None, "stay_rule": "No visa needed"}},
+  {"passports": L("Bangladesh;Bhutan;Maldives;Pakistan;Sri Lanka"),
+   "rule": NP_ARR | {"notes": "Free (gratis) for up to 30 days on the first visit in a visa year; longer stays pay the normal fee."}},
+  {"passports": L("China"), "rule": NP_ARR | {"notes": "Free (gratis) for Chinese citizens; the online form is still required."}},
+  {"passports": L("Nigeria;Ghana;Zimbabwe;Eswatini;Cameroon;Somalia;Liberia;Ethiopia;Iraq;Palestine;Afghanistan;Syria"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visa",
+            "authorization": {"name": "Nepal tourist visa (in advance)", "url": "https://immigration.gov.np/visa-information",
+                              "where": "Apply at a Nepalese embassy or through the online mission portal before travelling"},
+            "notes": "Not eligible for a visa on arrival."}},
+ ]})
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))

@@ -1,0 +1,148 @@
+{
+ "destination": "AZ",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "source_name": "ASAN Visa — Republic of Azerbaijan Official Electronic Visa Portal (eligible countries and conditions)",
+ "source_url": "https://evisa.gov.az/en/countries",
+ "summary": "Citizens of about 90 listed countries can get a single-entry e-visa online (30 days' stay, valid 90 days; 3 working days, or 3 hours urgent). Saudi Arabia, Oman, Kuwait, Bahrain, Japan, Korea, Bosnia and Singapore have temporary visa-free entry (3 entries a year, 30 days each). Visa-free stays may not exceed 90 days unless an agreement says otherwise.",
+ "default": null,
+ "groups": [
+  {
+   "passports": [
+    "SA",
+    "OM",
+    "KW",
+    "BH"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Visa-free 15 Feb 2026 to 15 Feb 2027: up to 3 entries a year, 30 days each",
+    "notes": "A 4th entry, or travel after this window, needs a visa (the e-visa is available)."
+   }
+  },
+  {
+   "passports": [
+    "JP",
+    "KR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Visa-free 1 Jul 2026 to 1 Jul 2027: up to 3 entries a year, 30 days each",
+    "notes": "A 4th entry, or travel after this window, needs a visa (the e-visa is available)."
+   }
+  },
+  {
+   "passports": [
+    "BA",
+    "SG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Visa-free 1 Aug 2026 to 1 Aug 2027: up to 3 entries a year, 30 days each",
+    "notes": "A 4th entry, or travel after this window, needs a visa (the e-visa is available)."
+   }
+  },
+  {
+   "passports": [
+    "DZ",
+    "AD",
+    "AR",
+    "AU",
+    "AT",
+    "BS",
+    "BB",
+    "BE",
+    "BO",
+    "BR",
+    "BN",
+    "BG",
+    "CA",
+    "CL",
+    "CO",
+    "CR",
+    "HR",
+    "CU",
+    "CY",
+    "CZ",
+    "DK",
+    "DJ",
+    "EC",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "GT",
+    "VA",
+    "HN",
+    "HU",
+    "IS",
+    "IN",
+    "ID",
+    "IR",
+    "IE",
+    "IL",
+    "IT",
+    "JM",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MY",
+    "MT",
+    "MU",
+    "MX",
+    "MC",
+    "MN",
+    "ME",
+    "NP",
+    "NL",
+    "NZ",
+    "MK",
+    "NO",
+    "PK",
+    "PA",
+    "PY",
+    "PE",
+    "PL",
+    "PT",
+    "RO",
+    "SM",
+    "SC",
+    "SK",
+    "SI",
+    "ZA",
+    "ES",
+    "LK",
+    "SE",
+    "CH",
+    "TH",
+    "TT",
+    "TM",
+    "GB",
+    "US",
+    "VN"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": 30,
+    "stay_rule": "Single entry, valid 90 days, up to 30 days in the country",
+    "authorization": {
+     "name": "Azerbaijan e-visa (ASAN Visa)",
+     "url": "https://evisa.gov.az/",
+     "processing": "3 working days (standard) or 3 hours (urgent)",
+     "steps": [
+      "Apply on evisa.gov.az at least 3 working days (urgent: 3 hours) before arrival, with the passport you will travel on",
+      "Pay online and download the e-visa"
+     ],
+     "documents": [
+      "Passport valid 3 months beyond the e-visa's expiry"
+     ]
+    }
+   }
+  }
+ ]
+}
