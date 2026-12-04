@@ -1,0 +1,115 @@
+{
+ "destination": "PW",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Palau (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Palau",
+ "summary": "Citizens of the US, Marshall Islands and Micronesia may stay a year; Taiwan 90 days; the EU (except Ireland), EFTA and Israel 90 days within 180; Russia and Seychelles 30 days. Everyone else (except Bangladesh and Myanmar) can get a 30-day visa on arrival with proof of funds. All visitors sign the Palau Pledge on arrival.",
+ "default": {
+  "status": "visa_on_arrival",
+  "max_stay_days": 30,
+  "stay_rule": "30 days, extendable twice for a fee",
+  "authorization": {
+   "name": "Palau visa on arrival"
+  },
+  "conditions": [
+   "Proof of funds (about USD 200 per week)"
+  ]
+ },
+ "groups": [
+  {
+   "passports": [
+    "MH",
+    "FM",
+    "US"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 365,
+    "stay_rule": "Up to 1 year"
+   }
+  },
+  {
+   "passports": [
+    "TW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "IS",
+    "LI",
+    "NO",
+    "CH",
+    "IL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within any 180 days"
+   }
+  },
+  {
+   "passports": [
+    "RU",
+    "SC"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "BD",
+    "MM"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Palau visa",
+     "where": "Apply in advance"
+    }
+   }
+  }
+ ],
+ "forms_all": [
+  {
+   "name": "Palau Pledge",
+   "notes": "Signed in front of the immigration officer on arrival."
+  }
+ ]
+}

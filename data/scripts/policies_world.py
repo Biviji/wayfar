@@ -2748,6 +2748,103 @@ wiki("TN", "Visa_policy_of_Tunisia",
    "rule": visa("Tunisia visa", "Apply at a Tunisian embassy or consulate", notes="Visa-free on an organised tour with a hotel voucher.")}],
  default=visa("Tunisia visa", "Apply at a Tunisian embassy or consulate"), keep_dataset=L("Cyprus"))
 
+EUX = minus(EU27, "Ireland") + L(EFTA)  # Schengen-style 90/180 waivers with the Pacific states exclude Ireland
+COFA = "Marshall Islands;Micronesia;Palau;United States"
+
+wiki("FM", "Visa_policy_of_the_Federated_States_of_Micronesia",
+ "Citizens of the US, Marshall Islands and Palau may stay a year; the EU (except Ireland) and EFTA 90 days within 180. Every other nationality may enter without a visa for 30 days, extendable to 60.",
+ [{"passports": minus(COFA, "Micronesia"), "rule": free(365, "Up to 1 year")},
+  {"passports": EUX, "rule": free(90, "Up to 90 days within any 180 days")}],
+ default=free(30, "Up to 30 days, extendable to 60"))
+
+wiki("KI", "Visa_policy_of_Kiribati",
+ "Citizens of about 110 countries, including the EU, UK, US, Canada, Australia, New Zealand, China, India and Japan, visit visa-free for up to 1 month (at most 90 days a year). Others need a visa; Taiwanese passports are not accepted. Passports must be valid 6 months.",
+ [{"passports": L(EU27 + ";Antigua and Barbuda;Argentina;Australia;Bahamas;Bangladesh;Barbados;Belize;Bolivia;Botswana;Brazil;Brunei;Cameroon;Canada;Chile;China;Colombia;"
+                  "Costa Rica;Cuba;Dominica;Dominican Republic;Egypt;El Salvador;Eswatini;Fiji;Gabon;Gambia;Ghana;Grenada;Guatemala;Guyana;Haiti;Honduras;Hong Kong;Iceland;"
+                  "India;Indonesia;Israel;Jamaica;Japan;Kenya;Lesotho;Liechtenstein;Macao;Malawi;Malaysia;Maldives;Marshall Islands;Mauritius;Mexico;Micronesia;Morocco;"
+                  "Mozambique;Namibia;Nauru;New Zealand;Nigeria;Norway;Palau;Panama;Papua New Guinea;Paraguay;Peru;Philippines;Qatar;Russia;Rwanda;Saint Kitts and Nevis;"
+                  "Saint Lucia;Saint Vincent and the Grenadines;Samoa;Saudi Arabia;Seychelles;Sierra Leone;Singapore;Solomon Islands;South Africa;South Korea;Sri Lanka;"
+                  "Suriname;Switzerland;Tanzania;Thailand;Timor-Leste;Togo;Tonga;Trinidad and Tobago;Tuvalu;Uganda;Ukraine;United Arab Emirates;United Kingdom;"
+                  "United States;Uruguay;Vanuatu;Venezuela;Zambia"), "rule": free(30, "Up to 1 month (no more than 90 days in 12 months)", conditions=[PASS6])},
+  {"passports": L("Taiwan"), "rule": {"status": "no_admission", "max_stay_days": None, "stay_rule": "Taiwanese passports are not accepted"}}],
+ default=visa("Kiribati visa", "Apply before travel", conditions=[PASS6]))
+
+wiki("MH", "Visa_policy_of_the_Marshall_Islands",
+ "Citizens of the US, Micronesia and Palau need no visa; Taiwan 90 days; the EU and UK 90 days within 180. About 80 other nationalities, including Australia, Canada, Japan, India and New Zealand, get a free 90-day visa on arrival. Others need a visa in advance. Passports must be valid 6 months.",
+ [{"passports": minus(COFA, "Marshall Islands"), "rule": free(None, "No visa needed; no time limit")},
+  {"passports": L("Taiwan"), "rule": free(90)},
+  {"passports": L(EU27 + ";United Kingdom"), "rule": free(90, "Up to 90 days within any 180 days")},
+  {"passports": L("Andorra;Algeria;Argentina;Australia;Azerbaijan;Barbados;Belize;Bosnia and Herzegovina;Brazil;Brunei;Cambodia;Canada;Cape Verde;Chile;Colombia;Costa Rica;"
+                  "Cuba;Dominican Republic;Ecuador;Egypt;El Salvador;Eswatini;Fiji;Georgia;Guatemala;Honduras;Iceland;India;Indonesia;Israel;Japan;Kazakhstan;Kiribati;"
+                  "Kosovo;Kuwait;Kyrgyzstan;Lebanon;Liechtenstein;Malaysia;Maldives;Mauritius;Mexico;Monaco;Mongolia;Morocco;Myanmar;Nauru;New Zealand;Nicaragua;"
+                  "North Macedonia;Papua New Guinea;Paraguay;Peru;Philippines;Russia;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Samoa;Seychelles;"
+                  "Singapore;Solomon Islands;South Africa;South Korea;Switzerland;Tajikistan;Thailand;Timor-Leste;Tonga;Turkey;Turkmenistan;Tuvalu;Ukraine;"
+                  "United Arab Emirates;Uruguay;Vanuatu;Vatican;Vietnam"), "rule": VOA("Marshall Islands visa on arrival", 90, fee="Free")}],
+ default=visa("Marshall Islands visa", "Apply before travel"))
+
+wiki("NR", "Visa_policy_of_Nauru",
+ "UAE citizens visit visa-free for 90 days, Israelis 90 days within 6 months and Russians 14 days (bilateral agreements). Everyone else needs a visitor's visa applied for by email to Nauru Immigration before travel (no visa on arrival); several Pacific states and China are exempt from the fee.",
+ [{"passports": L("United Arab Emirates"), "rule": free(90)},
+  {"passports": L("Israel"), "rule": free(90, "Up to 90 days within any 6 months")},
+  {"passports": L("Russia"), "rule": free(14)}],
+ default=visa("Nauru visitor's visa", "Apply by email to Nauru Immigration before travel; no visa on arrival"),
+ conditions=["Passport valid at least 3 months"])
+
+wiki("PG", "Visa_policy_of_Papua_New_Guinea",
+ "Citizens of the EU, UK, US, Canada, Japan, New Zealand, Singapore and about 40 others can get a 60-day Easy Visitor Permit online (USD 50); Australia, India, Russia, South Africa and others a 30-day one. Many Pacific states, the UK, Canada, Japan and others can also get a visa on arrival at Port Moresby. Everyone else applies for an e-Visa.",
+ [{"passports": L(EU27 + ";Andorra;Argentina;Brazil;Brunei;Canada;Chile;Ecuador;Fiji;Hong Kong;Iceland;Indonesia;Israel;Japan;Kiribati;Liechtenstein;Macao;Malaysia;Maldives;"
+                  "Marshall Islands;Mexico;Micronesia;Monaco;Nauru;New Zealand;Norway;Palau;Peru;Philippines;Samoa;San Marino;Singapore;Solomon Islands;South Korea;"
+                  "Switzerland;Taiwan;Thailand;Tonga;Tuvalu;United Kingdom;United States;Uruguay;Vanuatu;Vatican"),
+   "rule": {"status": "evisa", "max_stay_days": 60, "stay_rule": "Up to 60 days (Easy Visitor Permit, not extendable)",
+            "authorization": {"name": "PNG Easy Visitor Permit", "fee": "USD 50"}}},
+  {"passports": L("Antigua and Barbuda;Australia;Bahamas;Barbados;Belize;Botswana;Dominica;Grenada;Guyana;India;Jamaica;Kenya;Lesotho;Mauritius;Namibia;Russia;Rwanda;"
+                  "Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Seychelles;South Africa;Trinidad and Tobago;Vietnam;Zambia"),
+   "rule": {"status": "evisa", "max_stay_days": 30, "stay_rule": "Up to 30 days (Easy Visitor Permit, not extendable)",
+            "authorization": {"name": "PNG Easy Visitor Permit", "fee": "USD 50"}}}],
+ default=EVISA("Papua New Guinea e-Visa"), conditions=[PASS6])
+
+wiki("PW", "Visa_policy_of_Palau",
+ "Citizens of the US, Marshall Islands and Micronesia may stay a year; Taiwan 90 days; the EU (except Ireland), EFTA and Israel 90 days within 180; Russia and Seychelles 30 days. Everyone else (except Bangladesh and Myanmar) can get a 30-day visa on arrival with proof of funds. All visitors sign the Palau Pledge on arrival.",
+ [{"passports": minus(COFA, "Palau"), "rule": free(365, "Up to 1 year")},
+  {"passports": L("Taiwan"), "rule": free(90)},
+  {"passports": EUX + L("Israel"), "rule": free(90, "Up to 90 days within any 180 days")},
+  {"passports": L("Russia;Seychelles"), "rule": free(30)},
+  {"passports": L("Bangladesh;Myanmar"), "rule": visa("Palau visa", "Apply in advance")}],
+ default=VOA("Palau visa on arrival", 30, "30 days, extendable twice for a fee") | {"conditions": ["Proof of funds (about USD 200 per week)"]},
+ forms_all=[{"name": "Palau Pledge", "notes": "Signed in front of the immigration officer on arrival."}])
+
+wiki("SB", "Visa_policy_of_the_Solomon_Islands",
+ "UAE citizens visit visa-free for 90 days; the EU (except Ireland), EFTA and Israel 90 days within 180; China and Hong Kong 30 days. Citizens of Australia, Canada, Ireland, Japan, New Zealand, the UK, most Pacific and Caribbean states and others get a free 30-day visitor permit on arrival (90 days a year). Everyone else needs an e-Visa.",
+ [{"passports": L("United Arab Emirates"), "rule": free(90)},
+  {"passports": EUX + L("Israel"), "rule": free(90, "Up to 90 days within any 180 days")},
+  {"passports": L("China;Hong Kong"), "rule": free(30)},
+  {"passports": L("Andorra;Antigua and Barbuda;Argentina;Australia;Bahamas;Barbados;Belize;Brazil;Brunei;Canada;Dominica;Dominican Republic;Fiji;Grenada;Ireland;Japan;"
+                  "Kiribati;Kuwait;Malaysia;Maldives;Marshall Islands;Micronesia;Monaco;Nauru;New Zealand;Palau;Papua New Guinea;Saint Kitts and Nevis;Saint Lucia;"
+                  "Saint Vincent and the Grenadines;Samoa;San Marino;Singapore;South Korea;Thailand;Tonga;Trinidad and Tobago;Tuvalu;United Kingdom"),
+   "rule": VOA("Solomon Islands visitor permit on arrival", 30, "30 days (no more than 90 days in 12 months)", fee="Free")}],
+ default=EVISA("Solomon Islands e-Visa"), keep_dataset=L("United States"), conditions=[PASS6])
+
+wiki("TO", "Visa_policy_of_Tonga",
+ "The EU (except Ireland), EFTA and Israel visit visa-free for 90 days within 180; the UAE 60 days; China 30 days. Many others can get a free visa on arrival; the rest apply to the Principal Immigration Officer in Nuku'alofa.",
+ [{"passports": EUX + L("Israel"), "rule": free(90, "Up to 90 days within any 180 days", conditions=[PASS6])},
+  {"passports": L("United Arab Emirates"), "rule": free(60, conditions=[PASS6])},
+  {"passports": L("China"), "rule": free(30, conditions=[PASS6])}])
+
+wiki("TV", "Visa_policy_of_Tuvalu",
+ "Taiwan visits visa-free for 90 days, and the EU (except Ireland), EFTA and Serbia for 90 days within 180. Everyone else gets a visa on arrival (free for many nationalities).",
+ [{"passports": L("Taiwan"), "rule": free(90)},
+  {"passports": EUX + L("Serbia"), "rule": free(90, "Up to 90 days within any 180 days")}],
+ default=VOA("Tuvalu visa on arrival"), conditions=[PASS6])
+
+wiki("WS", "Visa_policy_of_Samoa",
+ "Israel visits visa-free for 90 days; the EU (except Ireland) and EFTA 90 days within 180; Russia and Hong Kong 60 days; China and Macao 30 days. Every other nationality gets a free visitor's permit on arrival. Visitors need a passport valid 6 months, a return or onward ticket and a bank statement.",
+ [{"passports": L("Israel"), "rule": free(90)},
+  {"passports": EUX, "rule": free(90, "Up to 90 days within any 180 days")},
+  {"passports": L("Russia;Hong Kong"), "rule": free(60)},
+  {"passports": L("China;Macao"), "rule": free(30)}],
+ default=VOA("Samoa visitor's permit on arrival", fee="Free"),
+ conditions=[PASS6, "Return or onward ticket", "Copy of a bank statement"])
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))

@@ -1,0 +1,138 @@
+{
+ "destination": "SB",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of the Solomon Islands (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_the_Solomon_Islands",
+ "summary": "UAE citizens visit visa-free for 90 days; the EU (except Ireland), EFTA and Israel 90 days within 180; China and Hong Kong 30 days. Citizens of Australia, Canada, Ireland, Japan, New Zealand, the UK, most Pacific and Caribbean states and others get a free 30-day visitor permit on arrival (90 days a year). Everyone else needs an e-Visa.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the e-Visa",
+  "authorization": {
+   "name": "Solomon Islands e-Visa"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "IS",
+    "LI",
+    "NO",
+    "CH",
+    "IL"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within any 180 days"
+   }
+  },
+  {
+   "passports": [
+    "CN",
+    "HK"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "AD",
+    "AG",
+    "AR",
+    "AU",
+    "BS",
+    "BB",
+    "BZ",
+    "BR",
+    "BN",
+    "CA",
+    "DM",
+    "DO",
+    "FJ",
+    "GD",
+    "IE",
+    "JP",
+    "KI",
+    "KW",
+    "MY",
+    "MV",
+    "MH",
+    "FM",
+    "MC",
+    "NR",
+    "NZ",
+    "PW",
+    "PG",
+    "KN",
+    "LC",
+    "VC",
+    "WS",
+    "SM",
+    "SG",
+    "KR",
+    "TH",
+    "TO",
+    "TT",
+    "TV",
+    "GB"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 30,
+    "stay_rule": "30 days (no more than 90 days in 12 months)",
+    "authorization": {
+     "name": "Solomon Islands visitor permit on arrival",
+     "fee": "Free"
+    }
+   }
+  }
+ ],
+ "keep_dataset": [
+  "US"
+ ],
+ "conditions": [
+  "Passport valid at least 6 months from arrival"
+ ]
+}
