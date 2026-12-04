@@ -1,0 +1,99 @@
+{
+ "destination": "SR",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Suriname (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Suriname",
+ "summary": "CARICOM citizens and the Vatican visit free for 6 months. Everyone else may visit for up to 90 days without a visa but must pay an entry fee (USD 50 or EUR 50) online before arrival, except citizens of 21 countries (including India, Cuba, Venezuela, South Africa and Nigeria), who need an e-Visa, and Haitian citizens, who are refused entry.",
+ "default": {
+  "status": "eta",
+  "max_stay_days": 90,
+  "stay_rule": "Up to 90 days without a visa, after paying the entry fee",
+  "authorization": {
+   "name": "Suriname entry fee (paid online)",
+   "fee": "USD 50 or EUR 50",
+   "notes": "Pay online before arrival."
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AG",
+    "BS",
+    "BB",
+    "BZ",
+    "DM",
+    "GD",
+    "GY",
+    "JM",
+    "KN",
+    "LC",
+    "VC",
+    "TT",
+    "VA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 6 months, no entry fee"
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "AO",
+    "BD",
+    "CM",
+    "CU",
+    "EG",
+    "ER",
+    "GH",
+    "IN",
+    "KE",
+    "NP",
+    "NG",
+    "PK",
+    "SO",
+    "ZA",
+    "LK",
+    "SY",
+    "TN",
+    "VE",
+    "ZM"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": null,
+    "stay_rule": "As granted",
+    "authorization": {
+     "name": "Suriname e-Visa"
+    }
+   }
+  },
+  {
+   "passports": [
+    "DO"
+   ],
+   "rule": {
+    "status": "evisa",
+    "max_stay_days": null,
+    "stay_rule": "As granted",
+    "authorization": {
+     "name": "Suriname e-Visa"
+    },
+    "notes": "With a valid Schengen or US visa: visa-free for 90 days with the entry fee."
+   }
+  },
+  {
+   "passports": [
+    "HT"
+   ],
+   "rule": {
+    "status": "no_admission",
+    "max_stay_days": null,
+    "stay_rule": "Entry and transit refused"
+   }
+  }
+ ]
+}

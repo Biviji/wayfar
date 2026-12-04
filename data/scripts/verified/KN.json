@@ -1,0 +1,225 @@
+{
+ "destination": "KN",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Saint Kitts and Nevis (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Saint_Kitts_and_Nevis",
+ "summary": "OECS citizens move freely (they file only the online ED form). Since 26 May 2025 every other visitor needs an eTA (USD 17) before travel: 6 months for the UK, US, Canada and CARICOM neighbours; 90 days for the EU, Australia, Japan, India, Russia and about 80 others; 3 months for Hong Kong and Taiwan; 30 days for China, Belarus, Indonesia and Kosovo. Others need an e-Visa.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted",
+  "authorization": {
+   "name": "Saint Kitts and Nevis e-Visa",
+   "notes": "With the printed approval, the visa is issued on arrival for a fee."
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AG",
+    "DM",
+    "GD",
+    "LC",
+    "VC"
+   ],
+   "rule": {
+    "status": "free_movement",
+    "max_stay_days": null,
+    "stay_rule": "OECS/CARICOM freedom of movement"
+   }
+  },
+  {
+   "passports": [
+    "BS",
+    "BB",
+    "BZ",
+    "CA",
+    "GY",
+    "JM",
+    "SR",
+    "TT",
+    "GB",
+    "US"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 6 months",
+    "authorization": {
+     "name": "Saint Kitts and Nevis eTA",
+     "url": "https://knatravelform.kn/",
+     "fee": "USD 17 (single entry, valid 90 days)",
+     "notes": "Apply before starting the journey; cruise passengers visiting for a day are exempt."
+    }
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AL",
+    "AR",
+    "AU",
+    "BH",
+    "BD",
+    "BO",
+    "BW",
+    "BR",
+    "BN",
+    "CL",
+    "CO",
+    "CR",
+    "CU",
+    "EC",
+    "EG",
+    "SV",
+    "SZ",
+    "FJ",
+    "GM",
+    "GE",
+    "GH",
+    "GT",
+    "HN",
+    "IS",
+    "IN",
+    "IL",
+    "JP",
+    "JO",
+    "KZ",
+    "KE",
+    "KI",
+    "KW",
+    "LS",
+    "LI",
+    "MW",
+    "MY",
+    "MV",
+    "MU",
+    "MX",
+    "MD",
+    "MC",
+    "NR",
+    "NZ",
+    "NI",
+    "NG",
+    "MK",
+    "NO",
+    "PA",
+    "PG",
+    "PY",
+    "PE",
+    "QA",
+    "RU",
+    "RW",
+    "SM",
+    "SA",
+    "RS",
+    "SC",
+    "SL",
+    "SG",
+    "SB",
+    "ZA",
+    "KR",
+    "LK",
+    "CH",
+    "TZ",
+    "TO",
+    "TR",
+    "TV",
+    "UG",
+    "UA",
+    "AE",
+    "UY",
+    "VU",
+    "VA",
+    "VE",
+    "ZM",
+    "ZW"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days",
+    "authorization": {
+     "name": "Saint Kitts and Nevis eTA",
+     "url": "https://knatravelform.kn/",
+     "fee": "USD 17 (single entry, valid 90 days)",
+     "notes": "Apply before starting the journey; cruise passengers visiting for a day are exempt."
+    }
+   }
+  },
+  {
+   "passports": [
+    "HK",
+    "TW"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 3 months",
+    "authorization": {
+     "name": "Saint Kitts and Nevis eTA",
+     "url": "https://knatravelform.kn/",
+     "fee": "USD 17 (single entry, valid 90 days)",
+     "notes": "Apply before starting the journey; cruise passengers visiting for a day are exempt."
+    }
+   }
+  },
+  {
+   "passports": [
+    "BY",
+    "CN",
+    "ID",
+    "XK",
+    "MO"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days",
+    "authorization": {
+     "name": "Saint Kitts and Nevis eTA",
+     "url": "https://knatravelform.kn/",
+     "fee": "USD 17 (single entry, valid 90 days)",
+     "notes": "Apply before starting the journey; cruise passengers visiting for a day are exempt."
+    }
+   }
+  }
+ ],
+ "keep_dataset": [
+  "MH",
+  "ME",
+  "MA",
+  "OM",
+  "SS",
+  "SD",
+  "TG"
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "destination": "LC",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Saint Lucia (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Saint_Lucia",
+ "summary": "OECS neighbours move freely. The EU (except Ireland), EFTA and Serbia visit visa-free for 90 days in 180; the UAE 60 days; the UK, US, Canada, Ireland, Australia, China, Japan, Russia and about 60 others 6 weeks; Singapore 15 days. About 45 nationalities, including India, Malaysia, Thailand and many African states, get a 6-week visa on arrival. Others need a visa in advance.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Saint Lucia visa",
+   "where": "Apply before travel"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AG",
+    "DM",
+    "GD",
+    "KN",
+    "VC"
+   ],
+   "rule": {
+    "status": "free_movement",
+    "max_stay_days": null,
+    "stay_rule": "OECS/CARICOM freedom of movement"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "IS",
+    "LI",
+    "NO",
+    "CH",
+    "RS"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within any 180 days"
+   }
+  },
+  {
+   "passports": [
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days"
+   }
+  },
+  {
+   "passports": [
+    "AD",
+    "AR",
+    "AU",
+    "BS",
+    "BB",
+    "BZ",
+    "BA",
+    "BW",
+    "BR",
+    "BN",
+    "CA",
+    "CL",
+    "CN",
+    "CR",
+    "CU",
+    "SZ",
+    "FJ",
+    "GE",
+    "GY",
+    "HK",
+    "IE",
+    "IL",
+    "JM",
+    "JP",
+    "KI",
+    "MV",
+    "KW",
+    "LS",
+    "MW",
+    "MH",
+    "MU",
+    "MX",
+    "FM",
+    "MC",
+    "ME",
+    "NA",
+    "NR",
+    "NZ",
+    "PA",
+    "RU",
+    "WS",
+    "SM",
+    "SC",
+    "SB",
+    "ZA",
+    "KR",
+    "SR",
+    "TW",
+    "TZ",
+    "TO",
+    "TT",
+    "TR",
+    "TV",
+    "GB",
+    "US",
+    "UY",
+    "VU",
+    "ZM"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 42,
+    "stay_rule": "Up to 6 weeks"
+   }
+  },
+  {
+   "passports": [
+    "SG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 15,
+    "stay_rule": "Up to 15 days"
+   }
+  },
+  {
+   "passports": [
+    "BJ",
+    "BT",
+    "BO",
+    "BF",
+    "BI",
+    "KH",
+    "CM",
+    "CV",
+    "KM",
+    "CI",
+    "DJ",
+    "EC",
+    "SV",
+    "GQ",
+    "ET",
+    "GA",
+    "GM",
+    "GH",
+    "GT",
+    "GN",
+    "GW",
+    "HN",
+    "IN",
+    "KE",
+    "KG",
+    "MO",
+    "MG",
+    "MY",
+    "ML",
+    "MR",
+    "MN",
+    "MZ",
+    "NI",
+    "PW",
+    "PG",
+    "PY",
+    "PE",
+    "PH",
+    "ST",
+    "SN",
+    "SL",
+    "SD",
+    "TH",
+    "TL",
+    "TG",
+    "UG",
+    "VN",
+    "ZW"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 42,
+    "stay_rule": "Visa on arrival valid 6 weeks",
+    "authorization": {
+     "name": "Saint Lucia visa on arrival"
+    }
+   }
+  }
+ ]
+}

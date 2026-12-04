@@ -2064,6 +2064,138 @@ wiki("VE", "Visa_policy_of_Venezuela",
  default={"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the e-Visa", "authorization": {"name": "Venezuela e-Visa"}},
  keep_dataset=L("Ecuador"))
 
+OECS_FM = {"status": "free_movement", "max_stay_days": None, "stay_rule": "OECS/CARICOM freedom of movement"}
+
+# ---------------- Dominica (secondary: Wikipedia, Visa policy of Dominica)
+wiki("DM", "Visa_policy_of_Dominica",
+ "OECS and other CARICOM neighbours move freely. The EU, UK, US, Canada, Australia, Japan, India and most of the Commonwealth visit visa-free for 6 months; Brazil 3 months; Benin, Tajikistan, Uruguay, Russia and Ukraine 90 days; China 30; Cuba 28. All other nationalities get 21 days visa-free, except Dominican Republic and Haitian citizens, who need a visa.",
+ [
+  {"passports": L("Antigua and Barbuda;Barbados;Belize;Grenada;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines"), "rule": OECS_FM},
+  {"passports": L(EU27 + ";Argentina;Australia;Bahamas;Bangladesh;Botswana;Brunei;Cameroon;Canada;Costa Rica;Eswatini;Gambia;Ghana;Guyana;Hong Kong;Iceland;India;"
+                  "Israel;Jamaica;Japan;Kenya;Kiribati;Lesotho;Liechtenstein;Macao;Malawi;Malaysia;Maldives;Mauritius;Mexico;Mozambique;Namibia;Nauru;New Zealand;"
+                  "Nigeria;Norway;Pakistan;Papua New Guinea;Rwanda;Samoa;Seychelles;Sierra Leone;Singapore;Solomon Islands;South Africa;South Korea;Sri Lanka;"
+                  "Suriname;Switzerland;Taiwan;Tanzania;Tonga;Trinidad and Tobago;Tuvalu;Uganda;United Kingdom;United States;Vanuatu;Venezuela;Zambia"),
+   "rule": free(180, "Up to 6 months")},
+  {"passports": L("Brazil"), "rule": free(90, "Up to 3 months")},
+  {"passports": L("Benin;Tajikistan;Uruguay"), "rule": free(90)},
+  {"passports": L("Russia;Ukraine"), "rule": free(90, "Up to 90 days within any 180 days")},
+  {"passports": L("China"), "rule": free(30)},
+  {"passports": L("Cuba"), "rule": free(28)},
+  {"passports": L("Dominican Republic;Haiti"), "rule": visa("Dominica visa", "Apply before travel")},
+ ],
+ default=free(21))
+
+# ---------------- Grenada (secondary: Wikipedia, Visa policy of Grenada)
+wiki("GD", "Visa_policy_of_Grenada",
+ "OECS neighbours move freely. The EU, UK, US, Canada, Australia, Japan, India, Russia and about 100 others visit visa-free for 3 months; Cuba 60 days; Argentina and China 30. Citizens of several former Soviet and Balkan states and Egypt get a visa on arrival. Others need a visa from a Grenadian (or British) mission.",
+ [
+  {"passports": L("Antigua and Barbuda;Dominica;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines"), "rule": OECS_FM},
+  {"passports": L(EU27 + ";Australia;Bahamas;Bangladesh;Barbados;Belize;Benin;Botswana;Brazil;Brunei;Cameroon;Canada;Chile;Costa Rica;Dominican Republic;Ecuador;"
+                  "El Salvador;Eswatini;Gambia;Georgia;Ghana;Guyana;Haiti;Hong Kong;Iceland;India;Israel;Jamaica;Japan;Kenya;Kiribati;Lesotho;Liechtenstein;Macao;"
+                  "Malawi;Malaysia;Maldives;Mauritius;Mexico;Micronesia;Monaco;Morocco;Mozambique;Namibia;Nauru;New Zealand;Nicaragua;Norway;Palau;Papua New Guinea;"
+                  "Peru;Russia;Rwanda;Samoa;San Marino;Serbia;Seychelles;Sierra Leone;Singapore;Solomon Islands;South Africa;South Korea;Sri Lanka;Suriname;"
+                  "Switzerland;Tanzania;Tonga;Trinidad and Tobago;Tuvalu;Uganda;Ukraine;United Arab Emirates;United Kingdom;United States;Uruguay;Vanuatu;Vatican;"
+                  "Venezuela;Zambia"), "rule": free(90, "Up to 3 months (extensions at the Immigration Office)")},
+  {"passports": L("Cuba"), "rule": free(60)},
+  {"passports": L("Argentina;China"), "rule": free(30)},
+  {"passports": L("Azerbaijan;Belarus;Bosnia and Herzegovina;Egypt;Kazakhstan;Kyrgyzstan;Moldova;Montenegro;North Macedonia;Tajikistan;Turkmenistan;Uzbekistan"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted on arrival", "authorization": {"name": "Grenada visa on arrival"}}},
+ ],
+ default=visa("Grenada visa", "Apply at a Grenadian mission (or a British mission where Grenada has none)"))
+
+# ---------------- Saint Lucia (secondary: Wikipedia, Visa policy of Saint Lucia; govt.lc returned a server error)
+wiki("LC", "Visa_policy_of_Saint_Lucia",
+ "OECS neighbours move freely. The EU (except Ireland), EFTA and Serbia visit visa-free for 90 days in 180; the UAE 60 days; the UK, US, Canada, Ireland, Australia, China, Japan, Russia and about 60 others 6 weeks; Singapore 15 days. About 45 nationalities, including India, Malaysia, Thailand and many African states, get a 6-week visa on arrival. Others need a visa in advance.",
+ [
+  {"passports": L("Antigua and Barbuda;Dominica;Grenada;Saint Kitts and Nevis;Saint Vincent and the Grenadines"), "rule": OECS_FM},
+  {"passports": minus(EU27, "Ireland") + L(EFTA + ";Serbia"), "rule": free(90, "Up to 90 days within any 180 days")},
+  {"passports": L("United Arab Emirates"), "rule": free(60)},
+  {"passports": L("Andorra;Argentina;Australia;Bahamas;Barbados;Belize;Bosnia and Herzegovina;Botswana;Brazil;Brunei;Canada;Chile;China;Costa Rica;Cuba;Eswatini;"
+                  "Fiji;Georgia;Guyana;Hong Kong;Ireland;Israel;Jamaica;Japan;Kiribati;Maldives;Kuwait;Lesotho;Malawi;Marshall Islands;Mauritius;Mexico;Micronesia;"
+                  "Monaco;Montenegro;Namibia;Nauru;New Zealand;Panama;Russia;Samoa;San Marino;Seychelles;Solomon Islands;South Africa;South Korea;Suriname;Taiwan;"
+                  "Tanzania;Tonga;Trinidad and Tobago;Turkey;Tuvalu;United Kingdom;United States;Uruguay;Vanuatu;Zambia"), "rule": free(42, "Up to 6 weeks")},
+  {"passports": L("Singapore"), "rule": free(15)},
+  {"passports": L("Benin;Bhutan;Bolivia;Burkina Faso;Burundi;Cambodia;Cameroon;Cape Verde;Comoros;Ivory Coast;Djibouti;Ecuador;El Salvador;Equatorial Guinea;"
+                  "Ethiopia;Gabon;Gambia;Ghana;Guatemala;Guinea;Guinea-Bissau;Honduras;India;Kenya;Kyrgyzstan;Macao;Madagascar;Malaysia;Mali;Mauritania;Mongolia;"
+                  "Mozambique;Nicaragua;Palau;Papua New Guinea;Paraguay;Peru;Philippines;Sao Tome and Principe;Senegal;Sierra Leone;Sudan;Thailand;Timor-Leste;"
+                  "Togo;Uganda;Vietnam;Zimbabwe"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 42, "stay_rule": "Visa on arrival valid 6 weeks", "authorization": {"name": "Saint Lucia visa on arrival"}}},
+ ],
+ default=visa("Saint Lucia visa", "Apply before travel"))
+
+# ---------------- Saint Kitts and Nevis (secondary: Wikipedia, Visa policy of Saint Kitts and Nevis; eTA required since 26 May 2025)
+KN_ETA = {"name": "Saint Kitts and Nevis eTA", "url": "https://knatravelform.kn/", "fee": "USD 17 (single entry, valid 90 days)",
+          "notes": "Apply before starting the journey; cruise passengers visiting for a day are exempt."}
+def kn_eta(days, stay=None):
+    return {"status": "eta", "max_stay_days": days, "stay_rule": stay or f"Up to {days} days", "authorization": KN_ETA}
+wiki("KN", "Visa_policy_of_Saint_Kitts_and_Nevis",
+ "OECS citizens move freely (they file only the online ED form). Since 26 May 2025 every other visitor needs an eTA (USD 17) before travel: 6 months for the UK, US, Canada and CARICOM neighbours; 90 days for the EU, Australia, Japan, India, Russia and about 80 others; 3 months for Hong Kong and Taiwan; 30 days for China, Belarus, Indonesia and Kosovo. Others need an e-Visa.",
+ [
+  {"passports": L("Antigua and Barbuda;Dominica;Grenada;Saint Lucia;Saint Vincent and the Grenadines"), "rule": OECS_FM},
+  {"passports": L("Bahamas;Barbados;Belize;Canada;Guyana;Jamaica;Suriname;Trinidad and Tobago;United Kingdom;United States"), "rule": kn_eta(180, "Up to 6 months")},
+  {"passports": L(EU27 + ";Albania;Argentina;Australia;Bahrain;Bangladesh;Bolivia;Botswana;Brazil;Brunei;Chile;Colombia;Costa Rica;Cuba;Ecuador;Egypt;El Salvador;"
+                  "Eswatini;Fiji;Gambia;Georgia;Ghana;Guatemala;Honduras;Iceland;India;Israel;Japan;Jordan;Kazakhstan;Kenya;Kiribati;Kuwait;Lesotho;Liechtenstein;"
+                  "Malawi;Malaysia;Maldives;Mauritius;Mexico;Moldova;Monaco;Nauru;New Zealand;Nicaragua;Nigeria;North Macedonia;Norway;Panama;Papua New Guinea;"
+                  "Paraguay;Peru;Qatar;Russia;Rwanda;San Marino;Saudi Arabia;Serbia;Seychelles;Sierra Leone;Singapore;Solomon Islands;South Africa;South Korea;"
+                  "Sri Lanka;Switzerland;Tanzania;Tonga;Turkey;Tuvalu;Uganda;Ukraine;United Arab Emirates;Uruguay;Vanuatu;Vatican;Venezuela;Zambia;Zimbabwe"),
+   "rule": kn_eta(90)},
+  {"passports": L("Hong Kong;Taiwan"), "rule": kn_eta(90, "Up to 3 months")},
+  {"passports": L("Belarus;China;Indonesia;Kosovo;Macao"), "rule": kn_eta(30)},
+ ],
+ default={"status": "evisa", "max_stay_days": None, "stay_rule": "As granted", "authorization": {"name": "Saint Kitts and Nevis e-Visa",
+          "notes": "With the printed approval, the visa is issued on arrival for a fee."}},
+ keep_dataset=L("Marshall Islands;Montenegro;Morocco;Oman;South Sudan;Sudan;Togo"))
+
+# ---------------- Saint Vincent and the Grenadines (secondary: Wikipedia, Visa policy of Saint Vincent and the Grenadines)
+wiki("VC", "Visa_policy_of_Saint_Vincent_and_the_Grenadines",
+ "OECS and nearby CARICOM neighbours move freely. The EU (except Ireland), EFTA, UK, US and several CARICOM states visit visa-free for 6 months; every other nationality for 3 months, except citizens of Afghanistan, Cameroon, China, the Dominican Republic, Haiti, Iran, Iraq, Lebanon, Nigeria, Palestine and Syria, who need a visa in advance (EC$200).",
+ [
+  {"passports": L("Antigua and Barbuda;Barbados;Belize;Dominica;Grenada;Saint Kitts and Nevis;Saint Lucia"), "rule": OECS_FM},
+  {"passports": minus(EU27, "Ireland") + L("Bahamas;Guyana;Iceland;Jamaica;Liechtenstein;Norway;Suriname;Switzerland;Trinidad and Tobago;United Kingdom;United States"),
+   "rule": free(180, "Up to 6 months")},
+  {"passports": L("Afghanistan;Cameroon;China;Dominican Republic;Haiti;Iran;Iraq;Lebanon;Nigeria;Palestine;Syria"),
+   "rule": visa("Saint Vincent and the Grenadines visa", "Apply before travel", **{"authorization": {"name": "Saint Vincent and the Grenadines visa", "fee": "EC$200"}})},
+ ],
+ default=free(90, "Up to 3 months (extendable for a fee)"))
+
+# ---------------- Suriname (secondary: Wikipedia, Visa policy of Suriname)
+wiki("SR", "Visa_policy_of_Suriname",
+ "CARICOM citizens and the Vatican visit free for 6 months. Everyone else may visit for up to 90 days without a visa but must pay an entry fee (USD 50 or EUR 50) online before arrival, except citizens of 21 countries (including India, Cuba, Venezuela, South Africa and Nigeria), who need an e-Visa, and Haitian citizens, who are refused entry.",
+ [
+  {"passports": L("Antigua and Barbuda;Bahamas;Barbados;Belize;Dominica;Grenada;Guyana;Jamaica;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;"
+                  "Trinidad and Tobago;Vatican"), "rule": free(180, "Up to 6 months, no entry fee")},
+  {"passports": L("Afghanistan;Angola;Bangladesh;Cameroon;Cuba;Egypt;Eritrea;Ghana;India;Kenya;Nepal;Nigeria;Pakistan;Somalia;South Africa;Sri Lanka;Syria;"
+                  "Tunisia;Venezuela;Zambia"), "rule": {"status": "evisa", "max_stay_days": None, "stay_rule": "As granted", "authorization": {"name": "Suriname e-Visa"}}},
+  {"passports": L("Dominican Republic"), "rule": {"status": "evisa", "max_stay_days": None, "stay_rule": "As granted", "authorization": {"name": "Suriname e-Visa"},
+        "notes": "With a valid Schengen or US visa: visa-free for 90 days with the entry fee."}},
+  {"passports": L("Haiti"), "rule": {"status": "no_admission", "max_stay_days": None, "stay_rule": "Entry and transit refused"}},
+ ],
+ default={"status": "eta", "max_stay_days": 90, "stay_rule": "Up to 90 days without a visa, after paying the entry fee",
+          "authorization": {"name": "Suriname entry fee (paid online)", "fee": "USD 50 or EUR 50", "notes": "Pay online before arrival."}})
+
+# ---------------- Haiti (secondary: Wikipedia, Visa policy of Haiti, citing the Embassy of Haiti in Washington). Kosovo is on
+# IATA's list only, so it keeps the dataset value.
+wiki("HT", "Visa_policy_of_Haiti",
+ "Most visitors need no visa for up to 3 months. Citizens of Colombia, Cuba, the Dominican Republic, Iran, Libya, Panama, Syria, Vietnam and Yemen need a visa arranged in advance.",
+ [{"passports": L("Colombia;Cuba;Dominican Republic;Iran;Libya;Panama;Syria;Vietnam;Yemen"), "rule": visa("Haiti visa", "Arrange before travel at a Haitian embassy or consulate")}],
+ default=free(90, "Up to 3 months"), keep_dataset=L("Kosovo"))
+
+# ---------------- Cuba (secondary: Wikipedia, Visa policy of Cuba)
+wiki("CU", "Visa_policy_of_Cuba",
+ "China, Malaysia and the UAE visit visa-free for 90 days; Russia 90 in 180; Grenada and Saint Vincent 60; Antigua, Belarus, Saint Kitts, Saint Lucia and Singapore 30; Barbados and Dominica 28. Most other nationalities get an e-Visa (tourist card) for 90 days, extendable by 90. About 20, including Pakistan, Nigeria, the Philippines and Uzbekistan, need a visa in advance; Kosovar citizens are refused entry.",
+ [
+  {"passports": L("China;Malaysia;United Arab Emirates"), "rule": free(90)},
+  {"passports": L("Russia"), "rule": free(90, "Up to 90 days within any 180 days")},
+  {"passports": L("Grenada;Saint Vincent and the Grenadines"), "rule": free(60)},
+  {"passports": L("Antigua and Barbuda;Belarus;Saint Kitts and Nevis;Saint Lucia;Singapore"), "rule": free(30)},
+  {"passports": L("Barbados;Dominica"), "rule": free(28)},
+  {"passports": L("Afghanistan;Bangladesh;Cameroon;Eritrea;Ethiopia;Ghana;Guinea;Haiti;Iraq;Kenya;Nepal;Nigeria;Pakistan;Philippines;Sierra Leone;Somalia;"
+                  "Sri Lanka;Syria;Uzbekistan;Yemen"), "rule": visa("Cuba visa", "Apply in advance at a Cuban consulate")},
+  {"passports": L("Kosovo"), "rule": {"status": "no_admission", "max_stay_days": None, "stay_rule": "Entry and transit refused"}},
+ ],
+ default={"status": "evisa", "max_stay_days": 90, "stay_rule": "90 days, extendable by 90", "authorization": {"name": "Cuba e-Visa (tourist card)"}},
+ keep_dataset=L("Benin;Bosnia and Herzegovina;Kenya;Mongolia;Montenegro;Namibia;North Macedonia;Serbia"))
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
