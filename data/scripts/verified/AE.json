@@ -1,0 +1,179 @@
+{
+ "destination": "AE",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of the United Arab Emirates (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_the_United_Arab_Emirates",
+ "summary": "GCC citizens move freely. Albania and Mexico get 180 days; the EU (except Ireland), UK, US, Canada, Australia, China, Japan, Russia and about 50 others 90 days within 180; Ireland, Malaysia, Hong Kong, Ukraine and a few others 30 days. Indian citizens with a US, UK or EU visa or residence can get a visa on arrival. Everyone else needs a visa arranged through a sponsor, airline or hotel.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "UAE visit visa",
+   "where": "Arranged through a UAE sponsor, airline, hotel or tour operator before travel"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BH",
+    "KW",
+    "OM",
+    "QA",
+    "SA"
+   ],
+   "rule": {
+    "status": "free_movement",
+    "max_stay_days": null,
+    "stay_rule": "GCC freedom of movement (national ID card accepted)"
+   }
+  },
+  {
+   "passports": [
+    "AL",
+    "MX"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 180 days"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AR",
+    "AM",
+    "AU",
+    "AZ",
+    "BS",
+    "BB",
+    "BY",
+    "BA",
+    "BR",
+    "CA",
+    "CL",
+    "CN",
+    "CO",
+    "CR",
+    "EC",
+    "SV",
+    "FJ",
+    "GE",
+    "GY",
+    "HN",
+    "IS",
+    "IL",
+    "JP",
+    "KI",
+    "XK",
+    "LI",
+    "MV",
+    "MD",
+    "ME",
+    "NR",
+    "NZ",
+    "NO",
+    "MK",
+    "PG",
+    "PY",
+    "PE",
+    "RU",
+    "VC",
+    "SM",
+    "KR",
+    "RS",
+    "SC",
+    "SG",
+    "SB",
+    "CH",
+    "GB",
+    "US",
+    "UY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within any 180 days"
+   }
+  },
+  {
+   "passports": [
+    "AD",
+    "BN",
+    "HK",
+    "IE",
+    "KZ",
+    "MO",
+    "MY",
+    "MU",
+    "MC",
+    "MN",
+    "UA",
+    "UZ",
+    "VA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "IN"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "UAE visit visa",
+     "where": "Through a UAE sponsor, airline or hotel"
+    },
+    "notes": "Visa on arrival (14 days, extendable once; or 60 days) if you hold a valid US, UK, EU or Canadian visa, or a residence permit from the EU, Australia, Canada, Japan, New Zealand, Singapore, South Korea, the UK or the US."
+   }
+  },
+  {
+   "passports": [
+    "ID",
+    "KE",
+    "PH"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "UAE visit visa",
+     "where": "Through a UAE sponsor, airline or hotel"
+    },
+    "notes": "Visa on arrival (14 or 60 days) if you hold a residence permit from the EU, Australia, Canada, Japan, New Zealand, Singapore, South Korea, the UK or the US."
+   }
+  }
+ ]
+}

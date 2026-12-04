@@ -1,0 +1,102 @@
+{
+ "destination": "KW",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Kuwait (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Kuwait",
+ "summary": "GCC citizens enter with an ID card. About 50 nationalities (EU, UK, US, Canada, Australia, Japan, China's SARs, Russia, Turkey and others) get a 3-month visa on arrival by air or an e-Visa. Others need a visa; with a valid Schengen, UK or US visa or residence, or GCC residence, they can apply for a simplified e-Visa.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Kuwait visa",
+   "where": "Apply through a Kuwaiti mission or sponsor"
+  },
+  "notes": "With a valid Schengen, UK or US tourist visa, or a GCC, Schengen, UK or US residence permit (6+ months left), apply for the simplified Kuwait e-Visa (up to 30 days per stay)."
+ },
+ "groups": [
+  {
+   "passports": [
+    "BH",
+    "OM",
+    "QA",
+    "SA",
+    "AE"
+   ],
+   "rule": {
+    "status": "free_movement",
+    "max_stay_days": null,
+    "stay_rule": "GCC freedom of movement (national ID card accepted)"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AD",
+    "AU",
+    "BT",
+    "BN",
+    "KH",
+    "CA",
+    "GE",
+    "HK",
+    "IS",
+    "JP",
+    "LA",
+    "LI",
+    "MO",
+    "MY",
+    "MC",
+    "NZ",
+    "NO",
+    "RU",
+    "SM",
+    "SG",
+    "KR",
+    "CH",
+    "TR",
+    "UA",
+    "GB",
+    "US",
+    "VA"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 90,
+    "stay_rule": "Visa valid 3 months, on arrival by air or as an e-Visa",
+    "authorization": {
+     "name": "Kuwait visa on arrival / e-Visa",
+     "url": "https://kuwaitvisa.moi.gov.kw/"
+    },
+    "notes": "Arriving by sea or land, get the visa in advance."
+   }
+  }
+ ]
+}

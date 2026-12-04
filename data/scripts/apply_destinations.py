@@ -40,6 +40,10 @@ def apply(con, pol):
     dup = {p for p in seen if seen.count(p) > 1}
     assert not dup, (pol.get("destination"), dup)
     keep = set(pol.get("keep_dataset", []))
+    # "secondary": the official pages couldn't be read, so the rules come from a secondary source (e.g. Wikipedia's
+    # visa-policy article citing the official lists). The rows get the content and the source, but stay unverified
+    # (shown as "Confirm with the embassy"), and the destination doesn't count as having a checked policy.
+    verified = 0 if pol.get("secondary") else 1
     forms_all, exempt = pol.get("forms_all", []), set(pol.get("forms_exempt", []))
     n = 0
     for d in dests:
@@ -62,18 +66,19 @@ def apply(con, pol):
             same_days = ds_days is None or rule.get("max_stay_days") == ds_days
             con.execute(
                 """UPDATE visa_rules SET status=?, max_stay_days=?, stay_rule=?, conditions=?, exceptions=?, forms=?,
-                   authorization=?, notes=?, verified=1, source_name=?, source_url=?, last_checked=?, next_check_due=?,
+                   authorization=?, notes=?, verified=?, source_name=?, source_url=?, last_checked=?, next_check_due=?,
                    changed_from_dataset=? WHERE passport=? AND destination=?""",
                 (rule["status"], rule.get("max_stay_days"), rule.get("stay_rule"),
                  json.dumps(rule.get("conditions", pol.get("conditions", [])), ensure_ascii=False),
                  json.dumps(rule.get("exceptions", pol.get("exceptions", [])), ensure_ascii=False),
                  json.dumps(merge_forms(rule.get("forms", pol.get("forms", [])), everyone), ensure_ascii=False),
                  json.dumps(rule["authorization"], ensure_ascii=False) if rule.get("authorization") else None,
-                 rule.get("notes"), pol["source_name"], rule.get("source_url", pol["source_url"]),
+                 rule.get("notes"), verified, pol["source_name"], rule.get("source_url", pol["source_url"]),
                  pol["last_checked"], pol["next_check_due"], int(not (same_status and same_days)), p, d))
             n += 1
-        con.execute("INSERT OR REPLACE INTO destination_policies VALUES (?,?,?,?,?,?)",
-                    (d, pol["source_name"], pol["source_url"], pol["last_checked"], pol["next_check_due"], pol["summary"]))
+        if verified:
+            con.execute("INSERT OR REPLACE INTO destination_policies VALUES (?,?,?,?,?,?)",
+                        (d, pol["source_name"], pol["source_url"], pol["last_checked"], pol["next_check_due"], pol["summary"]))
     return n, dests
 
 
@@ -99,7 +104,7 @@ if __name__ == "__main__":
         pol = json.load(open(os.path.join(HERE, "verified", code + ".json"), encoding="utf-8"))
         n, dests = apply(con, pol)
         touched += dests
-        print(f"{code}: {n} passports verified")
+        print(f"{code}: {n} passports " + ("updated from a secondary source (unverified)" if pol.get("secondary") else "verified"))
     con.commit()
     sync_json(js, con, touched)
     con.close()

@@ -1,0 +1,129 @@
+{
+ "destination": "BN",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Brunei (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Brunei",
+ "summary": "The EU, EFTA, UK, US and Canada visit visa-free for 90 days; Japan, Malaysia, Singapore, South Korea, New Zealand, Turkey, Ukraine, the UAE, Oman and Laos 30 days; China, Indonesia, the Philippines, Thailand, Vietnam, Russia and others 14 days. Australians and Gulf citizens get a visa on arrival (B$20). Everyone else needs a visa from a Bruneian mission.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Brunei visa",
+   "where": "Apply at a Bruneian diplomatic mission"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "IS",
+    "LI",
+    "NO",
+    "CH",
+    "CA",
+    "GB",
+    "US"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "JP",
+    "LA",
+    "MY",
+    "NZ",
+    "OM",
+    "SG",
+    "KR",
+    "TR",
+    "UA",
+    "AE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "KH",
+    "CN",
+    "CR",
+    "HK",
+    "ID",
+    "XK",
+    "MO",
+    "MV",
+    "MM",
+    "PE",
+    "PH",
+    "RU",
+    "TW",
+    "TH",
+    "VN"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days"
+   }
+  },
+  {
+   "passports": [
+    "AU",
+    "BH",
+    "KW",
+    "QA",
+    "SA"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days",
+    "authorization": {
+     "name": "Brunei visa on arrival",
+     "fee": "B$20 single entry, B$30 multiple entry"
+    }
+   }
+  }
+ ],
+ "forms_all": [
+  {
+   "name": "Brunei e-arrival card",
+   "notes": "Complete the arrival declaration online before travel or on arrival."
+  }
+ ]
+}

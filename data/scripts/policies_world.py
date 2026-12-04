@@ -1734,5 +1734,202 @@ save("NA", {
  ]})
 
 
+# =============== Secondary sources (from 4 Dec 2026) ===============
+# Where the destination's official pages couldn't be read (site down, blocked, a bot check, or no list published), the
+# rules come from Wikipedia's "Visa policy of <country>" article, which cites the official lists. These policies are
+# marked "secondary": apply_destinations.py writes their content and source but leaves the rows unverified, so the app
+# still shows them as unconfirmed ("Confirm with the embassy").
+EU27 = ("Austria;Belgium;Bulgaria;Croatia;Cyprus;Czech Republic;Denmark;Estonia;Finland;France;Germany;Greece;Hungary;Ireland;Italy;Latvia;"
+        "Lithuania;Luxembourg;Malta;Netherlands;Poland;Portugal;Romania;Slovakia;Slovenia;Spain;Sweden")
+
+
+def wiki(code, article, summary, groups, default=None, **extra):
+    save(code, {
+     "secondary": True,
+     "source_name": f"Wikipedia — {article.replace('_', ' ')} (secondary source; the official pages couldn't be read)",
+     "source_url": "https://en.wikipedia.org/wiki/" + article,
+     "summary": summary, "default": default, "groups": groups, **extra})
+
+
+def free(days=None, stay=None, **kw):
+    return {"status": "visa_free", "max_stay_days": days, "stay_rule": stay or (f"Up to {days} days" if days else "No visa needed"), **kw}
+
+
+def visa(name, where=None, **kw):
+    return {"status": "visa_required", "stay_rule": "As granted on the visa",
+            "authorization": {"name": name, **({"where": where} if where else {})}, **kw}
+
+
+# ---------------- Oman (secondary: Wikipedia, Visa policy of Oman; fm.gov.om refused connections on 4 Dec 2026)
+OM_COND = ["Confirmed hotel reservation", "Health insurance", "Return ticket", "Proof of funds for the stay"]
+OM_EV = {"status": "evisa", "max_stay_days": 30, "stay_rule": "e-Visa valid 30 days (single or multiple entry)",
+         "authorization": {"name": "Oman e-Visa", "url": "https://evisa.rop.gov.om/"}}
+OM_SUB = "May enter visa-free for up to 14 days if holding a valid Schengen, Australian, Canadian, Japanese, UK or US visa, or a GCC residence permit (with an eligible profession)."
+wiki("OM", "Visa_policy_of_Oman",
+ "GCC citizens move freely. New Zealand gets 90 days; Belarus, Brunei, Kazakhstan, Russia and Turkey 30 days; about 70 others (EU, UK, US, China, Japan and more) 14 days visa-free with a hotel booking, insurance and return ticket. Many can also get a 30-day e-Visa; others need a visa unless they hold a Western visa or GCC residence.",
+ [
+  {"passports": L("Bahrain;Kuwait;Qatar;Saudi Arabia;United Arab Emirates"), "rule": {"status": "free_movement", "max_stay_days": None, "stay_rule": "GCC freedom of movement"}},
+  {"passports": L("New Zealand"), "rule": free(90)},
+  {"passports": L("Brunei;Turkey"), "rule": free(30)},
+  {"passports": L("Belarus;Kazakhstan;Russia"), "rule": free(30, "Up to 30 days, no more than 90 days in a calendar year")},
+  {"passports": L(EU27 + ";Albania;Andorra;Argentina;Armenia;Australia;Bolivia;Bosnia and Herzegovina;Brazil;Canada;Chile;China;Colombia;Ecuador;Georgia;"
+                  "Hong Kong;Iceland;Indonesia;Iran;Japan;Lebanon;Liechtenstein;Macao;Malaysia;Moldova;Monaco;North Macedonia;Norway;Paraguay;Philippines;"
+                  "San Marino;Serbia;Seychelles;Singapore;South Africa;South Korea;Suriname;Switzerland;Taiwan;Thailand;Ukraine;United Kingdom;United States;"
+                  "Uruguay;Uzbekistan;Vatican;Venezuela"),
+   "rule": free(14, "Up to 14 days; cannot be extended into residence", conditions=OM_COND, notes="A 30-day e-Visa is also available online.")},
+  {"passports": L("Algeria;Azerbaijan;Bhutan;Costa Rica;Cuba;Egypt;El Salvador;Guatemala;Honduras;India;Jordan;Kyrgyzstan;Laos;Maldives;Mauritania;Mexico;"
+                  "Morocco;Nicaragua;Panama;Peru;Tajikistan;Tunisia;Turkmenistan;Vietnam"),
+   "rule": visa("Oman visa or e-Visa", "Apply online on the Royal Oman Police e-Visa portal or at an Omani mission", notes=OM_SUB)},
+ ],
+ default=visa("Oman visa", "Apply at an Omani diplomatic mission or through the Royal Oman Police e-Visa portal if eligible"))
+
+GCC = "Bahrain;Kuwait;Oman;Qatar;Saudi Arabia;United Arab Emirates"
+GCC_FM = {"status": "free_movement", "max_stay_days": None, "stay_rule": "GCC freedom of movement (national ID card accepted)"}
+EFTA = "Iceland;Liechtenstein;Norway;Switzerland"
+ECOWAS = "Benin;Burkina Faso;Cape Verde;Ivory Coast;Gambia;Ghana;Guinea;Guinea-Bissau;Liberia;Mali;Niger;Nigeria;Senegal;Sierra Leone;Togo"
+AU = ("Algeria;Angola;Benin;Botswana;Burkina Faso;Burundi;Cameroon;Cape Verde;Central African Republic;Chad;Comoros;DR Congo;Republic of the Congo;"
+      "Ivory Coast;Djibouti;Egypt;Equatorial Guinea;Eritrea;Eswatini;Ethiopia;Gabon;Gambia;Ghana;Guinea;Guinea-Bissau;Kenya;Lesotho;Liberia;Libya;"
+      "Madagascar;Malawi;Mali;Mauritania;Mauritius;Morocco;Mozambique;Namibia;Niger;Nigeria;Rwanda;Sao Tome and Principe;Senegal;Seychelles;Sierra Leone;"
+      "Somalia;South Africa;South Sudan;Sudan;Tanzania;Togo;Tunisia;Uganda;Zambia;Zimbabwe")
+
+
+def minus(a, b):
+    bs = set(L(b))
+    return [p for p in L(a) if p not in bs]
+
+
+# ---------------- Kuwait (secondary: Wikipedia, Visa policy of Kuwait; kuwaitvisa.moi.gov.kw didn't load on 4 Dec 2026)
+wiki("KW", "Visa_policy_of_Kuwait",
+ "GCC citizens enter with an ID card. About 50 nationalities (EU, UK, US, Canada, Australia, Japan, China's SARs, Russia, Turkey and others) get a 3-month visa on arrival by air or an e-Visa. Others need a visa; with a valid Schengen, UK or US visa or residence, or GCC residence, they can apply for a simplified e-Visa.",
+ [
+  {"passports": minus(GCC, "Kuwait"), "rule": GCC_FM},
+  {"passports": L(EU27 + ";Andorra;Australia;Bhutan;Brunei;Cambodia;Canada;Georgia;Hong Kong;Iceland;Japan;Laos;Liechtenstein;Macao;Malaysia;Monaco;"
+                  "New Zealand;Norway;Russia;San Marino;Singapore;South Korea;Switzerland;Turkey;Ukraine;United Kingdom;United States;Vatican"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 90, "stay_rule": "Visa valid 3 months, on arrival by air or as an e-Visa",
+            "authorization": {"name": "Kuwait visa on arrival / e-Visa", "url": "https://kuwaitvisa.moi.gov.kw/"},
+            "notes": "Arriving by sea or land, get the visa in advance."}},
+ ],
+ default=visa("Kuwait visa", "Apply through a Kuwaiti mission or sponsor",
+              notes="With a valid Schengen, UK or US tourist visa, or a GCC, Schengen, UK or US residence permit (6+ months left), apply for the simplified Kuwait e-Visa (up to 30 days per stay)."))
+
+# ---------------- Bahrain (secondary: Wikipedia, Visa policy of Bahrain; the e-Visa site's own on-arrival list marks every country
+# "conditions apply")
+BH_EV = {"name": "Bahrain e-Visa", "url": "https://www.evisa.gov.bh/",
+         "fee": "BHD 9 (2 weeks, single), 16 (3 months, multiple, 1 month per stay), 44 (1 year), 64 (5 years)",
+         "documents": ["Passport scan", "Confirmed return ticket", "Hotel booking (or host's ID)", "Bank statement for the last 3 months, balance of at least USD 1,000"],
+         "processing": "About 3–5 working days"}
+wiki("BH", "Visa_policy_of_Bahrain",
+ "GCC citizens enter with an ID card. About 70 nationalities (EU, UK, US, Canada, Australia, China, Japan, Russia and others) can get a visa on arrival (BHD 5 for 2 weeks). Everyone else except Iranian, Kosovar and North Korean citizens can apply for an e-Visa online.",
+ [
+  {"passports": minus(GCC, "Bahrain"), "rule": GCC_FM},
+  {"passports": L(EU27 + ";Andorra;Argentina;Australia;Bolivia;Brazil;Brunei;Canada;Chile;China;Colombia;Ecuador;Georgia;Guyana;Hong Kong;Iceland;Japan;"
+                  "Kazakhstan;Liechtenstein;Macao;Malaysia;Mexico;Monaco;New Zealand;Norway;Paraguay;Peru;Russia;San Marino;Singapore;South Korea;Suriname;"
+                  "Switzerland;Thailand;Ukraine;United Kingdom;United States;Uruguay;Vatican;Venezuela"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 14, "stay_rule": "2 weeks (BHD 5), or 1 month per stay on a 3-month multiple-entry visa (BHD 12)",
+            "authorization": {"name": "Bahrain visa on arrival", "url": "https://www.evisa.gov.bh/", "fee": "BHD 5 (2 weeks) or BHD 12 (3 months, multiple)"},
+            "notes": "An e-Visa can also be obtained online before travel."}},
+  {"passports": L("Iran;Kosovo;North Korea"), "rule": visa("Bahrain visa (with a Bahraini guarantor)", "Needs a Bahraini company or individual as guarantor")},
+ ],
+ default={"status": "evisa", "max_stay_days": 14, "stay_rule": "2 weeks to 90 days per stay, depending on the e-Visa", "authorization": BH_EV})
+
+# ---------------- United Arab Emirates (secondary: Wikipedia, Visa policy of the United Arab Emirates; the official lists were removed)
+wiki("AE", "Visa_policy_of_the_United_Arab_Emirates",
+ "GCC citizens move freely. Albania and Mexico get 180 days; the EU (except Ireland), UK, US, Canada, Australia, China, Japan, Russia and about 50 others 90 days within 180; Ireland, Malaysia, Hong Kong, Ukraine and a few others 30 days. Indian citizens with a US, UK or EU visa or residence can get a visa on arrival. Everyone else needs a visa arranged through a sponsor, airline or hotel.",
+ [
+  {"passports": minus(GCC, "United Arab Emirates"), "rule": GCC_FM},
+  {"passports": L("Albania;Mexico"), "rule": free(180)},
+  {"passports": minus(EU27, "Ireland") + L("Argentina;Armenia;Australia;Azerbaijan;Bahamas;Barbados;Belarus;Bosnia and Herzegovina;Brazil;Canada;Chile;China;"
+        "Colombia;Costa Rica;Ecuador;El Salvador;Fiji;Georgia;Guyana;Honduras;Iceland;Israel;Japan;Kiribati;Kosovo;Liechtenstein;Maldives;Moldova;Montenegro;"
+        "Nauru;New Zealand;Norway;North Macedonia;Papua New Guinea;Paraguay;Peru;Russia;Saint Vincent and the Grenadines;San Marino;South Korea;Serbia;"
+        "Seychelles;Singapore;Solomon Islands;Switzerland;United Kingdom;United States;Uruguay"),
+   "rule": free(90, "Up to 90 days within any 180 days")},
+  {"passports": L("Andorra;Brunei;Hong Kong;Ireland;Kazakhstan;Macao;Malaysia;Mauritius;Monaco;Mongolia;Ukraine;Uzbekistan;Vatican"), "rule": free(30)},
+  {"passports": L("India"), "rule": visa("UAE visit visa", "Through a UAE sponsor, airline or hotel",
+        notes="Visa on arrival (14 days, extendable once; or 60 days) if you hold a valid US, UK, EU or Canadian visa, or a residence permit from the EU, Australia, Canada, Japan, New Zealand, Singapore, South Korea, the UK or the US.")},
+  {"passports": L("Indonesia;Kenya;Philippines"), "rule": visa("UAE visit visa", "Through a UAE sponsor, airline or hotel",
+        notes="Visa on arrival (14 or 60 days) if you hold a residence permit from the EU, Australia, Canada, Japan, New Zealand, Singapore, South Korea, the UK or the US.")},
+ ],
+ default=visa("UAE visit visa", "Arranged through a UAE sponsor, airline, hotel or tour operator before travel"))
+
+# ---------------- Brunei (secondary: Wikipedia, Visa policy of Brunei; immigration.gov.bn returned "Service unavailable")
+wiki("BN", "Visa_policy_of_Brunei",
+ "The EU, EFTA, UK, US and Canada visit visa-free for 90 days; Japan, Malaysia, Singapore, South Korea, New Zealand, Turkey, Ukraine, the UAE, Oman and Laos 30 days; China, Indonesia, the Philippines, Thailand, Vietnam, Russia and others 14 days. Australians and Gulf citizens get a visa on arrival (B$20). Everyone else needs a visa from a Bruneian mission.",
+ [
+  {"passports": L(EU27 + ";" + EFTA + ";Canada;United Kingdom;United States"), "rule": free(90)},
+  {"passports": L("Japan;Laos;Malaysia;New Zealand;Oman;Singapore;South Korea;Turkey;Ukraine;United Arab Emirates"), "rule": free(30)},
+  {"passports": L("Cambodia;China;Costa Rica;Hong Kong;Indonesia;Kosovo;Macao;Maldives;Myanmar;Peru;Philippines;Russia;Taiwan;Thailand;Vietnam"), "rule": free(14)},
+  {"passports": L("Australia;Bahrain;Kuwait;Qatar;Saudi Arabia"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "Up to 30 days",
+            "authorization": {"name": "Brunei visa on arrival", "fee": "B$20 single entry, B$30 multiple entry"}}},
+ ],
+ default=visa("Brunei visa", "Apply at a Bruneian diplomatic mission"),
+ forms_all=[{"name": "Brunei e-arrival card", "notes": "Complete the arrival declaration online before travel or on arrival."}])
+
+# ---------------- Botswana (secondary: Wikipedia, Visa policy of Botswana; evisa.gov.bw didn't load)
+wiki("BW", "Visa_policy_of_Botswana",
+ "Citizens of the EU, UK, US, Canada, Australia, most of the Commonwealth and southern Africa, and much of Latin America visit visa-free for up to 90 days a year (30 days for some). Everyone else applies for an e-Visa.",
+ [
+  {"passports": L(EU27 + ";Angola;Antigua and Barbuda;Argentina;Australia;Bahamas;Bahrain;Barbados;Belize;Brazil;Brunei;Canada;Chile;Costa Rica;Cuba;Dominica;"
+                  "Dominican Republic;Eswatini;Gambia;Grenada;Guyana;Hong Kong;Iceland;Israel;Jamaica;Japan;Kenya;Kiribati;Kuwait;Lesotho;Liechtenstein;Malawi;"
+                  "Malaysia;Maldives;Mauritius;Mexico;Monaco;Mozambique;Namibia;Nauru;New Zealand;Norway;Oman;Papua New Guinea;Paraguay;Peru;Qatar;Russia;Samoa;"
+                  "Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;San Marino;Saudi Arabia;Seychelles;Sierra Leone;Singapore;Solomon Islands;"
+                  "South Africa;South Korea;South Sudan;Switzerland;Tanzania;Tonga;Trinidad and Tobago;Turkey;Tuvalu;Uganda;United Arab Emirates;United Kingdom;"
+                  "United States;Uruguay;Vanuatu;Vatican;Venezuela;Zambia;Zimbabwe"),
+   "rule": free(None, "Up to 90 days within any 365 days (30 days for some nationalities)", conditions=[PASS6])},
+ ],
+ default={"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the e-Visa",
+          "authorization": {"name": "Botswana e-Visa", "url": "https://www.evisa.gov.bw/"}, "conditions": [PASS6]})
+
+# ---------------- Ghana (secondary: Wikipedia, Visa policy of Ghana; gis.gov.gh didn't render)
+wiki("GH", "Visa_policy_of_Ghana",
+ "ECOWAS citizens need no visa. Citizens of all other African Union countries, most CARICOM states and Singapore get a free Electronic Travel Authorization for up to 90 days. Everyone else needs a visa (e-Visa).",
+ [
+  {"passports": L(ECOWAS), "rule": free(None, "ECOWAS citizens: no visa needed")},
+  {"passports": minus(AU, ECOWAS) + L("Antigua and Barbuda;Bahamas;Barbados;Dominica;Grenada;Guyana;Jamaica;Saint Lucia;Saint Kitts and Nevis;"
+                                      "Saint Vincent and the Grenadines;Singapore;Trinidad and Tobago"),
+   "rule": {"status": "eta", "max_stay_days": 90, "stay_rule": "Up to 90 days",
+            "authorization": {"name": "Ghana Electronic Travel Authorization", "fee": "Free"}}},
+ ],
+ default={"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the visa",
+          "authorization": {"name": "Ghana e-Visa", "where": "Apply online through the Ghana e-Visa portal or at a Ghanaian mission"}})
+
+# ---------------- Montenegro (secondary: Wikipedia, Visa policy of Montenegro; gov.me didn't load). Visa-free for Belarus, Russia,
+# Saudi Arabia and Turkey ended on 1 Nov 2026.
+wiki("ME", "Visa_policy_of_Montenegro",
+ "The EU, UK, US, Canada, Australia, most of Latin America and the Balkans visit visa-free for 90 days within 180 (Peru 30 days). Visa-free entry for Russia, Belarus, Turkey and Saudi Arabia ended on 1 November 2026. Others need a visa, unless they hold a valid Schengen, UK, US, Irish, Canadian, Australian, Japanese or New Zealand visa or residence permit (then 30 days visa-free).",
+ [
+  {"passports": L(EU27 + ";Albania;Andorra;Antigua and Barbuda;Argentina;Australia;Bahamas;Barbados;Bosnia and Herzegovina;Brazil;Brunei;Canada;Chile;"
+                  "Colombia;Costa Rica;Dominica;El Salvador;Georgia;Grenada;Guatemala;Hong Kong;Honduras;Iceland;Israel;Japan;Kiribati;Kosovo;Liechtenstein;"
+                  "Macao;Malaysia;Marshall Islands;Mauritius;Mexico;Micronesia;Moldova;Monaco;New Zealand;Nicaragua;North Macedonia;Norway;Palau;Panama;"
+                  "Paraguay;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Samoa;San Marino;Serbia;Seychelles;Singapore;Solomon Islands;"
+                  "South Korea;Switzerland;Taiwan;Timor-Leste;Tonga;Trinidad and Tobago;Tuvalu;Ukraine;United Arab Emirates;United Kingdom;United States;"
+                  "Uruguay;Vatican;Venezuela"), "rule": free(90, "Up to 90 days within any 180 days")},
+  {"passports": L("Peru"), "rule": free(30)},
+ ],
+ default=visa("Montenegro visa", "Apply at a Montenegrin embassy or consulate",
+              notes="Visa-free for up to 30 days if you hold a valid visa or residence permit from a Schengen state, Australia, Canada, Ireland, Japan, New Zealand, the UK or the US."))
+
+# ---------------- Kyrgyzstan (secondary: Wikipedia, Visa policy of Kyrgyzstan; the official site returned 502)
+KG_EV = {"status": "evisa", "max_stay_days": 60, "stay_rule": "30 or 60 days",
+         "authorization": {"name": "Kyrgyzstan e-Visa", "url": "https://www.evisa.e-gov.kg/",
+                           "notes": "Arrive via Manas or Osh airport or the designated land crossings."}}
+wiki("KG", "Visa_policy_of_Kyrgyzstan",
+ "Gulf citizens visit visa-free for 180 days in 360; Russia, Kazakhstan, Belarus, Armenia, Ukraine, Turkey, Serbia and Mongolia 90 in 180; other CIS states 60 in 120; the EU, UK, US, Canada, Australia, Japan, South Korea and others 30 in 60. Everyone else can get an e-Visa; Kosovar citizens are refused entry.",
+ [
+  {"passports": L(GCC), "rule": free(180, "Up to 180 days within any 360 days")},
+  {"passports": L("Armenia;Belarus;Kazakhstan;Mongolia;Russia;Serbia;Turkey;Ukraine"), "rule": free(90, "Up to 90 days within any 180 days")},
+  {"passports": L("Azerbaijan;Georgia;Moldova;Tajikistan;Uzbekistan"), "rule": free(60, "Up to 60 days within any 120 days")},
+  {"passports": L(EU27 + ";Albania;Andorra;Argentina;Australia;Bosnia and Herzegovina;Brazil;Brunei;Canada;Chile;Iceland;Israel;Japan;Liechtenstein;"
+                  "North Macedonia;Mexico;Monaco;Montenegro;New Zealand;Norway;San Marino;Singapore;South Korea;Switzerland;Thailand;United Kingdom;"
+                  "United States;Vatican;Vietnam"), "rule": free(30, "Up to 30 days within any 60 days")},
+  {"passports": L("Hong Kong;Macao;Malaysia;Maldives"), "rule": free(30)},
+  {"passports": L("Indonesia;Philippines;South Africa;Venezuela"),
+   "rule": {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "1 month", "authorization": {"name": "Visa on arrival at Manas airport"},
+            "notes": "An e-Visa is also available."}},
+  {"passports": L("Kosovo"), "rule": {"status": "no_admission", "max_stay_days": None, "stay_rule": "Entry and transit refused"}},
+ ],
+ default=KG_EV)
+
+
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))

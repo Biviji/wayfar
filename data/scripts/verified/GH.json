@@ -1,0 +1,108 @@
+{
+ "destination": "GH",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Ghana (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Ghana",
+ "summary": "ECOWAS citizens need no visa. Citizens of all other African Union countries, most CARICOM states and Singapore get a free Electronic Travel Authorization for up to 90 days. Everyone else needs a visa (e-Visa).",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Ghana e-Visa",
+   "where": "Apply online through the Ghana e-Visa portal or at a Ghanaian mission"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BJ",
+    "BF",
+    "CV",
+    "CI",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "LR",
+    "ML",
+    "NE",
+    "NG",
+    "SN",
+    "SL",
+    "TG"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "ECOWAS citizens: no visa needed"
+   }
+  },
+  {
+   "passports": [
+    "DZ",
+    "AO",
+    "BW",
+    "BI",
+    "CM",
+    "CF",
+    "TD",
+    "KM",
+    "CD",
+    "CG",
+    "DJ",
+    "EG",
+    "GQ",
+    "ER",
+    "SZ",
+    "ET",
+    "GA",
+    "KE",
+    "LS",
+    "LY",
+    "MG",
+    "MW",
+    "MR",
+    "MU",
+    "MA",
+    "MZ",
+    "NA",
+    "RW",
+    "ST",
+    "SC",
+    "SO",
+    "ZA",
+    "SS",
+    "SD",
+    "TZ",
+    "TN",
+    "UG",
+    "ZM",
+    "ZW",
+    "AG",
+    "BS",
+    "BB",
+    "DM",
+    "GD",
+    "GY",
+    "JM",
+    "LC",
+    "KN",
+    "VC",
+    "SG",
+    "TT"
+   ],
+   "rule": {
+    "status": "eta",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days",
+    "authorization": {
+     "name": "Ghana Electronic Travel Authorization",
+     "fee": "Free"
+    }
+   }
+  }
+ ]
+}

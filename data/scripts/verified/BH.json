@@ -1,0 +1,138 @@
+{
+ "destination": "BH",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Bahrain (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Bahrain",
+ "summary": "GCC citizens enter with an ID card. About 70 nationalities (EU, UK, US, Canada, Australia, China, Japan, Russia and others) can get a visa on arrival (BHD 5 for 2 weeks). Everyone else except Iranian, Kosovar and North Korean citizens can apply for an e-Visa online.",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": 14,
+  "stay_rule": "2 weeks to 90 days per stay, depending on the e-Visa",
+  "authorization": {
+   "name": "Bahrain e-Visa",
+   "url": "https://www.evisa.gov.bh/",
+   "fee": "BHD 9 (2 weeks, single), 16 (3 months, multiple, 1 month per stay), 44 (1 year), 64 (5 years)",
+   "documents": [
+    "Passport scan",
+    "Confirmed return ticket",
+    "Hotel booking (or host's ID)",
+    "Bank statement for the last 3 months, balance of at least USD 1,000"
+   ],
+   "processing": "About 3–5 working days"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "KW",
+    "OM",
+    "QA",
+    "SA",
+    "AE"
+   ],
+   "rule": {
+    "status": "free_movement",
+    "max_stay_days": null,
+    "stay_rule": "GCC freedom of movement (national ID card accepted)"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AD",
+    "AR",
+    "AU",
+    "BO",
+    "BR",
+    "BN",
+    "CA",
+    "CL",
+    "CN",
+    "CO",
+    "EC",
+    "GE",
+    "GY",
+    "HK",
+    "IS",
+    "JP",
+    "KZ",
+    "LI",
+    "MO",
+    "MY",
+    "MX",
+    "MC",
+    "NZ",
+    "NO",
+    "PY",
+    "PE",
+    "RU",
+    "SM",
+    "SG",
+    "KR",
+    "SR",
+    "CH",
+    "TH",
+    "UA",
+    "GB",
+    "US",
+    "UY",
+    "VA",
+    "VE"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 14,
+    "stay_rule": "2 weeks (BHD 5), or 1 month per stay on a 3-month multiple-entry visa (BHD 12)",
+    "authorization": {
+     "name": "Bahrain visa on arrival",
+     "url": "https://www.evisa.gov.bh/",
+     "fee": "BHD 5 (2 weeks) or BHD 12 (3 months, multiple)"
+    },
+    "notes": "An e-Visa can also be obtained online before travel."
+   }
+  },
+  {
+   "passports": [
+    "IR",
+    "XK",
+    "KP"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Bahrain visa (with a Bahraini guarantor)",
+     "where": "Needs a Bahraini company or individual as guarantor"
+    }
+   }
+  }
+ ]
+}

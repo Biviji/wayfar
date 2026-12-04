@@ -1,0 +1,192 @@
+{
+ "destination": "OM",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Oman (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Oman",
+ "summary": "GCC citizens move freely. New Zealand gets 90 days; Belarus, Brunei, Kazakhstan, Russia and Turkey 30 days; about 70 others (EU, UK, US, China, Japan and more) 14 days visa-free with a hotel booking, insurance and return ticket. Many can also get a 30-day e-Visa; others need a visa unless they hold a Western visa or GCC residence.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Oman visa",
+   "where": "Apply at an Omani diplomatic mission or through the Royal Oman Police e-Visa portal if eligible"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "BH",
+    "KW",
+    "QA",
+    "SA",
+    "AE"
+   ],
+   "rule": {
+    "status": "free_movement",
+    "max_stay_days": null,
+    "stay_rule": "GCC freedom of movement"
+   }
+  },
+  {
+   "passports": [
+    "NZ"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "BN",
+    "TR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "BY",
+    "KZ",
+    "RU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days, no more than 90 days in a calendar year"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AL",
+    "AD",
+    "AR",
+    "AM",
+    "AU",
+    "BO",
+    "BA",
+    "BR",
+    "CA",
+    "CL",
+    "CN",
+    "CO",
+    "EC",
+    "GE",
+    "HK",
+    "IS",
+    "ID",
+    "IR",
+    "JP",
+    "LB",
+    "LI",
+    "MO",
+    "MY",
+    "MD",
+    "MC",
+    "MK",
+    "NO",
+    "PY",
+    "PH",
+    "SM",
+    "RS",
+    "SC",
+    "SG",
+    "ZA",
+    "KR",
+    "SR",
+    "CH",
+    "TW",
+    "TH",
+    "UA",
+    "GB",
+    "US",
+    "UY",
+    "UZ",
+    "VA",
+    "VE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 14,
+    "stay_rule": "Up to 14 days; cannot be extended into residence",
+    "conditions": [
+     "Confirmed hotel reservation",
+     "Health insurance",
+     "Return ticket",
+     "Proof of funds for the stay"
+    ],
+    "notes": "A 30-day e-Visa is also available online."
+   }
+  },
+  {
+   "passports": [
+    "DZ",
+    "AZ",
+    "BT",
+    "CR",
+    "CU",
+    "EG",
+    "SV",
+    "GT",
+    "HN",
+    "IN",
+    "JO",
+    "KG",
+    "LA",
+    "MV",
+    "MR",
+    "MX",
+    "MA",
+    "NI",
+    "PA",
+    "PE",
+    "TJ",
+    "TN",
+    "TM",
+    "VN"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Oman visa or e-Visa",
+     "where": "Apply online on the Royal Oman Police e-Visa portal or at an Omani mission"
+    },
+    "notes": "May enter visa-free for up to 14 days if holding a valid Schengen, Australian, Canadian, Japanese, UK or US visa, or a GCC residence permit (with an eligible profession)."
+   }
+  }
+ ]
+}
