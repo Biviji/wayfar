@@ -3007,5 +3007,56 @@ save("BH", {
      "notes": "Not on the visa-on-arrival list: apply online before travelling."}},
  ]})
 
+# ---------------- Angola (official, in part: Migration and Foreigners Service (SME) e-Visa site — "Isenção de Visto", read
+# 4 Dec 2026). The home page names 18 visa-exempt countries; its "full list" page was an empty placeholder, so only those 18 are
+# covered and every other nationality keeps its dataset row.
+save("AO", {
+ "source_name": "Migration and Foreigners Service (SME), Angola — eVISA, visa waiver",
+ "source_url": "https://evisa.ao/",
+ "summary": "Citizens of South Africa, Botswana, Mauritius, Namibia, Mozambique, Portugal, France, Germany, the UK, Italy, Brazil, the US, Canada, Argentina, China, Japan, India and Australia, among others, need no visa for tourism: up to 30 days per entry and 90 days a year. Other nationalities are not covered here; the e-Visa is processed in 72 hours.",
+ "default": None,
+ "groups": [{"passports": L("South Africa;Botswana;Mauritius;Namibia;Mozambique;Portugal;France;Germany;United Kingdom;Italy;Brazil;United States;Canada;Argentina;China;Japan;India;Australia"),
+             "rule": free(30, "Up to 30 days per entry, 90 days a year (tourism)",
+                          conditions=["Passport valid at least 6 months with blank pages", "Yellow fever vaccination certificate", "Return ticket and accommodation booking", "Proof of funds"])}]})
+
+# ---------------- Chad (official: e-Visa portal of the Direction de l'immigration — "Les pays exemptés de visa" and the notice of
+# 11 May 2026 that every new visa goes through evisa.td, read 4 Dec 2026). Replaces the secondary rules above.
+TD_URL = "https://www.evisa.td/articles/8/nouvelles-tarifications-des-visas-en-republique-du-tchad"
+save("TD", {
+ "source_name": "Directorate of Immigration and Emigration, Chad — e-Visa portal (exempt countries; new visa rules of 11 May 2026)",
+ "source_url": TD_URL,
+ "summary": "Citizens of 20 countries, mostly neighbours and West and Central African states (Benin, Burkina Faso, Cameroon, Congo, Côte d'Ivoire, Gabon, Equatorial Guinea, Mali, Mauritania, Niger, Nigeria, the Central African Republic, Rwanda, Senegal, Togo) plus Barbados, Dominica, Micronesia, Saint Vincent and the Grenadines and Suriname, need no visa. Everyone else applies for an e-Visa at evisa.td; since 21 May 2026 visas issued outside the platform are not valid for entry.",
+ "default": {"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the e-Visa",
+             "authorization": {"name": "Chad e-Visa", "url": "https://www.evisa.td/"}},
+ "groups": [{"passports": L("Barbados;Benin;Burkina Faso;Cameroon;Republic of the Congo;Ivory Coast;Dominica;Gabon;Equatorial Guinea;Mali;Mauritania;Micronesia;"
+                            "Niger;Nigeria;Central African Republic;Rwanda;Saint Vincent and the Grenadines;Senegal;Suriname;Togo"),
+             "rule": free(None, "No visa needed")}]})
+
+# ---------------- Somalia (official: Immigration and Citizenship Agency — "Somalia launches electronic visa (E-Visa / ETAS)
+# system", 1 Sep 2025, read 4 Dec 2026). The ETAS portal (etas.gov.so) refused automated reads, so fees and stays aren't given.
+save("SO", {
+ "source_name": "Immigration and Citizenship Agency, Somalia — e-Visa / ETAS (from 1 Sep 2025)",
+ "source_url": "https://www.immigration.gov.so/news/somalia-launches-e-visa-etas-system",
+ "summary": "Since 1 September 2025 all foreign nationals must apply online for their entry authorisation (e-Visa / ETAS) at etas.gov.so before travelling, and show the approval on arrival. Passports must be valid at least 6 months.",
+ "default": {"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the authorisation",
+             "authorization": {"name": "Somalia e-Visa / ETAS", "url": "https://etas.gov.so/", "notes": "Apply only on the official portal; keep a copy of the approval for arrival."},
+             "conditions": ["Passport valid at least 6 months"]},
+ "groups": []})
+
+# ---------------- Liberia (official: Liberia Immigration Service — Visa on Arrival portal, read 4 Dec 2026; the ECOWAS exemption is
+# from the Embassy of Liberia in Washington's visa page). The visa on arrival is for travellers from countries without a Liberian
+# embassy; where there is one, the visa is applied for at the embassy.
+LR_VOA = "https://visaonarrival.lis.gov.lr/"
+save("LR", {
+ "source_name": "Liberia Immigration Service — Visa on Arrival",
+ "source_url": LR_VOA,
+ "summary": "ECOWAS citizens need no visa. Everyone else needs a visa: from a Liberian embassy if there is one in their country, otherwise a visa on arrival pre-approved online (USD 102.50, 30 or 90 days, Roberts International Airport only).",
+ "default": {"status": "visa_required", "stay_rule": "As granted (on arrival: 30 or 90 days, set by the officer)",
+             "authorization": {"name": "Liberia visa", "where": "Apply at a Liberian embassy; if there is none in your country, apply online for a visa on arrival",
+                               "url": LR_VOA, "fee": "Visa on arrival USD 102.50 (non-refundable)",
+                               "documents": ["Passport valid at least 6 months", "Passport scan", "Portrait photo"],
+                               "notes": "Apply 7 days to 3 months before the flight; the approval is valid for entry within 3 months, at Roberts International Airport only."}},
+ "groups": [{"passports": L(ECOWAS), "rule": free(None, "No visa needed (ECOWAS passport)", source_url="https://www.liberianembassyus.org/page/visa")}]})
+
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))

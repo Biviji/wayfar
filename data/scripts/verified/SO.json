@@ -2,58 +2,21 @@
  "destination": "SO",
  "last_checked": "2026-12-01",
  "next_check_due": "2027-03-01",
- "secondary": true,
- "source_name": "Wikipedia — Visa policy of Somalia (secondary source; the official pages couldn't be read)",
- "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Somalia",
- "summary": "Malaysian and Rwandan citizens visit visa-free for 30 days; Algeria, Burundi, Comoros, Djibouti, Egypt, Ethiopia, Libya, Mauritania, Tanzania, Tunisia and Uganda can get a 30-day visa on arrival. Everyone else needs an approved eTAS before travel. (Somaliland has its own visa policy.)",
+ "source_name": "Immigration and Citizenship Agency, Somalia — e-Visa / ETAS (from 1 Sep 2025)",
+ "source_url": "https://www.immigration.gov.so/news/somalia-launches-e-visa-etas-system",
+ "summary": "Since 1 September 2025 all foreign nationals must apply online for their entry authorisation (e-Visa / ETAS) at etas.gov.so before travelling, and show the approval on arrival. Passports must be valid at least 6 months.",
  "default": {
   "status": "evisa",
   "max_stay_days": null,
-  "stay_rule": "As approved",
+  "stay_rule": "As granted on the authorisation",
   "authorization": {
-   "name": "Somalia eTAS (electronic visa and travel authorization)"
+   "name": "Somalia e-Visa / ETAS",
+   "url": "https://etas.gov.so/",
+   "notes": "Apply only on the official portal; keep a copy of the approval for arrival."
   },
   "conditions": [
-   "Passport valid at least 6 months from arrival"
+   "Passport valid at least 6 months"
   ]
  },
- "groups": [
-  {
-   "passports": [
-    "MY",
-    "RW"
-   ],
-   "rule": {
-    "status": "visa_free",
-    "max_stay_days": 30,
-    "stay_rule": "Up to 30 days",
-    "conditions": [
-     "Passport valid at least 6 months from arrival"
-    ]
-   }
-  },
-  {
-   "passports": [
-    "DZ",
-    "BI",
-    "KM",
-    "DJ",
-    "EG",
-    "ET",
-    "LY",
-    "MR",
-    "TZ",
-    "TN",
-    "UG"
-   ],
-   "rule": {
-    "status": "visa_on_arrival",
-    "max_stay_days": 30,
-    "stay_rule": "Up to 30 days",
-    "authorization": {
-     "name": "Somalia visa on arrival"
-    }
-   }
-  }
- ]
+ "groups": []
 }

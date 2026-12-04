@@ -2,16 +2,16 @@
  "destination": "TD",
  "last_checked": "2026-12-01",
  "next_check_due": "2027-03-01",
- "secondary": true,
- "source_name": "Wikipedia — Visa policy of Chad (secondary source; the official pages couldn't be read)",
- "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Chad",
- "summary": "Citizens of about 20 countries (CEMAC and West African neighbours, Rwanda, the UAE and a few Caribbean and Pacific states) visit visa-free for 90 days. Everyone else needs an e-Visa or a visa from a Chadian mission.",
+ "source_name": "Directorate of Immigration and Emigration, Chad — e-Visa portal (exempt countries; new visa rules of 11 May 2026)",
+ "source_url": "https://www.evisa.td/articles/8/nouvelles-tarifications-des-visas-en-republique-du-tchad",
+ "summary": "Citizens of 20 countries, mostly neighbours and West and Central African states (Benin, Burkina Faso, Cameroon, Congo, Côte d'Ivoire, Gabon, Equatorial Guinea, Mali, Mauritania, Niger, Nigeria, the Central African Republic, Rwanda, Senegal, Togo) plus Barbados, Dominica, Micronesia, Saint Vincent and the Grenadines and Suriname, need no visa. Everyone else applies for an e-Visa at evisa.td; since 21 May 2026 visas issued outside the platform are not valid for entry.",
  "default": {
   "status": "evisa",
   "max_stay_days": null,
   "stay_rule": "As granted on the e-Visa",
   "authorization": {
-   "name": "Chad e-Visa"
+   "name": "Chad e-Visa",
+   "url": "https://www.evisa.td/"
   }
  },
  "groups": [
@@ -21,28 +21,27 @@
     "BJ",
     "BF",
     "CM",
-    "CF",
     "CG",
     "CI",
     "DM",
-    "GQ",
     "GA",
+    "GQ",
     "ML",
-    "FM",
     "MR",
+    "FM",
     "NE",
     "NG",
+    "CF",
     "RW",
     "VC",
     "SN",
     "SR",
-    "TG",
-    "AE"
+    "TG"
    ],
    "rule": {
     "status": "visa_free",
-    "max_stay_days": 90,
-    "stay_rule": "Up to 90 days"
+    "max_stay_days": null,
+    "stay_rule": "No visa needed"
    }
   }
  ]
