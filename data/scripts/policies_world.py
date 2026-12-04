@@ -2380,34 +2380,31 @@ save("UZ", {
   {"passports": [x for x in UZ_EV if x not in L("India;Vietnam;Bahrain;Kuwait;Oman;Qatar;China")], "rule": UZ_EVISA},
  ]})
 
-# ---------------- Tajikistan (secondary: Wikipedia, Visa policy of Tajikistan; evisa.tj publishes no eligibility list)
-tj_unl, tj_90, tj_90b, tj_30, tj_30b, tj_voa60, tj_voa45, tj_ev = nodup(
-  L("Belarus;Georgia;Kazakhstan;Kyrgyzstan;Russia"), L("Armenia;Azerbaijan;Dominica;Ukraine"), L("Moldova"),
-  L(EU27 + ";Andorra;Argentina;Australia;Bahamas;Bahrain;Bosnia and Herzegovina;Brazil;Brunei;Canada;Chile;Costa Rica;Cuba;Dominican Republic;Ecuador;Iceland;Indonesia;"
-    "Jamaica;Japan;Jordan;Kuwait;Liechtenstein;Malaysia;Maldives;Marshall Islands;Mexico;Monaco;Mongolia;Montenegro;New Zealand;Norway;Oman;Philippines;Qatar;"
-    "Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;San Marino;Saudi Arabia;Serbia;Singapore;Solomon Islands;South Korea;Sri Lanka;Switzerland;"
-    "Thailand;United Arab Emirates;United States;Uzbekistan;Vatican"), L("Iran"), L("Morocco"),
-  L("Algeria;Egypt;Lebanon;South Africa;Tunisia;Turkmenistan;Venezuela;Vietnam"),
-  L("Albania;Antigua and Barbuda;Bangladesh;Barbados;Belize;Benin;Bhutan;Bolivia;Burkina Faso;Cape Verde;Cambodia;Cameroon;China;Colombia;Republic of the Congo;"
-    "El Salvador;Fiji;Ghana;Grenada;Guatemala;Guyana;Haiti;Honduras;Hong Kong;India;Israel;Kenya;Laos;Macao;Madagascar;Mauritius;North Macedonia;Nicaragua;"
-    "Pakistan;Palestine;Panama;Papua New Guinea;Paraguay;Peru;Senegal;Seychelles;Sudan;Suriname;Taiwan;Tanzania;Trinidad and Tobago;Uganda;United Kingdom;"
-    "Uruguay;Vanuatu"))
-TJ_EV = {"status": "evisa", "max_stay_days": 60, "stay_rule": "Up to 60 days within 90",
-         "authorization": {"name": "Tajikistan e-Visa", "url": "https://www.evisa.tj/", "fee": "USD 30 single, USD 50 multiple entry",
-                           "notes": "A Gorno-Badakhshan (Pamir) permit can be added for USD 20."}}
-wiki("TJ", "Visa_policy_of_Tajikistan",
- "Russia, Belarus, Kazakhstan, Kyrgyzstan and Georgia need no visa; Armenia, Azerbaijan, Ukraine, Moldova and Dominica 90 days; the EU, US, Canada, Australia, Japan, South Korea, the Gulf states and about 40 others 30 days; Iran 30 in 90. A few get a visa on arrival at Dushanbe. Most others, including the UK, China and India, can get an e-Visa (USD 30) for up to 60 days.",
- [
-  {"passports": tj_unl, "rule": free(None, "No visa needed; no time limit stated")},
-  {"passports": tj_90, "rule": free(90)},
-  {"passports": tj_90b, "rule": free(90, "Up to 90 days within any 180 days")},
-  {"passports": tj_30, "rule": free(30, notes="The e-Visa is also available if you need longer.")},
-  {"passports": tj_30b, "rule": free(30, "Up to 30 days within any 90 days")},
-  {"passports": tj_voa60, "rule": {"status": "visa_on_arrival", "max_stay_days": 60, "stay_rule": "2 months", "authorization": {"name": "Visa on arrival at Dushanbe airport"}}},
-  {"passports": tj_voa45, "rule": {"status": "visa_on_arrival", "max_stay_days": 45, "stay_rule": "45 days", "authorization": {"name": "Visa on arrival at Dushanbe airport"}}},
-  {"passports": tj_ev, "rule": TJ_EV},
- ],
- default=visa("Tajikistan visa", "Apply at a Tajik embassy or consulate"))
+# ---------------- Tajikistan (official, in part: MFA Main Consular Department — visa on arrival (140 countries) and e-visa, read
+# 4 Dec 2026). The visa-free and e-visa country lists load only by script and weren't read, so countries not on the visa-on-arrival
+# list keep their unverified rows. Left out: entries limited to diplomatic, service or work visas (Republic of the Congo, Ethiopia,
+# Iraq, Nigeria, Rwanda, Syria), an ambiguous second "Congo", and Uzbekistan (listed, but visa-free under the mutual regime Uzbekistan's
+# MFA describes).
+TJ_URL = "https://consular.tj/en/pages/visa-on-arrival/"
+save("TJ", {
+ "source_name": "Ministry of Foreign Affairs, Tajikistan (Main Consular Department) — visa on arrival and e-visa",
+ "source_url": TJ_URL,
+ "summary": "Citizens of about 130 countries, including the EU, UK, US, Canada, Australia, China, India, Japan, Turkey and the Gulf states, can get a visa on arrival at the Consular Bureau of Dushanbe International Airport, or apply online for an e-visa (USD 30 single entry, up to 60 days; GBAO permit USD 20). Other nationalities are not covered here.",
+ "default": None,
+ "groups": [{"passports": L("Albania;Algeria;Andorra;Antigua and Barbuda;Argentina;Australia;Austria;Bahamas;Bahrain;Bangladesh;Barbados;Belgium;Belize;Benin;Bhutan;"
+                            "Bolivia;Bosnia and Herzegovina;Brunei;Bulgaria;Burkina Faso;Cambodia;Cameroon;Canada;Cape Verde;Chile;China;Colombia;Costa Rica;Croatia;"
+                            "Cuba;Cyprus;Czech Republic;Denmark;Dominica;Dominican Republic;Ecuador;Egypt;El Salvador;Estonia;Brazil;Fiji;Finland;France;Germany;"
+                            "Ghana;Grenada;Guatemala;Guyana;Haiti;Greece;Vatican;Honduras;Hungary;Iceland;India;Indonesia;Iran;Ireland;Israel;Italy;Jamaica;Japan;"
+                            "Jordan;Kenya;South Korea;Kuwait;Laos;Latvia;Lebanon;Liechtenstein;Lithuania;Luxembourg;Madagascar;Malaysia;Maldives;Malta;"
+                            "Marshall Islands;Mauritius;Mexico;Monaco;Mongolia;Montenegro;Morocco;Netherlands;New Zealand;Nicaragua;North Macedonia;Norway;Pakistan;"
+                            "Palestine;Panama;Papua New Guinea;Paraguay;Peru;Philippines;Poland;Portugal;Qatar;Romania;Saint Vincent and the Grenadines;"
+                            "Saint Kitts and Nevis;Saint Lucia;San Marino;Saudi Arabia;Senegal;Serbia;Seychelles;Singapore;Slovakia;Slovenia;Solomon Islands;"
+                            "South Africa;Spain;Sri Lanka;Sudan;Suriname;Sweden;Switzerland;Tanzania;Thailand;Trinidad and Tobago;Tunisia;Turkey;Turkmenistan;"
+                            "Uganda;United Arab Emirates;United Kingdom;United States;Uruguay;Vanuatu;Venezuela;Vietnam"),
+             "rule": {"status": "visa_on_arrival", "max_stay_days": None, "stay_rule": "As granted on arrival",
+                      "authorization": {"name": "Tajikistan visa on arrival", "where": "Consular Bureau, Dushanbe International Airport",
+                                        "notes": "Some visa types need an invitation confirmed in advance."},
+                      "notes": "An e-visa can also be obtained online at evisa.tj (USD 30 single entry or USD 50 multiple entry, up to 60 days; GBAO permit USD 20)."}}]})
 
 # ---------------- Ethiopia (secondary: Wikipedia, Visa policy of Ethiopia)
 et_free, et_voa = nodup(L("Djibouti;Kenya"),
