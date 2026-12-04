@@ -858,6 +858,21 @@ save("QA", {
    "rule": {"status": "evisa", "max_stay_days": 30, "stay_rule": "30 days on the Hayya Tourist Visa (A1)", "authorization": QA_A1}},
  ]})
 
+# ---------------- Saudi Arabia, in part (Saudi eVisa portal — eligible countries, read 4 Dec 2026): the eVisa nationalities;
+# the rest (GCC citizens, holders of US/UK/Schengen visas, embassy visas) keep the dataset value
+save("SA", {
+ "source_name": "Saudi eVisa portal (Saudi Tourism Authority) — eligible countries for the tourist eVisa",
+ "source_url": "https://visa.visitsaudi.com/",
+ "summary": "Citizens of the listed eligible countries apply online for a one-year multiple-entry tourist eVisa allowing up to 90 days in the country (tourism, family visits, events and Umrah, not Hajj or study). Other nationalities should contact the nearest Saudi embassy.",
+ "default": None,
+ "groups": [
+  {"passports": L("Bahamas;Barbados;Canada;Grenada;Panama;Saint Kitts and Nevis;United States;Mexico;Guyana;Albania;Andorra;Austria;Belgium;Bulgaria;Croatia;Cyprus;Czech Republic;Denmark;Estonia;Finland;France;Georgia;Germany;Greece;Netherlands;Hungary;Iceland;Ireland;Italy;Kosovo;Latvia;Liechtenstein;Lithuania;Luxembourg;Malta;Monaco;Montenegro;Norway;Poland;Portugal;Romania;Russia;San Marino;Slovakia;Slovenia;Spain;Sweden;Switzerland;Ukraine;United Kingdom;Bosnia and Herzegovina;Serbia;North Macedonia;Azerbaijan;Brunei;China;Hong Kong;Macao;Japan;Kazakhstan;Kyrgyzstan;Malaysia;Maldives;Singapore;South Korea;Tajikistan;Thailand;Turkey;Uzbekistan;Mauritius;Seychelles;South Africa;Australia;New Zealand"),
+   "rule": {"status": "evisa", "max_stay_days": 90, "stay_rule": "One-year multiple-entry eVisa, up to 90 days in the country",
+            "authorization": {"name": "Saudi tourist eVisa", "url": "https://visa.visitsaudi.com/",
+                              "steps": ["Fill in the application on visa.visitsaudi.com", "Pay the visa fee online", "Receive the eVisa by email"]},
+            "notes": "Covers tourism, events, family visits and Umrah (not Hajj, study or work)."}},
+ ]})
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
