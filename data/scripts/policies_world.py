@@ -978,6 +978,54 @@ save("IL", {
             "authorization": IL_ETA, "notes": "Biometric passports only; other Moldovan passports need a visa."}},
  ]})
 
+# ---------------- Colombia (Ministry of Foreign Affairs — Resolución 5488 de 2022 as amended by 3717 de 2023, consolidated in the
+# ministry's Normograma, last updated 30 Sep 2024)
+CO_URL = "https://www.cancilleria.gov.co/sites/default/files/Normograma/docs/resolucion_minrelaciones_5488_2022.htm"
+CO_VISA = {"name": "Colombian visitor visa (type V)", "url": "https://www.cancilleria.gov.co/tramites_servicios/visa",
+           "steps": ["Apply online on the Cancillería visa site and upload the documents", "Pay the study fee and, once approved, the visa fee"]}
+CO_FREE = {"status": "visa_free", "max_stay_days": 90, "stay_rule": "Short stay under 90 days, extendable up to 180 days in some cases (Migración Colombia decides)",
+           "conditions": ["No paid activity in Colombia"]}
+CO_RESID = "Permanent residents of a Pacific Alliance or Andean Community state may also enter without a visa."
+save("CO", {
+ "source_name": "Ministry of Foreign Affairs of Colombia — Resolución 5488 de 2022 (amended by 3717 de 2023), visa exemptions for short stays",
+ "source_url": CO_URL,
+ "summary": "100 nationalities and Hong Kong passport holders visit without a visa for short stays (under 90 days, extendable to 180). Cambodia, India, Nicaragua, Myanmar, China, Thailand, Taiwan and Vietnam are exempt only with a Schengen or US residence permit, or a Schengen or US visa valid at least 180 more days. Everyone else applies online for a visitor visa.",
+ "default": {"status": "visa_required", "stay_rule": "As granted on the visa", "authorization": CO_VISA, "notes": CO_RESID},
+ "groups": [
+  {"passports": L("Albania;Germany;Andorra;Antigua and Barbuda;Argentina;Australia;Austria;Azerbaijan;Bahamas;Barbados;Belgium;Belize;Bolivia;Bosnia and Herzegovina;Brazil;Brunei;Bulgaria;Bhutan;Canada;Czech Republic;Chile;Cyprus;South Korea;Costa Rica;Croatia;Denmark;Dominica;Ecuador;El Salvador;United Arab Emirates;Slovakia;Slovenia;Spain;United States;Estonia;Fiji;Philippines;Finland;France;Georgia;Grenada;Greece;Guatemala;Guyana;Honduras;Hungary;Indonesia;Ireland;Iceland;Marshall Islands;Solomon Islands;Israel;Italy;Jamaica;Japan;Kazakhstan;Latvia;Liechtenstein;Lithuania;Luxembourg;North Macedonia;Malta;Morocco;Mexico;Micronesia;Moldova;Monaco;Montenegro;Norway;New Zealand;Netherlands;Oman;Palau;Panama;Papua New Guinea;Paraguay;Peru;Poland;Portugal;Qatar;United Kingdom;Dominican Republic;Romania;Russia;Saint Kitts and Nevis;Samoa;San Marino;Saint Lucia;Vatican;Saint Vincent and the Grenadines;Serbia;Singapore;Sweden;Switzerland;Suriname;Trinidad and Tobago;Turkey;Ukraine;Uruguay;Venezuela;Hong Kong"),
+   "rule": CO_FREE},
+  {"passports": L("Cambodia;India;Nicaragua;Myanmar;China;Thailand;Taiwan;Vietnam"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visa", "authorization": CO_VISA,
+            "notes": ("No visa needed with a valid residence permit of a Schengen state or the USA, or a Schengen or US visa valid at least "
+                      "180 days on arrival. Nicaraguans from the Caribbean Coast autonomous regions are exempt. " + CO_RESID)}},
+ ]})
+
+# ---------------- Serbia (Ministry of Foreign Affairs — "Visa regime for entering Serbia", one page per country, all 194 read
+# 4 Dec 2026; Visa requirements page for the Schengen/UK/EU/US visa exemption)
+RS_URL = "https://www.mfa.gov.rs/en/citizens/travel-serbia/visa-regime"
+RS_EXEMPT = ("No visa is needed with a valid Schengen, UK, EU member state or US visa, or a residence permit of one of them: up to "
+             "90 days in 6 months, within that visa's or permit's validity.")
+def rs(days, stay):
+    return {"status": "visa_free", "max_stay_days": days, "stay_rule": stay}
+save("RS", {
+ "source_name": "Ministry of Foreign Affairs of Serbia — Visa regime for entering Serbia (per country) and Visa requirements",
+ "source_url": RS_URL,
+ "summary": "Europeans, the Americas' main partners, Japan, Korea, Singapore, Australia, New Zealand, the UAE and others visit visa-free for 90 days in 6 months; China, Russia, Belarus, Kazakhstan, Indonesia and several Caribbean and South American states for 30 days. Others need a visa, unless they hold a valid Schengen, UK, EU or US visa or residence permit.",
+ "default": None,
+ "groups": [
+  {"passports": L("Albania;Andorra;Antigua and Barbuda;Argentina;Armenia;Australia;Austria;Azerbaijan;Bahrain;Belgium;Bosnia and Herzegovina;Brazil;Bulgaria;Canada;Chile;Costa Rica;Croatia;Cyprus;Czech Republic;Denmark;Dominica;Estonia;Finland;France;Georgia;Germany;Greece;Grenada;Vatican;Hungary;Iceland;Ireland;Israel;Italy;Japan;South Korea;Kyrgyzstan;Latvia;Liechtenstein;Lithuania;Luxembourg;Malta;Mexico;Moldova;Monaco;Montenegro;Netherlands;New Zealand;North Macedonia;Norway;Palau;Panama;Peru;Poland;Portugal;Romania;Saint Kitts and Nevis;Saint Lucia;San Marino;Seychelles;Singapore;Slovakia;Slovenia;Spain;Sweden;Switzerland;Trinidad and Tobago;Turkey;Tuvalu;Ukraine;United Arab Emirates;United Kingdom;United States;Uruguay;Venezuela;Macao"),
+   "rule": rs(90, "Up to 90 days in 6 months from the first entry")},
+  {"passports": L("Bahamas;Barbados;Colombia;Indonesia;Jamaica;Paraguay;Saint Vincent and the Grenadines"),
+   "rule": rs(30, "Up to 30 days within a year")},
+  {"passports": L("Belarus;China;Kazakhstan;Russia;Suriname"), "rule": rs(30, "Up to 30 days")},
+  {"passports": L("Hong Kong"), "rule": rs(14, "Up to 14 days")},
+  {"passports": L("Afghanistan;Algeria;Angola;Bangladesh;Belize;Benin;Bhutan;Bolivia;Botswana;Brunei;Burkina Faso;Burundi;Cambodia;Cameroon;Cape Verde;Central African Republic;Chad;DR Congo;Congo;Ivory Coast;Cuba;Djibouti;Dominican Republic;Ecuador;Egypt;El Salvador;Equatorial Guinea;Eritrea;Eswatini;Ethiopia;Fiji;Gabon;Gambia;Ghana;Guinea;Guatemala;Guinea-Bissau;Guyana;Haiti;Honduras;India;Iran;Iraq;Jordan;Kenya;Kiribati;North Korea;Kuwait;Laos;Lebanon;Lesotho;Liberia;Libya;Madagascar;Malawi;Malaysia;Maldives;Mali;Marshall Islands;Mauritania;Mauritius;Micronesia;Mongolia;Morocco;Mozambique;Myanmar;Namibia;Nauru;Nepal;Nicaragua;Niger;Nigeria;Oman;Pakistan;Palestine;Papua New Guinea;Philippines;Qatar;Rwanda;Samoa;Sao Tome and Principe;Saudi Arabia;Senegal;Sierra Leone;Solomon Islands;Somalia;South Africa;South Sudan;Sri Lanka;Sudan;Syria;Tajikistan;Tanzania;Thailand;Timor-Leste;Togo;Tonga;Tunisia;Turkmenistan;Uganda;Comoros;Uzbekistan;Vanuatu;Vietnam;Yemen;Zambia;Zimbabwe"),
+   "rule": {"status": "visa_required", "stay_rule": "As granted on the visa",
+            "authorization": {"name": "Serbian visa (type C)", "url": "https://www.mfa.gov.rs/en/citizens/travel-serbia/visa-requirements",
+                              "where": "Apply at the Serbian embassy or consulate (or the e-visa portal where it is enabled for your nationality)"},
+            "notes": RS_EXEMPT}},
+ ]})
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))
