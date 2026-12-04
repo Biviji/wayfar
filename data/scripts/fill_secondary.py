@@ -164,7 +164,7 @@ def parse(title):
         if not t:
             continue
         head = [c[0].lower() for c in t[0]]
-        if not head or not any(w in head[0] for w in ("country", "destination", "countries", "territory")):
+        if not head or not any(w in head[0] for w in ("country", "destination", "countries", "territory", "visitor to")):
             continue
         ireq = next((i for i, h in enumerate(head) if "requirement" in h or h.startswith("visa")), 1)
         istay = next((i for i, h in enumerate(head) if "stay" in h), None)
