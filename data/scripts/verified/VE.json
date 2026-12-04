@@ -1,0 +1,136 @@
+{
+ "destination": "VE",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Venezuela (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Venezuela",
+ "summary": "The EU, UK, Australia, Japan, South Korea, Russia, Brazil, Colombia, Mexico and about 40 others visit visa-free for 90 days when arriving by air; Panama again since 27 November 2026. US, Canadian, Chilean, Peruvian and other citizens need an e-Visa, like everyone else (Taiwanese citizens can't use it).",
+ "default": {
+  "status": "evisa",
+  "max_stay_days": null,
+  "stay_rule": "As granted on the e-Visa",
+  "authorization": {
+   "name": "Venezuela e-Visa"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AD",
+    "AG",
+    "AR",
+    "AU",
+    "BB",
+    "BY",
+    "BZ",
+    "BO",
+    "BR",
+    "CO",
+    "CR",
+    "DM",
+    "GD",
+    "HK",
+    "IS",
+    "ID",
+    "IR",
+    "JM",
+    "JP",
+    "LI",
+    "MY",
+    "MV",
+    "MX",
+    "MC",
+    "NI",
+    "NZ",
+    "NO",
+    "OM",
+    "PS",
+    "QA",
+    "KN",
+    "LC",
+    "VC",
+    "SM",
+    "RS",
+    "ZA",
+    "KR",
+    "LK",
+    "CH",
+    "TT",
+    "TR",
+    "GB",
+    "UY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days",
+    "notes": "Visa-free entry applies only when arriving by air; extendable by 90 days."
+   }
+  },
+  {
+   "passports": [
+    "RU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within any 180 days",
+    "notes": "Visa-free entry applies only when arriving by air; extendable by 90 days."
+   }
+  },
+  {
+   "passports": [
+    "PA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": null,
+    "stay_rule": "No visa needed since 27 Nov 2026; stay not yet published"
+   }
+  },
+  {
+   "passports": [
+    "TW"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Venezuela visa",
+     "where": "Apply at a Venezuelan consulate (the e-Visa isn't available to Taiwanese passports)"
+    }
+   }
+  }
+ ],
+ "keep_dataset": [
+  "EC"
+ ]
+}

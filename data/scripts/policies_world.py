@@ -1930,6 +1930,140 @@ wiki("KG", "Visa_policy_of_Kyrgyzstan",
  ],
  default=KG_EV)
 
+# ---------------- Bolivia (secondary: Wikipedia, Visa policy of Bolivia; cancilleria.gob.bo blocked the connection)
+wiki("BO", "Visa_policy_of_Bolivia",
+ "Group 1 countries need no visa: Mexico 180 days; the EU (except Cyprus), US, Canada, Australia, Japan, South Korea, most of South America and others 90 days a year (the US, Israel, South Korea, the UAE, South Africa, Bulgaria, Malta and Romania since 1 Dec 2025). Group 3 (Afghanistan, Nigeria, Pakistan, Indonesia and others) need a visa with special authorization. Everyone else (Group 2) needs a visa from a Bolivian consulate.",
+ [
+  {"passports": L("Mexico"), "rule": free(180)},
+  {"passports": L("Dominican Republic;Honduras;Palestine;United Kingdom"), "rule": free(90)},
+  {"passports": L("Russia"), "rule": free(90, "Up to 90 days within any 180 days")},
+  {"passports": minus(EU27, "Cyprus") + L("Andorra;Argentina;Australia;Brazil;Canada;Chile;Colombia;Costa Rica;Ecuador;El Salvador;Iceland;Israel;Japan;"
+        "Liechtenstein;Monaco;New Zealand;Norway;Panama;Paraguay;Peru;Philippines;South Africa;South Korea;Suriname;Switzerland;Turkey;United Arab Emirates;"
+        "United States;Uruguay;Vatican;Venezuela"), "rule": free(90, "Up to 90 days within a year")},
+  {"passports": L("Afghanistan;Angola;Bhutan;Cambodia;Chad;Republic of the Congo;DR Congo;Indonesia;Iraq;Laos;Libya;Nigeria;North Korea;Pakistan;Rwanda;"
+                  "Somalia;Sudan;Syria;Timor-Leste;Yemen"),
+   "rule": visa("Bolivia visa with special authorization (Group 3)", "Apply at a Bolivian embassy or consulate; further authorization is needed")},
+ ],
+ default=visa("Bolivia visa (Group 2)", "Apply online, then complete at a Bolivian embassy or consulate before travel"))
+
+# ---------------- Peru (secondary: Wikipedia, Visa policy of Peru; the MRE table is a PDF the fetch tools couldn't download)
+wiki("PE", "Visa_policy_of_Peru",
+ "El Salvador, Mexico and Qatar visit visa-free for 183 days a year; the EU, UK, US, Canada, Australia, Japan, South Korea, Russia, most of Latin America and the Pacific up to 90 days (extendable to 180 for some); the Dominican Republic 60 days. Chinese and Indian citizens are exempt with a Schengen, Australian, Canadian, UK or US visa or residence. Others need a visa.",
+ [
+  {"passports": L("El Salvador;Mexico;Qatar"), "rule": free(183, "Up to 183 days within any 365 days")},
+  {"passports": L(EU27 + ";Andorra;Antigua and Barbuda;Argentina;Australia;Bahamas;Barbados;Belarus;Belize;Bolivia;Brazil;Brunei;Canada;Chile;Colombia;Costa Rica;"
+                  "Dominica;Ecuador;Fiji;Georgia;Grenada;Guatemala;Guyana;Honduras;Hong Kong;Iceland;Indonesia;Israel;Jamaica;Japan;Kiribati;Liechtenstein;Malaysia;"
+                  "Marshall Islands;Micronesia;Moldova;Monaco;Mongolia;Montenegro;Nauru;New Zealand;North Macedonia;Norway;Palau;Panama;Papua New Guinea;Paraguay;"
+                  "Philippines;Russia;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;Samoa;San Marino;Serbia;Singapore;Solomon Islands;"
+                  "South Africa;South Korea;Suriname;Switzerland;Taiwan;Thailand;Tonga;Trinidad and Tobago;Turkey;Tuvalu;Ukraine;United Arab Emirates;"
+                  "United Kingdom;United States;Uruguay;Vanuatu;Vatican"),
+   "rule": free(90, "Up to 90 days (for some nationalities extendable to 180 days within a year)")},
+  {"passports": L("Dominican Republic"), "rule": free(60, "Up to 60 days within any 365 days")},
+  {"passports": L("China;India"), "rule": visa("Peru visa", "Apply at a Peruvian consulate",
+        notes="Visa-free for up to 180 days in a year if you hold a visa or residence permit from a Schengen state, Australia, Canada, the UK or the US, valid 6+ months.")},
+  {"passports": L("Morocco"), "rule": visa("Peru visa", "Apply at a Peruvian consulate",
+        notes="Visa-free for up to 183 days in a year if you hold a valid Schengen or US visa (6+ months left).")},
+ ],
+ default=visa("Peru visa", "Apply at a Peruvian consulate before travel"))
+
+# ---------------- Paraguay (secondary: Wikipedia, Visa policy of Paraguay; the official page didn't load)
+wiki("PY", "Visa_policy_of_Paraguay",
+ "The EU, UK, US, Canada, Australia, Japan, Russia, Taiwan and most of Latin America visit visa-free for 90 days; the Dominican Republic 60; Malaysia, the Philippines, Singapore and South Korea 30. Indonesia, Oman, Qatar and Vietnam get a 30-day visa on arrival, Thailand 15 days. Others apply online and complete the visa at a Paraguayan consulate.",
+ [
+  {"passports": L(EU27 + ";Andorra;Argentina;Australia;Bahamas;Bolivia;Brazil;Canada;Chile;Colombia;Costa Rica;Ecuador;El Salvador;Georgia;Guatemala;Honduras;"
+                  "Iceland;Israel;Japan;Liechtenstein;Mexico;Monaco;Mongolia;New Zealand;Nicaragua;Norway;Panama;Peru;Russia;Saint Kitts and Nevis;South Africa;"
+                  "Switzerland;Taiwan;Turkey;Trinidad and Tobago;Ukraine;United Arab Emirates;United Kingdom;United States;Uruguay"), "rule": free(90)},
+  {"passports": L("Dominican Republic"), "rule": free(60)},
+  {"passports": L("Malaysia;Philippines;Singapore;South Korea"), "rule": free(30)},
+  {"passports": L("Indonesia;Oman;Qatar;Vietnam"), "rule": {"status": "visa_on_arrival", "max_stay_days": 30, "stay_rule": "30 days", "authorization": {"name": "Paraguay visa on arrival"}}},
+  {"passports": L("Thailand"), "rule": {"status": "visa_on_arrival", "max_stay_days": 15, "stay_rule": "15 days", "authorization": {"name": "Paraguay visa on arrival"}}},
+ ],
+ default=visa("Paraguay visa", "Apply online, then complete the process at a Paraguayan embassy or consulate"))
+
+# ---------------- Guatemala (secondary: Wikipedia, Visa policy of Guatemala; igm.gob.gt shows a Cloudflare bot check)
+CA4 = "Under the CA-4 agreement a visa from Guatemala, El Salvador, Honduras or Nicaragua is valid for all four; the allowed stay counts across the whole area."
+wiki("GT", "Visa_policy_of_Guatemala",
+ "The EU, UK, US, Canada, Australia, Japan, South Korea, Russia, the Gulf states and most of the Americas visit visa-free for 90 days (extendable by 90). Others need a visa, unless they hold a valid Canadian, Mexican, Schengen or US visa or a US green card.",
+ [
+  {"passports": L(EU27 + ";Andorra;Antigua and Barbuda;Argentina;Australia;Bahamas;Bahrain;Barbados;Belize;Brazil;Brunei;Canada;Chile;Colombia;Costa Rica;El Salvador;"
+                  "Fiji;Honduras;Iceland;Israel;Japan;Kuwait;Liechtenstein;Madagascar;Malaysia;Marshall Islands;Mexico;Monaco;New Zealand;Nicaragua;North Macedonia;"
+                  "Norway;Panama;Paraguay;Peru;Qatar;Russia;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;San Marino;Sao Tome and Principe;"
+                  "Saudi Arabia;Singapore;Solomon Islands;South Africa;South Korea;Switzerland;Taiwan;Trinidad and Tobago;Turkey;Tuvalu;Ukraine;United Arab Emirates;"
+                  "United Kingdom;United States;Uruguay;Vanuatu;Vatican"),
+   "rule": free(90, "Up to 90 days, extendable by 90", notes=CA4)},
+ ],
+ default=visa("Guatemala visa", "Apply at a Guatemalan consulate (some nationalities need a visa authorized by the migration institute)",
+              notes="Visa-free for up to 90 days if you hold a valid Canadian, Mexican, Schengen or US visa, or a US permanent residence card. " + CA4))
+
+# ---------------- Honduras (secondary: Wikipedia, Visa policy of Honduras)
+wiki("HN", "Visa_policy_of_Honduras",
+ "The EU, UK (again since 31 Oct 2026), US, Canada, Australia, Japan, South Korea, Russia, the Gulf states and most of the Americas visit visa-free for 90 days (extendable by 30); Taiwan 3 months; the Dominican Republic 60 days. Others need a visa unless they hold a valid Canadian, Schengen or US visa.",
+ [
+  {"passports": L(EU27 + ";Andorra;Antigua and Barbuda;Argentina;Australia;Bahamas;Bahrain;Barbados;Belize;Bolivia;Brazil;Brunei;Canada;Chile;Colombia;Costa Rica;"
+                  "El Salvador;Guatemala;Iceland;Israel;Japan;Kuwait;Liechtenstein;Madagascar;Malaysia;Marshall Islands;Mexico;Monaco;New Zealand;Nicaragua;"
+                  "North Macedonia;Norway;Panama;Paraguay;Peru;Qatar;Russia;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;San Marino;"
+                  "Sao Tome and Principe;Saudi Arabia;Singapore;Solomon Islands;South Africa;South Korea;Switzerland;Trinidad and Tobago;Turkey;Tuvalu;Ukraine;"
+                  "United Arab Emirates;United Kingdom;United States;Uruguay;Vanuatu;Vatican"),
+   "rule": free(90, "Up to 90 days, extendable by 30", notes=CA4)},
+  {"passports": L("Taiwan"), "rule": free(90, "Up to 3 months", notes=CA4)},
+  {"passports": L("Dominican Republic"), "rule": free(60, notes=CA4)},
+ ],
+ default=visa("Honduras visa", "Apply at a Honduran consulate", notes="Visa-free for up to 90 days if you hold a valid Canadian, Schengen or US visa. " + CA4))
+
+# ---------------- El Salvador (secondary: Wikipedia, Visa policy of El Salvador)
+SV_NO_SUB = L("Afghanistan;Algeria;Angola;Armenia;Bangladesh;Bosnia and Herzegovina;Botswana;Cameroon;Republic of the Congo;DR Congo;Eritrea;Ethiopia;Ghana;Haiti;"
+              "Indonesia;Iran;Iraq;Jordan;Kenya;Laos;Lebanon;Liberia;Libya;Mali;Mongolia;Mozambique;Nepal;Nigeria;North Korea;Oman;Pakistan;Palestine;Sierra Leone;"
+              "Somalia;Sri Lanka;Sudan;Syria;Taiwan;Timor-Leste;Vietnam;Yemen")
+SV_FREE_C = ["Proof of sufficient funds", "Documents for the next destination"]
+SV_PERMIT = visa("El Salvador visa (Special Entry Permit)", "Apply at a Salvadoran consulate")
+wiki("SV", "Visa_policy_of_El_Salvador",
+ "The EU, UK, US, Canada, Australia, Japan, South Korea, Russia, the Gulf states and most of the Americas visit visa-free for up to 180 days (Bolivia 90). Others need a visa, but most can enter visa-free for 180 days with a valid Canadian, Schengen or US visa; that doesn't apply to about 40 nationalities including Taiwan, Vietnam, Pakistan and Nigeria.",
+ [
+  {"passports": L(EU27 + ";Albania;Andorra;Antigua and Barbuda;Argentina;Australia;Bahamas;Bahrain;Barbados;Belize;Brazil;Brunei;Canada;Chile;Colombia;Costa Rica;"
+                  "Dominican Republic;Ecuador;Fiji;Guatemala;Honduras;Iceland;Israel;Japan;Kuwait;Liechtenstein;Madagascar;Malaysia;Marshall Islands;Mexico;Monaco;"
+                  "New Zealand;Nicaragua;North Macedonia;Norway;Panama;Paraguay;Peru;Qatar;Russia;Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;"
+                  "San Marino;Sao Tome and Principe;Saudi Arabia;Singapore;Solomon Islands;South Africa;South Korea;Switzerland;Trinidad and Tobago;Turkey;Tuvalu;"
+                  "Ukraine;United Arab Emirates;United Kingdom;United States;Uruguay;Vanuatu;Vatican"),
+   "rule": free(180, conditions=SV_FREE_C, notes=CA4)},
+  {"passports": L("Bolivia"), "rule": free(90, conditions=SV_FREE_C, notes=CA4)},
+  {"passports": SV_NO_SUB, "rule": SV_PERMIT | {"notes": "A Canadian, Schengen or US visa does not exempt this nationality. " + CA4}},
+ ],
+ default=SV_PERMIT | {"notes": "Visa-free for up to 180 days if you hold a valid Canadian, Schengen or US visa. " + CA4})
+
+# ---------------- Nicaragua (secondary: Wikipedia, Visa policy of Nicaragua; changes of 16 Feb 2026 and Oct 2026 included)
+NI_CARD = "Buy a tourist card (US$10) on arrival (not needed for Salvadoran, Guatemalan or Honduran citizens)."
+wiki("NI", "Visa_policy_of_Nicaragua",
+ "The EU, UK, US, Canada, Australia, Japan, South Korea, the Gulf states and much of Latin America visit visa-free for 90 days with a US$10 tourist card (Russia 90 in 180; Belarus 90 a year; Hong Kong 30; Kazakhstan 30 in 180). Since February 2026 many others, including Mexico, Taiwan, Ukraine, Iceland and much of the Caribbean, need an e-Visa, like every other nationality.",
+ [
+  {"passports": L(EU27 + ";Albania;Algeria;Angola;Argentina;Australia;Bahrain;Belize;Bolivia;Brazil;Brunei;Canada;Chile;Costa Rica;Dominica;Dominican Republic;"
+                  "Ecuador;El Salvador;Guatemala;Honduras;Israel;Japan;Kuwait;Malaysia;Moldova;Norway;Palestine;Panama;Paraguay;Philippines;Qatar;Saudi Arabia;"
+                  "Singapore;Solomon Islands;South Africa;South Korea;Switzerland;Turkey;United Kingdom;United States;Uruguay;Vatican"),
+   "rule": free(90, "Up to 90 days, extendable (US$2 a day)", conditions=["Proof of funds", "Documents for the next destination"], notes=NI_CARD)},
+  {"passports": L("Russia"), "rule": free(90, "Up to 90 days within any 180 days", notes=NI_CARD)},
+  {"passports": L("Belarus"), "rule": free(90, "Up to 90 days within a calendar year", notes=NI_CARD)},
+  {"passports": L("Hong Kong"), "rule": free(30, notes=NI_CARD)},
+  {"passports": L("Kazakhstan"), "rule": free(30, "Up to 30 days within any 180 days", notes=NI_CARD)},
+ ],
+ default={"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the e-Visa",
+          "authorization": {"name": "Nicaragua e-Visa", "notes": "Online portal launched in March 2026."}})
+
+# ---------------- Venezuela (secondary: Wikipedia, Visa policy of Venezuela). Ecuador is listed visa-free but also as having
+# resumed visas in 2019, so it keeps the dataset value.
+VE_N = "Visa-free entry applies only when arriving by air; extendable by 90 days."
+wiki("VE", "Visa_policy_of_Venezuela",
+ "The EU, UK, Australia, Japan, South Korea, Russia, Brazil, Colombia, Mexico and about 40 others visit visa-free for 90 days when arriving by air; Panama again since 27 November 2026. US, Canadian, Chilean, Peruvian and other citizens need an e-Visa, like everyone else (Taiwanese citizens can't use it).",
+ [
+  {"passports": L(EU27 + ";Andorra;Antigua and Barbuda;Argentina;Australia;Barbados;Belarus;Belize;Bolivia;Brazil;Colombia;Costa Rica;Dominica;Grenada;Hong Kong;"
+                  "Iceland;Indonesia;Iran;Jamaica;Japan;Liechtenstein;Malaysia;Maldives;Mexico;Monaco;Nicaragua;New Zealand;Norway;Oman;Palestine;Qatar;"
+                  "Saint Kitts and Nevis;Saint Lucia;Saint Vincent and the Grenadines;San Marino;Serbia;South Africa;South Korea;Sri Lanka;Switzerland;"
+                  "Trinidad and Tobago;Turkey;United Kingdom;Uruguay"), "rule": free(90, notes=VE_N)},
+  {"passports": L("Russia"), "rule": free(90, "Up to 90 days within any 180 days", notes=VE_N)},
+  {"passports": L("Panama"), "rule": free(None, "No visa needed since 27 Nov 2026; stay not yet published")},
+  {"passports": L("Taiwan"), "rule": visa("Venezuela visa", "Apply at a Venezuelan consulate (the e-Visa isn't available to Taiwanese passports)")},
+ ],
+ default={"status": "evisa", "max_stay_days": None, "stay_rule": "As granted on the e-Visa", "authorization": {"name": "Venezuela e-Visa"}},
+ keep_dataset=L("Ecuador"))
+
 
 if __name__ == "__main__":
     print("written:", " ".join(WRITTEN), "| names skipped (not passports in the dataset):", sorted(SKIPPED))

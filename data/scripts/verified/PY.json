@@ -1,0 +1,146 @@
+{
+ "destination": "PY",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Paraguay (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Paraguay",
+ "summary": "The EU, UK, US, Canada, Australia, Japan, Russia, Taiwan and most of Latin America visit visa-free for 90 days; the Dominican Republic 60; Malaysia, the Philippines, Singapore and South Korea 30. Indonesia, Oman, Qatar and Vietnam get a 30-day visa on arrival, Thailand 15 days. Others apply online and complete the visa at a Paraguayan consulate.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Paraguay visa",
+   "where": "Apply online, then complete the process at a Paraguayan embassy or consulate"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AD",
+    "AR",
+    "AU",
+    "BS",
+    "BO",
+    "BR",
+    "CA",
+    "CL",
+    "CO",
+    "CR",
+    "EC",
+    "SV",
+    "GE",
+    "GT",
+    "HN",
+    "IS",
+    "IL",
+    "JP",
+    "LI",
+    "MX",
+    "MC",
+    "MN",
+    "NZ",
+    "NI",
+    "NO",
+    "PA",
+    "PE",
+    "RU",
+    "KN",
+    "ZA",
+    "CH",
+    "TW",
+    "TR",
+    "TT",
+    "UA",
+    "AE",
+    "GB",
+    "US",
+    "UY"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "DO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days"
+   }
+  },
+  {
+   "passports": [
+    "MY",
+    "PH",
+    "SG",
+    "KR"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 30,
+    "stay_rule": "Up to 30 days"
+   }
+  },
+  {
+   "passports": [
+    "ID",
+    "OM",
+    "QA",
+    "VN"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 30,
+    "stay_rule": "30 days",
+    "authorization": {
+     "name": "Paraguay visa on arrival"
+    }
+   }
+  },
+  {
+   "passports": [
+    "TH"
+   ],
+   "rule": {
+    "status": "visa_on_arrival",
+    "max_stay_days": 15,
+    "stay_rule": "15 days",
+    "authorization": {
+     "name": "Paraguay visa on arrival"
+    }
+   }
+  }
+ ]
+}

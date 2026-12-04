@@ -1,0 +1,150 @@
+{
+ "destination": "BO",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Bolivia (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Bolivia",
+ "summary": "Group 1 countries need no visa: Mexico 180 days; the EU (except Cyprus), US, Canada, Australia, Japan, South Korea, most of South America and others 90 days a year (the US, Israel, South Korea, the UAE, South Africa, Bulgaria, Malta and Romania since 1 Dec 2025). Group 3 (Afghanistan, Nigeria, Pakistan, Indonesia and others) need a visa with special authorization. Everyone else (Group 2) needs a visa from a Bolivian consulate.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Bolivia visa (Group 2)",
+   "where": "Apply online, then complete at a Bolivian embassy or consulate before travel"
+  }
+ },
+ "groups": [
+  {
+   "passports": [
+    "MX"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 180,
+    "stay_rule": "Up to 180 days"
+   }
+  },
+  {
+   "passports": [
+    "DO",
+    "HN",
+    "PS",
+    "GB"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days"
+   }
+  },
+  {
+   "passports": [
+    "RU"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within any 180 days"
+   }
+  },
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AD",
+    "AR",
+    "AU",
+    "BR",
+    "CA",
+    "CL",
+    "CO",
+    "CR",
+    "EC",
+    "SV",
+    "IS",
+    "IL",
+    "JP",
+    "LI",
+    "MC",
+    "NZ",
+    "NO",
+    "PA",
+    "PY",
+    "PE",
+    "PH",
+    "ZA",
+    "KR",
+    "SR",
+    "CH",
+    "TR",
+    "AE",
+    "US",
+    "UY",
+    "VA",
+    "VE"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days within a year"
+   }
+  },
+  {
+   "passports": [
+    "AF",
+    "AO",
+    "BT",
+    "KH",
+    "TD",
+    "CG",
+    "CD",
+    "ID",
+    "IQ",
+    "LA",
+    "LY",
+    "NG",
+    "KP",
+    "PK",
+    "RW",
+    "SO",
+    "SD",
+    "SY",
+    "TL",
+    "YE"
+   ],
+   "rule": {
+    "status": "visa_required",
+    "stay_rule": "As granted on the visa",
+    "authorization": {
+     "name": "Bolivia visa with special authorization (Group 3)",
+     "where": "Apply at a Bolivian embassy or consulate; further authorization is needed"
+    }
+   }
+  }
+ ]
+}

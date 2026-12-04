@@ -1,0 +1,136 @@
+{
+ "destination": "HN",
+ "last_checked": "2026-12-01",
+ "next_check_due": "2027-03-01",
+ "secondary": true,
+ "source_name": "Wikipedia — Visa policy of Honduras (secondary source; the official pages couldn't be read)",
+ "source_url": "https://en.wikipedia.org/wiki/Visa_policy_of_Honduras",
+ "summary": "The EU, UK (again since 31 Oct 2026), US, Canada, Australia, Japan, South Korea, Russia, the Gulf states and most of the Americas visit visa-free for 90 days (extendable by 30); Taiwan 3 months; the Dominican Republic 60 days. Others need a visa unless they hold a valid Canadian, Schengen or US visa.",
+ "default": {
+  "status": "visa_required",
+  "stay_rule": "As granted on the visa",
+  "authorization": {
+   "name": "Honduras visa",
+   "where": "Apply at a Honduran consulate"
+  },
+  "notes": "Visa-free for up to 90 days if you hold a valid Canadian, Schengen or US visa. Under the CA-4 agreement a visa from Guatemala, El Salvador, Honduras or Nicaragua is valid for all four; the allowed stay counts across the whole area."
+ },
+ "groups": [
+  {
+   "passports": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "AD",
+    "AG",
+    "AR",
+    "AU",
+    "BS",
+    "BH",
+    "BB",
+    "BZ",
+    "BO",
+    "BR",
+    "BN",
+    "CA",
+    "CL",
+    "CO",
+    "CR",
+    "SV",
+    "GT",
+    "IS",
+    "IL",
+    "JP",
+    "KW",
+    "LI",
+    "MG",
+    "MY",
+    "MH",
+    "MX",
+    "MC",
+    "NZ",
+    "NI",
+    "MK",
+    "NO",
+    "PA",
+    "PY",
+    "PE",
+    "QA",
+    "RU",
+    "KN",
+    "LC",
+    "VC",
+    "SM",
+    "ST",
+    "SA",
+    "SG",
+    "SB",
+    "ZA",
+    "KR",
+    "CH",
+    "TT",
+    "TR",
+    "TV",
+    "UA",
+    "AE",
+    "GB",
+    "US",
+    "UY",
+    "VU",
+    "VA"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 90 days, extendable by 30",
+    "notes": "Under the CA-4 agreement a visa from Guatemala, El Salvador, Honduras or Nicaragua is valid for all four; the allowed stay counts across the whole area."
+   }
+  },
+  {
+   "passports": [
+    "TW"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 90,
+    "stay_rule": "Up to 3 months",
+    "notes": "Under the CA-4 agreement a visa from Guatemala, El Salvador, Honduras or Nicaragua is valid for all four; the allowed stay counts across the whole area."
+   }
+  },
+  {
+   "passports": [
+    "DO"
+   ],
+   "rule": {
+    "status": "visa_free",
+    "max_stay_days": 60,
+    "stay_rule": "Up to 60 days",
+    "notes": "Under the CA-4 agreement a visa from Guatemala, El Salvador, Honduras or Nicaragua is valid for all four; the allowed stay counts across the whole area."
+   }
+  }
+ ]
+}
