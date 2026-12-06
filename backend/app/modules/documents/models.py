@@ -21,3 +21,5 @@ class TripDocument(Base, IdMixin):
     size: Mapped[int] = mapped_column(Integer)
     storage_key: Mapped[str] = mapped_column(String(200))
     created_at: Mapped[datetime] = mapped_column(default=utcnow)
+    # when the owner was told the trip's documents will be deleted after the trip
+    reminded_at: Mapped[datetime | None] = mapped_column(default=None)
