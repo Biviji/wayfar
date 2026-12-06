@@ -6,6 +6,8 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.core.storage import UnknownKeyError
+
 
 class ApiError(Exception):
     def __init__(
@@ -59,6 +61,12 @@ def install_error_handlers(app: FastAPI) -> None:
         n = len(errors)
         detail = f"Fix {n} thing{'s' if n != 1 else ''} below to continue."
         return JSONResponse(_body(422, "validation_error", detail, errors), status_code=422)
+
+    @app.exception_handler(UnknownKeyError)
+    async def _unknown_key(_: Request, exc: UnknownKeyError) -> JSONResponse:
+        # logged by storage (and so reported); the traveller just can't open this file for now
+        detail = "This file can't be opened right now. Try again later."
+        return JSONResponse(_body(503, "file_unavailable", detail, None), status_code=503)
 
 
 def problem_response(status: int, code: str, detail: str) -> JSONResponse:

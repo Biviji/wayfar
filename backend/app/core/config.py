@@ -60,6 +60,9 @@ class Settings(BaseSettings):
     # AES-256 key for files at rest (base64, 32 bytes): required in production; on a dev machine
     # a key is made once and kept in UPLOAD_DIR/.key
     upload_key: str | None = None
+    # previous upload keys (base64, comma-separated), read only: set while changing UPLOAD_KEY,
+    # until scripts/rotate_upload_key.py has re-encrypted every file (deploy/README.md)
+    upload_keys_old: str | None = None
     # ClamAV (clamd) that scans every upload: required in production (uploads fail closed)
     clamav_host: str | None = None
     clamav_port: int = 3310

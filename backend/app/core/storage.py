@@ -3,8 +3,11 @@
 - Keys are made here, never from a file's name: `users/<owner>/trips/<trip>/<kind>/<random>.<ext>`
   (so a trip's or an account's files can be removed together), and a key can't point outside
   the storage folder.
-- Files are encrypted at rest with AES-256-GCM; the key is bound to the file (as associated
-  data), so an encrypted file can't be swapped for another one.
+- Files are encrypted at rest with AES-256-GCM; the storage key is bound to the file (as
+  associated data), so an encrypted file can't be swapped for another one.
+- Each file names the encryption key it was made with (a short key id), so UPLOAD_KEY can be
+  changed: the previous keys go in UPLOAD_KEYS_OLD (read only) until
+  `scripts/rotate_upload_key.py` has re-encrypted every file with the new one.
 - Files are served only through the API, after the module has checked who is asking (see
   `file_response` for the headers).
 
@@ -15,15 +18,19 @@ AWS S3), which production uses so files survive redeploys and can be backed up.
 """
 
 import base64
+import hashlib
+import logging
 import os
 import secrets
 import shutil
 from abc import ABC, abstractmethod
+from collections.abc import Sequence
 from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING
 from urllib.parse import quote
 
+from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from fastapi.responses import Response
 
@@ -39,7 +46,22 @@ CONTENT_TYPES = {
     "png": "image/png",
     "webp": "image/webp",  # older journal photos only; new uploads are JPEG or PNG
 }
-MAGIC = b"WFE1"  # an encrypted file starts with this, then a 12-byte nonce
+# an encrypted file starts with one of these:
+MAGIC = b"WFE2"  # then the 8-byte id of its encryption key, then a 12-byte nonce
+MAGIC_V1 = b"WFE1"  # older files: no key id, just the 12-byte nonce
+KEY_ID_BYTES = 8
+
+log = logging.getLogger("wayfar.storage")
+
+
+class UnknownKeyError(Exception):
+    """A stored file was encrypted with a key that isn't configured (UPLOAD_KEY or
+    UPLOAD_KEYS_OLD): the key was changed without keeping the previous one."""
+
+
+def key_id(key: bytes) -> bytes:
+    """A short, non-secret name for an encryption key (stored in front of each file)."""
+    return hashlib.sha256(b"wayfar-upload-key:" + key).digest()[:KEY_ID_BYTES]
 
 
 def folder(owner_id: str, trip_id: str, kind: str) -> str:
@@ -59,8 +81,13 @@ def user_folder(owner_id: str) -> str:
 class Storage(ABC):
     """Files by key, encrypted before they leave the app. Subclasses only keep the bytes."""
 
-    def __init__(self, key: bytes) -> None:
+    def __init__(self, key: bytes, old_keys: Sequence[bytes] = ()) -> None:
+        self._id = key_id(key)
         self._aes = AESGCM(key)
+        # every key that can still read files, by id: the current one first
+        self._ring = {self._id: self._aes}
+        for old in old_keys:
+            self._ring.setdefault(key_id(old), AESGCM(old))
 
     @staticmethod
     def _check(key: str) -> str:
@@ -72,19 +99,49 @@ class Storage(ABC):
 
     def save(self, where: str, data: bytes, kind: str) -> str:
         key = self._check(f"{where}/{secrets.token_hex(16)}.{kind}")
-        nonce = os.urandom(12)
-        self._put(key, MAGIC + nonce + self._aes.encrypt(nonce, data, key.encode()))
+        self._put(key, self._seal(key, data))
         return key
+
+    def _seal(self, key: str, data: bytes) -> bytes:
+        nonce = os.urandom(12)
+        return MAGIC + self._id + nonce + self._aes.encrypt(nonce, data, key.encode())
+
+    def _open(self, key: str, raw: bytes) -> bytes:
+        if raw.startswith(MAGIC):
+            kid = raw[4 : 4 + KEY_ID_BYTES]
+            aes = self._ring.get(kid)
+            if aes is None:
+                log.error("stored file %s needs an encryption key that isn't configured", key)
+                raise UnknownKeyError(key)
+            nonce, body = raw[4 + KEY_ID_BYTES : 16 + KEY_ID_BYTES], raw[16 + KEY_ID_BYTES :]
+            return aes.decrypt(nonce, body, key.encode())
+        if raw.startswith(MAGIC_V1):
+            # no key id: try each key, the current one first
+            nonce, body = raw[4:16], raw[16:]
+            for aes in self._ring.values():
+                try:
+                    return aes.decrypt(nonce, body, key.encode())
+                except InvalidTag:
+                    continue
+            log.error("stored file %s needs an encryption key that isn't configured", key)
+            raise UnknownKeyError(key)
+        return raw  # kept before encryption was added
 
     def read(self, key: str) -> bytes | None:
         """The file's bytes, or None if it's gone."""
         raw = self._get(self._check(key))
         if raw is None:
             return None
-        if not raw.startswith(MAGIC):
-            return raw  # kept before encryption was added
-        nonce, body = raw[4:16], raw[16:]
-        return self._aes.decrypt(nonce, body, key.encode())
+        return self._open(key, raw)
+
+    def reencrypt(self, key: str) -> bool:
+        """Encrypts a stored file again with the current key, if it isn't already (key
+        rotation). True if it was rewritten; False if it was current or is gone."""
+        raw = self._get(self._check(key))
+        if raw is None or raw.startswith(MAGIC + self._id):
+            return False
+        self._put(key, self._seal(key, self._open(key, raw)))
+        return True
 
     def delete(self, key: str) -> None:
         self._delete(self._check(key))
@@ -109,8 +166,10 @@ class Storage(ABC):
 class LocalStorage(Storage):
     """Files in a folder on this machine (development and tests)."""
 
-    def __init__(self, root: Path, key: bytes | None = None) -> None:
-        super().__init__(key or _dev_key(root))
+    def __init__(
+        self, root: Path, key: bytes | None = None, old_keys: Sequence[bytes] = ()
+    ) -> None:
+        super().__init__(key or _dev_key(root), old_keys)
         self.root = root
 
     def _path(self, key: str) -> Path:
@@ -140,8 +199,10 @@ class LocalStorage(Storage):
 class S3Storage(Storage):
     """Files in a private bucket of an S3-compatible store (production)."""
 
-    def __init__(self, client: "S3Client", bucket: str, key: bytes) -> None:
-        super().__init__(key)
+    def __init__(
+        self, client: "S3Client", bucket: str, key: bytes, old_keys: Sequence[bytes] = ()
+    ) -> None:
+        super().__init__(key, old_keys)
         self.client = client
         self.bucket = bucket
 
@@ -202,19 +263,34 @@ def _s3(settings: Settings) -> S3Storage:
         # path-style addresses work with MinIO and R2 as well as AWS
         config=Config(s3={"addressing_style": "path"}, retries={"mode": "standard"}),
     )
-    return S3Storage(client, settings.s3_bucket, base64.b64decode(settings.upload_key))
+    return S3Storage(
+        client,
+        settings.s3_bucket,
+        base64.b64decode(settings.upload_key),
+        old_keys(settings.upload_keys_old),
+    )
+
+
+def old_keys(value: str | None) -> list[bytes]:
+    """UPLOAD_KEYS_OLD: previous keys, base64, separated by commas."""
+    return [base64.b64decode(k.strip()) for k in (value or "").split(",") if k.strip()]
 
 
 @lru_cache(maxsize=1)
-def _storage(backend: str, root: str, key: str | None) -> Storage:
+def _storage(backend: str, root: str, key: str | None, old: str | None) -> Storage:
     if backend == "s3":
         return _s3(get_settings())
-    return LocalStorage(Path(root), base64.b64decode(key) if key else None)
+    return LocalStorage(Path(root), base64.b64decode(key) if key else None, old_keys(old))
 
 
 def get_storage() -> Storage:
     settings = get_settings()
-    return _storage(settings.storage_backend, str(settings.upload_dir), settings.upload_key)
+    return _storage(
+        settings.storage_backend,
+        str(settings.upload_dir),
+        settings.upload_key,
+        settings.upload_keys_old,
+    )
 
 
 def file_response(
