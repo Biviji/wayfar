@@ -126,6 +126,24 @@ aws s3api put-bucket-lifecycle-configuration --bucket "$S3_BUCKET" --lifecycle-c
 If your provider has no versioning (check Cloudflare R2's current docs), copy the bucket every
 night to a second one instead, e.g. with `rclone sync --backup-dir`.
 
+**The upload key.** Without `UPLOAD_KEY`, every stored file (documents, journal photos, covers,
+profile photos) is unreadable, backups included. Keep it in two places that don't depend on
+this server: your password manager, and a printed or offline copy. Never put it next to the
+backups it unlocks (not in the backup bucket, not in the database dump). Each stored file names
+the key it was made with, so a missing or wrong key shows up in the logs as
+`needs an encryption key that isn't configured`, and travellers see "can't be opened right now".
+
+Change the key when it may have leaked, when someone who knew it leaves, or once a year:
+
+1. Make a new key (the command in `.env.example`) and save it in the password manager.
+2. `.env`: put the new key in `UPLOAD_KEY` and the old one in `UPLOAD_KEYS_OLD`
+   (several old keys: separate them with commas). `docker compose up -d`. Nothing stops
+   working: old files are read with the old key, new files use the new one.
+3. `docker compose exec api python -m scripts.rotate_upload_key` re-encrypts every file with the
+   new key. Safe to stop and run again; it ends with `0 left` when it's done.
+4. Remove `UPLOAD_KEYS_OLD` from `.env` and `docker compose up -d` again. Keep the old key in
+   the password manager until the bucket's old versions (30 days) and older backups are gone.
+
 ## Monitoring
 
 **Error reports (Sentry).** Without a DSN nothing is sent. To turn them on:
