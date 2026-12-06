@@ -74,4 +74,4 @@ def document_file(
     audit(
         "document.download" if download else "document.view", user.id, trip=trip_id, document=doc_id
     )
-    return file_response(data, kind, filename=name, download=download)
+    return file_response(data, kind, filename=name, download=download, sensitive=True)

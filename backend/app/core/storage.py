@@ -218,13 +218,21 @@ def get_storage() -> Storage:
 
 
 def file_response(
-    data: bytes, kind: str, *, filename: str | None = None, download: bool = False
+    data: bytes,
+    kind: str,
+    *,
+    filename: str | None = None,
+    download: bool = False,
+    sensitive: bool = False,
 ) -> Response:
     """A stored file, served so the browser treats it as exactly that file and nothing else:
     its real type (no sniffing), no scripts (images get a sandboxing CSP), never cached by a
-    shared proxy, readable only by this site, and the name made safe for the header."""
+    shared proxy, readable only by this site, and the name made safe for the header.
+
+    `sensitive` files (trip documents: passports, visas, tickets) are never stored by the
+    browser either, so nothing is left in its cache after logging out on a shared computer."""
     headers = {
-        "Cache-Control": "private, max-age=3600",
+        "Cache-Control": "no-store" if sensitive else "private, max-age=3600",
         "X-Content-Type-Options": "nosniff",
         "Cross-Origin-Resource-Policy": "same-origin",
         "Referrer-Policy": "no-referrer",
