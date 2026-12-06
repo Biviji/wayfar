@@ -103,6 +103,11 @@ class Settings(BaseSettings):
         """False only in a demo without an email provider: then nothing is queued."""
         return not (self.demo_mode and not self.smtp_host)
 
+    @property
+    def cookies_secure(self) -> bool:
+        """Cookies only over HTTPS: always in production, whatever SECURE_COOKIES says."""
+        return self.secure_cookies or self.env == "prod"
+
 
 @lru_cache
 def get_settings() -> Settings:
