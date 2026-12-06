@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TripDocument } from "../api/documents";
-import { checkFile, fileSize, groupDocuments } from "./documents";
+import { checkFile, deletionDay, documentsExpired, fileSize, groupDocuments } from "./documents";
 
 const doc = (over: Partial<TripDocument>): TripDocument =>
   ({
@@ -44,5 +44,19 @@ describe("documents", () => {
     expect(checkFile(big)).toMatch(/20 MB/);
     expect(fileSize(2.4 * 1024 * 1024)).toBe("2.4 MB");
     expect(fileSize(300)).toBe("1 KB");
+  });
+});
+
+describe("documents after the trip", () => {
+  it("are deleted the day after the end date", () => {
+    expect(deletionDay("2026-12-09")).toBe("2026-12-10");
+    expect(deletionDay("2026-12-31")).toBe("2027-01-01");
+    expect(deletionDay(null)).toBeNull();
+  });
+
+  it("stay through the last day of the trip", () => {
+    expect(documentsExpired("2026-12-09", "2026-12-09")).toBe(false);
+    expect(documentsExpired("2026-12-09", "2026-12-10")).toBe(true);
+    expect(documentsExpired(null, "2030-01-01")).toBe(false);
   });
 });
