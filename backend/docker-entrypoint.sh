@@ -12,7 +12,8 @@ alembic upgrade head
 python -m app.modules.visa.importer
 # a live demo (deploy/DEMO.md): the demo accounts are made afresh on every start
 case "${DEMO_MODE:-}" in
-  1 | true | True | TRUE) python -m scripts.seed_demo ;;
+  # no worker runs in the demo: the hourly clean-up (finished trips' documents too) runs here
+  1 | true | True | TRUE) python -m scripts.seed_demo && python -c "from app.worker import housekeeping; housekeeping()" ;;
 esac
 
 # behind the reverse proxy: trust its X-Forwarded-* headers (https, client address)
