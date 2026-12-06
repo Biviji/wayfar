@@ -241,6 +241,16 @@ export const HELP_ARTICLES: HelpArticle[] = [
     keywords: ["private", "secure", "encrypted", "passport", "safety", "security"],
   },
   {
+    id: "documents-after-trip",
+    topic: "documents",
+    question: "What happens to my documents after the trip?",
+    body: [
+      "They're deleted the day after the trip's end date, so your passport scans and tickets aren't kept longer than needed. Two days before the trip ends, we email you a link to download anything you want to keep.",
+      "The plan, bookings and journal stay. A finished trip opens on its journal, and it can't take new documents. Trips without dates keep their documents until you delete them.",
+    ],
+    keywords: ["delete", "deleted", "expire", "after trip", "keep", "download", "retention"],
+  },
+  {
     id: "file-types",
     topic: "documents",
     question: "What files can I upload?",
