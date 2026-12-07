@@ -102,16 +102,17 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
       : null;
 
   const base = `/trips/${t.id}`;
-  // documents and the journal are the owner's own; companions share the schedule
-  const tabs = [
-    { href: base, label: "Schedule" },
-    ...(owner
-      ? [
-          { href: `${base}/documents`, label: "Documents" },
-          { href: `${base}/journal`, label: "Journal" },
-        ]
-      : []),
-  ];
+  // documents and the journal are the owner's own; companions share the schedule. A finished
+  // trip is about its journal: it comes first, and the documents are gone (deleted the day
+  // after the trip)
+  const finished = t.state === "past";
+  const schedule = { href: base, label: "Schedule" };
+  const journal = { href: `${base}/journal`, label: "Journal" };
+  const tabs = !owner
+    ? [schedule]
+    : finished
+      ? [journal, schedule]
+      : [schedule, { href: `${base}/documents`, label: "Documents" }, journal];
 
   return (
     <div className={styles.page}>
@@ -149,7 +150,7 @@ export function TripPageShell({ tripId, children }: { tripId: string; children: 
                 ) : !owner ? (
                   <OwnersOnly trip={t} />
                 ) : k === "documents" ? (
-                  <DocumentsView tripId={tripId} />
+                  <DocumentsView tripId={tripId} endDate={t.end_date} />
                 ) : (
                   <TripJournalTab tripId={tripId} />
                 )}
@@ -198,7 +199,8 @@ function OwnersOnly({ trip }: { trip: Trip }) {
 }
 
 function Schedule({ trip }: { trip: Trip }) {
-  const readOnly = trip.role === "viewer";
+  // a finished trip's plan stays as it was: what you did, and the recap's route
+  const readOnly = trip.role === "viewer" || trip.state === "past";
   if (!trip.start_date || !trip.end_date) {
     return (
       <StatusScreen

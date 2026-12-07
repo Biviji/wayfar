@@ -4,9 +4,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { toast } from "@/shared/lib/toast";
 import { Dialog } from "@/shared/ui/Dialog";
 import { SecondaryButton } from "@/shared/ui/form";
+import { formatDayLong } from "@/shared/lib/dates";
 import {
   DocIcon,
   DownloadIcon,
+  InfoIcon,
   MoreIcon,
   SearchIcon,
   TrashIcon,
@@ -14,7 +16,13 @@ import {
 } from "@/shared/ui/icons";
 import { AlertIcon, Skeleton, SkeletonGroup, StatusScreen } from "@/shared/ui/states";
 import { fileUrl, useDeleteDocument, useDocuments, type TripDocument } from "../api/documents";
-import { ACCEPT, fileSize, groupDocuments } from "../model/documents";
+import {
+  ACCEPT,
+  deletionDay,
+  documentsExpired,
+  fileSize,
+  groupDocuments,
+} from "../model/documents";
 import { DocumentDialog } from "./DocumentDialog";
 import { CategoryIcon, FileBadge } from "./parts";
 import styles from "./documents.module.css";
@@ -30,9 +38,22 @@ const SEARCH_FROM = 5;
  *
  * `section` shows it as a card with its own heading (the Organize and Travel steps), the
  * Upload button in the heading like the other sections' Add buttons.
+ *
+ * `endDate`: the trip's last day. Documents are deleted the day after it (the page says when),
+ * and a finished trip takes no new ones.
  */
-export function DocumentsView({ tripId, section }: { tripId: string; section?: boolean }) {
+export function DocumentsView({
+  tripId,
+  section,
+  endDate,
+}: {
+  tripId: string;
+  section?: boolean;
+  endDate?: string | null;
+}) {
   const docs = useDocuments(tripId);
+  const deletesOn = deletionDay(endDate);
+  const expired = documentsExpired(endDate);
   const [query, setQuery] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [editing, setEditing] = useState<TripDocument | null>(null);
@@ -44,23 +65,25 @@ export function DocumentsView({ tripId, section }: { tripId: string; section?: b
   const GroupHeading = section ? "h3" : "h2";
 
   const pick = () => picker.current?.click();
-  const dropProps = {
-    onDragOver: (e: React.DragEvent) => {
-      e.preventDefault();
-      setDragging(true);
-    },
-    onDragLeave: (e: React.DragEvent) => {
-      // moving over a row inside the area isn't leaving it
-      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false);
-    },
-    onDrop: (e: React.DragEvent) => {
-      e.preventDefault();
-      setDragging(false);
-      const f = e.dataTransfer.files?.[0];
-      if (f) setFile(f);
-    },
-  };
-  const uploadButton = (
+  const dropProps = expired
+    ? {}
+    : {
+        onDragOver: (e: React.DragEvent) => {
+          e.preventDefault();
+          setDragging(true);
+        },
+        onDragLeave: (e: React.DragEvent) => {
+          // moving over a row inside the area isn't leaving it
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false);
+        },
+        onDrop: (e: React.DragEvent) => {
+          e.preventDefault();
+          setDragging(false);
+          const f = e.dataTransfer.files?.[0];
+          if (f) setFile(f);
+        },
+      };
+  const uploadButton = expired ? null : (
     <button type="button" className={section ? styles.addPill : styles.primary} onClick={pick}>
       <UploadIcon size={section ? 14 : 16} /> Upload
     </button>
@@ -102,94 +125,112 @@ export function DocumentsView({ tripId, section }: { tripId: string; section?: b
     const groups = groupDocuments(docs.data, query);
     const empty = docs.data.length === 0;
     const searchable = docs.data.length >= SEARCH_FROM;
-    body = empty ? (
-      // the only way in while there's nothing: the drop area, with its own "browse"
-      <div
-        className={styles.drop}
-        data-dragging={dragging || undefined}
-        data-empty={!section || undefined}
-        data-compact={section || undefined}
-        {...dropProps}
-      >
-        <UploadIcon size={20} />
-        <p className={styles.dropTitle}>
-          {section ? "No documents yet. " : "Keep this trip's documents here. "}
-          Drop files here or{" "}
-          <button type="button" className={styles.browse} onClick={pick}>
-            browse
-          </button>
-        </p>
-        <p className={styles.dropHint}>
-          Passport, visa, insurance, tickets · PDF, JPG or PNG · up to 20 MB
-        </p>
-      </div>
-    ) : (
-      <div className={styles.dropArea} data-dragging={dragging || undefined} {...dropProps}>
-        {!section || searchable ? (
-          <div className={styles.toolbar}>
-            {searchable ? (
-              <label className={styles.search}>
-                <SearchIcon size={14} />
-                <span className="sr-only">Search documents</span>
-                <input
-                  type="search"
-                  placeholder="Search documents"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                />
-              </label>
-            ) : (
-              <p className={styles.dropHint}>
-                PDF, JPG or PNG · up to 20 MB · you can also drop files here
-              </p>
-            )}
-            {section ? null : uploadButton}
-          </div>
-        ) : null}
-
-        {groups.map((g) => (
-          <section key={g.id} className={styles.group} aria-labelledby={`docs-${g.id}`}>
-            <GroupHeading id={`docs-${g.id}`} className={styles.groupHead}>
-              <CategoryIcon category={g.id} size={16} />
-              {g.label}
-              <span className={styles.count}>{g.docs.length}</span>
-            </GroupHeading>
-            <ul className={styles.rows}>
-              {g.docs.map((d) => (
-                <li key={d.id} className={styles.row}>
-                  <FileBadge type={d.file_type} />
-                  <a className={styles.rowText} href={fileUrl(d)} target="_blank" rel="noreferrer">
-                    <span className={styles.rowTitle}>{d.title}</span>
-                    <span className={styles.rowSub}>
-                      {d.subtitle || `${d.filename} · ${fileSize(d.size)}`}
-                    </span>
-                  </a>
-                  <a
-                    className={styles.iconButton}
-                    href={fileUrl(d, true)}
-                    download
-                    aria-label={`Download ${d.title}`}
-                    title="Download"
-                  >
-                    <DownloadIcon size={16} />
-                  </a>
-                  <RowMenu doc={d} onEdit={() => setEditing(d)} onDelete={() => setDeleting(d)} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-
-        {groups.length === 0 ? (
-          <p className={styles.nothing}>No documents match “{query.trim()}”.</p>
-        ) : null}
-        {dragging ? (
-          <p className={styles.dropOver} aria-hidden="true">
-            <UploadIcon size={18} /> Drop to upload
+    body =
+      empty && expired ? (
+        <StatusScreen
+          framed={!section}
+          headingLevel={2}
+          icon={<DocIcon size={22} />}
+          title="This trip's documents were deleted"
+        >
+          Wayfar deletes passport scans and other documents the day after a trip ends, to keep them
+          safe. Your plan and journal stay.
+        </StatusScreen>
+      ) : empty ? (
+        // the only way in while there's nothing: the drop area, with its own "browse"
+        <div
+          className={styles.drop}
+          data-dragging={dragging || undefined}
+          data-empty={!section || undefined}
+          data-compact={section || undefined}
+          {...dropProps}
+        >
+          <UploadIcon size={20} />
+          <p className={styles.dropTitle}>
+            {section ? "No documents yet. " : "Keep this trip's documents here. "}
+            Drop files here or{" "}
+            <button type="button" className={styles.browse} onClick={pick}>
+              browse
+            </button>
           </p>
-        ) : null}
-      </div>
-    );
+          <p className={styles.dropHint}>
+            Passport, visa, insurance, tickets · PDF, JPG or PNG · up to 20 MB
+          </p>
+        </div>
+      ) : (
+        <div className={styles.dropArea} data-dragging={dragging || undefined} {...dropProps}>
+          {!section || searchable ? (
+            <div className={styles.toolbar}>
+              {searchable ? (
+                <label className={styles.search}>
+                  <SearchIcon size={14} />
+                  <span className="sr-only">Search documents</span>
+                  <input
+                    type="search"
+                    placeholder="Search documents"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                  />
+                </label>
+              ) : (
+                <p className={styles.dropHint}>
+                  {expired
+                    ? "This trip is over: these files are being deleted."
+                    : "PDF, JPG or PNG · up to 20 MB · you can also drop files here"}
+                </p>
+              )}
+              {section ? null : uploadButton}
+            </div>
+          ) : null}
+
+          {groups.map((g) => (
+            <section key={g.id} className={styles.group} aria-labelledby={`docs-${g.id}`}>
+              <GroupHeading id={`docs-${g.id}`} className={styles.groupHead}>
+                <CategoryIcon category={g.id} size={16} />
+                {g.label}
+                <span className={styles.count}>{g.docs.length}</span>
+              </GroupHeading>
+              <ul className={styles.rows}>
+                {g.docs.map((d) => (
+                  <li key={d.id} className={styles.row}>
+                    <FileBadge type={d.file_type} />
+                    <a
+                      className={styles.rowText}
+                      href={fileUrl(d)}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <span className={styles.rowTitle}>{d.title}</span>
+                      <span className={styles.rowSub}>
+                        {d.subtitle || `${d.filename} · ${fileSize(d.size)}`}
+                      </span>
+                    </a>
+                    <a
+                      className={styles.iconButton}
+                      href={fileUrl(d, true)}
+                      download
+                      aria-label={`Download ${d.title}`}
+                      title="Download"
+                    >
+                      <DownloadIcon size={16} />
+                    </a>
+                    <RowMenu doc={d} onEdit={() => setEditing(d)} onDelete={() => setDeleting(d)} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+
+          {groups.length === 0 ? (
+            <p className={styles.nothing}>No documents match “{query.trim()}”.</p>
+          ) : null}
+          {dragging ? (
+            <p className={styles.dropOver} aria-hidden="true">
+              <UploadIcon size={18} /> Drop to upload
+            </p>
+          ) : null}
+        </div>
+      );
   }
 
   return (
@@ -218,6 +259,16 @@ export function DocumentsView({ tripId, section }: { tripId: string; section?: b
           </div>
           {docs.isSuccess && docs.data.length > 0 ? uploadButton : null}
         </div>
+      ) : null}
+      {deletesOn && !(expired && docs.isSuccess && docs.data.length === 0) ? (
+        <p className={styles.notice}>
+          <InfoIcon size={14} />
+          <span>
+            {expired
+              ? "This trip is over, so its documents are being deleted. Download anything you want to keep now."
+              : `Deleted on ${formatDayLong(deletesOn)}, the day after your trip, to keep them safe. Download anything you want to keep before then.`}
+          </span>
+        </p>
       ) : null}
       {body}
 

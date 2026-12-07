@@ -15,7 +15,7 @@ export const OPERATOR = {
 } as const;
 
 /** The date the texts last changed (shown at the top of each page). */
-export const LEGAL_UPDATED = "30 November 2026";
+export const LEGAL_UPDATED = "6 December 2026";
 
 /** How long the systems keep things (deploy/compose.yaml, backend settings): one place, so the
  * texts can't drift from the setup. */

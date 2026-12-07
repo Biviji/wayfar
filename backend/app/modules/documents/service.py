@@ -1,15 +1,31 @@
-"""A trip's documents: kept for the trip's owner only (companions come later)."""
+"""A trip's documents: kept for the trip's owner only, and only until the trip is over.
 
+Passport scans, visas and tickets aren't needed after the journey, so they are deleted the day
+after the trip's end date (`purge_finished`, run by the worker). Two days before the end, the
+owner gets an email to download anything they want to keep (`remind_before_deletion`). A
+finished trip takes no new documents. Trips without dates keep theirs.
+"""
+
+from datetime import date, timedelta
 from pathlib import Path
 
 from sqlalchemy import func, select
+from sqlalchemy import update as sql_update
 from sqlalchemy.orm import Session
 
+from app.core.audit import audit
+from app.core.config import get_settings
+from app.core.db import utcnow
 from app.core.errors import ApiError
 from app.core.storage import Storage, folder
+from app.modules.auth import service as auth
 from app.modules.documents.models import TripDocument
 from app.modules.documents.schemas import DocumentOut, DocumentUpdateIn
+from app.modules.mail import service as mail
 from app.modules.trips import service as trips
+from app.modules.trips.models import Trip
+
+REMIND_DAYS_BEFORE_END = 2
 
 ALLOWED = {"pdf", "jpg", "png"}
 MAX_PER_TRIP = 200
@@ -50,9 +66,25 @@ def _own(db: Session, owner_id: str, trip_id: str, doc_id: str) -> TripDocument:
     return doc
 
 
+def deleted_on(end_date: date) -> date:
+    """The day a trip's documents are deleted: the day after it ends."""
+    return end_date + timedelta(days=1)
+
+
+def _finished(trip: Trip, today: date) -> bool:
+    return trip.end_date is not None and deleted_on(trip.end_date) <= today
+
+
 def check_can_add(db: Session, owner_id: str, trip_id: str) -> None:
-    """Your own trip, with room for another file (by count and by your storage quota)."""
-    trips.get_own(db, owner_id, trip_id)
+    """Your own trip, not over yet, with room for another file (by count and storage quota)."""
+    trip = trips.get_own(db, owner_id, trip_id)
+    if _finished(trip, date.today()):
+        raise ApiError(
+            409,
+            "trip_finished",
+            "This trip is over, so documents can't be added. "
+            "Wayfar deletes a trip's documents the day after it ends.",
+        )
     count = db.scalar(
         select(func.count()).select_from(TripDocument).where(TripDocument.trip_id == trip_id)
     )
@@ -133,6 +165,84 @@ def file_of(
     """The stored file (None if it's gone), its type and the name to download it as."""
     doc = _own(db, owner_id, trip_id, doc_id)
     return storage.read(doc.storage_key), doc.file_type, doc.filename
+
+
+# ---------------- for the worker ----------------
+
+
+def _trips_with_documents(db: Session, *, unreminded: bool = False) -> list[Trip]:
+    stmt = select(TripDocument.trip_id).distinct()
+    if unreminded:
+        stmt = stmt.where(TripDocument.reminded_at.is_(None))
+    return trips.by_ids(db, list(db.scalars(stmt)))
+
+
+def purge_finished(db: Session, storage: Storage, today: date | None = None) -> int:
+    """Deletes the documents of every trip that ended before today (rows, then files).
+    Returns how many were deleted."""
+    today = today or date.today()
+    ended = {t.id: t for t in _trips_with_documents(db) if _finished(t, today)}
+    if not ended:
+        return 0
+    docs = list(db.scalars(select(TripDocument).where(TripDocument.trip_id.in_(list(ended)))))
+    for doc in docs:
+        db.delete(doc)
+    db.commit()
+    for doc in docs:
+        storage.delete(doc.storage_key)
+        audit("document.expired", ended[doc.trip_id].owner_id, trip=doc.trip_id, document=doc.id)
+    return len(docs)
+
+
+def _day(d: date) -> str:
+    return f"{d:%A}, {d.day} {d:%B}"
+
+
+def remind_before_deletion(db: Session, today: date | None = None) -> int:
+    """Emails each owner whose trip ends within two days and has documents: they will be
+    deleted the day after, so download anything worth keeping. Once per trip. Returns how
+    many emails were queued."""
+    today = today or date.today()
+    reminded = set(
+        db.scalars(
+            select(TripDocument.trip_id).where(TripDocument.reminded_at.is_not(None)).distinct()
+        )
+    )
+    due = [
+        t
+        for t in _trips_with_documents(db, unreminded=True)
+        if t.id not in reminded
+        and t.end_date is not None
+        and today <= t.end_date <= today + timedelta(days=REMIND_DAYS_BEFORE_END)
+    ]
+    if not due:
+        return 0
+    owners = auth.users_by_id(db, list({t.owner_id for t in due}))
+    site = get_settings().frontend_url
+    for trip in due:
+        assert trip.end_date is not None
+        owner = owners.get(trip.owner_id)
+        n = count_for(db, [trip.id])
+        if owner is not None:
+            files = "1 file" if n == 1 else f"{n} files"
+            mail.send(
+                db,
+                owner.email,
+                f"Download your {trip.title} documents before they're deleted",
+                f"Hi {owner.name.split(' ')[0]},\n\nYour trip “{trip.title}” ends on "
+                f"{_day(trip.end_date)}. To keep your passport and other documents safe, "
+                "Wayfar deletes a trip's documents the day after it ends: "
+                f"{files} will be deleted on {_day(deleted_on(trip.end_date))}.\n\n"
+                f"Download anything you want to keep:\n{site}/trips/{trip.id}/documents\n\n"
+                "Your plan and journal stay.",
+            )
+        db.execute(
+            sql_update(TripDocument)
+            .where(TripDocument.trip_id == trip.id)
+            .values(reminded_at=utcnow())
+        )
+    db.commit()
+    return len(due)
 
 
 # ---------------- for the account module ----------------

@@ -171,7 +171,7 @@ export function MyTripsView() {
           shown.length ? (
             <ul className={`${styles.card} ${styles.rows}`}>
               {shown.map((t) => (
-                <TripRow key={t.id} trip={t} href={`/trips/${t.id}`} />
+                <TripRow key={t.id} trip={t} href={tripHref(t)} />
               ))}
             </ul>
           ) : (
@@ -180,7 +180,7 @@ export function MyTripsView() {
         ) : (
           <div className={styles.grid}>
             {shown.map((t) => (
-              <TripCard key={t.id} trip={t} href={`/trips/${t.id}`} />
+              <TripCard key={t.id} trip={t} href={tripHref(t)} />
             ))}
             {needle && shown.length === 0 ? (
               <NothingHere tab={tab} query={needle} />
@@ -207,7 +207,7 @@ export function MyTripsView() {
           </h2>
           <ul className={`${styles.card} ${styles.rows}`}>
             {pastPreview.slice(0, 5).map((t) => (
-              <TripRow key={t.id} trip={t} href={`/trips/${t.id}`} />
+              <TripRow key={t.id} trip={t} href={tripHref(t)} />
             ))}
           </ul>
         </section>
@@ -297,4 +297,10 @@ function EmptyTrips() {
       </p>
     </>
   );
+}
+
+/** A finished trip of your own opens on its journal; any other trip on its schedule. */
+function tripHref(t: Trip): string {
+  const base = `/trips/${t.id}`;
+  return t.state === "past" && t.role === "owner" ? `${base}/journal` : base;
 }

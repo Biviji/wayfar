@@ -2,7 +2,8 @@
 
 - delivers queued emails within seconds (app/modules/mail/service.py), with retries;
 - every hour, forgets what can't be used any more: expired sessions, codes and reset links,
-  and delivered emails after 30 days.
+  delivered emails after 30 days, and the documents of trips that are over (after an email
+  two days before the end, see app/modules/documents/service.py).
 
     python -m app.worker
 """
@@ -16,7 +17,9 @@ from types import FrameType
 from app.core.config import get_settings
 from app.core.db import SessionLocal
 from app.core.monitoring import init_monitoring
+from app.core.storage import get_storage
 from app.modules.auth import service as auth
+from app.modules.documents import service as documents
 from app.modules.mail import service as mail
 
 log = logging.getLogger("wayfar.worker")
@@ -30,6 +33,10 @@ def housekeeping() -> None:
         auth.purge_expired(db)
         mail.purge(db)
         db.commit()
+        reminded = documents.remind_before_deletion(db)
+        deleted = documents.purge_finished(db, get_storage())
+        if reminded or deleted:
+            log.info("trip documents: %d reminders sent, %d deleted", reminded, deleted)
 
 
 def run(stop: threading.Event) -> None:

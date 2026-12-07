@@ -1,4 +1,5 @@
 import type { DocCategory, TripDocument } from "../api/documents";
+import { addDays, todayIso, type IsoDate } from "@/shared/lib/dates";
 
 /** The groups, in the order the page shows them. */
 export const CATEGORIES: { id: DocCategory; label: string }[] = [
@@ -43,3 +44,16 @@ export function checkFile(file: File): string | null {
     /^(application\/pdf|image\/(jpeg|png))$/.test(file.type);
   return ok ? null : "Use a PDF, JPG or PNG file.";
 }
+
+/**
+ * A trip's documents are deleted the day after it ends (the backend's worker does it); a trip
+ * without an end date keeps them. `null`: never deleted.
+ */
+export const deletionDay = (endDate: IsoDate | null | undefined): IsoDate | null =>
+  endDate ? addDays(endDate, 1) : null;
+
+/** The trip is over: its documents are gone (or about to be) and it takes no new ones. */
+export const documentsExpired = (endDate: IsoDate | null | undefined, today = todayIso()) => {
+  const day = deletionDay(endDate);
+  return day !== null && today >= day;
+};

@@ -143,6 +143,13 @@ def mine(db: Session, owner_id: str) -> list[Trip]:
     return _ordered(list(db.scalars(select(Trip).where(Trip.owner_id == owner_id))))
 
 
+def by_ids(db: Session, trip_ids: list[str]) -> list[Trip]:
+    """Trips by id, for other modules' background jobs (no access check: not for requests)."""
+    if not trip_ids:
+        return []
+    return list(db.scalars(select(Trip).where(Trip.id.in_(trip_ids))))
+
+
 def with_shared(db: Session, user_id: str) -> list[Trip]:
     """My Trips: the traveller's own trips and those they joined as a companion."""
     joined = select(TripMember.trip_id).where(TripMember.user_id == user_id)

@@ -80,8 +80,8 @@ services:
       clamav: { condition: service_healthy }
       s3-bucket: { condition: service_completed_successfully, required: false }
 
-  # sends the emails the API queues (codes, reset links, invites) and clears out expired
-  # sessions and codes every hour: same image as the API, `worker` command
+  # sends the emails the API queues (codes, reset links, invites) and every hour clears out
+  # expired sessions and codes and finished trips' documents: same image as the API, `worker`
   worker:
     image: ${BACKEND_IMAGE:-wayfar-backend:local}
     logging: *logging
@@ -98,6 +98,16 @@ services:
       MAIL_FROM: ${MAIL_FROM:-Wayfar <hello@${DOMAIN}>}
       MAIL_REPLY_TO: ${MAIL_REPLY_TO:-}
       SENTRY_DSN: ${SENTRY_DSN_BACKEND:-}
+      # links in emails, and deleting finished trips' documents from the bucket
+      FRONTEND_URL: https://${DOMAIN}
+      UPLOAD_KEY: ${UPLOAD_KEY:?set UPLOAD_KEY}
+      UPLOAD_KEYS_OLD: ${UPLOAD_KEYS_OLD:-}
+      STORAGE_BACKEND: s3
+      S3_BUCKET: ${S3_BUCKET:?set S3_BUCKET}
+      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
+      S3_REGION: ${S3_REGION:-auto}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?set S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?set S3_SECRET_KEY}
     # no HTTP server to check: the image's health check is for the API
     healthcheck: { disable: true }
     depends_on:

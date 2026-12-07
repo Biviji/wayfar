@@ -15,7 +15,7 @@ export const PRIVACY: LegalDoc = {
   notice: DEMO_NOTICE,
   short: [
     "We collect what Wayfar needs to plan your trips and check entry rules for your passport.",
-    "Your passport details and the documents you upload are private: companions and other travellers never see them. Files are checked for viruses and encrypted before they're stored.",
+    "Your passport details and the documents you upload are private: companions and other travellers never see them. Files are checked for viruses and encrypted before they're stored, and a trip's documents are deleted the day after it ends.",
     "No ads, no analytics, no tracking cookies, and we never sell your data.",
     <>
       In <Link href="/settings">Settings</Link> you can download everything in your account or
@@ -237,8 +237,12 @@ export const PRIVACY: LegalDoc = {
             head={["Data", "How long"]}
             rows={[
               [
-                "Account, travel profile, trips, journal, documents and photos",
+                "Account, travel profile, trips, journal and photos",
                 "Until you delete them, or your account. Deleting your account removes them straight away",
+              ],
+              [
+                "Documents you upload to a trip (passport, visa, tickets)",
+                "Until the day after the trip's end date, when they're deleted automatically. We email you two days before the trip ends so you can download them. Trips without dates keep them until you delete them",
               ],
               [
                 "Trips you shared with companions",

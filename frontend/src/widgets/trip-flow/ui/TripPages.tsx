@@ -82,6 +82,24 @@ function WithTrip({
       </StatusScreen>
     );
   }
+  if (editing && trip.data.state === "past") {
+    return (
+      <StatusScreen
+        framed
+        icon={<MapIcon />}
+        title="This trip is over"
+        actions={[
+          ...(trip.data.role === "owner"
+            ? [{ label: "Open the journal", href: `/trips/${tripId}/journal`, primary: true }]
+            : []),
+          { label: "See the schedule", href: `/trips/${tripId}` },
+        ]}
+      >
+        Its plan and bookings stay as they were, and its documents were deleted the day after it
+        ended. Write about it in the journal.
+      </StatusScreen>
+    );
+  }
   if (editing && trip.data.role === "viewer") {
     return (
       <StatusScreen
@@ -107,7 +125,11 @@ export function TripOrganizePage({ tripId }: { tripId: string }) {
           trip={summary(t)}
           entry={<EntryRequirementsPanel trip={t} documents />}
           // a trip's uploaded documents are its owner's own
-          documents={t.role === "owner" ? <DocumentsView tripId={t.id} section /> : undefined}
+          documents={
+            t.role === "owner" ? (
+              <DocumentsView tripId={t.id} section endDate={t.end_date} />
+            ) : undefined
+          }
         />
       )}
     </WithTrip>
@@ -159,13 +181,14 @@ export function TripTravelPage({ tripId }: { tripId: string }) {
   const passportExpiry = profile.isPending ? undefined : (profile.data?.passport_expiry ?? null);
   // the same files as the trip page's Documents tab
   const files = useDocuments(tripId);
+  const trip = useTrip(tripId);
   return (
     <TripView
       id={tripId}
       nextUp={nextUp}
       travel={travel}
       passportExpiry={passportExpiry}
-      documents={<DocumentsView tripId={tripId} section />}
+      documents={<DocumentsView tripId={tripId} section endDate={trip.data?.end_date} />}
       files={files.data}
     />
   );
