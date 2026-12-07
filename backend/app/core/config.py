@@ -14,8 +14,9 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     env: Literal["dev", "test", "prod"] = "dev"
-    # SQLite keeps local development install-free; CI and production use Postgres.
-    database_url: str = "sqlite:///./wayfar.db"
+    # Postgres everywhere, like production: `docker compose up -d` at the repo root starts it.
+    # A sqlite:/// URL still works for a quick look without Docker (migrations run in batch mode).
+    database_url: str = "postgresql+psycopg://wayfar:wayfar@127.0.0.1:5432/wayfar"
     frontend_url: str = "http://localhost:3100"
     # Sign in with Google (Google Auth Platform → Clients); without both it's off
     google_client_id: str | None = None
