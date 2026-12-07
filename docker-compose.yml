@@ -1,0 +1,25 @@
+# Development services. `docker compose up -d` starts them; the backend and frontend run on your
+# machine (see README "Run it locally"). Production has its own stack in deploy/compose.yaml.
+name: wayfar-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: wayfar
+      POSTGRES_PASSWORD: wayfar
+      POSTGRES_DB: wayfar
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      # makes wayfar_test (for pytest) next to wayfar on the first start
+      - ./deploy/dev/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wayfar -d wayfar"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres:
