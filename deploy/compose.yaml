@@ -101,6 +101,7 @@ services:
       # links in emails, and deleting finished trips' documents from the bucket
       FRONTEND_URL: https://${DOMAIN}
       UPLOAD_KEY: ${UPLOAD_KEY:?set UPLOAD_KEY}
+      UPLOAD_KEYS_OLD: ${UPLOAD_KEYS_OLD:-}
       STORAGE_BACKEND: s3
       S3_BUCKET: ${S3_BUCKET:?set S3_BUCKET}
       S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
