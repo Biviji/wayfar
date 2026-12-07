@@ -1,3 +1,4 @@
+import re
 from collections.abc import Iterator
 from datetime import date, timedelta
 from pathlib import Path
@@ -9,6 +10,7 @@ from app.core.storage import LocalStorage, get_storage
 from app.main import create_app
 
 from . import files
+from .conftest import last_mail
 from .test_trips import ready
 
 PDF = files.pdf()
@@ -119,6 +121,44 @@ def test_documents_are_the_owners_only(client: TestClient) -> None:
     assert other.get(f"/trips/{trip}/documents").status_code == 404
     assert other.get(doc["url"]).status_code == 404
     assert other.delete(f"/trips/{trip}/documents/{doc['id']}").status_code == 404
+    assert (
+        other.patch(f"/trips/{trip}/documents/{doc['id']}", json={"title": "Mine now"}).status_code
+        == 404
+    )
+
+
+def test_companions_dont_see_the_owners_documents(client: TestClient) -> None:
+    """A passport scan is its owner's: being on the trip, even as an editor, isn't enough."""
+    trip = a_trip(client)
+    doc = client.post(
+        f"/trips/{trip}/documents", files={"file": ("passport.pdf", PDF, "application/pdf")}
+    ).json()
+    ann = TestClient(client.app)
+    ready(ann, "ann@example.com")
+    res = client.post(f"/trips/{trip}/invites", json={"email": "ann@example.com", "role": "editor"})
+    assert res.status_code == 201, res.text
+    token = re.search(r"/invite/([\w-]+)", last_mail("ann@example.com").body)
+    assert token
+    assert ann.post(f"/invites/{token.group(1)}/accept").status_code == 200
+    assert ann.get(f"/trips/{trip}").status_code == 200  # on the trip
+    assert ann.get(f"/trips/{trip}/documents").status_code == 404
+    assert ann.get(doc["url"]).status_code == 404
+    assert ann.patch(f"/trips/{trip}/documents/{doc['id']}", json={"title": "x"}).status_code == 404
+    assert ann.delete(f"/trips/{trip}/documents/{doc['id']}").status_code == 404
+
+
+def test_documents_are_never_cached(client: TestClient) -> None:
+    """Nothing of a passport scan stays in the browser's cache after logging out."""
+    trip = a_trip(client)
+    doc = client.post(
+        f"/trips/{trip}/documents", files={"file": ("p.pdf", PDF, "application/pdf")}
+    ).json()
+    for url in (doc["url"], doc["url"] + "?download=true"):
+        res = client.get(url)
+        assert res.status_code == 200
+        assert res.headers["cache-control"] == "no-store"
+        assert res.headers["x-content-type-options"] == "nosniff"
+        assert res.headers["referrer-policy"] == "no-referrer"
 
 
 # ---------------- journal ----------------

@@ -43,7 +43,7 @@ def _set_cookie(response: Response, session: service.NewSession) -> None:
         # without "keep me logged in" the cookie ends with the browser session
         expires=session.expires_at if session.remember else None,
         httponly=True,
-        secure=s.secure_cookies,
+        secure=s.cookies_secure,
         samesite="lax",
         path="/",
     )
@@ -172,7 +172,7 @@ def google_start(
         state,
         max_age=oauth.ATTEMPT_MINUTES * 60,
         httponly=True,
-        secure=get_settings().secure_cookies,
+        secure=get_settings().cookies_secure,
         samesite="lax",  # sent when Google sends the browser back (a top-level GET)
         path="/",
     )

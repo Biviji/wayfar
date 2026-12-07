@@ -5,6 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import update
 
+from app.core.config import get_settings
 from app.core.db import SessionLocal, utcnow
 from app.modules.auth.models import EmailCode, UserSession
 
@@ -204,6 +205,27 @@ def test_session_cookie_is_http_only(client: TestClient) -> None:
     cookie = res.headers["set-cookie"].lower()
     assert "httponly" in cookie
     assert "samesite=lax" in cookie
+
+
+def test_session_cookie_is_secure_in_production(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Production sends the session cookie over HTTPS only, even without SECURE_COOKIES."""
+    register(client)
+    assert (
+        "secure"
+        not in client.post(
+            "/auth/login", json={"email": "viktoria@example.com", "password": PASSWORD}
+        )
+        .headers["set-cookie"]
+        .lower()
+    )
+    settings = get_settings()
+    monkeypatch.setattr(settings, "secure_cookies", False)
+    monkeypatch.setattr(settings, "env", "prod")
+    res = client.post("/auth/login", json={"email": "viktoria@example.com", "password": PASSWORD})
+    assert res.status_code == 200, res.text
+    assert "secure" in res.headers["set-cookie"].lower()
 
 
 def test_remember_me_sets_persistent_cookie(client: TestClient) -> None:
