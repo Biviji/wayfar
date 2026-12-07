@@ -61,6 +61,7 @@ services:
       MAPTILER_KEY: ${MAPTILER_KEY:-}
       PLACES_DB_FILE: /srv/data/places/places.sqlite
       UPLOAD_KEY: ${UPLOAD_KEY:?set UPLOAD_KEY}
+      UPLOAD_KEYS_OLD: ${UPLOAD_KEYS_OLD:-}
       CLAMAV_HOST: clamav
       SENTRY_DSN: ${SENTRY_DSN_BACKEND:-}
       MAIL_FROM: ${MAIL_FROM:-Wayfar <hello@${DOMAIN}>}
