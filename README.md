@@ -7,8 +7,13 @@ tells you whether you need a visa for a destination, how long you may stay and w
 comes from, and then keeps the rest of the trip in one place — the day-by-day plan, tickets and
 stays, travel documents, companions, and a journal of the trip once you're there.
 
+<p align="center">
+  <img src="assets/readme/trip.webp" alt="A trip in Wayfar: the cover photo, dates and the week's schedule" width="100%">
+</p>
+
 ## Contents
 
+- [A quick tour](#a-quick-tour)
 - [What you can do](#what-you-can-do)
 - [What isn't built yet](#what-isnt-built-yet)
 - [How it fits together](#how-it-fits-together)
@@ -19,6 +24,41 @@ stays, travel documents, companions, and a journal of the trip once you're there
 - [Keeping documents safe](#keeping-documents-safe)
 - [Deploying](#deploying)
 - [Contributing](#contributing)
+
+## A quick tour
+
+*Screenshots show the demo travellers (`scripts/seed_demo.py`, `scripts/seed_recaps.py`).*
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/readme/landing.webp" alt="The landing page"><br><b>Landing page</b> — what Wayfar is, with a visa check right away.</td>
+    <td width="50%"><img src="assets/readme/visa-check.webp" alt="The visa check"><br><b>Visa check</b> — every destination for your passport: visa-free, on arrival, e-visa or visa required.</td>
+  </tr>
+  <tr>
+    <td><img src="assets/readme/my-trips.webp" alt="My trips"><br><b>My trips</b> — upcoming, finished and draft trips, each with its visa result.</td>
+    <td><img src="assets/readme/organize.webp" alt="Organize your trip"><br><b>Organize</b> — flights, stays and tickets, plus the entry rule with its official source.</td>
+  </tr>
+  <tr>
+    <td><img src="assets/readme/plan.webp" alt="Build your itinerary"><br><b>Plan</b> — the day by day itinerary, with the route on the map.</td>
+    <td><img src="assets/readme/documents.webp" alt="Trip documents"><br><b>Documents</b> — boarding passes, bookings and passport scans, encrypted and deleted after the trip.</td>
+  </tr>
+  <tr>
+    <td><img src="assets/readme/journal.webp" alt="The trip journal"><br><b>Journal</b> — a note and photos for each day; finished trips open here.</td>
+    <td><img src="assets/readme/recap.webp" alt="A trip recap"><br><b>Recap</b> — the finished trip for others: route, places, distance and photos.</td>
+  </tr>
+  <tr>
+    <td><img src="assets/readme/feed.webp" alt="The feed"><br><b>Feed</b> — what the travellers you follow share, with likes and comments.</td>
+    <td><img src="assets/readme/profile.webp" alt="A traveller's profile"><br><b>Profile</b> — trips, countries and followers; passports and documents are never shown.</td>
+  </tr>
+</table>
+
+**On a phone**
+
+<p>
+  <img src="assets/readme/phone-trip.webp" alt="A trip on a phone" width="32%">
+  <img src="assets/readme/phone-visa.webp" alt="The visa check on a phone" width="32%">
+  <img src="assets/readme/phone-journal.webp" alt="The journal on a phone" width="32%">
+</p>
 
 ## What you can do
 
