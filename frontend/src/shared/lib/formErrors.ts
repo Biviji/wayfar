@@ -21,8 +21,3 @@ export function applyServerErrors<T extends FieldValues>(
   if (shown.length === 0 || shown.length < entries.length) return error.message;
   return null;
 }
-
-/** "Fix 3 things below to continue." */
-export function fixSummary(count: number): string {
-  return `Fix ${count} thing${count === 1 ? "" : "s"} below to continue.`;
-}

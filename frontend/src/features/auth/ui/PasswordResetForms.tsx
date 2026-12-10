@@ -18,7 +18,7 @@ import {
 } from "@/shared/ui/form";
 import { CardHeading, CardIcon, FormCard, InfoCard, NoteBox } from "@/shared/ui/FormCard";
 import { useForgotPassword, useResetInfo, useResetPassword } from "../api/auth";
-import { applyServerErrors, fixSummary } from "@/shared/lib/formErrors";
+import { applyServerErrors } from "@/shared/lib/formErrors";
 import { nextStepPath } from "../model/routing";
 import {
   forgotSchema,
@@ -369,9 +369,6 @@ export function ResetPasswordForm() {
     return <div aria-busy="true" aria-label="Checking your link" style={{ minHeight: 420 }} />;
   }
 
-  const errorCount = Object.keys(errors).length;
-  const alert =
-    serverAlert ?? (formState.submitCount > 0 && errorCount > 0 ? fixSummary(errorCount) : null);
   const checklist = passwordChecklist(password, confirm);
 
   return (
@@ -381,7 +378,7 @@ export function ResetPasswordForm() {
       </CardIcon>
       <CardHeading
         title={<span id="np-title">Set a new password</span>}
-        alert={alert ? <FormAlert>{alert}</FormAlert> : null}
+        alert={serverAlert ? <FormAlert>{serverAlert}</FormAlert> : null}
       >
         For {info.data.email}. You&apos;ll stay logged in on this device.
       </CardHeading>

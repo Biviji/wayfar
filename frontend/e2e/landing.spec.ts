@@ -30,7 +30,15 @@ test("the landing page continues a sign-up instead of starting a new one", async
   await page.getByRole("button", { name: "Log out" }).click();
   await expect(page).toHaveURL(/\/login/);
   await page.goto("/");
-  await expect(header.getByRole("link", { name: "Get started" })).toBeVisible();
+  await header.getByRole("link", { name: "Get started" }).click();
+
+  // signing up again with the same details continues at the same step
+  await page.getByLabel("Full name").fill(data.name);
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(data.password);
+  await page.getByText("I agree to the").click();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page).toHaveURL(/\/register\/travel-profile$/);
 
   // set up: straight to the trips; logging out here keeps you on the page
   await req.post("/api/auth/login", { data: { email, password: data.password } });

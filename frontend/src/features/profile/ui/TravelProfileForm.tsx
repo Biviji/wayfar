@@ -106,19 +106,6 @@ export function TravelProfileForm({ onSaved, initial, variant = "onboarding" }: 
     }
   });
 
-  const errorCount =
-    Object.keys(errors).filter((k) => k !== "citizenships").length +
-    (errors.citizenships
-      ? Array.isArray(errors.citizenships)
-        ? errors.citizenships.filter(Boolean).length
-        : 1
-      : 0);
-  const alert =
-    serverAlert ??
-    (formState.submitCount > 0 && errorCount > 0
-      ? `Fix ${errorCount} thing${errorCount === 1 ? "" : "s"} below to continue.`
-      : null);
-
   return (
     <FormCard
       maxWidth={settings ? 720 : 480}
@@ -135,7 +122,7 @@ export function TravelProfileForm({ onSaved, initial, variant = "onboarding" }: 
             {settings ? "Travel documents" : "Tell us about your travel documents"}
           </span>
         }
-        alert={alert ? <FormAlert>{alert}</FormAlert> : null}
+        alert={serverAlert ? <FormAlert>{serverAlert}</FormAlert> : null}
       >
         We use this to check visas, passport validity and entry rules for every trip.
       </CardHeading>

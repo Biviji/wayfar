@@ -54,7 +54,6 @@ test("sign-up blocks every invalid field before continuing", async ({ page }) =>
 
   // empty form
   await page.getByRole("button", { name: "Continue" }).click();
-  await expect(alert(page)).toHaveText("Fix 4 things below to continue.");
   await expect(page.getByText("Enter your full name")).toBeVisible();
   await expect(page.getByText("Enter a full email address, like name@example.com")).toBeVisible();
   await expect(page.getByText("Use at least 8 characters, including a number")).toBeVisible();
@@ -67,7 +66,6 @@ test("sign-up blocks every invalid field before continuing", async ({ page }) =>
   await page.getByLabel("Password", { exact: true }).fill("wayfar");
   await expect(page.getByText("Password strength: Too weak")).toBeVisible();
   await page.getByRole("button", { name: "Continue" }).click();
-  await expect(alert(page)).toHaveText("Fix 3 things below to continue.");
   await expect(page.getByLabel("Email", { exact: true })).toHaveAttribute("aria-invalid", "true");
   await expect(page).toHaveURL(/\/register$/);
 
@@ -83,18 +81,19 @@ test("sign-up blocks every invalid field before continuing", async ({ page }) =>
   await expect(page.getByText(email)).toHaveCount(2);
 });
 
-test("the same email can't sign up twice", async ({ page }) => {
+async function signUpAgain(page: Page, password: string) {
   await page.context().clearCookies();
   await page.goto("/register");
-  await page.getByLabel("Full name").fill("Someone Else");
+  await page.getByLabel("Full name").fill("Viktoria Ivanova");
   await page.getByLabel("Email", { exact: true }).fill(email.toUpperCase());
-  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+  await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByText("I agree to the").click();
   await page.getByRole("button", { name: "Continue" }).click();
-  await expect(
-    page.getByText("An account with this email already exists. Log in instead."),
-  ).toBeVisible();
-  await expect(page).toHaveURL(/\/register$/);
+}
+
+test("signing up again before the code is entered continues", async ({ page }) => {
+  await signUpAgain(page, PASSWORD);
+  await expect(page).toHaveURL(/\/verify-email$/);
 });
 
 test("verify email, then travel profile with validation, then the app", async ({
@@ -123,7 +122,6 @@ test("verify email, then travel profile with validation, then the app", async ({
 
   // step 3: nothing filled in
   await page.getByRole("button", { name: "Finish setup" }).click();
-  await expect(alert(page)).toHaveText("Fix 2 things below to continue.");
   await expect(page.getByText("Choose the country that issued your passport")).toBeVisible();
   await expect(page.getByText("Enter your passport's expiry date")).toBeVisible();
 
@@ -153,13 +151,27 @@ test("verify email, then travel profile with validation, then the app", async ({
   await expect(page).toHaveURL(/\/trips\/new$/);
 });
 
+test("signing up again with a finished account: log in, or the right password", async ({
+  page,
+}) => {
+  await signUpAgain(page, "not-my-password-1");
+  await expect(page.getByText("You already have an account with this email.")).toBeVisible();
+  // the one under the email field, which fills in the address
+  await page.getByRole("form").getByRole("link", { name: "Log in" }).first().click();
+  await expect(page).toHaveURL(/\/login\?email=/);
+  // by role: the sign-up page stays in the document, hidden
+  await expect(page.getByRole("textbox", { name: "Email" })).toHaveValue(email);
+
+  await signUpAgain(page, PASSWORD);
+  await expect(page).toHaveURL(/\/trips$/);
+});
+
 test("app pages need a session; log in validates and checks the password", async ({ page }) => {
   await page.context().clearCookies();
   await page.goto("/trips");
   await expect(page).toHaveURL(/\/login\?next=%2Ftrips$/);
 
   await page.getByRole("button", { name: "Log in" }).click();
-  await expect(alert(page)).toHaveText("Fix 2 things below to continue.");
 
   await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByLabel("Password", { exact: true }).fill("not-my-password-1");

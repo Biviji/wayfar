@@ -17,8 +17,9 @@ import {
 } from "@/shared/ui/form";
 import { CardHeading, FormCard, StepIndicator } from "@/shared/ui/FormCard";
 import { useMe, useRegister } from "../api/auth";
-import { applyServerErrors, fixSummary } from "@/shared/lib/formErrors";
-import { nextStepPath } from "../model/routing";
+import { ApiError } from "@/shared/api/client";
+import { applyServerErrors } from "@/shared/lib/formErrors";
+import { nextStepPath, takeAfterSignup } from "../model/routing";
 import { passwordStrength, registerSchema, type RegisterValues } from "../model/validation";
 import {
   ArrowRight,
@@ -30,6 +31,7 @@ import {
   UserIcon,
 } from "./parts";
 
+const strongLink = { fontWeight: 600, color: "var(--accent)" } as const;
 const linkStyle = { fontWeight: 500, color: "var(--text)" } as const;
 
 /** Step 1 of 3: name, email, password, terms. Nothing is sent until every field is valid. */
@@ -59,14 +61,16 @@ export function RegisterForm() {
     setServerAlert(null);
     const data = registerSchema.parse(values);
     try {
-      await signUp.mutateAsync({
+      const user = await signUp.mutateAsync({
         name: data.name,
         email: data.email,
         password: data.password,
         accept_terms: data.acceptTerms,
         marketing: data.marketing,
       });
-      router.push("/verify-email");
+      // they may have started before: continue at the step where they stopped
+      const done = user.onboarding === "done";
+      router.push((done && takeAfterSignup()) || nextStepPath(user.onboarding));
     } catch (error) {
       setServerAlert(
         applyServerErrors(error, setError, {
@@ -79,9 +83,11 @@ export function RegisterForm() {
     }
   });
 
-  const errorCount = Object.keys(errors).length;
-  const alert =
-    serverAlert ?? (formState.submitCount > 0 && errorCount > 0 ? fixSummary(errorCount) : null);
+  // gone as soon as they change the address: the server's message leaves the field then
+  const emailTaken =
+    errors.email?.type === "server" &&
+    signUp.error instanceof ApiError &&
+    signUp.error.type === "email_taken";
 
   return (
     <FormCard
@@ -95,7 +101,7 @@ export function RegisterForm() {
         tight
         step={<StepIndicator step={1} total={3} label="Account" />}
         title={<span id="reg-title">Create your account</span>}
-        alert={alert ? <FormAlert>{alert}</FormAlert> : null}
+        alert={serverAlert ? <FormAlert>{serverAlert}</FormAlert> : null}
       >
         Start planning your next trip in a few minutes.
       </CardHeading>
@@ -117,7 +123,29 @@ export function RegisterForm() {
           />
         </Field>
 
-        <Field id="reg-email" label="Email" icon={<MailIcon />} error={errors.email?.message}>
+        <Field
+          id="reg-email"
+          label="Email"
+          icon={<MailIcon />}
+          error={errors.email?.message}
+          below={
+            emailTaken ? (
+              <div style={{ fontSize: 12, color: "var(--text)" }}>
+                <Link
+                  href={`/login?email=${encodeURIComponent(signUp.variables?.email ?? "")}`}
+                  style={strongLink}
+                >
+                  Log in
+                </Link>{" "}
+                to continue, or{" "}
+                <Link href="/forgot-password" style={strongLink}>
+                  reset your password
+                </Link>
+                .
+              </div>
+            ) : null
+          }
+        >
           <input
             id="reg-email"
             type="email"
