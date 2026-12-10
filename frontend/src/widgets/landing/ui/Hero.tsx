@@ -20,15 +20,12 @@ export function Hero() {
         <Link
           href={routes.visaCheck}
           className={cn(
-            "inline-flex items-center gap-2.5 rounded-full border border-border-public py-[5px] pr-3.5 pl-[5px] text-[13px] text-ink",
+            "inline-flex items-center gap-2.5 rounded-full border border-border-public px-4 py-2 text-[13px] text-ink",
             styles.glass,
             styles.enter,
           )}
           style={delay("0s")}
         >
-          <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-white">
-            New
-          </span>
           <span>Visa checks for {visaDataset.passportCount} passports</span>
           <ArrowRightIcon size={13} className="text-muted" />
         </Link>
