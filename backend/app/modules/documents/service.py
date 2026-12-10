@@ -22,6 +22,7 @@ from app.modules.auth import service as auth
 from app.modules.documents.models import TripDocument
 from app.modules.documents.schemas import DocumentOut, DocumentUpdateIn
 from app.modules.mail import service as mail
+from app.modules.mail.letter import Button, Letter, Note
 from app.modules.trips import service as trips
 from app.modules.trips.models import Trip
 
@@ -224,17 +225,28 @@ def remind_before_deletion(db: Session, today: date | None = None) -> int:
         owner = owners.get(trip.owner_id)
         n = count_for(db, [trip.id])
         if owner is not None:
+            title = mail.plain(trip.title)
             files = "1 file" if n == 1 else f"{n} files"
             mail.send(
                 db,
                 owner.email,
-                f"Download your {trip.title} documents before they're deleted",
-                f"Hi {owner.name.split(' ')[0]},\n\nYour trip “{trip.title}” ends on "
-                f"{_day(trip.end_date)}. To keep your passport and other documents safe, "
-                "Wayfar deletes a trip's documents the day after it ends: "
-                f"{files} will be deleted on {_day(deleted_on(trip.end_date))}.\n\n"
-                f"Download anything you want to keep:\n{site}/trips/{trip.id}/documents\n\n"
-                "Your plan and journal stay.",
+                f"Download your {title} documents before they're deleted",
+                Letter(
+                    "Download your documents",
+                    [
+                        f"Hi {mail.first_name(owner.name)}, your trip “{title}” ends on "
+                        f"{_day(trip.end_date)}. Wayfar deletes a trip's documents the day after "
+                        f"it ends: {files} will be deleted on {_day(deleted_on(trip.end_date))}.",
+                        "Download anything you want to keep before then.",
+                        Button("Open your documents", f"{site}/trips/{trip.id}/documents"),
+                        Note(
+                            "Why we delete them",
+                            "It keeps your passport and other documents safe. Your plan and "
+                            "journal stay.",
+                        ),
+                    ],
+                    preview=f"{files} will be deleted on {_day(deleted_on(trip.end_date))}.",
+                ),
             )
         db.execute(
             sql_update(TripDocument)

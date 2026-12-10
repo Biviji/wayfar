@@ -12,6 +12,7 @@ from app.core.config import get_settings
 from app.core.db import SessionLocal, utcnow
 from app.modules.auth.models import EmailCode, UserSession
 from app.modules.mail import service as mail
+from app.modules.mail.letter import Button, Code, Letter, Note
 from app.modules.mail.models import OutboxMessage
 
 from .conftest import code_from_mail, register
@@ -30,9 +31,15 @@ class Outbox:
         self.sent.append(message)
 
 
+def _text(message: EmailMessage) -> str:
+    part = message.get_body(("plain",))
+    assert part is not None
+    return str(part.get_content())
+
+
 def _queue(to: str = "ann@example.com", body: str = "Your code is 123456") -> str:
     with SessionLocal() as db:
-        mail.send(db, to, "123456 is your Wayfar code", body)
+        mail.send(db, to, "123456 is your Wayfar code", Letter("Verify", [body, Code("123456")]))
         db.commit()
         latest = select(OutboxMessage.id).order_by(OutboxMessage.created_at.desc()).limit(1)
         return db.scalars(latest).one()
@@ -60,10 +67,15 @@ def test_a_queued_email_is_delivered_once_and_its_text_forgotten(
     assert msg["From"] == "Wayfar <hello@wayfar.example>"
     assert msg["Message-ID"].endswith("@wayfar.example>")
     assert msg["Auto-Submitted"] == "auto-generated"
-    assert "Your code is 123456" in msg.get_content()
+    # the same letter twice: plain text, and the design with its logo inside
+    text, html = msg.get_body(("plain",)), msg.get_body(("html",))
+    assert text and "Your code is 123456" in text.get_content()
+    assert html and "Your code is 123456" in html.get_content()
+    [logo] = [p for p in msg.walk() if p.get_content_type() == "image/png"]
+    assert f"cid:{logo['Content-ID'].strip('<>')}" in html.get_content()
     row = _row(mail_id)
     assert row.sent_at is not None
-    assert row.body == ""  # the code isn't kept once it's delivered
+    assert row.body == "" and row.html is None  # the code isn't kept once it's delivered
 
 
 def test_a_failing_provider_is_retried_later_then_given_up() -> None:
@@ -93,7 +105,7 @@ def test_an_address_that_doesnt_exist_isnt_retried() -> None:
     with SessionLocal() as db:
         mail.purge(db)
         db.commit()
-    assert _row(mail_id).body == ""  # given up: the text goes at once
+    assert _row(mail_id).body == "" and _row(mail_id).html is None  # given up: gone at once
 
 
 def test_housekeeping_forgets_expired_sessions_codes_and_old_emails(client: TestClient) -> None:
@@ -139,7 +151,7 @@ def test_the_worker_sends_what_a_request_queued(
         stop.set()
         thread.join(5)
     assert [m["To"] for m in outbox.sent] == ["ann@example.com"]
-    assert "verification code" in outbox.sent[0].get_content()
+    assert "enter this code" in _text(outbox.sent[0])
 
 
 def test_production_won_t_start_the_worker_without_smtp(
@@ -161,3 +173,23 @@ def test_mail_text_stays_out_of_the_logs_outside_development(
             mail.deliver_pending(db, Outbox(fail=OSError("refused ann@example.com")))
     assert "SECRET" not in caplog.text
     assert "ann@example.com" not in caplog.text
+
+
+def test_what_people_wrote_cant_break_the_design() -> None:
+    letter = Letter(
+        "Hi <b>Ann</b>",
+        ["<script>alert(1)</script> {year}", Note("A & B", '"quoted"'), Button("Go", 'x"y')],
+    )
+    html = letter.html()
+    for bad in ("<b>Ann", "<script>", 'x"y'):
+        assert bad not in html
+    assert "&lt;script&gt;alert(1)&lt;/script&gt; {year}" in html and "A &amp; B" in html
+
+
+def test_an_email_queued_before_the_design_still_goes_out() -> None:
+    with SessionLocal() as db:
+        db.add(OutboxMessage(to="ann@example.com", subject="Hi", body="Plain text only"))
+        db.commit()
+        outbox = Outbox()
+        assert mail.deliver_pending(db, outbox) == 1
+    assert outbox.sent[0].get_content_type() == "text/plain"

@@ -15,6 +15,7 @@ from app.core.storage import Storage, trip_folders
 from app.modules.auth import service as auth
 from app.modules.auth.models import User
 from app.modules.mail import service as mail
+from app.modules.mail.letter import Button, Letter, Note
 from app.modules.profile import service as profile
 from app.modules.trips.models import Trip, TripInvite, TripMember
 from app.modules.trips.schemas import (
@@ -400,12 +401,18 @@ def invite(db: Session, owner: User, trip_id: str, data: InviteIn) -> str:
         db,
         data.email,
         INVITE_SUBJECT,
-        f"Hi,\n\n{mail.plain(owner.name)} invited you to their trip "
-        f"“{mail.plain(trip.title)}” on Wayfar, "
-        f"so you can {can}.\n\nOpen the invite here:\n{link}\n\n"
-        f"The link works for {INVITE_DAYS} days. Wayfar checks the visa rules for your own "
-        "passport, and your documents stay private.\n\n"
-        "If you don't know them, you can ignore this email.",
+        Letter(
+            "You're invited to a trip",
+            [
+                f"{mail.plain(owner.name)} invited you to their trip “{mail.plain(trip.title)}” on "
+                f"Wayfar, so you can {can}.",
+                Button("Open the invite", link),
+                f"The link works for {INVITE_DAYS} days. Wayfar checks the visa rules for your own "
+                "passport, and your documents stay private.",
+                Note("Don't know this person?", "You can ignore this email."),
+            ],
+            preview=f"The link works for {INVITE_DAYS} days.",
+        ),
     )
     db.commit()
     return link
@@ -548,11 +555,16 @@ def hand_over(db: Session, trip: Trip, heir: TripMember, old_owner: User) -> Non
         db,
         new_owner.email,
         f"{mail.plain(trip.title)} is yours now",
-        f"Hi {new_owner.name},\n\n"
-        f"{mail.plain(old_owner.name)} deleted their Wayfar account, so "
-        f"{mail.plain(trip.title)} is now yours: you can change it, "
-        "invite people and remove them.\n\n"
-        "The plan and bookings are all still there. Their documents, journal and cover photo "
-        "were deleted with their account, and the trip is private for now.\n\n"
-        f"{link}\n\n— Wayfar",
+        Letter(
+            "A shared trip is yours now",
+            [
+                f"Hi {mail.first_name(new_owner.name)}, {mail.plain(old_owner.name)} deleted their "
+                f"Wayfar account, so “{mail.plain(trip.title)}” is now yours. You can change it, "
+                "invite people and remove them.",
+                Button("Open the trip", link),
+                "The plan and bookings are all still there. Their documents, journal and cover "
+                "photo were deleted with their account, and the trip is private for now.",
+            ],
+            preview="You can change it, invite people and remove them.",
+        ),
     )
