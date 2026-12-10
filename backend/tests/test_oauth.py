@@ -136,9 +136,25 @@ def test_cancel_failures_and_unsafe_next(client: TestClient) -> None:
     assert res.headers["location"].endswith("oauth_error=cancelled")
     assert sign_in(client, code="bad").headers["location"].endswith("oauth_error=provider_failed")
     # only our own pages: never another site
-    for evil in ["https://evil.example", "//evil.example", "/\\evil.example"]:
+    for evil in [
+        "https://evil.example",
+        "//evil.example",
+        "/\\evil.example",
+        "/\t/evil.example",
+        "/\n/evil.example",
+        "/.//evil.example",
+        "/trips/..//evil.example",
+        "/%2e//evil.example",
+    ]:
         client.post("/auth/logout")
         assert sign_in(client, evil).headers["location"] == f"{FRONT}/login"
+
+
+def test_the_next_page_keeps_its_query(client: TestClient) -> None:
+    page = "/visa-check?from=DE&to=US"
+    location = sign_in(client, page).headers["location"]
+    # one `next` parameter holding the whole page, not a `to` that leaks into the log-in URL
+    assert parse_qs(urlparse(location).query) == {"next": [page]}
 
 
 def test_google_off_without_keys() -> None:

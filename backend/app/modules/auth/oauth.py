@@ -9,6 +9,7 @@ sign-in request goes to Google.
 import base64
 import hashlib
 import logging
+import re
 import secrets
 from dataclasses import dataclass
 from datetime import timedelta
@@ -27,6 +28,9 @@ from app.core.security import hash_token, new_token
 from app.modules.auth.models import OAuthAttempt, User, UserIdentity, UserSession
 
 log = logging.getLogger(__name__)
+
+_UNSAFE_CHARS = re.compile(r"[\x00-\x20\x7f\\]")
+_DOTS = re.compile(r"(\.|%2e){1,2}", re.IGNORECASE)
 
 ATTEMPT_MINUTES = 10
 
@@ -139,8 +143,15 @@ def get_google() -> Provider | None:
 
 
 def safe_next(path: str | None) -> str | None:
-    """Only a path on our own site (never another site to send the traveller to)."""
-    if not path or not path.startswith("/") or path.startswith(("//", "/\\")) or len(path) > 300:
+    """Only a plain path on our own site (never another site to send the traveller to).
+
+    Browsers drop tabs and line breaks from a URL, read "\\" as "/" and resolve "." and ".."
+    (also written %2e), so anything with those is refused. Keep in step with safeNext in the
+    website's features/auth/model/routing.ts."""
+    if not path or not path.startswith("/") or len(path) > 300 or _UNSAFE_CHARS.search(path):
+        return None
+    page = re.split(r"[?#]", path, maxsplit=1)[0]
+    if "//" in page or any(_DOTS.fullmatch(part) for part in page.split("/")):
         return None
     return path
 
