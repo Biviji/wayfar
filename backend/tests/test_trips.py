@@ -1,5 +1,6 @@
 from datetime import date, timedelta
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import create_app
@@ -147,3 +148,31 @@ def test_profile_shows_only_what_the_viewer_may_see() -> None:
     # "Private" are private, so only "Public" and "Followers" count, and no countries
     theirs = other.get("/people/owner.travels").json()["stats"]
     assert theirs["trips"] == 2 and theirs["countries"] == 0
+
+
+@pytest.mark.parametrize(
+    "title",
+    ["Spring in Japan", "St. Moritz & Davos", "Washington D.C.", "St.Petersburg", "3.5 days"],
+)
+def test_ordinary_trip_names_are_fine(client: TestClient, title: str) -> None:
+    register_verified(client)
+    res = client.post("/trips", json={"title": title, "destination": "JP"})
+    assert res.status_code == 201 and res.json()["title"] == title
+
+
+@pytest.mark.parametrize(
+    "title",
+    ["http://evil.example/x", "Go to www.evil.example", "evil.com", "EVIL.COM/prize", "a\x00b"],
+)
+def test_trip_names_refuse_web_addresses_and_control_characters(
+    client: TestClient, title: str
+) -> None:
+    register_verified(client)
+    res = client.post("/trips", json={"title": title, "destination": "JP"})
+    assert res.status_code == 422 and "title" in res.json()["errors"]
+
+
+def test_a_trip_name_is_one_line(client: TestClient) -> None:
+    register_verified(client)
+    res = client.post("/trips", json={"title": "Japan\n\nTrip", "destination": "JP"})
+    assert res.json()["title"] == "Japan Trip"

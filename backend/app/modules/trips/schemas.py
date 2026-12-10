@@ -1,4 +1,5 @@
 import re
+import unicodedata
 from datetime import date, timedelta
 from typing import Annotated, Literal
 
@@ -33,11 +34,25 @@ def _blank_to_none(v: object) -> object:
     return v or None if isinstance(v, str) else v
 
 
+# Titles are quoted in invite emails to people outside Wayfar, so they can't carry a web address.
+# Mirrored in the website's features/trips/model/tripForm.ts. The email neutralises whatever
+# this list of endings misses (mail.plain).
+_WEB_ADDRESS = re.compile(
+    r"://|\bwww\.|\w\.(?:com|net|org|info|biz|io|co|app|me|xyz|site|online|shop|top|link|click)\b",
+    re.IGNORECASE,
+)
+
+
 def _title(v: str) -> str:
+    v = " ".join(v.split())  # one line
     if not v:
         raise ValueError("Give your trip a name")
     if len(v) > 80:
         raise ValueError("Use 80 characters or fewer")
+    if any(unicodedata.category(c) == "Cc" for c in v):
+        raise ValueError("Use letters, numbers and punctuation")
+    if _WEB_ADDRESS.search(v):
+        raise ValueError("A trip name can't include a web address")
     return v
 
 
