@@ -28,9 +28,22 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 SessionToken = Annotated[str | None, Cookie(alias=get_settings().session_cookie)]
 
 
-def current_user(db: DbSession, token: SessionToken = None) -> User:
-    """Dependency for routes that need a logged-in user (other modules use it too)."""
+def signed_in_user(db: DbSession, token: SessionToken = None) -> User:
+    """Someone logged in, even if they haven't confirmed their email address yet."""
     return service.user_for_token(db, token)
+
+
+# Only for what a new account needs before it confirms its address: seeing its state, the code,
+# and its right to a copy of its data or to leave. Everything else takes CurrentUser.
+SignedInUser = Annotated[User, Depends(signed_in_user)]
+
+
+def current_user(user: SignedInUser) -> User:
+    """Dependency for routes that need a logged-in user (other modules use it too). Their email
+    address is confirmed: nobody acts under, or sends invites from, an address they don't own."""
+    if user.email_verified_at is None:
+        raise ApiError(403, "email_not_verified", "Confirm your email address first.")
+    return user
 
 
 CurrentUser = Annotated[User, Depends(current_user)]
@@ -78,7 +91,7 @@ def logout(response: Response, db: DbSession, token: SessionToken = None) -> Non
 
 
 @router.get("/me", response_model=UserOut)
-def me(user: CurrentUser, db: DbSession) -> UserOut:
+def me(user: SignedInUser, db: DbSession) -> UserOut:
     return service.to_out(db, user)
 
 
@@ -99,17 +112,17 @@ def change_password(
     response_model=UserOut,
     dependencies=[Depends(per_ip("verify", 30, 3600))],
 )
-def verify_email(data: VerifyEmailIn, user: CurrentUser, db: DbSession) -> UserOut:
+def verify_email(data: VerifyEmailIn, user: SignedInUser, db: DbSession) -> UserOut:
     return service.to_out(db, service.verify_email(db, user, data.code))
 
 
 @router.get("/verify-email/resend", response_model=ResendOut)
-def resend_status(user: CurrentUser, db: DbSession) -> ResendOut:
+def resend_status(user: SignedInUser, db: DbSession) -> ResendOut:
     return ResendOut(retry_after=service.resend_wait(db, user))
 
 
 @router.post("/verify-email/resend", response_model=ResendOut)
-def resend(user: CurrentUser, db: DbSession) -> ResendOut:
+def resend(user: SignedInUser, db: DbSession) -> ResendOut:
     return ResendOut(retry_after=service.resend_verify_code(db, user))
 
 
