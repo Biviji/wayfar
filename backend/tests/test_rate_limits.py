@@ -1,14 +1,19 @@
 from collections.abc import Iterator
+from datetime import timedelta
 
 import pytest
 from fastapi.testclient import TestClient
+from httpx import Response
+from sqlalchemy import update
 
 from app.core import rate_limit
 from app.core.config import get_settings
+from app.core.db import SessionLocal, utcnow
 from app.main import create_app
+from app.modules.mail.models import OutboxMessage
 
 from .conftest import PASSWORD, register_verified
-from .test_companions import japan
+from .test_companions import browser, invite_token, japan
 
 
 @pytest.fixture(autouse=True)
@@ -63,6 +68,28 @@ def test_invites_are_limited_per_account(
         for i in range(4)
     ]
     assert codes == [201, 201, 201, 429]
+
+
+def test_one_person_gets_few_invites_a_day_whoever_sends_them() -> None:
+    def invite(owner: TestClient, trip: str, email: str) -> Response:
+        return owner.post(f"/trips/{trip}/invites", json={"email": email})
+
+    anna, boris = browser("anna@example.com"), browser("boris@example.com")
+    first, second = japan(anna), japan(boris)
+    assert [invite(anna, first, "ann@example.com").status_code for _ in range(2)] == [201, 201]
+    assert invite(boris, second, "ann@example.com").status_code == 201
+    res = invite(boris, second, "Ann@example.com")
+    assert res.status_code == 429 and res.json()["type"] == "invite_limit"
+    assert "tomorrow" in res.json()["errors"]["email"]
+    # the link in the email they already have still works, and others can be invited
+    token = invite_token("ann@example.com")
+    assert anna.get(f"/invites/{token}").status_code == 200
+    assert invite(boris, second, "mei@example.com").status_code == 201
+    # a day later the address can be invited again
+    with SessionLocal() as db:
+        db.execute(update(OutboxMessage).values(created_at=utcnow() - timedelta(hours=25)))
+        db.commit()
+    assert invite(boris, second, "ann@example.com").status_code == 201
 
 
 def test_off_outside_production_by_default(monkeypatch: pytest.MonkeyPatch) -> None:

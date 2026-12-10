@@ -10,14 +10,14 @@ from app.core.db import DbSession
 from app.core.storage import Storage, get_storage
 from app.modules.account import service
 from app.modules.account.schemas import AccountSummaryOut
-from app.modules.auth.router import CurrentUser
+from app.modules.auth.router import SignedInUser
 from app.modules.auth.schemas import DeleteAccountIn
 
 router = APIRouter(prefix="/account", tags=["account"])
 
 
 @router.get("/summary", response_model=AccountSummaryOut)
-def summary(user: CurrentUser, db: DbSession) -> AccountSummaryOut:
+def summary(user: SignedInUser, db: DbSession) -> AccountSummaryOut:
     return service.summary(db, user)
 
 
@@ -33,7 +33,7 @@ def _chunks(file: IO[bytes]) -> Iterator[bytes]:
     responses={200: {"content": {"application/zip": {}}, "description": "A zip of the account"}},
 )
 def export(
-    user: CurrentUser, db: DbSession, storage: Annotated[Storage, Depends(get_storage)]
+    user: SignedInUser, db: DbSession, storage: Annotated[Storage, Depends(get_storage)]
 ) -> StreamingResponse:
     """Everything the account holds, as a zip (the right to one's data)."""
     name = f"wayfar-data-{datetime.now(UTC):%Y-%m-%d}.zip"
@@ -51,7 +51,7 @@ def export(
 def delete(
     data: DeleteAccountIn,
     response: Response,
-    user: CurrentUser,
+    user: SignedInUser,
     db: DbSession,
     storage: Annotated[Storage, Depends(get_storage)],
 ) -> None:

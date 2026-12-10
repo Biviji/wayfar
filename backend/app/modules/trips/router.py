@@ -112,7 +112,7 @@ def trip_people(trip_id: str, user: CurrentUser, db: DbSession) -> TripPeopleOut
 @router.post("/{trip_id}/invites", response_model=TripPeopleOut, status_code=201)
 def invite(trip_id: str, data: InviteIn, user: CurrentUser, db: DbSession) -> TripPeopleOut:
     """Emails an invite link (the owner only). Inviting an address again sends a new link."""
-    hit("invite", user.id, 50, 24 * 3600)  # each one is an email to someone else
+    hit("invite", user.id, 20, 24 * 3600)  # each one is an email to someone else
     link = service.invite(db, user, trip_id, data)
     audit("trip.invite", user.id, trip=trip_id, role=data.role)
     out = service.people(db, user.id, trip_id)

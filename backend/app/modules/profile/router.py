@@ -21,10 +21,6 @@ def get_travel_profile(user: CurrentUser, db: DbSession) -> TravelProfileOut:
 def save_travel_profile(
     data: TravelProfileIn, user: CurrentUser, db: DbSession
 ) -> TravelProfileOut:
-    if user.email_verified_at is None:
-        raise ApiError(
-            403, "email_not_verified", "Verify your email before adding travel documents."
-        )
     profile = service.save(db, user.id, data)
     return TravelProfileOut.model_validate(profile, from_attributes=True)
 

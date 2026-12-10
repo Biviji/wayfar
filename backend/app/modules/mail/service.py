@@ -5,14 +5,15 @@ invite for a trip that failed to save), and a slow or failing provider never slo
 """
 
 import logging
+import re
 import smtplib
 import ssl
-from datetime import timedelta
+from datetime import datetime, timedelta
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid, parseaddr
 from typing import Protocol
 
-from sqlalchemy import and_, delete, or_, select
+from sqlalchemy import and_, delete, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
@@ -34,6 +35,22 @@ def send(db: Session, to: str, subject: str, body: str) -> None:
     db.add(OutboxMessage(to=to, subject=subject, body=body))
     if get_settings().env == "dev":
         log.info("mail to=%s subject=%s\n%s", to, subject, body)
+
+
+def plain(text: str) -> str:
+    """Text a traveller wrote (a name, a trip title), safe to quote in an email to someone else:
+    on one line, and without anything an email app would turn into a link."""
+    text = " ".join(text.split()).replace("://", " ")
+    # "evil.example" becomes "evil. example"; numbers like 3.5 stay as they are
+    return re.sub(r"(?<=\w)[.\u3002\uff0e\uff61](?=[^\W\d_])", ". ", text)
+
+
+def count_since(db: Session, to: str, subject: str, since: datetime) -> int:
+    """How many emails with this subject were queued to an address since then."""
+    stmt = select(func.count()).where(
+        OutboxMessage.to == to, OutboxMessage.subject == subject, OutboxMessage.created_at > since
+    )
+    return db.scalar(stmt) or 0
 
 
 def recent(db: Session, limit: int = 50) -> list[OutboxMessage]:
@@ -81,7 +98,7 @@ def _message(m: OutboxMessage, s: Settings) -> EmailMessage:
     msg = EmailMessage()
     msg["From"] = s.mail_from
     msg["To"] = m.to
-    msg["Subject"] = m.subject
+    msg["Subject"] = " ".join(m.subject.split())  # a header is one line
     msg["Date"] = formatdate(localtime=False)
     domain = parseaddr(s.mail_from)[1].rpartition("@")[2] or None
     msg["Message-ID"] = make_msgid(domain=domain)

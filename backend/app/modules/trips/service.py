@@ -6,6 +6,7 @@ from typing import Literal
 from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
+from app.core import rate_limit
 from app.core.config import get_settings
 from app.core.db import aware, utcnow
 from app.core.errors import ApiError, field_error
@@ -290,6 +291,9 @@ def stats(db: Session, owner_id: str, *, is_owner: bool) -> tuple[int, int]:
 # ---------------- companions ----------------
 
 INVITE_DAYS = 30
+INVITES_PER_ADDRESS = 3  # emails a day to one person, from all travellers together
+# the same for every invite: nothing a traveller wrote goes in the subject
+INVITE_SUBJECT = "You're invited to a trip on Wayfar"
 MAX_COMPANIONS = 20  # members and open invites together
 INVITE_GONE = "This invite has expired or was cancelled. Ask for a new one."
 
@@ -343,6 +347,21 @@ def people(db: Session, viewer_id: str, trip_id: str) -> TripPeopleOut:
     return TripPeopleOut(people=listed, invites=invites, can_manage=is_owner)
 
 
+def _check_recipient(db: Session, email: str) -> None:
+    """A person gets a few invite emails a day at most, whoever sends them. Counted in the
+    outbox, so every API process sees the same number."""
+    if not rate_limit.enabled():
+        return
+    day_ago = utcnow() - timedelta(days=1)
+    if mail.count_since(db, email, INVITE_SUBJECT, day_ago) >= INVITES_PER_ADDRESS:
+        raise field_error(
+            429,
+            "invite_limit",
+            "email",
+            "This address can't get more invites today. Try again tomorrow.",
+        )
+
+
 def invite(db: Session, owner: User, trip_id: str, data: InviteIn) -> str:
     """Emails an invite link, and answers it. Inviting the same address again sends a fresh
     link (with the role chosen now); the old link stops working."""
@@ -368,6 +387,7 @@ def invite(db: Session, owner: User, trip_id: str, data: InviteIn) -> str:
             )
         record = TripInvite(trip_id=trip_id, email=data.email)
         db.add(record)
+    _check_recipient(db, data.email)
     token = new_token()
     record.role = data.role
     record.token_hash = hash_token(token)
@@ -379,8 +399,9 @@ def invite(db: Session, owner: User, trip_id: str, data: InviteIn) -> str:
     mail.send(
         db,
         data.email,
-        f"{owner.name} invited you to {trip.title} on Wayfar",
-        f"Hi,\n\n{owner.name} invited you to their trip “{trip.title}” on Wayfar, "
+        INVITE_SUBJECT,
+        f"Hi,\n\n{mail.plain(owner.name)} invited you to their trip "
+        f"“{mail.plain(trip.title)}” on Wayfar, "
         f"so you can {can}.\n\nOpen the invite here:\n{link}\n\n"
         f"The link works for {INVITE_DAYS} days. Wayfar checks the visa rules for your own "
         "passport, and your documents stay private.\n\n"
@@ -472,8 +493,6 @@ def accept_invite(db: Session, user: User, token: str) -> Trip:
             "invite_other_email",
             f"This invite was sent to {record.email}. Log in with that address to accept it.",
         )
-    if user.email_verified_at is None:
-        raise ApiError(403, "email_not_verified", "Confirm your email address first.")
     if role_of(db, user.id, trip) is None:
         db.add(TripMember(trip_id=trip.id, user_id=user.id, role=record.role))
     db.delete(record)
@@ -528,10 +547,11 @@ def hand_over(db: Session, trip: Trip, heir: TripMember, old_owner: User) -> Non
     mail.send(
         db,
         new_owner.email,
-        f"{trip.title} is yours now",
+        f"{mail.plain(trip.title)} is yours now",
         f"Hi {new_owner.name},\n\n"
-        f"{old_owner.name} deleted their Wayfar account, so {trip.title} is now yours: you "
-        "can change it, invite people and remove them.\n\n"
+        f"{mail.plain(old_owner.name)} deleted their Wayfar account, so "
+        f"{mail.plain(trip.title)} is now yours: you can change it, "
+        "invite people and remove them.\n\n"
         "The plan and bookings are all still there. Their documents, journal and cover photo "
         "were deleted with their account, and the trip is private for now.\n\n"
         f"{link}\n\n— Wayfar",

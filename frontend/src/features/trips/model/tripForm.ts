@@ -2,6 +2,9 @@ import { z } from "zod";
 
 export const NOTES_MAX = 500;
 const MAX_DAYS = 365;
+/** Titles are quoted in invite emails, so they can't carry a web address. */
+const WEB_ADDRESS =
+  /:\/\/|\bwww\.|[\p{L}\p{N}_]\.(?:com|net|org|info|biz|io|co|app|me|xyz|site|online|shop|top|link|click)(?![\p{L}\p{N}_])/iu;
 
 /** Mirrors the API rules (trips/schemas.py). Dates are optional only for drafts. */
 export const tripFormSchema = z
@@ -12,7 +15,13 @@ export const tripFormSchema = z
     title: z
       .string()
       .transform((v) => v.trim().replace(/\s+/g, " "))
-      .pipe(z.string().min(1, "Give your trip a name").max(80, "Use 80 characters or fewer")),
+      .pipe(
+        z
+          .string()
+          .min(1, "Give your trip a name")
+          .max(80, "Use 80 characters or fewer")
+          .refine((v) => !WEB_ADDRESS.test(v), "A trip name can't include a web address"),
+      ),
     notes: z.string().trim().max(NOTES_MAX, `Use ${NOTES_MAX} characters or fewer`),
     visibility: z.enum(["private", "followers", "public"]),
     /** "Save as draft" skips the dates. */

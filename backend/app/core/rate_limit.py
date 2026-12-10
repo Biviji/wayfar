@@ -22,14 +22,14 @@ _hits: dict[tuple[str, str], deque[float]] = {}
 MAX_KEYS = 100_000  # a flood of addresses can't grow memory without end
 
 
-def _on() -> bool:
+def enabled() -> bool:
     s = get_settings()
     return s.rate_limits if s.rate_limits is not None else s.env == "prod"
 
 
 def hit(name: str, key: str, limit: int, seconds: int) -> None:
     """Count one request for (name, key); refuse with 429 past `limit` within `seconds`."""
-    if not _on():
+    if not enabled():
         return
     now = time.monotonic()
     with _lock:

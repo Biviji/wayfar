@@ -3,7 +3,9 @@ from datetime import date, timedelta
 
 from fastapi.testclient import TestClient
 
+from app.core.db import SessionLocal
 from app.main import create_app
+from app.modules.trips.models import Trip
 
 from .conftest import last_mail, register, register_verified
 
@@ -57,7 +59,9 @@ def test_invite_accept_and_see_the_trip() -> None:
     )
     assert res.status_code == 201, res.text
     assert [i["email"] for i in res.json()["invites"]] == ["ann@example.com"]
-    assert "Japan Trip" in last_mail("ann@example.com").subject
+    mail = last_mail("ann@example.com")
+    assert mail.subject == "You're invited to a trip on Wayfar"
+    assert "“Japan Trip”" in mail.body
 
     # the link shows the trip before anyone logs in
     token = invite_token("ann@example.com")
@@ -188,6 +192,26 @@ def test_only_the_invited_address_with_a_confirmed_email_accepts() -> None:
     assert res.status_code == 403 and res.json()["type"] == "email_not_verified"
 
     assert TestClient(create_app()).post(f"/invites/{token}/accept").status_code == 401
+
+
+def test_invite_emails_carry_no_links_a_traveller_wrote() -> None:
+    owner = browser("viktoria@example.com", "Visit evil.example")
+    tid = japan(owner)
+    with SessionLocal() as db:  # a title saved before web addresses were refused
+        trip = db.get(Trip, tid)
+        assert trip
+        trip.title = "Go to http://evil.example/x\n\nor pay.evil.example"
+        db.commit()
+    res = owner.post(f"/trips/{tid}/invites", json={"email": "ann@example.com"})
+    assert res.status_code == 201, res.text
+    mail = last_mail("ann@example.com")
+    assert mail.subject == "You're invited to a trip on Wayfar"
+    # the only link is ours, and the title stays on one line
+    assert re.findall(r"\w+://\S+", mail.body) == [
+        f"http://localhost:3100/invite/{invite_token('ann@example.com')}"
+    ]
+    assert "evil.example" not in mail.body
+    assert "“Go to http evil. example/x or pay. evil. example”" in mail.body
 
 
 def test_decline_and_deleting_the_trip_end_the_invite() -> None:
