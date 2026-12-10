@@ -7,17 +7,9 @@ import { Controller, useFieldArray, useForm, type FieldPath } from "react-hook-f
 import { ApiError } from "@/shared/api/client";
 import { CountrySelect } from "@/shared/ui/country";
 import { DateSelect } from "@/shared/ui/DateSelect";
-import { Select } from "@/shared/ui/Select";
-import {
-  describedBy,
-  Field,
-  FormAlert,
-  inputClassName,
-  SecondaryButton,
-  SubmitButton,
-} from "@/shared/ui/form";
+import { describedBy, Field, FormAlert, SecondaryButton, SubmitButton } from "@/shared/ui/form";
 import { CardHeading, FormCard, NoteBox, StepIndicator } from "@/shared/ui/FormCard";
-import { useCurrencies, useSaveTravelProfile, type TravelProfile } from "../api/profile";
+import { useSaveTravelProfile, type TravelProfile } from "../api/profile";
 import {
   MAX_CITIZENSHIPS,
   toApi,
@@ -52,20 +44,12 @@ const HomeIcon = () => (
     <path d="M5 10v10h14V10" />
   </svg>
 );
-const PlaneIcon = () => (
-  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" {...stroke}>
-    <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
-  </svg>
-);
-
 /** API field → form field, so server errors land on the right input. */
 const SERVER_FIELDS: Record<string, FieldPath<TravelProfileValues>> = {
   citizenships: "citizenships.0.code",
   passport_expiry: "passportExpiry",
   date_of_birth: "dateOfBirth",
   residence: "residence",
-  home_airport: "homeAirport",
-  currency: "currency",
 };
 
 interface Props {
@@ -80,13 +64,12 @@ interface Props {
 /** Step 3 of 3: citizenship and passport expiry are required; the rest is optional. */
 export function TravelProfileForm({ onSaved, onBack, initial, variant = "onboarding" }: Props) {
   const settings = variant === "settings";
-  const currencies = useCurrencies();
   const save = useSaveTravelProfile();
   const today = todayIso();
   const schema = useMemo(() => travelProfileSchema(today), [today]);
   const [serverAlert, setServerAlert] = useState<string | null>(null);
 
-  const { register, handleSubmit, setError, control, formState } = useForm<TravelProfileValues>({
+  const { handleSubmit, setError, control, formState } = useForm<TravelProfileValues>({
     resolver: zodResolver(schema),
     mode: "onTouched",
     reValidateMode: "onChange",
@@ -96,16 +79,12 @@ export function TravelProfileForm({ onSaved, onBack, initial, variant = "onboard
           passportExpiry: initial.passport_expiry,
           dateOfBirth: initial.date_of_birth ?? "",
           residence: initial.residence ?? "",
-          homeAirport: initial.home_airport ?? "",
-          currency: initial.currency ?? "",
         }
       : {
           citizenships: [{ code: "" }],
           passportExpiry: "",
           dateOfBirth: "",
           residence: "",
-          homeAirport: "",
-          currency: "",
         },
   });
   const { fields, append, remove } = useFieldArray({ control, name: "citizenships" });
@@ -141,7 +120,6 @@ export function TravelProfileForm({ onSaved, onBack, initial, variant = "onboard
     (formState.submitCount > 0 && errorCount > 0
       ? `Fix ${errorCount} thing${errorCount === 1 ? "" : "s"} below to continue.`
       : null);
-  const listsFailed = currencies.isError;
 
   return (
     <FormCard
@@ -159,15 +137,7 @@ export function TravelProfileForm({ onSaved, onBack, initial, variant = "onboard
             {settings ? "Travel documents" : "Tell us about your travel documents"}
           </span>
         }
-        alert={
-          alert ? (
-            <FormAlert>{alert}</FormAlert>
-          ) : listsFailed ? (
-            <FormAlert>
-              We couldn&apos;t load the currency list. Check your connection and reload the page.
-            </FormAlert>
-          ) : null
-        }
+        alert={alert ? <FormAlert>{alert}</FormAlert> : null}
       >
         We use this to check visas, passport validity and entry rules for every trip.
       </CardHeading>
@@ -396,69 +366,6 @@ export function TravelProfileForm({ onSaved, onBack, initial, variant = "onboard
             Privacy policy
           </Link>
         </NoteBox>
-
-        <div style={{ height: 1, background: "var(--divider)" }} />
-        <div
-          style={{
-            fontSize: 12,
-            fontWeight: 600,
-            color: "var(--text-muted)",
-            letterSpacing: "0.04em",
-            textTransform: "uppercase",
-          }}
-        >
-          Preferences · optional
-        </div>
-
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
-            gap: 12,
-          }}
-        >
-          <Field
-            id="pf-airport"
-            label="Home airport"
-            icon={<PlaneIcon />}
-            error={errors.homeAirport?.message}
-          >
-            <input
-              id="pf-airport"
-              type="text"
-              maxLength={60}
-              placeholder="e.g. Kuala Lumpur (KUL)"
-              className={inputClassName}
-              aria-invalid={!!errors.homeAirport}
-              aria-describedby={describedBy("pf-airport", errors.homeAirport?.message)}
-              {...register("homeAirport")}
-            />
-          </Field>
-          <Field id="pf-currency" label="Currency" error={errors.currency?.message}>
-            <Controller
-              control={control}
-              name="currency"
-              render={({ field: f }) => (
-                <Select
-                  id="pf-currency"
-                  ref={f.ref}
-                  label="Currency"
-                  value={f.value ?? ""}
-                  onChange={f.onChange}
-                  onBlur={f.onBlur}
-                  placeholder="Choose a currency"
-                  disabled={currencies.isPending}
-                  invalid={!!errors.currency}
-                  describedBy={describedBy("pf-currency", errors.currency?.message)}
-                  options={(currencies.data ?? []).map((c) => ({
-                    value: c.code,
-                    label: `${c.code} – ${c.name}`,
-                  }))}
-                />
-              )}
-            />
-          </Field>
-        </div>
       </div>
 
       <div style={{ display: "flex", gap: 10, justifyContent: settings ? "flex-end" : undefined }}>

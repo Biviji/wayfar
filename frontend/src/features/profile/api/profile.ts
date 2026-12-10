@@ -3,13 +3,6 @@ import { api, ApiError, type Schemas } from "@/shared/api/client";
 
 export type TravelProfile = Schemas["TravelProfileOut"];
 
-export const useCurrencies = () =>
-  useQuery({
-    queryKey: ["profile", "currencies"],
-    queryFn: () => api<Schemas["CurrencyOut"][]>("/profile/currencies"),
-    staleTime: Infinity,
-  });
-
 export function useSaveTravelProfile() {
   const qc = useQueryClient();
   return useMutation({

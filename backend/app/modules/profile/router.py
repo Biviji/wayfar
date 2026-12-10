@@ -4,7 +4,7 @@ from app.core.db import DbSession
 from app.core.errors import ApiError
 from app.modules.auth.router import CurrentUser
 from app.modules.profile import service
-from app.modules.profile.schemas import CURRENCIES, CurrencyOut, TravelProfileIn, TravelProfileOut
+from app.modules.profile.schemas import TravelProfileIn, TravelProfileOut
 
 router = APIRouter(prefix="/profile", tags=["profile"])
 
@@ -23,8 +23,3 @@ def save_travel_profile(
 ) -> TravelProfileOut:
     profile = service.save(db, user.id, data)
     return TravelProfileOut.model_validate(profile, from_attributes=True)
-
-
-@router.get("/currencies", response_model=list[CurrencyOut])
-def currencies() -> list[CurrencyOut]:
-    return [CurrencyOut(code=c, name=n) for c, n in CURRENCIES.items()]

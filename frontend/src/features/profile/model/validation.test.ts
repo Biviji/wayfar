@@ -14,8 +14,6 @@ const valid: TravelProfileValues = {
   passportExpiry: "2030-08-15",
   dateOfBirth: "2003-06-04",
   residence: "MY",
-  homeAirport: "Kuala Lumpur (KUL)",
-  currency: "MYR",
 };
 
 function errors(values: TravelProfileValues) {
@@ -26,10 +24,7 @@ function errors(values: TravelProfileValues) {
 describe("travelProfileSchema", () => {
   it("accepts a complete profile and a minimal one", () => {
     expect(schema.safeParse(valid).success).toBe(true);
-    expect(
-      schema.safeParse({ ...valid, dateOfBirth: "", residence: "", homeAirport: "", currency: "" })
-        .success,
-    ).toBe(true);
+    expect(schema.safeParse({ ...valid, dateOfBirth: "", residence: "" }).success).toBe(true);
   });
 
   it.each([
@@ -47,21 +42,16 @@ describe("travelProfileSchema", () => {
     [{ dateOfBirth: "2026-11-11" }, "dateOfBirth", M.dobFuture],
     [{ dateOfBirth: TODAY }, "dateOfBirth", M.dobFuture],
     [{ dateOfBirth: "1850-01-01" }, "dateOfBirth", M.dobYear],
-    [{ homeAirport: "x".repeat(61) }, "homeAirport", M.airportLong],
   ])("rejects %j", (patch, path, message) => {
     expect(errors({ ...valid, ...patch } as TravelProfileValues)[path]).toBe(message);
   });
 
   it("sends empty optional fields as null", () => {
-    expect(
-      toApi({ ...valid, dateOfBirth: "", residence: "", homeAirport: "  ", currency: "" }),
-    ).toEqual({
+    expect(toApi({ ...valid, dateOfBirth: "", residence: "" })).toEqual({
       citizenships: ["RU"],
       passport_expiry: "2030-08-15",
       date_of_birth: null,
       residence: null,
-      home_airport: null,
-      currency: null,
     });
   });
 });

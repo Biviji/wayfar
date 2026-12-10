@@ -18,6 +18,4 @@ class TravelProfile(Base):
     passport_expiry: Mapped[date] = mapped_column(Date)
     date_of_birth: Mapped[date | None] = mapped_column(Date, default=None)
     residence: Mapped[str | None] = mapped_column(String(2), default=None)
-    home_airport: Mapped[str | None] = mapped_column(String(60), default=None)
-    currency: Mapped[str | None] = mapped_column(String(3), default=None)
     updated_at: Mapped[datetime] = mapped_column(default=utcnow, onupdate=utcnow)
