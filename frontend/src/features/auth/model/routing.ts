@@ -12,11 +12,17 @@ export function nextStepPath(step: Onboarding): string {
   }
 }
 
-/** Only allow same-site paths as redirect targets (no "//evil.com", no "https://…"). */
+/**
+ * Only a plain path on this site may be a redirect target. Browsers drop tabs and line breaks
+ * from a URL, read "\" as "/" and resolve "." and ".." (also written %2e), so anything with
+ * those is refused instead of repaired. Keep in step with safe_next in the API's oauth.py.
+ */
 export function safeNext(next: string | null | undefined): string | null {
-  if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\"))
-    return null;
-  return next;
+  if (!next || !next.startsWith("/") || /[\u0000-\u0020\u007f\\]/.test(next)) return null;
+  const path = next.split(/[?#]/, 1)[0];
+  if (path.includes("//")) return null;
+  const dots = path.split("/").some((part) => /^(\.|%2e){1,2}$/i.test(part));
+  return dots ? null : next;
 }
 
 const AFTER_SIGNUP = "wayfar.after-signup";

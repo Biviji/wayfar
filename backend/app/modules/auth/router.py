@@ -1,4 +1,5 @@
 from typing import Annotated
+from urllib.parse import quote
 
 from fastapi import APIRouter, Cookie, Depends, Query, Response, status
 from fastapi.responses import RedirectResponse
@@ -150,7 +151,7 @@ OAUTH_COOKIE = "wayfar_oauth"
 
 def _to_login(error: str | None = None, next_path: str | None = None) -> RedirectResponse:
     """Back to the app's login page: it moves a signed-in traveller on (or shows the error)."""
-    q = f"?oauth_error={error}" if error else (f"?next={next_path}" if next_path else "")
+    q = f"?oauth_error={error}" if error else (f"?next={quote(next_path)}" if next_path else "")
     response = RedirectResponse(f"{get_settings().frontend_url}/login{q}", status_code=303)
     response.delete_cookie(OAUTH_COOKIE, path="/")
     return response
