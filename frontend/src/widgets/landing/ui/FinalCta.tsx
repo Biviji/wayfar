@@ -1,7 +1,8 @@
 import Image from "next/image";
+import { StartLink } from "@/features/auth";
 import { routes } from "@/shared/config/routes";
 import { cn } from "@/shared/lib/cn";
-import { ArrowRightIcon, ButtonLink } from "@/shared/ui";
+import { ButtonLink } from "@/shared/ui";
 import ctaImage from "../assets/cta-fuji-lake.jpg";
 import styles from "./landing.module.css";
 
@@ -35,9 +36,7 @@ export function FinalCta() {
             Create a free account in under a minute.
           </p>
           <div className="flex flex-wrap justify-center gap-2.5">
-            <ButtonLink href={routes.register} pill size="lg">
-              Get started free <ArrowRightIcon size={15} />
-            </ButtonLink>
+            <StartLink size="lg">Get started free</StartLink>
             <ButtonLink
               href={routes.visaCheck}
               pill

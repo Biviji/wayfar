@@ -3,7 +3,14 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { meKey, nextStepPath, takeAfterSignup, useMe, type User } from "@/features/auth";
+import {
+  LogoutButton,
+  meKey,
+  nextStepPath,
+  takeAfterSignup,
+  useMe,
+  type User,
+} from "@/features/auth";
 import { TravelProfileForm } from "@/features/profile";
 import { toast } from "@/shared/lib/toast";
 
@@ -28,7 +35,6 @@ export function TravelProfileStep() {
 
   return (
     <TravelProfileForm
-      onBack={() => router.back()}
       onSaved={() => {
         setSaved(true);
         qc.setQueryData<User | null>(meKey, (u) => (u ? { ...u, onboarding: "done" } : u));
@@ -41,7 +47,7 @@ export function TravelProfileStep() {
   );
 }
 
-/** Top-right of the travel-profile screen: initial + email of the person signing up. */
+/** Top-right of the last sign-up steps: who is signing up, and a way out. */
 export function SignedInAs() {
   const user = useMe().data;
   if (!user) return null;
@@ -69,6 +75,18 @@ export function SignedInAs() {
         <span className="sr-only">Signed in as </span>
         {user.email}
       </span>
+      <LogoutButton
+        style={{
+          border: 0,
+          padding: "8px 4px",
+          background: "none",
+          font: "inherit",
+          fontWeight: 600,
+          color: "var(--text)",
+          cursor: "pointer",
+          whiteSpace: "nowrap",
+        }}
+      />
     </>
   );
 }
