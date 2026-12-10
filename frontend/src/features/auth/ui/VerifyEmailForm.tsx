@@ -13,7 +13,7 @@ import { useLogout, useMe, useResendCode, useResendStatus, useVerifyEmail } from
 import { applyServerErrors } from "@/shared/lib/formErrors";
 import { nextStepPath } from "../model/routing";
 import { codeSchema, type CodeValues } from "../model/validation";
-import { CodeInput, DevInboxHint, InfoIcon } from "./parts";
+import { CodeInput, InfoIcon } from "./parts";
 
 const linkButton = {
   border: 0,
@@ -181,8 +181,6 @@ export function VerifyEmailForm() {
           Change email
         </button>
       </div>
-
-      <DevInboxHint what="the code" />
       <NoteBox icon={<InfoIcon />}>
         The code expires in 10 minutes. Check your spam folder if it isn&apos;t in your inbox.
       </NoteBox>

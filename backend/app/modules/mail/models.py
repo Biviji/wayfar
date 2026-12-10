@@ -8,8 +8,8 @@ from app.core.db import Base, IdMixin, utcnow
 
 class OutboxMessage(Base, IdMixin):
     """Every email Wayfar sends, queued with the change that caused it and delivered by the
-    worker (app/worker.py) once that change is saved. In development, without SMTP, this is
-    the inbox you read at /dev/mail."""
+    worker (app/worker.py) once that change is saved. In development, without SMTP, read
+    them from the API at /dev/mail (also how the browser tests get their codes)."""
 
     __tablename__ = "mail_outbox"
 
