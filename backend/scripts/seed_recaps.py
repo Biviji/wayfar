@@ -68,8 +68,6 @@ class Traveller:
     passport: list[str]
     location: str
     bio: str
-    home_airport: str
-    currency: str
     title: str
     destination: str
     started: int  # days ago
@@ -88,8 +86,6 @@ TRAVELLERS = [
         passport=["ES"],
         location="Madrid, Spain",
         bio="Trains over planes. Always the window seat, always a pastry.",
-        home_airport="MAD",
-        currency="EUR",
         title="Lisbon & Porto by train",
         destination="PT",
         started=75,
@@ -154,8 +150,6 @@ TRAVELLERS = [
         passport=["JP"],
         location="Osaka, Japan",
         bio="Waterfalls, onsen and long drives with a good playlist.",
-        home_airport="KIX",
-        currency="JPY",
         title="Iceland ring road",
         destination="IS",
         started=52,
@@ -216,8 +210,6 @@ TRAVELLERS = [
         passport=["NG"],
         location="Lagos, Nigeria",
         bio="Markets, spices and the stories behind them.",
-        home_airport="LOS",
-        currency="NGN",
         title="Marrakech to the Sahara",
         destination="MA",
         started=40,
@@ -273,8 +265,6 @@ TRAVELLERS = [
         passport=["CZ"],
         location="Prague, Czechia",
         bio="Boots on, phone off. Hut to hut whenever I can.",
-        home_airport="PRG",
-        currency="CZK",
         title="Dolomites hut to hut",
         destination="IT",
         started=66,
@@ -329,8 +319,6 @@ TRAVELLERS = [
         passport=["IN"],
         location="Bengaluru, India",
         bio="Eating my way around Asia, one bowl of noodles at a time.",
-        home_airport="BLR",
-        currency="INR",
         title="Vietnam north to south",
         destination="VN",
         started=28,
@@ -483,8 +471,6 @@ def make_accounts() -> None:
                     user_id=user.id,
                     citizenships=t.passport,
                     passport_expiry=today.replace(year=today.year + 6),
-                    home_airport=t.home_airport,
-                    currency=t.currency,
                 )
             )
         db.commit()

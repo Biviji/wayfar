@@ -16,8 +16,6 @@ def valid_profile() -> dict:
         "passport_expiry": future(5 * 365),
         "date_of_birth": "2003-06-04",
         "residence": "MY",
-        "home_airport": "Kuala Lumpur (KUL)",
-        "currency": "MYR",
     }
 
 
@@ -35,7 +33,7 @@ def test_only_required_fields(client: TestClient) -> None:
         "citizenships": ["ru"],
         "passport_expiry": future(400),
         "residence": "",
-        "currency": " ",
+        "date_of_birth": None,
     }
     res = client.put("/profile/travel", json=body)
     assert res.status_code == 200, res.text
@@ -63,8 +61,6 @@ def test_only_required_fields(client: TestClient) -> None:
         ("date_of_birth", future(1), "Enter a date in the past"),
         ("date_of_birth", "1850-01-01", "Check the year"),
         ("residence", "ZZ", "Choose a country from the list"),
-        ("currency", "XYZ", "Choose a currency from the list"),
-        ("home_airport", "x" * 61, "Use 60 characters or fewer"),
     ],
 )
 def test_profile_rejects_invalid_field(
@@ -93,11 +89,10 @@ def test_profile_needs_login(client: TestClient) -> None:
     assert client.put("/profile/travel", json=valid_profile()).status_code == 401
 
 
-def test_country_and_currency_lists(client: TestClient) -> None:
+def test_country_list(client: TestClient) -> None:
     countries = client.get("/visa/countries").json()
     assert len(countries) == 199
     assert {"code": "RU", "name": "Russia"} in countries
-    assert {"code": "MYR", "name": "Ringgit"} in client.get("/profile/currencies").json()
 
 
 def test_onboarding_step_moves_forward(client: TestClient) -> None:

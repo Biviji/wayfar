@@ -56,7 +56,7 @@ export const PRIVACY: LegalDoc = {
               ],
               [
                 "Travel profile",
-                "Citizenships and passport expiry date; if you add them, date of birth, country of residence, home airport and currency",
+                "Citizenships and passport expiry date; if you add them, date of birth and country of residence",
                 "You",
               ],
               [

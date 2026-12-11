@@ -820,31 +820,6 @@
         }
       }
     },
-    "/profile/currencies": {
-      "get": {
-        "tags": [
-          "profile"
-        ],
-        "summary": "Currencies",
-        "operationId": "currencies_profile_currencies_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/CurrencyOut"
-                  },
-                  "type": "array",
-                  "title": "Response Currencies Profile Currencies Get"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/people/me": {
       "get": {
         "tags": [
@@ -6665,24 +6640,6 @@
         "title": "CountryVisitOut",
         "description": "A country on a traveller's Countries tab."
       },
-      "CurrencyOut": {
-        "properties": {
-          "code": {
-            "type": "string",
-            "title": "Code"
-          },
-          "name": {
-            "type": "string",
-            "title": "Name"
-          }
-        },
-        "type": "object",
-        "required": [
-          "code",
-          "name"
-        ],
-        "title": "CurrencyOut"
-      },
       "DeleteAccountIn": {
         "properties": {
           "password": {
@@ -9116,28 +9073,6 @@
               }
             ],
             "title": "Residence"
-          },
-          "home_airport": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Home Airport"
-          },
-          "currency": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Currency"
           }
         },
         "type": "object",
@@ -9183,28 +9118,6 @@
               }
             ],
             "title": "Residence"
-          },
-          "home_airport": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Home Airport"
-          },
-          "currency": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Currency"
           }
         },
         "type": "object",
@@ -9212,9 +9125,7 @@
           "citizenships",
           "passport_expiry",
           "date_of_birth",
-          "residence",
-          "home_airport",
-          "currency"
+          "residence"
         ],
         "title": "TravelProfileOut"
       },

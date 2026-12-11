@@ -146,9 +146,6 @@ test("verify email, then travel profile with validation, then the app", async ({
   await page.getByRole("button", { name: "Remove other citizenship 1" }).click();
 
   await pickCountry(page, "Country of residence", "Malaysia");
-  await page.getByLabel("Home airport").fill("Kuala Lumpur (KUL)");
-  await page.getByLabel("Currency").click();
-  await page.getByRole("option", { name: /^MYR/ }).click();
   await page.getByRole("button", { name: "Finish setup" }).click();
   await expect(page).toHaveURL(/\/trips\/new$/);
 });

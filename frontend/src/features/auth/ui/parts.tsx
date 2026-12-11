@@ -284,35 +284,3 @@ export const CodeInput = forwardRef<HTMLInputElement, CodeInputProps>(function C
     </div>
   );
 });
-
-/* ---------------- development helper ---------------- */
-
-/**
- * Development only: emails aren't delivered yet, they land in the dev inbox (/dev/mail).
- * Renders nothing in production builds.
- */
-export function DevInboxHint({ what }: { what: string }) {
-  if (process.env.NODE_ENV !== "development") return null;
-  return (
-    <a
-      href="/dev/mail"
-      target="_blank"
-      rel="noreferrer"
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 8,
-        padding: "10px 12px",
-        border: "1px dashed var(--strength-fair)",
-        borderRadius: 8,
-        background: "var(--status-required-bg)",
-        fontSize: 12,
-        lineHeight: 1.45,
-        color: "var(--status-required-text)",
-      }}
-    >
-      <span style={{ fontWeight: 700 }}>Dev</span>
-      <span>Emails aren&apos;t sent in development. Open the dev inbox to see {what} →</span>
-    </a>
-  );
-}

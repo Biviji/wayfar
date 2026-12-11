@@ -89,7 +89,7 @@ stays, travel documents, companions, and a journal of the trip once you're there
 
 **Account**
 - Sign up with email (verified with a code) or with Google; reset a forgotten password.
-- Travel profile: citizenships, passport expiry, home airport, currency.
+- Travel profile: citizenships, passport expiry, date of birth, country of residence.
 - Download or delete your account and data from Settings.
 
 ## What isn't built yet
@@ -162,9 +162,11 @@ npm run dev
 ```
 
 **4. Log in.** Open **http://localhost:3100** (use `localhost`, not `127.0.0.1`, or the login is
-refused) and either register — the verification code is shown at
-http://localhost:3100/dev/mail, because development doesn't send real emails — or use a demo
-traveller: `lena.weber@example.com`, password `Travel2026!`.
+refused) and either use a demo traveller (`lena.weber@example.com`, password `Travel2026!`) or
+register. The verification code comes by email once you fill in the `SMTP_*` settings in
+`backend/.env` (a Gmail account with an app password will do) and start the worker in a third
+terminal: `cd backend && uv run python -m app.worker`. Without them nothing is sent; the API lists
+the waiting emails at http://localhost:8000/dev/mail (development only).
 
 **Optional settings.** Copy `backend/.env.example` to `backend/.env` and
 `frontend/.env.example` to `frontend/.env.local`. Nothing is required; with a free

@@ -13,7 +13,6 @@ export const PROFILE_MESSAGES = {
   expiryTooFar: "Check the year: passports are valid for up to 15 years",
   dobFuture: "Enter a date in the past",
   dobYear: "Check the year",
-  airportLong: "Use 60 characters or fewer",
 } as const;
 
 export const MAX_CITIZENSHIPS = 3;
@@ -48,8 +47,6 @@ export function travelProfileSchema(today = todayIso()) {
         .refine((v) => !v || v < today, PROFILE_MESSAGES.dobFuture)
         .refine((v) => !v || Number(v.slice(0, 4)) >= 1900, PROFILE_MESSAGES.dobYear),
       residence: z.string(),
-      homeAirport: z.string().trim().max(60, PROFILE_MESSAGES.airportLong),
-      currency: z.string(),
     })
     .superRefine((v, ctx) => {
       const seen = new Set<string>();
@@ -82,7 +79,5 @@ export function toApi(v: TravelProfileValues) {
     passport_expiry: v.passportExpiry,
     date_of_birth: v.dateOfBirth || null,
     residence: v.residence || null,
-    home_airport: v.homeAirport.trim() || null,
-    currency: v.currency || null,
   };
 }

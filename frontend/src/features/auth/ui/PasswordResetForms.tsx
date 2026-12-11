@@ -28,7 +28,7 @@ import {
   type ForgotValues,
   type ResetValues,
 } from "../model/validation";
-import { DevInboxHint, InfoIcon, LockIcon, MailIcon, StrengthMeter } from "./parts";
+import { InfoIcon, LockIcon, MailIcon, StrengthMeter } from "./parts";
 
 /** Remembers which email the reset link went to, for the "Check your inbox" screen. */
 const RESET_KEY = "wf_reset_request";
@@ -196,9 +196,6 @@ export function CheckEmailCard() {
 
   if (!request) return <div aria-busy="true" style={{ minHeight: 420 }} />;
 
-  // In development there is no mail server: emails land in the dev inbox.
-  const inboxHref = process.env.NODE_ENV === "development" ? "/dev/mail" : "mailto:";
-
   return (
     <InfoCard maxWidth={400}>
       <CardIcon tone="success">
@@ -221,10 +218,9 @@ export function CheckEmailCard() {
         If <span style={{ fontWeight: 600, color: "var(--ink)" }}>{request.email}</span> has a
         Wayfar account, we sent it a reset link. It expires in 30 minutes.
       </CardHeading>
-      <a href={inboxHref} style={pillLink}>
+      <a href="mailto:" style={pillLink}>
         Open email app
       </a>
-      <DevInboxHint what="the reset link" />
       <div
         style={{
           display: "flex",

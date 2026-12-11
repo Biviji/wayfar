@@ -70,7 +70,7 @@ class Settings(BaseSettings):
     hf_token: str | None = None
     # sending email (app/worker.py): any SMTP provider, e.g. Resend: smtp.resend.com, port 465,
     # security ssl, username "resend", password the API key. Without a host, emails stay in the
-    # outbox (the dev inbox at /dev/mail); production needs one.
+    # outbox (in development the API lists them at /dev/mail); production needs one.
     smtp_host: str | None = None
     smtp_port: int = 587
     smtp_security: Literal["starttls", "ssl", "none"] = "starttls"

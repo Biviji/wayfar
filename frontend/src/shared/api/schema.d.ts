@@ -251,23 +251,6 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/profile/currencies": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Currencies */
-    get: operations["currencies_profile_currencies_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
   "/people/me": {
     parameters: {
       query?: never;
@@ -1692,13 +1675,6 @@ export interface components {
        */
       when: string;
     };
-    /** CurrencyOut */
-    CurrencyOut: {
-      /** Code */
-      code: string;
-      /** Name */
-      name: string;
-    };
     /** DeleteAccountIn */
     DeleteAccountIn: {
       /**
@@ -2507,10 +2483,6 @@ export interface components {
       date_of_birth?: string | null;
       /** Residence */
       residence?: string | null;
-      /** Home Airport */
-      home_airport?: string | null;
-      /** Currency */
-      currency?: string | null;
     };
     /** TravelProfileOut */
     TravelProfileOut: {
@@ -2525,10 +2497,6 @@ export interface components {
       date_of_birth: string | null;
       /** Residence */
       residence: string | null;
-      /** Home Airport */
-      home_airport: string | null;
-      /** Currency */
-      currency: string | null;
     };
     /** TripIn */
     TripIn: {
@@ -3319,26 +3287,6 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  currencies_profile_currencies_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["CurrencyOut"][];
         };
       };
     };

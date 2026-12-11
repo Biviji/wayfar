@@ -46,8 +46,6 @@ class Demo:
     passport: list[str]
     location: str
     bio: str
-    home_airport: str
-    currency: str
     trips: list[DemoTrip] = field(default_factory=list)
     saved: list[str] = field(default_factory=list)
     # days since the account was created
@@ -65,8 +63,6 @@ DEMO: list[Demo] = [
         ["DE"],
         "Berlin, Germany",
         "Slow travel, night trains and bakeries in every town I visit.",
-        "Berlin (BER)",
-        "EUR",
         [
             DemoTrip("Lisbon long weekend", "PT", -60, 4),
             DemoTrip("Georgia wine route", "GE", 18, 10, notes="Kakheti in harvest season."),
@@ -82,8 +78,6 @@ DEMO: list[Demo] = [
         ["US"],
         "Austin, USA",
         "Weekend hikes, cheap flights and too many airport lounges.",
-        "Austin (AUS)",
-        "USD",
         [
             DemoTrip("Patagonia trek", "AR", -120, 14),
             DemoTrip("Mexico City food tour", "MX", -3, 8, notes="Tacos al pastor, every day."),
@@ -98,8 +92,6 @@ DEMO: list[Demo] = [
         ["BR", "PT"],
         "São Paulo, Brazil",
         "Two passports, one backpack. Photographer for small hotels.",
-        "São Paulo (GRU)",
-        "BRL",
         [
             DemoTrip("Cape Town & Garden Route", "ZA", -200, 12),
             DemoTrip("Vietnam north to south", "VN", 30, 21),
@@ -114,8 +106,6 @@ DEMO: list[Demo] = [
         ["IN"],
         "Bengaluru, India",
         "Software by day, visa paperwork expert by night.",
-        "Bengaluru (BLR)",
-        "INR",
         [
             DemoTrip("Thailand island hopping", "TH", -40, 10),
             DemoTrip("Schengen first time", "FR", 55, 12, notes="Visa appointment booked."),
@@ -130,8 +120,6 @@ DEMO: list[Demo] = [
         ["JP"],
         "Osaka, Japan",
         "Cafés, record shops and the occasional mountain hut.",
-        "Osaka (KIX)",
-        "JPY",
         [
             DemoTrip("Seoul cafés", "KR", -15, 5),
             DemoTrip("Taiwan by rail", "TW", 22, 8),
@@ -146,8 +134,6 @@ DEMO: list[Demo] = [
         ["GB"],
         "Manchester, UK",
         "Football away days turned into a travel habit.",
-        "Manchester (MAN)",
-        "GBP",
         [
             DemoTrip("Istanbul derby weekend", "TR", -90, 4),
             DemoTrip("Dubai stopover", "AE", 0, 3),
@@ -162,8 +148,6 @@ DEMO: list[Demo] = [
         ["FR"],
         "Lyon, France",
         "Architecture student. Collecting train tickets and museum maps.",
-        "Lyon (LYS)",
-        "EUR",
         [
             DemoTrip("Copenhagen design week", "DK", -25, 5),
             DemoTrip("Mexico murals", "MX", 45, 12),
@@ -177,8 +161,6 @@ DEMO: list[Demo] = [
         ["NG"],
         "Lagos, Nigeria",
         "Planning every trip around visa rules, so you don't have to.",
-        "Lagos (LOS)",
-        "NGN",
         [
             DemoTrip("Ghana with family", "GH", -70, 9),
             DemoTrip("Indonesia first time", "ID", 35, 14, notes="Visa on arrival at Bali."),
@@ -193,8 +175,6 @@ DEMO: list[Demo] = [
         ["AU"],
         "Melbourne, Australia",
         "Diving, dumplings and long-haul flights.",
-        "Melbourne (MEL)",
-        "AUD",
         [
             DemoTrip("Bali dive trip", "ID", -150, 10),
             DemoTrip("Japan ski season", "JP", 60, 12),
@@ -209,8 +189,6 @@ DEMO: list[Demo] = [
         ["KR"],
         "Seoul, South Korea",
         "Just joined. First big trip coming up!",
-        "Seoul (ICN)",
-        "KRW",
         [DemoTrip("Europe in 3 weeks", "IT", 90, 21, notes="Rome, Florence, Venice.")],
         ["IT", "ES"],
         joined=6,
@@ -291,8 +269,6 @@ def seed(follow_username: str | None) -> None:
                     user_id=user.id,
                     citizenships=d.passport,
                     passport_expiry=today.replace(year=today.year + 6),
-                    home_airport=d.home_airport,
-                    currency=d.currency,
                 )
             )
             for i, t in enumerate(d.trips):
