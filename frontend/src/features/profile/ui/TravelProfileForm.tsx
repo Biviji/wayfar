@@ -7,7 +7,7 @@ import { Controller, useFieldArray, useForm, type FieldPath } from "react-hook-f
 import { ApiError } from "@/shared/api/client";
 import { CountrySelect } from "@/shared/ui/country";
 import { DateSelect } from "@/shared/ui/DateSelect";
-import { describedBy, Field, FormAlert, SecondaryButton, SubmitButton } from "@/shared/ui/form";
+import { describedBy, Field, FormAlert, SubmitButton } from "@/shared/ui/form";
 import { CardHeading, FormCard, NoteBox, StepIndicator } from "@/shared/ui/FormCard";
 import { useSaveTravelProfile, type TravelProfile } from "../api/profile";
 import {
@@ -54,15 +54,13 @@ const SERVER_FIELDS: Record<string, FieldPath<TravelProfileValues>> = {
 
 interface Props {
   onSaved: (profile: TravelProfile) => void;
-  /** Sign-up only: back to the previous step. */
-  onBack?: () => void;
   /** Settings: start from the saved documents. */
   initial?: TravelProfile | null;
   variant?: "onboarding" | "settings";
 }
 
 /** Step 3 of 3: citizenship and passport expiry are required; the rest is optional. */
-export function TravelProfileForm({ onSaved, onBack, initial, variant = "onboarding" }: Props) {
+export function TravelProfileForm({ onSaved, initial, variant = "onboarding" }: Props) {
   const settings = variant === "settings";
   const save = useSaveTravelProfile();
   const today = todayIso();
@@ -369,7 +367,6 @@ export function TravelProfileForm({ onSaved, onBack, initial, variant = "onboard
       </div>
 
       <div style={{ display: "flex", gap: 10, justifyContent: settings ? "flex-end" : undefined }}>
-        {onBack ? <SecondaryButton onClick={onBack}>Back</SecondaryButton> : null}
         <SubmitButton
           loading={save.isPending}
           style={settings ? { width: "auto", padding: "0 24px" } : { flexGrow: 1, width: "auto" }}

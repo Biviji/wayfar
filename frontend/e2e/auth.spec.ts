@@ -24,6 +24,8 @@ async function pickCountry(page: Page, label: string, country: string) {
   const search = page.getByRole("combobox", { name: "Search a country" });
   await expect(search).toBeFocused();
   await search.fill(country);
+  // Enter does nothing until the country list has loaded
+  await expect(page.getByRole("option", { name: country }).first()).toBeVisible();
   await search.press("Enter");
   await expect(page.getByLabel(label, { exact: true })).toContainText(country);
 }
@@ -77,7 +79,8 @@ test("sign-up blocks every invalid field before continuing", async ({ page }) =>
 
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page).toHaveURL(/\/verify-email$/);
-  await expect(page.getByText(email)).toBeVisible();
+  // in the top bar and in the text above the code
+  await expect(page.getByText(email)).toHaveCount(2);
 });
 
 test("the same email can't sign up twice", async ({ page }) => {

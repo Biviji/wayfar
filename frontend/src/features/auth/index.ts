@@ -4,6 +4,7 @@ export { LogoutButton, PrivacySettings, SecuritySettings } from "./ui/AccountSet
 export { nextStepPath, rememberAfterSignup, safeNext, takeAfterSignup } from "./model/routing";
 export { LoginForm } from "./ui/LoginForm";
 export { CheckEmailCard, ForgotPasswordForm, ResetPasswordForm } from "./ui/PasswordResetForms";
+export { LoginOrLogout, StartLink } from "./ui/PublicSession";
 export { RegisterForm } from "./ui/RegisterForm";
 export { SessionExpiredCard } from "./ui/SessionExpiredCard";
 export { VerifyEmailForm } from "./ui/VerifyEmailForm";

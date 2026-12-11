@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { LoginOrLogout, StartLink } from "@/features/auth";
 import { routes } from "@/shared/config/routes";
-import { ArrowRightIcon, ButtonLink, Container, Logo } from "@/shared/ui";
+import { Container, Logo } from "@/shared/ui";
 import { cn } from "@/shared/lib/cn";
 import { StickyHeader } from "./StickyHeader";
 import styles from "./public-header.module.css";
@@ -11,6 +12,8 @@ const navLinks = [
   { href: routes.about, label: "About" },
   { href: routes.help, label: "Help" },
 ];
+
+const sessionLink = cn("rounded-md px-3.5 py-2.5 text-[13px] font-semibold text-ink", styles.login);
 
 /** Top bar of the public site (landing, help, legal pages). */
 export function PublicHeader() {
@@ -43,18 +46,12 @@ export function PublicHeader() {
           </ul>
         </nav>
         <div className="ml-auto flex items-center gap-1.5 justify-self-end">
-          <Link
-            href={routes.login}
-            className={cn(
-              "rounded-md px-3.5 py-2.5 text-[13px] font-semibold text-ink",
-              styles.login,
-            )}
-          >
-            Log in
-          </Link>
-          <ButtonLink href={routes.register} pill size="sm">
-            Get started <ArrowRightIcon size={14} />
-          </ButtonLink>
+          <LoginOrLogout className={cn("cursor-pointer", sessionLink)}>
+            <Link href={routes.login} className={sessionLink}>
+              Log in
+            </Link>
+          </LoginOrLogout>
+          <StartLink size="sm">Get started</StartLink>
         </div>
       </Container>
     </StickyHeader>
