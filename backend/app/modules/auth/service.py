@@ -132,13 +132,22 @@ def _send_verify_code(db: Session, user: User) -> None:
 
 
 def register(db: Session, data: RegisterIn) -> User:
-    if db.scalar(select(User.id).where(User.email == data.email)):
-        raise field_error(
-            409,
-            "email_taken",
-            "email",
-            "An account with this email already exists. Log in instead.",
-        )
+    """A new account, or the one this person already started: signing up again picks up where
+    they stopped. Only a confirmed address with another password is refused."""
+    # locked, so the address can't be confirmed while the password is being replaced
+    user = db.scalar(select(User).where(User.email == data.email).with_for_update())
+    if user and user.email_verified_at:
+        try:
+            # counts wrong passwords like the login form, so this is no way around its lock
+            return login(db, data.email, data.password)
+        except ApiError as failed:
+            if failed.code != "bad_credentials":
+                raise
+            raise field_error(
+                409, "email_taken", "email", "You already have an account with this email."
+            ) from None
+    if user:
+        return _restart_sign_up(db, user, data)
     user = User(
         email=data.email,
         name=data.name,
@@ -151,6 +160,31 @@ def register(db: Session, data: RegisterIn) -> User:
         _send_verify_code(db, user)
     else:
         user.email_verified_at = utcnow()  # a demo without email: no code to wait for
+    return user
+
+
+def _restart_sign_up(db: Session, user: User, data: RegisterIn) -> User:
+    """Nobody has confirmed this address, so the account belongs to no one yet: the latest
+    sign-up replaces the earlier one. With another password everything from before stops working
+    (devices and code), so whoever confirms the address is the one who knows the password."""
+    wait = resend_wait(db, user)
+    if not verify_password(user.password_hash, data.password):
+        if wait > 0:
+            raise ApiError(
+                429,
+                "too_soon",
+                f"We just sent a code to this address. Try again in {wait} seconds.",
+                headers={"Retry-After": str(wait)},
+            )
+        db.execute(delete(UserSession).where(UserSession.user_id == user.id))
+        user.password_hash = hash_password(data.password)
+    user.name = data.name
+    user.marketing_opt_in = data.marketing
+    user.terms_accepted_at = utcnow()
+    user.failed_logins = 0
+    user.locked_until = None
+    if wait == 0:
+        _send_verify_code(db, user)
     return user
 
 
@@ -192,6 +226,8 @@ def resend_wait(db: Session, user: User) -> int:
 
 
 def verify_email(db: Session, user: User, code: str) -> User:
+    # the same lock as signing up again: a replaced code can't confirm a replaced password
+    db.refresh(user, with_for_update=True)
     if user.email_verified_at:
         return user
     s = get_settings()

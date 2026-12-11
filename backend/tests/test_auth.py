@@ -77,11 +77,90 @@ def test_register_creates_account_logs_in_and_emails_a_code(client: TestClient) 
     assert PASSWORD not in mail.body
 
 
-def test_register_rejects_duplicate_email(client: TestClient) -> None:
-    register(client)
-    res = client.post("/auth/register", json={**VALID, "email": "VIKTORIA@example.com"})
+# ---------------- signing up again with the same email ----------------
+
+OTHER = "mountains2027"
+
+
+def _code_sent_earlier() -> None:
+    """As if the last code was sent a few minutes ago: a new one may be sent."""
+    with SessionLocal() as db:
+        db.execute(update(EmailCode).values(created_at=utcnow() - timedelta(minutes=5)))
+        db.commit()
+
+
+def test_confirmed_email_with_another_password_is_refused(client: TestClient) -> None:
+    register_verified(client)
+    stranger = TestClient(client.app)
+    body = {**VALID, "email": "VIKTORIA@example.com", "name": "Someone Else", "password": OTHER}
+    res = stranger.post("/auth/register", json=body)
     assert res.status_code == 409
-    assert res.json()["errors"]["email"].startswith("An account with this email already exists")
+    assert res.json()["errors"] == {"email": "You already have an account with this email."}
+    assert stranger.get("/auth/me").status_code == 401
+    # nothing changed for the owner
+    assert client.get("/auth/me").json()["name"] == "Viktoria Ivanova"
+    res = stranger.post("/auth/login", json={"email": VALID["email"], "password": PASSWORD})
+    assert res.status_code == 200
+
+
+def test_confirmed_email_with_the_right_password_continues(client: TestClient) -> None:
+    user = register_verified(client)
+    client.post("/auth/logout")
+    again = register(client, name="Vika Ivanova")
+    assert (again["id"], again["onboarding"]) == (user["id"], "travel_profile")
+    assert again["name"] == "Viktoria Ivanova"
+    assert client.get("/auth/me").status_code == 200
+
+
+def test_signing_up_is_no_way_around_the_login_lock(client: TestClient) -> None:
+    register_verified(client)
+    for _ in range(get_settings().login_max_failures):
+        res = client.post("/auth/register", json={**VALID, "password": OTHER})
+        assert res.status_code == 409
+    res = client.post("/auth/register", json=VALID)
+    assert res.status_code == 429
+    assert res.json()["type"] == "locked"
+
+
+def test_unconfirmed_sign_up_continues_with_the_code_already_sent(client: TestClient) -> None:
+    user = register(client)
+    code = code_from_mail("viktoria@example.com")
+    client.post("/auth/logout")
+    assert register(client)["id"] == user["id"]
+    assert code_from_mail("viktoria@example.com") == code
+    assert client.post("/auth/verify-email", json={"code": code}).status_code == 200
+
+
+def test_unconfirmed_sign_up_gets_a_new_code_later(client: TestClient) -> None:
+    register(client)
+    first = last_mail("viktoria@example.com").id
+    _code_sent_earlier()
+    register(client)
+    assert last_mail("viktoria@example.com").id != first
+    code = code_from_mail("viktoria@example.com")
+    assert client.post("/auth/verify-email", json={"code": code}).status_code == 200
+
+
+def test_unconfirmed_sign_up_is_replaced_by_one_with_another_password(client: TestClient) -> None:
+    register(client, name="Someone Else")
+    old_code = code_from_mail("viktoria@example.com")
+    owner = TestClient(client.app)
+
+    # not twice within a minute: no flood of codes
+    res = owner.post("/auth/register", json={**VALID, "password": OTHER})
+    assert (res.status_code, res.json()["type"]) == (429, "too_soon")
+    assert client.get("/auth/me").status_code == 200
+
+    _code_sent_earlier()
+    assert register(owner, password=OTHER)["name"] == "Viktoria Ivanova"
+    # the earlier sign-up is over: its device, its password and its code
+    assert client.get("/auth/me").status_code == 401
+    res = client.post("/auth/login", json={"email": VALID["email"], "password": PASSWORD})
+    assert res.status_code == 401
+    code = code_from_mail("viktoria@example.com")
+    if old_code != code:
+        assert owner.post("/auth/verify-email", json={"code": old_code}).status_code == 400
+    assert owner.post("/auth/verify-email", json={"code": code}).status_code == 200
 
 
 # ---------------- email verification ----------------

@@ -19,7 +19,7 @@ import {
 } from "@/shared/ui/form";
 import { CardHeading, FormCard } from "@/shared/ui/FormCard";
 import { useLogin, useMe } from "../api/auth";
-import { applyServerErrors, fixSummary } from "@/shared/lib/formErrors";
+import { applyServerErrors } from "@/shared/lib/formErrors";
 import { nextStepPath, safeNext } from "../model/routing";
 import { loginSchema, type LoginValues } from "../model/validation";
 import { LockIcon, MailIcon, OrDivider, SocialButtons, oauthErrorMessage } from "./parts";
@@ -68,11 +68,7 @@ export function LoginForm() {
     }
   });
 
-  const errorCount = Object.keys(errors).length;
-  const alert =
-    serverAlert ??
-    (formState.submitCount > 0 && errorCount > 0 ? fixSummary(errorCount) : null) ??
-    oauthErrorMessage(params.get("oauth_error"));
+  const alert = serverAlert ?? oauthErrorMessage(params.get("oauth_error"));
 
   return (
     <FormCard maxWidth={400} onSubmit={onSubmit} aria-labelledby="login-title">
