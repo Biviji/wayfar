@@ -11,6 +11,7 @@ import ssl
 from datetime import datetime, timedelta
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid, parseaddr
+from pathlib import Path
 from typing import Protocol
 
 from sqlalchemy import and_, delete, func, or_, select
@@ -18,21 +19,24 @@ from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
 from app.core.db import utcnow
+from app.modules.mail.letter import LOGO_CID, Letter
 from app.modules.mail.models import OutboxMessage
 
 log = logging.getLogger("wayfar.mail")
 
+LOGO = (Path(__file__).parent / "logo.png").read_bytes()
 MAX_ATTEMPTS = 8  # with the waits below, about four hours of retries
 BATCH = 20
 KEEP_DAYS = 30  # who was sent what, without the text, for support questions
 
 
-def send(db: Session, to: str, subject: str, body: str) -> None:
+def send(db: Session, to: str, subject: str, letter: Letter) -> None:
     """Queue an email. It's delivered after the caller commits. (A demo without an email
     provider has nobody to deliver it: nothing is kept.)"""
     if not get_settings().sends_email:
         return
-    db.add(OutboxMessage(to=to, subject=subject, body=body))
+    body = letter.text()
+    db.add(OutboxMessage(to=to, subject=subject, body=body, html=letter.html()))
     if get_settings().env == "dev":
         log.info("mail to=%s subject=%s\n%s", to, subject, body)
 
@@ -43,6 +47,10 @@ def plain(text: str) -> str:
     text = " ".join(text.split()).replace("://", " ")
     # "evil.example" becomes "evil. example"; numbers like 3.5 stay as they are
     return re.sub(r"(?<=\w)[.\u3002\uff0e\uff61](?=[^\W\d_])", ". ", text)
+
+
+def first_name(name: str) -> str:
+    return plain(name).split(" ")[0]
 
 
 def count_since(db: Session, to: str, subject: str, since: datetime) -> int:
@@ -107,6 +115,13 @@ def _message(m: OutboxMessage, s: Settings) -> EmailMessage:
     # tells mail servers and autoresponders this is an automatic message
     msg["Auto-Submitted"] = "auto-generated"
     msg.set_content(m.body)
+    if m.html:  # mail apps show the last version they can
+        msg.add_alternative(m.html, subtype="html")
+        designed = msg.get_body(("html",))
+        assert isinstance(designed, EmailMessage)
+        designed.add_related(
+            LOGO, "image", "png", cid=f"<{LOGO_CID}>", disposition="inline", filename="wayfar.png"
+        )
     return msg
 
 
@@ -148,7 +163,7 @@ def deliver_pending(db: Session, transport: Transport) -> int:
         else:
             m.sent_at = utcnow()
             m.attempts += 1
-            m.body = ""  # codes and links aren't kept once delivered
+            m.body, m.html = "", None  # codes and links aren't kept once delivered
             m.last_error = None
             sent += 1
         db.commit()  # each one, so a crash halfway never sends an email twice
@@ -174,4 +189,4 @@ def purge(db: Session) -> None:
             OutboxMessage.body != "",
         )
     ):
-        m.body = ""
+        m.body, m.html = "", None

@@ -22,6 +22,7 @@ from app.modules.auth import oauth
 from app.modules.auth.models import EmailCode, OAuthAttempt, PasswordReset, User, UserSession
 from app.modules.auth.schemas import RegisterIn, UserOut
 from app.modules.mail import service as mail
+from app.modules.mail.letter import Button, Code, Letter, Note
 from app.modules.profile import service as profile
 
 
@@ -109,9 +110,24 @@ def _send_verify_code(db: Session, user: User) -> None:
         db,
         user.email,
         f"{code} is your Wayfar code",
-        f"Hi {user.name.split(' ')[0]},\n\nYour Wayfar verification code is {code}.\n"
-        f"It expires in {s.verify_code_minutes} minutes.\n\n"
-        "If you didn't create a Wayfar account, you can ignore this email.",
+        Letter(
+            "Verify your email address",
+            [
+                f"Hi {mail.first_name(user.name)}, you used this email address to create a Wayfar "
+                "account. To confirm that it belongs to you, enter this code on the verification "
+                "page:",
+                Code(code),
+                f"The code expires {s.verify_code_minutes} minutes after this email was sent.",
+                Note(
+                    "Why you received this email",
+                    "Wayfar asks you to confirm your email address when you create an account. "
+                    "The account can't be used until you do.",
+                ),
+                "If you didn't create a Wayfar account, you can ignore this email. Never share "
+                "this code with anyone: Wayfar will never ask you for it.",
+            ],
+            preview=f"The code expires in {s.verify_code_minutes} minutes.",
+        ),
     )
 
 
@@ -264,9 +280,20 @@ def request_password_reset(db: Session, email: str) -> int:
                 db,
                 user.email,
                 "Reset your Wayfar password",
-                f"Hi {user.name.split(' ')[0]},\n\nSet a new password here:\n{link}\n\n"
-                f"The link expires in {s.reset_token_minutes} minutes. "
-                "If you didn't ask for this, ignore this email; your password stays the same.",
+                Letter(
+                    "Reset your password",
+                    [
+                        f"Hi {mail.first_name(user.name)}, we received a request to reset the "
+                        "password of your Wayfar account.",
+                        Button("Set a new password", link),
+                        f"The link expires in {s.reset_token_minutes} minutes.",
+                        Note(
+                            "Didn't ask for this?",
+                            "You can ignore this email. Your password stays the same.",
+                        ),
+                    ],
+                    preview=f"The link expires in {s.reset_token_minutes} minutes.",
+                ),
             )
             db.commit()
     return s.reset_resend_seconds
@@ -346,9 +373,17 @@ def _tell_password_changed(db: Session, user: User) -> None:
         db,
         user.email,
         "Your Wayfar password was changed",
-        f"Hi {user.name.split(' ')[0]},\n\nThe password for your Wayfar account was just "
-        "changed, and other devices were logged out.\n\nIf this wasn't you, reset your "
-        f"password now:\n{s.frontend_url}/forgot-password",
+        Letter(
+            "Your password was changed",
+            [
+                f"Hi {mail.first_name(user.name)}, the password of your Wayfar account was just "
+                "changed, and other devices were logged out.",
+                "If this was you, there's nothing else to do.",
+                Note("Wasn't you?", "Reset your password now to take your account back."),
+                Button("Reset password", f"{s.frontend_url}/forgot-password"),
+            ],
+            preview="If this wasn't you, reset your password now.",
+        ),
     )
 
 

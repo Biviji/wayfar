@@ -17,6 +17,7 @@ class OutboxMessage(Base, IdMixin):
     subject: Mapped[str] = mapped_column(String(200))
     # emptied once the email is delivered: codes and reset links aren't kept
     body: Mapped[str] = mapped_column(Text)
+    html: Mapped[str | None] = mapped_column(Text, default=None)  # the designed version, likewise
     created_at: Mapped[datetime] = mapped_column(default=utcnow)
     sent_at: Mapped[datetime | None] = mapped_column(default=None, index=True)
     attempts: Mapped[int] = mapped_column(default=0)
